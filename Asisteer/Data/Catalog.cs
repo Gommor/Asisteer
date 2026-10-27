@@ -1,0 +1,50 @@
+using System.Globalization;
+
+namespace Asisteer.Data;
+
+/// <summary>Seçim listeleri: bölümler ve iller. Örnek kullanıcı ya da ilan içermez.</summary>
+public static partial class Catalog
+{
+    private static readonly string[] DepartmentNames =
+    [
+        "Mimarlık", "İç Mimarlık", "Şehir ve Bölge Planlama", "Peyzaj Mimarlığı", "Endüstriyel Tasarım", "Grafik Tasarım",
+        "Bilgisayar Mühendisliği", "Yazılım Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Makine Mühendisliği",
+        "İnşaat Mühendisliği", "Endüstri Mühendisliği", "Kimya Mühendisliği", "Çevre Mühendisliği", "Gıda Mühendisliği",
+        "Biyomedikal Mühendisliği", "Malzeme Bilimi ve Mühendisliği", "Jeoloji Mühendisliği", "Harita Mühendisliği",
+        "Havacılık ve Uzay Mühendisliği", "Mekatronik Mühendisliği", "Yapay Zeka ve Veri Mühendisliği", "Bilişim Sistemleri Mühendisliği",
+        "Matematik", "İstatistik", "Fizik", "Kimya", "Biyoloji", "Moleküler Biyoloji ve Genetik", "Astronomi", "Aktüerya Bilimleri",
+        "Tıp", "Diş Hekimliği", "Eczacılık", "Hemşirelik", "Fizyoterapi ve Rehabilitasyon", "Beslenme ve Diyetetik", "Veteriner Hekimlik",
+        "Sağlık Yönetimi", "Halk Sağlığı",
+        "Psikoloji", "Sosyoloji", "Antropoloji", "Felsefe", "Tarih", "Arkeoloji", "Coğrafya", "Siyaset Bilimi ve Kamu Yönetimi",
+        "Uluslararası İlişkiler", "Sosyal Hizmet", "Psikolojik Danışmanlık ve Rehberlik",
+        "İşletme", "İktisat", "Maliye", "Ekonometri", "Uluslararası Ticaret ve Lojistik", "Bankacılık ve Finans", "Yönetim Bilişim Sistemleri",
+        "Hukuk", "İletişim", "Gazetecilik", "Halkla İlişkiler ve Reklamcılık", "Radyo, Televizyon ve Sinema", "Yeni Medya",
+        "Türk Dili ve Edebiyatı", "İngiliz Dili ve Edebiyatı", "Mütercim Tercümanlık", "Dilbilim",
+        "Sınıf Öğretmenliği", "Matematik Öğretmenliği", "Fen Bilgisi Öğretmenliği", "Okul Öncesi Öğretmenliği", "Eğitim Bilimleri",
+        "Tarım Bilimleri", "Orman Mühendisliği", "Su Ürünleri", "Ziraat Mühendisliği",
+        "Müzik", "Güzel Sanatlar", "Spor Bilimleri", "Turizm İşletmeciliği",
+    ];
+
+    public static IReadOnlyList<Department> Departments { get; } =
+        DepartmentNames.Select((n, i) => new Department { Id = i + 1, Name = n }).ToList();
+
+    /// <summary>Türkçe alfabe sırasıyla bölümler (seçim listeleri için).</summary>
+    public static IReadOnlyList<Department> DepartmentsSorted { get; } =
+        Departments.OrderBy(d => d.Name, StringComparer.Create(new CultureInfo("tr-TR"), false)).ToList();
+
+    public static IReadOnlyList<string> Cities { get; } =
+    [
+        "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin", "Aydın",
+        "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale",
+        "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir",
+        "Gaziantep", "Giresun", "Gümüşhane", "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş",
+        "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir", "Kilis", "Kocaeli",
+        "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye",
+        "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon",
+        "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak",
+    ];
+
+    public static readonly CultureInfo Tr = new("tr-TR");
+
+    public static bool IsCity(string? value) => value is not null && Cities.Contains(value);
+}

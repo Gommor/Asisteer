@@ -1,0 +1,50 @@
+@model ListingQuestion
+@{
+    var disabled = ViewData["Disabled"] as bool? ?? false;
+    var name = $"q_{Model.Id}";
+    var required = Model.Required && !disabled;
+}
+<div class="field">
+    <label class="form-label" for="@name">@Model.Text @if (Model.Required) { <span class="text-danger" title="Zorunlu">*</span> }</label>
+    @switch (Model.Type)
+    {
+        case QuestionType.Paragraph:
+            <textarea class="form-control" id="@name" name="@name" rows="4" maxlength="2000" required="@required" disabled="@disabled"></textarea>
+            break;
+        case QuestionType.ShortText:
+            <input class="form-control" id="@name" name="@name" maxlength="300" required="@required" disabled="@disabled" />
+            break;
+        case QuestionType.YesNo:
+            <div class="checks">
+                <div class="form-check"><input class="form-check-input" type="radio" id="@(name)-e" name="@name" value="Evet" required="@required" disabled="@disabled" /><label class="form-check-label" for="@(name)-e">Evet</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" id="@(name)-h" name="@name" value="Hayır" disabled="@disabled" /><label class="form-check-label" for="@(name)-h">Hayır</label></div>
+            </div>
+            break;
+        case QuestionType.Dropdown:
+            <select class="form-select" id="@name" name="@name" required="@required" disabled="@disabled">
+                <option value="">Seç…</option>
+                @foreach (var o in Model.Options)
+                {
+                    <option value="@o">@o</option>
+                }
+            </select>
+            break;
+        case QuestionType.MultipleChoice:
+            <div>
+                @for (var i = 0; i < Model.Options.Count; i++)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="@(name)-@i" name="@name" value="@Model.Options[i]" disabled="@disabled" />
+                        <label class="form-check-label" for="@(name)-@i">@Model.Options[i]</label>
+                    </div>
+                }
+            </div>
+            break;
+        case QuestionType.Date:
+            <input class="form-control" type="date" id="@name" name="@name" required="@required" disabled="@disabled" />
+            break;
+        default:
+            <input class="form-control" type="number" step="any" id="@name" name="@name" required="@required" disabled="@disabled" />
+            break;
+    }
+</div>

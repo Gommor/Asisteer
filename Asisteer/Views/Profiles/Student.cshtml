@@ -1,0 +1,71 @@
+@model StudentPublicVm
+@{
+    var p = Model.Profile;
+    ViewData["Title"] = p.FullName;
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">@p.FullName</h1>
+            <p>@Labels.LevelLabel(p.Stage, p.Status) · @p.DepartmentLabel · @p.University</p>
+        </div>
+        @if (Model.IsSelf)
+        {
+            <a class="btn btn-quiet" href="/ogrenci/profil">Profilimi düzenle</a>
+        }
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="panel">
+                <h2 class="h5">Ne üzerine çalışmak istiyor</h2>
+                <div class="pre-line">@p.Goal</div>
+                @if (!string.IsNullOrWhiteSpace(p.Bio))
+                {
+                    <div class="pre-line mt-3">@p.Bio</div>
+                }
+                @if (p.Skills.Count > 0)
+                {
+                    <h3 class="h6 mt-4">Beceriler</h3>
+                    <div>@foreach (var s in p.Skills) { <span class="chip">@s</span> }</div>
+                }
+            </div>
+
+            <div class="panel">
+                <h2 class="h5 mb-3">Tamamlanan projeler</h2>
+                @if (Model.Projects.Count == 0)
+                {
+                    <p class="text-muted mb-0">Henüz tamamlanmış proje yok.</p>
+                }
+                @foreach (var cp in Model.Projects)
+                {
+                    <div class="mb-4">
+                        <strong>@cp.Project.Application.Listing.Title</strong>
+                        <div class="small text-muted">@cp.MentorName · @cp.Project.StartedAt.Date() – @cp.Project.CompletedAt?.Date()</div>
+                        @if (!string.IsNullOrWhiteSpace(cp.MentorComment))
+                        {
+                            <p class="quote mt-2 mb-2">“@cp.MentorComment”</p>
+                        }
+                        @if (cp.LetterText is not null)
+                        {
+                            <details>
+                                <summary class="small">Onaylı referans mektubunu göster</summary>
+                                <div class="letter mt-2">@cp.LetterText</div>
+                            </details>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="panel">
+                <h2 class="h5">Çalışma tercihleri</h2>
+                <dl class="kv">
+                    <dt>Haftalık saat</dt><dd>@p.HoursPerWeek</dd>
+                    <dt>Şekil</dt><dd>@p.AcceptedModes.Label()</dd>
+                    <dt>Şehir</dt><dd>@p.City@(p.CanRelocate ? " (taşınmaya açık)" : "")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

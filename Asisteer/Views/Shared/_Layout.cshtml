@@ -1,0 +1,89 @@
+﻿@{
+    var path = Context.Request.Path.Value ?? "/";
+    bool Active(string p) => path.StartsWith(p, StringComparison.OrdinalIgnoreCase);
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var isStudent = User.IsInRole("Student");
+    var isMentor = User.IsInRole("Mentor");
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] is string t && t.Length > 0 ? t + " · Asisteer" : "Asisteer · Öğrenci ve akademisyen buluşması")</title>
+    <meta name="description" content="Asisteer, araştırma projesi arayan öğrencilerle öğrenci arayan akademisyenleri proje üzerinden buluşturur." />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md">
+            <div class="container">
+                <a class="navbar-brand brand" href="/" aria-label="Asisteer ana sayfa"><img src="~/brand/asisteer-logo.webp" alt="Asisteer" width="136" height="30" /></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0 ms-md-3">
+                        <li class="nav-item"><a class="nav-link @(Active("/ilan") ? "active" : "")" href="/ilanlar">İlanlar</a></li>
+                        @if (isStudent)
+                        {
+                            <li class="nav-item"><a class="nav-link @(path == "/ogrenci" ? "active" : "")" href="/ogrenci">Önerilenler</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/ogrenci/basvurular") ? "active" : "")" href="/ogrenci/basvurular">Başvurularım</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/projeler") ? "active" : "")" href="/projeler">Projelerim</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/ogrenci/profil") ? "active" : "")" href="/ogrenci/profil">Profilim</a></li>
+                        }
+                        @if (isMentor)
+                        {
+                            <li class="nav-item"><a class="nav-link @(path == "/akademisyen" ? "active" : "")" href="/akademisyen">Panelim</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/projeler") ? "active" : "")" href="/projeler">Projelerim</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/akademisyen/profil") ? "active" : "")" href="/akademisyen/profil">Profilim</a></li>
+                        }
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        @if (signedIn)
+                        {
+                            <span class="small text-muted d-none d-lg-inline">@User.Identity!.Name</span>
+                            <form method="post" action="/cikis" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-quiet btn-sm">Çıkış</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-quiet btn-sm" href="/giris?rol=ogrenci">Giriş</a>
+                            <a class="btn btn-brand btn-sm" href="/giris?rol=akademisyen">İlan ver</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        <div class="container pt-3">
+            @if (TempData["Ok"] is string ok)
+            {
+                <div class="flash flash-ok" role="status">@ok</div>
+            }
+            @if (TempData["Hata"] is string err)
+            {
+                <div class="flash flash-err" role="alert">@err</div>
+            }
+        </div>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; @DateTime.Now.Year Asisteer. Akademik projelerde öğrenci ve akademisyen buluşması.</span>
+            <span><a href="/ilanlar">İlanlar</a> · <a href="/gizlilik">Gizlilik ve KVKK</a></span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

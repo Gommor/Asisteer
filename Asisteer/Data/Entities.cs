@@ -1,0 +1,266 @@
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json;
+
+namespace Asisteer.Data;
+
+public static class JsonOpts
+{
+    public static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
+}
+
+public class User
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public string Email { get; set; } = "";
+    public UserRole Role { get; set; }
+    public DateTimeOffset KvkkConsentAt { get; set; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? SuspendedAt { get; set; }
+
+    public StudentProfile? StudentProfile { get; set; }
+    public MentorProfile? MentorProfile { get; set; }
+
+    /// <summary>E-postalar küçük harfle ve boşluksuz saklanır; tekillik buna göre.</summary>
+    public static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
+}
+
+/// <summary>E-posta ile tek kullanımlık giriş bağlantısı. Yalnızca özeti (hash) saklanır.</summary>
+public class LoginToken
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public string Email { get; set; } = "";
+    public UserRole? Role { get; set; }
+    public string TokenHash { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset ExpiresAt { get; set; }
+    public DateTimeOffset? UsedAt { get; set; }
+}
+
+public class Department
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+}
+
+public class StudentProfile
+{
+    public Guid UserId { get; init; }
+    public User User { get; set; } = null!;
+
+    public string FullName { get; set; } = "";
+    public Stage Stage { get; set; }
+    public StudyStatus Status { get; set; }
+    public int? DepartmentId { get; set; }
+    public Department? Department { get; set; }
+
+    /// <summary>Listede olmayan bölüm. DepartmentId doluysa yok sayılır.</summary>
+    public string? DepartmentCustom { get; set; }
+
+    [NotMapped]
+    public string DepartmentLabel => Department?.Name ?? DepartmentCustom ?? "";
+
+    public string University { get; set; } = "";
+    public List<string> Skills { get; set; } = [];
+    public int HoursPerWeek { get; set; }
+    public WorkModes AcceptedModes { get; set; }
+    public string City { get; set; } = "";
+    public bool CanRelocate { get; set; }
+
+    /// <summary>Niyet: neden bir projede yer almak istiyor, ne üzerine çalışmak istiyor.</summary>
+    public string Goal { get; set; } = "";
+    public string? Bio { get; set; }
+
+    public DateTimeOffset? PublishedAt { get; set; }
+    public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    public string LevelKey => $"{Stage}:{Status}";
+}
+
+public class MentorProfile
+{
+    public Guid UserId { get; init; }
+    public User User { get; set; } = null!;
+
+    public string FullName { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Institution { get; set; } = "";
+    public InstitutionType InstitutionType { get; set; }
+    public string City { get; set; } = "";
+    public List<string> Fields { get; set; } = [];
+    public string? ProfileUrl { get; set; }
+    public string? About { get; set; }
+    public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
+}
+
+public class ListingQuestion
+{
+    public const int MaxQuestions = 10;
+    public const int MaxTextLength = 300;
+    public const int MaxOptions = 20;
+    public const int MaxOptionLength = 100;
+
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Text { get; set; } = "";
+    public QuestionType Type { get; set; }
+    public bool Required { get; set; }
+    public List<string> Options { get; set; } = [];
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool HasOptions => Type is QuestionType.Dropdown or QuestionType.MultipleChoice;
+}
+
+public class Listing
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid MentorId { get; init; }
+    public User Mentor { get; set; } = null!;
+    public string Slug { get; set; } = "";
+
+    public string Title { get; set; } = "";
+    public string Description { get; set; } = "";
+
+    /// <summary>Aday kriterleri: "Stage:Status" anahtarları (ör. "Undergraduate:Student").</summary>
+    public List<string> CandidateLevels { get; set; } = [];
+
+    /// <summary>Bölüm kriteri. Boşsa tüm bölümlere açık.</summary>
+    public List<int> DepartmentIds { get; set; } = [];
+
+    public List<string> Skills { get; set; } = [];
+    public int DurationWeeks { get; set; }
+    public int HoursPerWeek { get; set; }
+    public OutputType OutputType { get; set; }
+    public WorkMode WorkMode { get; set; }
+    public string City { get; set; } = "";
+    public int Capacity { get; set; }
+    public int AcceptedCount { get; set; }
+    public Compensation Compensation { get; set; }
+    public string? CompensationNote { get; set; }
+    public InstitutionType InstitutionType { get; set; }
+    public ListingStatus Status { get; set; } = ListingStatus.Draft;
+
+    /// <summary>Taslak sihirbazında kaldığı adım (1-6).</summary>
+    public int WizardStep { get; set; } = 1;
+
+    public string QuestionsJson { get; set; } = "[]";
+
+    [NotMapped]
+    public List<ListingQuestion> Questions
+    {
+        get => JsonSerializer.Deserialize<List<ListingQuestion>>(QuestionsJson, JsonOpts.Options) ?? [];
+        set => QuestionsJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? PublishedAt { get; set; }
+
+    /// <summary>Eşzamanlı kabul işlemlerinde kapasitenin aşılmaması için PostgreSQL xmin sürümü.</summary>
+    [System.ComponentModel.DataAnnotations.Timestamp]
+    public uint Version { get; set; }
+
+    public List<Application> Applications { get; set; } = [];
+
+    public bool IsOpenForApplications => Status is ListingStatus.Published or ListingStatus.Full;
+}
+
+/// <summary>Başvuru anında sorunun metniyle saklanan cevap; akademisyen soruyu sonradan değiştirse de başvuru okunur kalır.</summary>
+public class AnswerSnapshot
+{
+    public Guid QuestionId { get; set; }
+    public string Text { get; set; } = "";
+    public QuestionType Type { get; set; }
+    public string Answer { get; set; } = "";
+}
+
+public class Application
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ListingId { get; init; }
+    public Listing Listing { get; set; } = null!;
+    public Guid StudentId { get; init; }
+    public User Student { get; set; } = null!;
+
+    public string Motivation { get; set; } = "";
+    public string AnswersJson { get; set; } = "[]";
+
+    [NotMapped]
+    public List<AnswerSnapshot> Answers
+    {
+        get => JsonSerializer.Deserialize<List<AnswerSnapshot>>(AnswersJson, JsonOpts.Options) ?? [];
+        set => AnswersJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+
+    public ApplicationStatus Status { get; set; }
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? DecidedAt { get; set; }
+
+    public Project? Project { get; set; }
+}
+
+/// <summary>Hesaplanıp saklanan eşleşme. Sayfa açılışında hesaplanmaz.</summary>
+public class MatchResult
+{
+    public Guid StudentId { get; init; }
+    public Guid ListingId { get; init; }
+    public Listing Listing { get; set; } = null!;
+    public double Score { get; set; }
+    public List<string> Reasons { get; set; } = [];
+    public DateTimeOffset ComputedAt { get; set; } = DateTimeOffset.UtcNow;
+}
+
+public class Project
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ApplicationId { get; init; }
+    public Application Application { get; set; } = null!;
+    public ProjectStatus Status { get; set; } = ProjectStatus.Active;
+    public DateTimeOffset StartedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? CompletedAt { get; set; }
+
+    public List<CheckIn> CheckIns { get; set; } = [];
+    public List<Evaluation> Evaluations { get; set; } = [];
+    public ReferenceLetter? ReferenceLetter { get; set; }
+}
+
+public class CheckIn
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ProjectId { get; init; }
+    public Project Project { get; set; } = null!;
+    public Guid UserId { get; init; }
+    public UserRole Side { get; set; }
+    public CheckInAnswer Answer { get; set; }
+    public string? Note { get; set; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+}
+
+/// <summary>Karşılıklı değerlendirme. Üç başlık, her biri 1-5.
+/// Öğrenci → akademisyen: iletişim, yönlendirme, zamanına saygı. Akademisyen → öğrenci: güvenilirlik, iş kalitesi, öğrenme hızı.</summary>
+public class Evaluation
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ProjectId { get; init; }
+    public Project Project { get; set; } = null!;
+    public Guid FromUserId { get; init; }
+    public Guid ToUserId { get; init; }
+    public UserRole FromSide { get; set; }
+    public int Score1 { get; set; }
+    public int Score2 { get; set; }
+    public int Score3 { get; set; }
+    public string Comment { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+
+    public double Average => (Score1 + Score2 + Score3) / 3.0;
+}
+
+/// <summary>Referans mektubunu akademisyen yazar ve onaylar. Onaylanmayan mektup öğrenciye görünmez.</summary>
+public class ReferenceLetter
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ProjectId { get; init; }
+    public Project Project { get; set; } = null!;
+    public string Text { get; set; } = "";
+    public LetterStatus Status { get; set; } = LetterStatus.Draft;
+    public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ApprovedAt { get; set; }
+}

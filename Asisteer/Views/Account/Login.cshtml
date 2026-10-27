@@ -1,0 +1,53 @@
+@model LoginVm
+@{
+    ViewData["Title"] = "Giriş";
+    var isMentor = Model.Role == UserRole.Mentor;
+}
+<div class="container page">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="panel">
+                <h1 class="h2">@(isMentor ? "Akademisyen olarak giriş" : "Öğrenci olarak giriş")</h1>
+                <p class="text-muted">Herhangi bir e-posta adresi yeterli. Adresine tek kullanımlık bir giriş bağlantısı göndeririz; şifre gerekmez.</p>
+
+                <form method="post" asp-controller="Account" asp-action="Login" data-once>
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div class="field">
+                        <label class="form-label">Hesap türü</label>
+                        <div class="checks">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="Role" id="role-student" value="Student" checked="@(!isMentor)" />
+                                <label class="form-check-label" for="role-student">Öğrenciyim</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="Role" id="role-mentor" value="Mentor" checked="@isMentor" />
+                                <label class="form-check-label" for="role-mentor">Akademisyenim</label>
+                            </div>
+                        </div>
+                        <div class="form-text">Hesap türü yalnızca ilk girişte belirlenir.</div>
+                    </div>
+
+                    <div class="field">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" type="email" autocomplete="email" placeholder="ornek@eposta.com" autofocus />
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <div class="form-check">
+                            <input asp-for="KvkkAccepted" class="form-check-input" />
+                            <label asp-for="KvkkAccepted" class="form-check-label">
+                                <a href="/gizlilik" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum ve verilerimin bu amaçla işlenmesini kabul ediyorum.
+                            </label>
+                        </div>
+                        <span asp-validation-for="KvkkAccepted" class="field-validation-error"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-brand w-100">Giriş bağlantısı gönder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

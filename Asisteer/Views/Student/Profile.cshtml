@@ -1,0 +1,164 @@
+@model StudentProfileVm
+@{
+    ViewData["Title"] = Model.IsNew ? "Profilini oluştur" : "Profilim";
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">@(Model.IsNew ? "Profilini oluştur" : "Profilim")</h1>
+            <p>@(Model.IsNew ? "Birkaç bilgiyle sana uyan ilanları bulalım. Profilini istediğin zaman güncelleyebilirsin." : "Değişiklikleri kaydedince eşleşmelerin yenilenir.")</p>
+        </div>
+    </div>
+
+    <form method="post" asp-controller="Student" asp-action="Profile" data-once>
+        <input type="hidden" asp-for="IsNew" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="panel">
+            <h2 class="h4 mb-3">Sen</h2>
+            <div class="row g-3">
+                <div class="col-md-6 field">
+                    <label asp-for="FullName" class="form-label">Ad soyad</label>
+                    <input asp-for="FullName" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="FullName" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-6 field">
+                    <label class="form-label" for="uni-search">Üniversite</label>
+                    <div class="combo" data-combo data-combo-mode="text">
+                        <input type="search" id="uni-search" class="form-control" placeholder="Üniversite ara" autocomplete="off" data-combo-search />
+                        <input type="hidden" asp-for="University" data-combo-value />
+                        <div class="combo-menu" data-combo-menu hidden>
+                            <button type="button" class="combo-other" data-combo-other>Diğer</button>
+                            <div class="combo-rule" aria-hidden="true">----</div>
+                            <div data-combo-list></div>
+                        </div>
+                        <input type="text" class="form-control combo-custom" data-combo-custom hidden maxlength="160" placeholder="Üniversitenin adını yaz" />
+                        <script type="application/json" data-combo-items>@Html.Raw(Catalog.UniversitiesJson)</script>
+                    </div>
+                    <span asp-validation-for="University" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-4 field">
+                    <label asp-for="Stage" class="form-label">Seviye</label>
+                    <select asp-for="Stage" class="form-select">
+                        @foreach (var s in Enum.GetValues<Stage>())
+                        {
+                            <option value="@s" selected="@(Model.Stage == s)">@s.Label()</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4 field">
+                    <label asp-for="Status" class="form-label">Durum</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Student" selected="@(Model.Status == StudyStatus.Student)">Öğrenciyim</option>
+                        <option value="Graduate" selected="@(Model.Status == StudyStatus.Graduate)">Mezunum</option>
+                    </select>
+                </div>
+                <div class="col-md-4 field">
+                    <label class="form-label" for="dept-search">Bölüm</label>
+                    <div class="combo" data-combo data-combo-mode="id" data-combo-target="#DepartmentId">
+                        <input type="search" id="dept-search" class="form-control" placeholder="Bölüm ara" autocomplete="off" data-combo-search />
+                        <select asp-for="DepartmentId" class="combo-native" tabindex="-1" aria-hidden="true">
+                            <option value="">Seç…</option>
+                            @foreach (var d in Catalog.DepartmentsSorted)
+                            {
+                                <option value="@d.Id" selected="@(Model.DepartmentId == d.Id)">@d.Name</option>
+                            }
+                        </select>
+                        <div class="combo-menu" data-combo-menu hidden>
+                            <button type="button" class="combo-other" data-combo-other>Diğer</button>
+                            <div class="combo-rule" aria-hidden="true">----</div>
+                            <div data-combo-list></div>
+                        </div>
+                        <input asp-for="DepartmentCustom" class="form-control combo-custom" data-combo-custom hidden maxlength="120" placeholder="Bölümünün adını yaz" />
+                    </div>
+                    <span asp-validation-for="DepartmentId" class="field-validation-error"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 class="h4 mb-3">Ne yapabilirsin, ne istiyorsun</h2>
+            <div class="field" data-skill-picker data-dept-select="#DepartmentId" data-max="20">
+                <label class="form-label" for="skill-search">Becerilerin</label>
+                <input type="hidden" asp-for="SkillsText" data-skill-value />
+                <div class="skill-picker">
+                    <div class="skill-selected">
+                        <div class="skill-selected-head">
+                            <span>Seçtiklerin</span>
+                            <span class="skill-count" data-skill-count></span>
+                        </div>
+                        <div data-skill-selected></div>
+                    </div>
+
+                    <div class="skill-dept" data-skill-dept hidden>
+                        <button type="button" class="skill-dept-toggle on" data-dept-toggle aria-pressed="true">
+                            <span class="skill-dept-check" aria-hidden="true"></span>
+                            <span class="skill-dept-label">
+                                <span data-dept-name></span>
+                                <span class="skill-dept-note">(İşareti kaldırınca gruplar kapanır, diğer becerileri arama kutusundan eklersin.)</span>
+                            </span>
+                        </button>
+                    </div>
+                    <p class="skill-hint" data-skill-nodept>Bölümünü seçince ona uygun gruplar çıkar. Aramadan da beceri ekleyebilirsin.</p>
+
+                    <div class="skill-search">
+                        <input type="search" id="skill-search" class="form-control" placeholder="Beceri ara: ör. SPSS, PCR, Figma, Python" autocomplete="off" data-skill-search />
+                        <div class="skill-results" data-skill-results hidden></div>
+                    </div>
+
+                    <div data-skill-groups></div>
+                </div>
+                <div class="form-text">Akademisyenlerin ilanlarında yazdığı becerilerle eşleştirilir. En fazla 20 beceri.</div>
+                <script type="application/json" data-skill-catalog>@Html.Raw(SkillCatalog.Json)</script>
+            </div>
+            <div class="field">
+                <label asp-for="Goal" class="form-label">Ne üzerine çalışmak istiyorsun? Kısa tanıtım.</label>
+                <textarea asp-for="Goal" class="form-control" rows="6" placeholder="Hangi konular ilgini çekiyor, projede ne yapmak istiyorsun? Eğitim geçmişin, aldığın dersler ve önceki deneyimlerin."></textarea>
+                <span asp-validation-for="Goal" class="field-validation-error"></span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 class="h4 mb-3">Süre ve çalışma şekli</h2>
+            <div class="row g-3">
+                <div class="col-md-4 field">
+                    <label asp-for="HoursPerWeek" class="form-label">Haftada kaç saat ayırabilirsin?</label>
+                    <input asp-for="HoursPerWeek" class="form-control" type="number" min="1" max="40" />
+                    <span asp-validation-for="HoursPerWeek" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-4 field">
+                    <label asp-for="City" class="form-label">Bulunduğun şehir</label>
+                    <select asp-for="City" class="form-select">
+                        <option value="">Seç…</option>
+                        @foreach (var c in Catalog.Cities)
+                        {
+                            <option value="@c" selected="@(Model.City == c)">@c</option>
+                        }
+                    </select>
+                    <span asp-validation-for="City" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-4 field">
+                    <label class="form-label">Çalışma şekli</label>
+                    <div class="checks">
+                        <div class="form-check"><input asp-for="Remote" class="form-check-input" /><label asp-for="Remote" class="form-check-label">Uzaktan</label></div>
+                        <div class="form-check"><input asp-for="Hybrid" class="form-check-input" /><label asp-for="Hybrid" class="form-check-label">Hibrit</label></div>
+                        <div class="form-check"><input asp-for="OnSite" class="form-check-input" /><label asp-for="OnSite" class="form-check-label">Yerinde</label></div>
+                    </div>
+                    <span asp-validation-for="Remote" class="field-validation-error"></span>
+                </div>
+            </div>
+            <div class="form-check">
+                <input asp-for="CanRelocate" class="form-check-input" />
+                <label asp-for="CanRelocate" class="form-check-label">Gerekirse başka şehre taşınabilirim ya da gidip gelebilirim.</label>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-brand btn-lg">@(Model.IsNew ? "Profilimi yayınla" : "Kaydet")</button>
+            @if (!Model.IsNew)
+            {
+                <a class="btn btn-quiet btn-lg" href="/ogrenci">Vazgeç</a>
+            }
+        </div>
+    </form>
+</div>

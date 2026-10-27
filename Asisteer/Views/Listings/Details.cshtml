@@ -1,0 +1,88 @@
+@model ListingDetailVm
+@{
+    var l = Model.Listing;
+    ViewData["Title"] = l.Title;
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var returnUrl = Uri.EscapeDataString($"/ilan/{l.Slug}");
+    var prefill = TempData["Gerekce"] as string;
+}
+<div class="container page">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <a class="small" href="/ilanlar">← Tüm ilanlar</a>
+            <div class="mt-2"><partial name="_ListingBody" model="Model" /></div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel" style="position: sticky; top: 90px;">
+                @if (Model.IsOwner)
+                {
+                    <h2 class="h5">Bu senin ilanın</h2>
+                    <p class="text-muted small">Başvuruları görmek ve karar vermek için yönetim sayfasına git.</p>
+                    <a class="btn btn-brand w-100" href="/akademisyen/ilanlar/@l.Id">İlanı yönet</a>
+                }
+                else if (l.Status == ListingStatus.Closed)
+                {
+                    <h2 class="h5">İlan kapandı</h2>
+                    <p class="text-muted small mb-3">Bu ilan artık başvuru almıyor.</p>
+                    <a class="btn btn-line w-100" href="@(Model.IsStudent ? "/ogrenci" : "/ilanlar")">@(Model.IsStudent ? "Sana uyan diğer ilanlar" : "Diğer ilanlara bak")</a>
+                }
+                else if (!signedIn)
+                {
+                    <h2 class="h5">Başvurmak ister misin?</h2>
+                    <p class="text-muted small">Öğrenci hesabıyla giriş yapıp profilini oluşturarak başvurabilirsin. Şifre gerekmez.</p>
+                    <a class="btn btn-brand w-100" href="/giris?rol=ogrenci&returnUrl=@returnUrl">Giriş yap ve başvur</a>
+                }
+                else if (!Model.IsStudent)
+                {
+                    <h2 class="h5">Akademisyen hesabı</h2>
+                    <p class="text-muted small mb-0">Başvurular öğrenci hesaplarıyla yapılır.</p>
+                }
+                else if (!Model.StudentProfileReady)
+                {
+                    <h2 class="h5">Önce profilini tamamla</h2>
+                    <p class="text-muted small">Akademisyen başvurunu profilinle birlikte değerlendirir.</p>
+                    <a class="btn btn-brand w-100" href="/ogrenci/profil">Profilimi oluştur</a>
+                }
+                else if (Model.Existing is not null && Model.Existing.Status != ApplicationStatus.Withdrawn)
+                {
+                    <h2 class="h5">Başvurun alındı</h2>
+                    <p><span class="badge-x @Model.Existing.Status.BadgeClass()">@Model.Existing.Status.Label()</span></p>
+                    <p class="text-muted small">@Model.Existing.CreatedAt.DateTime() tarihinde başvurdun.</p>
+                    <a class="btn btn-line w-100" href="/ogrenci/basvurular">Başvurularım</a>
+                }
+                else if (!Model.Eligible)
+                {
+                    <h2 class="h5">Bu ilana başvuramazsın</h2>
+                    <p class="text-muted small">@Model.BlockReason</p>
+                    <a class="btn btn-line w-100" href="/ogrenci">Sana uyan ilanlar</a>
+                }
+                else
+                {
+                    <h2 class="h5">Başvur</h2>
+                    @if (Model.Reasons.Count > 0)
+                    {
+                        <p class="small-label mb-1">Sana uyuyor</p>
+                        <ul class="reasons mb-3">@foreach (var r in Model.Reasons.Take(4)) { <li>@r</li> }</ul>
+                    }
+                    @if (l.Status == ListingStatus.Full)
+                    {
+                        <p class="small" style="color: var(--warn);">Kapasite doldu. Başvurun bekleme listesine alınır; yer açılırsa değerlendirilir.</p>
+                    }
+                    <form method="post" asp-controller="Listings" asp-action="Apply" asp-route-slug="@l.Slug" data-once>
+                        <div class="field">
+                            <label class="form-label" for="gerekce">Neden bu projede yer almak istiyorsun?</label>
+                            <textarea class="form-control" id="gerekce" name="gerekce" rows="5" minlength="20" maxlength="1000" required placeholder="2-3 cümle yeterli.">@prefill</textarea>
+                        </div>
+                        @foreach (var q in l.Questions)
+                        {
+                            <partial name="_QuestionField" model="q" />
+                        }
+                        <button type="submit" class="btn btn-accent w-100">Başvuruyu gönder</button>
+                        <p class="small text-muted mt-2 mb-0">Profilin ve cevapların yalnızca bu ilanın akademisyenine gösterilir.</p>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

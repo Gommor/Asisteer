@@ -1,0 +1,49 @@
+@model ListingDetailVm
+@{
+    var l = Model.Listing;
+    var m = Model.Mentor;
+}
+<div class="d-flex flex-wrap gap-1 mb-2">
+    <span class="badge-x @l.Status.BadgeClass()">@l.Status.Label()</span>
+    <span class="badge-x b-info">@l.WorkMode.Label()</span>
+    <span class="badge-x @(l.Compensation == Compensation.Paid ? "b-warn" : "b-mute")">@l.Compensation.Label()</span>
+    <span class="badge-x b-mute">@l.OutputType.Label()</span>
+</div>
+<h1 class="h2">@(string.IsNullOrWhiteSpace(l.Title) ? "Başlıksız ilan" : l.Title)</h1>
+@if (m is not null)
+{
+    <p class="text-muted mb-4">
+        <a href="/akademisyenler/@m.UserId">@m.Title @m.FullName</a> · @m.Institution (@m.InstitutionType.Label()) · @m.City
+        @if (Model.MentorRating is not null)
+        {
+            <span class="badge-x b-ok ms-1" title="@Model.MentorRating.Count öğrenci değerlendirmesi">Öğrenci puanı @Model.MentorRating.Average.ToString("0.0")/5</span>
+        }
+    </p>
+}
+
+<div class="panel">
+    <h2 class="h5">Proje hakkında</h2>
+    <div class="pre-line">@l.Description</div>
+    @if (l.Skills.Count > 0)
+    {
+        <h3 class="h6 mt-4">Aranan beceriler</h3>
+        <div>@foreach (var s in l.Skills) { <span class="chip">@s</span> }</div>
+    }
+</div>
+
+<div class="panel">
+    <h2 class="h5">Ayrıntılar</h2>
+    <dl class="kv">
+        <dt>Süre</dt><dd>@l.DurationWeeks hafta, haftada @l.HoursPerWeek saat</dd>
+        <dt>Çalışma şekli</dt><dd>@l.WorkMode.Label()@(string.IsNullOrEmpty(l.City) ? "" : " · " + l.City)</dd>
+        <dt>Çıktı</dt><dd>@l.OutputType.Label()</dd>
+        <dt>Kontenjan</dt><dd>@l.Capacity kişi@(l.AcceptedCount > 0 ? $" ({l.AcceptedCount} kabul edildi)" : "")</dd>
+        <dt>Ücret</dt>
+        <dd>@l.Compensation.Label()@if (!string.IsNullOrWhiteSpace(l.CompensationNote)) { <span> · @l.CompensationNote</span> }</dd>
+        <dt>Kurum tipi</dt><dd>@l.InstitutionType.Label()</dd>
+        <dt>Aday seviyesi</dt>
+        <dd>@if (l.CandidateLevels.Count == 0) { <span>Belirtilmedi</span> } else { foreach (var k in l.CandidateLevels) { <span class="chip">@Labels.LevelLabel(k)</span> } }</dd>
+        <dt>Bölüm</dt>
+        <dd>@if (Model.DepartmentNames.Count == 0) { <span>Tüm bölümlere açık</span> } else { foreach (var d in Model.DepartmentNames) { <span class="chip">@d</span> } }</dd>
+    </dl>
+</div>

@@ -1,0 +1,84 @@
+@model MentorProfileVm
+@{
+    ViewData["Title"] = Model.IsNew ? "Akademisyen profilini oluştur" : "Profilim";
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">@(Model.IsNew ? "Akademisyen profilini oluştur" : "Profilim")</h1>
+            <p>Öğrenciler ilanını görürken bu bilgileri de görür.</p>
+        </div>
+    </div>
+
+    <form method="post" asp-controller="Mentor" asp-action="Profile" data-once>
+        <input type="hidden" asp-for="IsNew" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        <div class="panel">
+            <div class="row g-3">
+                <div class="col-md-6 field">
+                    <label asp-for="FullName" class="form-label">Ad soyad</label>
+                    <input asp-for="FullName" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="FullName" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-6 field">
+                    <label asp-for="Title" class="form-label">Unvan</label>
+                    <input asp-for="Title" class="form-control" list="titles" placeholder="Doç. Dr." />
+                    <datalist id="titles">
+                        <option value="Prof. Dr."></option><option value="Doç. Dr."></option><option value="Dr. Öğr. Üyesi"></option>
+                        <option value="Dr."></option><option value="Arş. Gör. Dr."></option><option value="Arş. Gör."></option>
+                        <option value="Doktora öğrencisi"></option><option value="Araştırmacı"></option>
+                    </datalist>
+                    <span asp-validation-for="Title" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-6 field">
+                    <label asp-for="Institution" class="form-label">Kurum</label>
+                    <input asp-for="Institution" class="form-control" placeholder="Ege Üniversitesi, Sosyoloji Bölümü" />
+                    <span asp-validation-for="Institution" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-3 field">
+                    <label asp-for="InstitutionType" class="form-label">Kurum tipi</label>
+                    <select asp-for="InstitutionType" class="form-select">
+                        @foreach (var t in Enum.GetValues<InstitutionType>())
+                        {
+                            <option value="@t" selected="@(Model.InstitutionType == t)">@t.Label()</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3 field">
+                    <label asp-for="City" class="form-label">Şehir</label>
+                    <select asp-for="City" class="form-select">
+                        <option value="">Seç…</option>
+                        @foreach (var c in Catalog.Cities)
+                        {
+                            <option value="@c" selected="@(Model.City == c)">@c</option>
+                        }
+                    </select>
+                    <span asp-validation-for="City" class="field-validation-error"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="FieldsText" class="form-label">Çalışma alanların</label>
+                <input asp-for="FieldsText" class="form-control" placeholder="göç çalışmaları, kentsel sosyoloji, nitel yöntemler" />
+                <div class="form-text">Virgülle ayır.</div>
+                <span asp-validation-for="FieldsText" class="field-validation-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="ProfileUrl" class="form-label">ORCID ya da kurum sayfası bağlantısı (isteğe bağlı)</label>
+                <input asp-for="ProfileUrl" class="form-control" placeholder="https://orcid.org/0000-0000-0000-0000" />
+                <span asp-validation-for="ProfileUrl" class="field-validation-error"></span>
+            </div>
+            <div class="field mb-0">
+                <label asp-for="About" class="form-label">Kısa tanıtım (isteğe bağlı)</label>
+                <textarea asp-for="About" class="form-control" rows="4" placeholder="Araştırma grubun, öğrencilerle nasıl çalıştığın."></textarea>
+                <span asp-validation-for="About" class="field-validation-error"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-brand btn-lg">@(Model.IsNew ? "Profilimi oluştur" : "Kaydet")</button>
+            @if (!Model.IsNew)
+            {
+                <a class="btn btn-quiet btn-lg" href="/akademisyen">Vazgeç</a>
+            }
+        </div>
+    </form>
+</div>

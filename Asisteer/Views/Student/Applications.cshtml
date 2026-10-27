@@ -1,0 +1,54 @@
+@model List<Application>
+@{
+    ViewData["Title"] = "Başvurularım";
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Başvurularım</h1>
+            <p>Gönderdiğin başvurular ve akademisyenlerin kararları.</p>
+        </div>
+        <a class="btn btn-brand" href="/ilanlar">İlanlara göz at</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <p class="mb-3"><strong>Henüz başvurun yok.</strong></p>
+            <a class="btn btn-brand" href="/ogrenci">Sana uyan ilanları gör</a>
+        </div>
+    }
+    else
+    {
+        <div class="panel-flat">
+            <table class="table-x">
+                <thead><tr><th>İlan</th><th>Akademisyen</th><th>Durum</th><th>Tarih</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var a in Model)
+                    {
+                        var mp = a.Listing.Mentor.MentorProfile;
+                        <tr>
+                            <td><a href="/ilan/@a.Listing.Slug">@a.Listing.Title</a></td>
+                            <td>@mp?.FullName</td>
+                            <td><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></td>
+                            <td>@a.CreatedAt.Date()</td>
+                            <td class="text-end">
+                                @if (a.Project is not null)
+                                {
+                                    <a class="btn btn-line btn-sm" href="/projeler/@a.Project.Id">Projeye git</a>
+                                }
+                                else if (a.Status is ApplicationStatus.Pending or ApplicationStatus.Waitlisted)
+                                {
+                                    <form method="post" asp-controller="Student" asp-action="Withdraw" asp-route-id="@a.Id" class="d-inline"
+                                          onsubmit="return confirm('Başvurunu geri çekmek istiyor musun?');">
+                                        <button type="submit" class="btn btn-danger-line btn-sm">Geri çek</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

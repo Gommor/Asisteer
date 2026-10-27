@@ -1,0 +1,26 @@
+@model WizardVm
+<div class="field">
+    <label asp-for="Title" class="form-label">İlan başlığı</label>
+    <input asp-for="Title" class="form-control" maxlength="120" placeholder="Göçmen esnafın kentsel entegrasyonu üzerine saha çalışması" />
+    <div class="form-text">Öğrencinin listede ilk göreceği satır. Kısa ve somut yaz.</div>
+</div>
+<div class="field">
+    <label asp-for="Description" class="form-label">Proje açıklaması</label>
+    <textarea asp-for="Description" class="form-control" rows="9" maxlength="4000" placeholder="Proje nedir, öğrenci ne yapacak, ne öğrenecek, ne bekliyorsun? (en az 50 karakter)"></textarea>
+</div>
+<div class="row g-3">
+    <div class="col-md-8 field">
+        <label asp-for="SkillsText" class="form-label">Aranan beceriler</label>
+        <input asp-for="SkillsText" class="form-control" placeholder="python, nitel analiz, literatür taraması" />
+        <div class="form-text">Virgülle ayır. Öğrencilerin profillerindeki becerilerle eşleştirilir.</div>
+    </div>
+    <div class="col-md-4 field">
+        <label asp-for="OutputType" class="form-label">Beklenen çıktı</label>
+        <select asp-for="OutputType" class="form-select">
+            @foreach (var o in Enum.GetValues<OutputType>())
+            {
+                <option value="@o" selected="@(Model.OutputType == o)">@o.Label()</option>
+            }
+        </select>
+    </div>
+</div>

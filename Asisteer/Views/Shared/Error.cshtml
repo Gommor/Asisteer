@@ -1,0 +1,15 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Bir sorun oluştu";
+}
+<div class="container page">
+    <div class="panel" style="max-width: 640px;">
+        <h1 class="h2">Bir sorun oluştu</h1>
+        <p class="text-muted">İsteğin işlenirken beklenmeyen bir hata oldu. Biraz sonra yeniden dene.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="small text-muted">Destek için istek numarası: <code>@Model.RequestId</code></p>
+        }
+        <a class="btn btn-brand" href="/">Ana sayfaya dön</a>
+    </div>
+</div>

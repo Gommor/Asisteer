@@ -1,0 +1,52 @@
+@model WizardVm
+@{
+    var step = (int)(ViewBag.Step ?? 1);
+    var titles = new[] { "Temel bilgiler", "Çalışma ve konum", "Aday kriterleri", "Ücret ve kurum", "Sorular", "Önizleme ve yayın" };
+    ViewData["Title"] = Model.IsLive ? "İlanı düzenle" : "İlan ver";
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">@(Model.IsLive ? "İlanı düzenle" : "Yeni ilan")</h1>
+            <p>@(Model.IsLive ? "Değişiklikler her adımda kaydedilir ve hemen yayına yansır." : "Yarım bıraktığında taslak olarak saklanır; panelden kaldığın adımdan devam edersin.")</p>
+        </div>
+        <a class="btn btn-quiet" href="/akademisyen">Panele dön</a>
+    </div>
+
+    <nav class="wizard-nav" aria-label="Adımlar">
+        @for (var i = 1; i <= titles.Length; i++)
+        {
+            <a href="/akademisyen/ilanlar/@Model.ListingId/adim/@i" class="@(i == step ? "on" : "")">@i. @titles[i - 1]</a>
+        }
+    </nav>
+
+    @if (step == 6)
+    {
+        <partial name="_Step6" model="Model" />
+    }
+    else
+    {
+        <form method="post" asp-controller="MentorListings" asp-action="Wizard" asp-route-id="@Model.ListingId" asp-route-step="@step">
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+            <div class="panel">
+                <h2 class="h4 mb-3">@step. @titles[step - 1]</h2>
+                @switch (step)
+                {
+                    case 1: <partial name="_Step1" model="Model" /> break;
+                    case 2: <partial name="_Step2" model="Model" /> break;
+                    case 3: <partial name="_Step3" model="Model" /> break;
+                    case 4: <partial name="_Step4" model="Model" /> break;
+                    case 5: <partial name="_Step5" model="Model" /> break;
+                }
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                @if (step > 1)
+                {
+                    <button type="submit" name="eylem" value="geri" class="btn btn-quiet">← Geri</button>
+                }
+                <button type="submit" name="eylem" value="kaydet" class="btn btn-line">Kaydet</button>
+                <button type="submit" name="eylem" value="ileri" class="btn btn-brand">Kaydet ve ilerle →</button>
+            </div>
+        </form>
+    }
+</div>

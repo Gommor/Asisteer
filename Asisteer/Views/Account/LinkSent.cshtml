@@ -1,0 +1,28 @@
+@model LinkSentVm
+@{
+    ViewData["Title"] = "Bağlantı gönderildi";
+}
+<div class="container page">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="panel">
+                <h1 class="h2">E-postanı kontrol et</h1>
+                @if (Model.EmailSent)
+                {
+                    <p><strong>@Model.Email</strong> adresine bir giriş bağlantısı gönderdik. Bağlantı 20 dakika geçerli ve bir kez kullanılabilir. Gelmediyse spam klasörüne de bak.</p>
+                }
+                else if (Model.DevLink is not null)
+                {
+                    <p>Bu ortamda SendGrid anahtarı tanımlı değil. Geliştirme sırasında giriş bağlantısı burada gösterilir:</p>
+                    <p class="dev-link"><a href="@Model.DevLink">@Model.DevLink</a></p>
+                    <p class="small text-muted">Anahtar eklenince bağlantı yalnızca e-postayla gider.</p>
+                }
+                else
+                {
+                    <p>Giriş bağlantısı oluşturuldu ancak e-posta şu an gönderilemedi. Birkaç dakika sonra yeniden dene.</p>
+                }
+                <a class="btn btn-quiet" href="/giris">Farklı bir adres kullan</a>
+            </div>
+        </div>
+    </div>
+</div>

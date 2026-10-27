@@ -1,0 +1,91 @@
+using System.ComponentModel.DataAnnotations;
+using Asisteer.Data;
+
+namespace Asisteer.Models;
+
+public class StudentProfileVm
+{
+    [Required(ErrorMessage = "Adını yaz."), StringLength(100, MinimumLength = 3, ErrorMessage = "Ad 3-100 karakter olmalı.")]
+    public string FullName { get; set; } = "";
+
+    public Stage Stage { get; set; } = Stage.Undergraduate;
+    public StudyStatus Status { get; set; } = StudyStatus.Student;
+
+    public int? DepartmentId { get; set; }
+
+    [StringLength(120, ErrorMessage = "Bölüm adı en fazla 120 karakter olabilir.")]
+    public string? DepartmentCustom { get; set; }
+
+    [Required(ErrorMessage = "Üniversiteni seç ya da Diğer ile yaz."), StringLength(160)]
+    public string University { get; set; } = "";
+
+    public string? SkillsText { get; set; }
+
+    [Range(1, 40, ErrorMessage = "Haftalık saat 1-40 arasında olmalı.")]
+    public int HoursPerWeek { get; set; } = 8;
+
+    public bool Remote { get; set; } = true;
+    public bool Hybrid { get; set; }
+    public bool OnSite { get; set; }
+
+    [Required(ErrorMessage = "Şehrini seç.")]
+    public string City { get; set; } = "";
+
+    public bool CanRelocate { get; set; }
+
+    [Required(ErrorMessage = "Ne üzerine çalışmak istediğini ve kısaca kendini yaz."), StringLength(2000, MinimumLength = 20, ErrorMessage = "Bunu 20-2000 karakterle anlat.")]
+    public string Goal { get; set; } = "";
+
+    public bool IsNew { get; set; }
+}
+
+public class MentorProfileVm
+{
+    [Required(ErrorMessage = "Adını yaz."), StringLength(100, MinimumLength = 3, ErrorMessage = "Ad 3-100 karakter olmalı.")]
+    public string FullName { get; set; } = "";
+
+    [Required(ErrorMessage = "Unvanını yaz."), StringLength(80)]
+    public string Title { get; set; } = "";
+
+    [Required(ErrorMessage = "Kurumunu yaz."), StringLength(160)]
+    public string Institution { get; set; } = "";
+
+    public InstitutionType InstitutionType { get; set; } = InstitutionType.University;
+
+    [Required(ErrorMessage = "Şehrini seç.")]
+    public string City { get; set; } = "";
+
+    [Required(ErrorMessage = "En az bir çalışma alanı yaz.")]
+    public string? FieldsText { get; set; }
+
+    [Url(ErrorMessage = "Geçerli bir adres gir (https://...)."), StringLength(300)]
+    public string? ProfileUrl { get; set; }
+
+    [StringLength(1500)]
+    public string? About { get; set; }
+
+    public bool IsNew { get; set; }
+}
+
+public class MatchCardVm
+{
+    public Listing Listing { get; set; } = null!;
+    public List<string> Reasons { get; set; } = [];
+}
+
+public class StudentDashboardVm
+{
+    public StudentProfile Profile { get; set; } = null!;
+    public List<MatchCardVm> Matches { get; set; } = [];
+    public List<Application> Applications { get; set; } = [];
+    public List<Project> Projects { get; set; } = [];
+}
+
+public class MentorDashboardVm
+{
+    public MentorProfile Profile { get; set; } = null!;
+    public List<Listing> Drafts { get; set; } = [];
+    public List<Listing> Listings { get; set; } = [];
+    public Dictionary<Guid, int> PendingByListing { get; set; } = [];
+    public List<Project> Projects { get; set; } = [];
+}

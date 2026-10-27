@@ -1,0 +1,28 @@
+@model WizardVm
+<div class="field">
+    <label class="form-label">Ücretlendirme</label>
+    <div class="checks">
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="Compensation" id="comp-v" value="Volunteer" checked="@(Model.Compensation == Compensation.Volunteer)" />
+            <label class="form-check-label" for="comp-v">Gönüllü <span class="text-muted">(ücret yok; referans, sertifika, deneyim)</span></label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="Compensation" id="comp-p" value="Paid" checked="@(Model.Compensation == Compensation.Paid)" />
+            <label class="form-check-label" for="comp-p">Ücretli <span class="text-muted">(burs, proje bütçesi ya da maaş)</span></label>
+        </div>
+    </div>
+</div>
+<div class="field" data-comp-note>
+    <label asp-for="CompensationNote" class="form-label">Ücret açıklaması</label>
+    <input asp-for="CompensationNote" class="form-control" maxlength="300" placeholder="Aylık 8.000 TL, proje bütçesinden, 3 ay" />
+    <div class="form-text">Tutar, süre ve kaynak. Yalnızca gösterim içindir.</div>
+</div>
+<div class="field">
+    <label asp-for="InstitutionType" class="form-label">İlanı açan kurumun tipi</label>
+    <select asp-for="InstitutionType" class="form-select" style="max-width: 360px;">
+        @foreach (var t in Enum.GetValues<InstitutionType>())
+        {
+            <option value="@t" selected="@(Model.InstitutionType == t)">@t.Label()</option>
+        }
+    </select>
+</div>

@@ -1,0 +1,37 @@
+@model WizardVm
+<div class="field">
+    <label class="form-label">İlan hangi adaylara açık?</label>
+    <div class="form-text mb-2">Her seviye için öğrenci ve/veya mezun seçebilirsin. Öğrencinin seviyesi ve durumu seçtiklerinin içinde olmalı.</div>
+    <div class="table-responsive">
+        <table class="table-x" style="max-width: 460px;">
+            <thead><tr><th>Seviye</th><th>Öğrenci</th><th>Mezun</th></tr></thead>
+            <tbody>
+                @foreach (var s in Enum.GetValues<Stage>())
+                {
+                    var ks = Labels.LevelKey(s, StudyStatus.Student);
+                    var kg = Labels.LevelKey(s, StudyStatus.Graduate);
+                    <tr>
+                        <td>@s.Label()</td>
+                        <td><input class="form-check-input" type="checkbox" name="Levels" value="@ks" checked="@Model.Levels.Contains(ks)" aria-label="@s.Label() öğrencisi" /></td>
+                        <td><input class="form-check-input" type="checkbox" name="Levels" value="@kg" checked="@Model.Levels.Contains(kg)" aria-label="@s.Label() mezunu" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="field">
+    <label class="form-label">Bölüm kısıtı (isteğe bağlı)</label>
+    <div class="form-text mb-2">Hiçbirini seçmezsen ilan tüm bölümlere açık olur.</div>
+    <input type="search" class="form-control mb-2" placeholder="Bölüm ara…" data-filter-list="#dept-list" aria-label="Bölüm ara" />
+    <div class="check-box" id="dept-list">
+        @foreach (var d in Catalog.DepartmentsSorted)
+        {
+            <div class="form-check" data-filter-item>
+                <input class="form-check-input" type="checkbox" name="DepartmentIds" id="dept-@d.Id" value="@d.Id" checked="@Model.DepartmentIds.Contains(d.Id)" />
+                <label class="form-check-label" for="dept-@d.Id">@d.Name</label>
+            </div>
+        }
+    </div>
+</div>

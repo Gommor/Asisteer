@@ -1,0 +1,95 @@
+@model MentorDashboardVm
+@{
+    ViewData["Title"] = "Akademisyen paneli";
+    var totalPending = Model.PendingByListing.Values.Sum();
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">@Model.Profile.Title @Model.Profile.FullName</h1>
+            <p>@Model.Profile.Institution · @Model.Profile.City</p>
+        </div>
+        <form method="post" asp-controller="MentorListings" asp-action="Create" data-once>
+            <button type="submit" class="btn btn-accent btn-lg">Yeni ilan ver</button>
+        </form>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="panel stat"><div class="n">@Model.Listings.Count(l => l.Status is ListingStatus.Published or ListingStatus.Full)</div><div class="small text-muted">Yayındaki ilan</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat"><div class="n">@totalPending</div><div class="small text-muted">Karar bekleyen başvuru</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat"><div class="n">@Model.Projects.Count</div><div class="small text-muted">Devam eden proje</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat"><div class="n">@Model.Drafts.Count</div><div class="small text-muted">Taslak</div></div></div>
+    </div>
+
+    @if (Model.Drafts.Count > 0)
+    {
+        <h2 class="h4 mb-3">Taslaklar</h2>
+        <div class="panel-flat mb-4">
+            <table class="table-x">
+                <tbody>
+                    @foreach (var d in Model.Drafts)
+                    {
+                        <tr>
+                            <td><strong>@(string.IsNullOrWhiteSpace(d.Title) ? "Başlıksız ilan" : d.Title)</strong><div class="small text-muted">Son düzenleme: @d.UpdatedAt.DateTime()</div></td>
+                            <td class="text-end">
+                                <a class="btn btn-line btn-sm" href="/akademisyen/ilanlar/@d.Id/adim/@d.WizardStep">Kaldığın yerden devam et</a>
+                                <form method="post" asp-controller="MentorListings" asp-action="Delete" asp-route-id="@d.Id" class="d-inline"
+                                      onsubmit="return confirm('Bu taslak silinsin mi?');">
+                                    <button type="submit" class="btn btn-danger-line btn-sm">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <h2 class="h4 mb-3">İlanlarım</h2>
+    @if (Model.Listings.Count == 0)
+    {
+        <div class="empty">
+            <p class="mb-3"><strong>Henüz yayınlanmış ilanın yok.</strong></p>
+            <form method="post" asp-controller="MentorListings" asp-action="Create"><button type="submit" class="btn btn-brand">İlk ilanını ver</button></form>
+        </div>
+    }
+    else
+    {
+        <div class="panel-flat mb-4">
+            <table class="table-x">
+                <thead><tr><th>İlan</th><th>Durum</th><th>Kapasite</th><th>Bekleyen</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var l in Model.Listings)
+                    {
+                        <tr>
+                            <td><a href="/akademisyen/ilanlar/@l.Id">@l.Title</a></td>
+                            <td><span class="badge-x @l.Status.BadgeClass()">@l.Status.Label()</span></td>
+                            <td>@l.AcceptedCount / @l.Capacity</td>
+                            <td>@(Model.PendingByListing.TryGetValue(l.Id, out var n) ? n : 0)</td>
+                            <td class="text-end"><a class="btn btn-quiet btn-sm" href="/akademisyen/ilanlar/@l.Id">Yönet</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (Model.Projects.Count > 0)
+    {
+        <h2 class="h4 mb-3">Devam eden projeler</h2>
+        <div class="panel-flat">
+            <table class="table-x">
+                <tbody>
+                    @foreach (var p in Model.Projects)
+                    {
+                        <tr>
+                            <td><a href="/projeler/@p.Id">@p.Application.Listing.Title</a></td>
+                            <td>@p.Application.Student.StudentProfile?.FullName</td>
+                            <td>@p.StartedAt.Date() tarihinde başladı</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

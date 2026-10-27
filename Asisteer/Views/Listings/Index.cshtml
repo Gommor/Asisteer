@@ -1,0 +1,95 @@
+@model ListingIndexVm
+@{
+    ViewData["Title"] = "İlanlar";
+    string PageUrl(int p) => $"/ilanlar?q={Uri.EscapeDataString(Model.Q ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&mod={Model.Mode}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&ucret={Model.Pay}&sayfa={p}";
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Açık ilanlar</h1>
+            <p>@Model.TotalCount ilan</p>
+        </div>
+        @if (User.IsInRole("Mentor"))
+        {
+            <a class="btn btn-accent" href="/akademisyen">İlan ver</a>
+        }
+    </div>
+
+    <form method="get" action="/ilanlar" class="panel mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label" for="q">Ara</label>
+                <input class="form-control" id="q" name="q" value="@Model.Q" placeholder="Başlık, açıklama ya da beceri" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="sehir">Şehir</label>
+                <select class="form-select" id="sehir" name="sehir">
+                    <option value="">Tümü</option>
+                    @foreach (var c in Catalog.Cities)
+                    {
+                        <option value="@c" selected="@(Model.City == c)">@c</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="mod">Çalışma şekli</label>
+                <select class="form-select" id="mod" name="mod">
+                    <option value="">Tümü</option>
+                    @foreach (var w in Enum.GetValues<WorkMode>())
+                    {
+                        <option value="@w" selected="@(Model.Mode == w)">@w.Label()</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="seviye">Seviye</label>
+                <select class="form-select" id="seviye" name="seviye">
+                    <option value="">Tümü</option>
+                    @foreach (var k in Labels.AllLevelKeys)
+                    {
+                        <option value="@k" selected="@(Model.Level == k)">@Labels.LevelLabel(k)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="ucret">Ücret</label>
+                <select class="form-select" id="ucret" name="ucret">
+                    <option value="">Tümü</option>
+                    @foreach (var c in Enum.GetValues<Compensation>())
+                    {
+                        <option value="@c" selected="@(Model.Pay == c)">@c.Label()</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-brand">Filtrele</button>
+                <a class="btn btn-quiet" href="/ilanlar">Temizle</a>
+            </div>
+        </div>
+    </form>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty">
+            <p class="mb-1"><strong>Bu ölçütlere uyan ilan yok.</strong></p>
+            <p class="mb-0">Filtreleri gevşetmeyi dene ya da daha sonra yeniden bak; akademisyenler yeni ilanlar veriyor.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var l in Model.Items)
+            {
+                <div class="col-md-6 col-lg-4"><partial name="_ListingCard" model="l" /></div>
+            }
+        </div>
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="d-flex justify-content-center gap-2 mt-4" aria-label="Sayfalar">
+                @if (Model.Page > 1) { <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page - 1)">← Önceki</a> }
+                <span class="btn btn-sm disabled">@Model.Page / @Model.TotalPages</span>
+                @if (Model.Page < Model.TotalPages) { <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page + 1)">Sonraki →</a> }
+            </nav>
+        }
+    }
+</div>

@@ -1,0 +1,42 @@
+@model List<Project>
+@{
+    ViewData["Title"] = "Projelerim";
+    var isMentor = User.IsInRole("Mentor");
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Projelerim</h1>
+            <p>Kabul edilen başvurular proje olarak açılır. İletişim platform dışında sürer; burada check-in, değerlendirme ve referans mektubu bulunur.</p>
+        </div>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <p class="mb-3"><strong>Henüz projen yok.</strong></p>
+            <a class="btn btn-brand" href="@(isMentor ? "/akademisyen" : "/ogrenci")">Panele dön</a>
+        </div>
+    }
+    else
+    {
+        <div class="panel-flat">
+            <table class="table-x">
+                <thead><tr><th>Proje</th><th>@(isMentor ? "Öğrenci" : "Akademisyen")</th><th>Durum</th><th>Başlangıç</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        var l = p.Application.Listing;
+                        <tr>
+                            <td>@l.Title</td>
+                            <td>@(isMentor ? p.Application.Student.StudentProfile?.FullName : l.Mentor.MentorProfile?.FullName)</td>
+                            <td><span class="badge-x @(p.Status == ProjectStatus.Active ? "b-info" : "b-ok")">@p.Status.Label()</span></td>
+                            <td>@p.StartedAt.Date()</td>
+                            <td class="text-end"><a class="btn btn-line btn-sm" href="/projeler/@p.Id">Aç</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,59 @@
+@model WizardVm
+@{
+    var l = Model.Preview!;
+    var detail = new ListingDetailVm
+    {
+        Listing = l,
+        Mentor = Model.Mentor,
+        DepartmentNames = Catalog.Departments.Where(d => l.DepartmentIds.Contains(d.Id)).Select(d => d.Name).ToList(),
+    };
+}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <p class="small-label mb-2">Adayın göreceği ilan</p>
+        <partial name="_ListingBody" model="detail" />
+
+        <div class="panel">
+            <h2 class="h5">Başvuru formu</h2>
+            <p class="text-muted small">Öğrenci önce gerekçesini yazar, sonra senin sorularını yanıtlar.</p>
+            <div class="field">
+                <label class="form-label">Neden bu projede yer almak istiyorsun?</label>
+                <textarea class="form-control" rows="3" disabled></textarea>
+            </div>
+            @foreach (var q in l.Questions)
+            {
+                <partial name="_QuestionField" model="q" view-data='new ViewDataDictionary(ViewData) { { "Disabled", true } }' />
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="panel">
+            <h2 class="h5">Yayın kontrol listesi</h2>
+            @if (Model.Problems.Count == 0)
+            {
+                <ul class="check-list"><li>Her şey hazır.</li></ul>
+            }
+            else
+            {
+                <ul class="check-list">
+                    @foreach (var p in Model.Problems)
+                    {
+                        <li class="todo">@p</li>
+                    }
+                </ul>
+            }
+
+            <form method="post" asp-controller="MentorListings" asp-action="Publish" asp-route-id="@Model.ListingId" class="mt-3" data-once>
+                <button type="submit" class="btn btn-accent w-100" disabled="@(Model.Problems.Count > 0)">
+                    @(Model.IsLive ? "Değişiklikleri kaydet" : "İlanı yayınla")
+                </button>
+            </form>
+            <a class="btn btn-quiet w-100 mt-2" href="/akademisyen/ilanlar/@Model.ListingId/adim/5">← Geri</a>
+            @if (!Model.IsLive)
+            {
+                <p class="small text-muted mt-3 mb-0">Yayınlamadan çıkarsan ilan taslak olarak saklanır.</p>
+            }
+        </div>
+    </div>
+</div>

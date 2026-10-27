@@ -1,0 +1,65 @@
+@model ManageListingVm
+@{
+    var l = Model.Listing;
+    ViewData["Title"] = l.Title;
+    var pendingCount = Model.Applications.Count(a => a.Status == ApplicationStatus.Pending);
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <span class="badge-x @l.Status.BadgeClass()">@l.Status.Label()</span>
+            <h1 class="h2 mt-2 mb-0">@l.Title</h1>
+            <p>@l.AcceptedCount / @l.Capacity kabul edildi · @pendingCount karar bekliyor</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-quiet" href="/ilan/@l.Slug">İlanı gör</a>
+            @if (l.Status != ListingStatus.Closed)
+            {
+                <a class="btn btn-line" href="/akademisyen/ilanlar/@l.Id/adim/1">Düzenle</a>
+                <form method="post" asp-controller="MentorListings" asp-action="Close" asp-route-id="@l.Id"
+                      onsubmit="return confirm('İlan kapatılsın mı? Bekleyen başvurular kapatılır; kabul ettiğin projeler devam eder.');">
+                    <button type="submit" class="btn btn-danger-line">İlanı kapat</button>
+                </form>
+            }
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2 class="h5 mb-3">Başvurular</h2>
+        @if (Model.Applications.Count == 0)
+        {
+            <div class="empty">
+                Henüz başvuru yok. İlanın herkese açık adresi:
+                <div><a href="/ilan/@l.Slug">/ilan/@l.Slug</a></div>
+            </div>
+        }
+        else
+        {
+            <table class="table-x">
+                <thead><tr><th>Aday</th><th>Seviye</th><th>Durum</th><th>Tarih</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var a in Model.Applications)
+                    {
+                        var sp = a.Student.StudentProfile;
+                        <tr>
+                            <td><a href="/akademisyen/basvurular/@a.Id">@(sp?.FullName ?? a.Student.Email)</a></td>
+                            <td>@(sp is null ? "-" : Labels.LevelLabel(sp.Stage, sp.Status))</td>
+                            <td><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></td>
+                            <td>@a.CreatedAt.Date()</td>
+                            <td class="text-end">
+                                @if (a.Project is not null)
+                                {
+                                    <a class="btn btn-line btn-sm" href="/projeler/@a.Project.Id">Proje</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-quiet btn-sm" href="/akademisyen/basvurular/@a.Id">İncele</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

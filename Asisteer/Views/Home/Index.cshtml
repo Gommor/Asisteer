@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="hero">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-9">
+                <p class="small-label">Araştırma projeleri için öğrenci ve akademisyen buluşması</p>
+                <h1 class="mt-2">Projesine öğrenci arayan akademisyenlerle, deneyim arayan öğrencileri buluşturuyoruz.</h1>
+                <p class="lead mt-3">Akademisyen ilanını verir, öğrenci profilini kurar. Asisteer ikisini eşleştirir; öğrenci başvurur, karar akademisyenin.</p>
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                    @if (signedIn)
+                    {
+                        <a class="btn btn-brand btn-lg" href="@(User.IsInRole("Mentor") ? "/akademisyen" : "/ogrenci")">Panelime git</a>
+                        <a class="btn btn-line btn-lg" href="/ilanlar">İlanlara göz at</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-brand btn-lg" href="/giris?rol=ogrenci">Öğrenci olarak başla</a>
+                        <a class="btn btn-line btn-lg" href="/giris?rol=akademisyen">Akademisyen olarak ilan ver</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="mb-4">Nasıl çalışır</h2>
+        <div class="steps">
+            <div class="step"><h3>Akademisyen ilan verir</h3><p>Başlık, beceriler, süre, çalışma şekli ve aday kriterleri. Kendi başvuru sorularını ekler ve yayınlar.</p></div>
+            <div class="step"><h3>Öğrenci profilini kurar</h3><p>Seviyesini, bölümünü, becerilerini ve ne üzerine çalışmak istediğini yazar.</p></div>
+            <div class="step"><h3>Platform eşleştirir</h3><p>Seviyesi, çalışma şekli ve şehri uyan ilanlar sıralanır; neden uyduğu yazılır.</p></div>
+            <div class="step"><h3>Akademisyen karar verir</h3><p>Öğrenci başvurur, akademisyen kabul eder. Proje platform dışında yürür; bitince referans mektubu hazırlanır.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="panel h-100">
+                    <h2>Akademisyenler için</h2>
+                    <ul class="audience">
+                        <li>Altı adımlı sihirbazla ilan; yarım kalan ilan taslak olarak saklanır.</li>
+                        <li>Kendi başvuru soruların: tarih, seçim, kısa cevap.</li>
+                        <li>Başvuruları tek ekranda gör; karar her zaman senin.</li>
+                        <li>Proje bitince referans mektubunu sen yazar, sen onaylarsın.</li>
+                    </ul>
+                    <a class="btn btn-brand" href="/giris?rol=akademisyen">İlan ver</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel h-100">
+                    <h2>Öğrenciler için</h2>
+                    <ul class="audience">
+                        <li>Ön lisanstan doktoraya, seviyene uyan ilanlar.</li>
+                        <li>Her önerinin yanında neden uyduğunu anlatan gerekçeler.</li>
+                        <li>Tek bir gerekçe yazısıyla başvur; kapasite dolsa bile bekleme listesine gir.</li>
+                        <li>Tamamlanan projeler ve onaylı mektup profilinde kalır.</li>
+                    </ul>
+                    <a class="btn btn-brand" href="/giris?rol=ogrenci">Profilini oluştur</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <div class="container py-5 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h2 class="mb-1">Kayıt birkaç dakika sürer.</h2>
+            <p class="mb-0 opacity-75">Şifre yok; e-postana gelen bağlantıyla girersin.</p>
+        </div>
+        <a class="btn btn-accent btn-lg" href="/ilanlar">Açık ilanlara bak</a>
+    </div>
+</section>

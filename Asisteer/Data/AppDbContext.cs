@@ -1,0 +1,98 @@
+using Microsoft.EntityFrameworkCore;
+
+namespace Asisteer.Data;
+
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<User> Users => Set<User>();
+    public DbSet<LoginToken> LoginTokens => Set<LoginToken>();
+    public DbSet<Department> Departments => Set<Department>();
+    public DbSet<StudentProfile> StudentProfiles => Set<StudentProfile>();
+    public DbSet<MentorProfile> MentorProfiles => Set<MentorProfile>();
+    public DbSet<Listing> Listings => Set<Listing>();
+    public DbSet<Application> Applications => Set<Application>();
+    public DbSet<MatchResult> MatchResults => Set<MatchResult>();
+    public DbSet<Project> Projects => Set<Project>();
+    public DbSet<CheckIn> CheckIns => Set<CheckIn>();
+    public DbSet<Evaluation> Evaluations => Set<Evaluation>();
+    public DbSet<ReferenceLetter> ReferenceLetters => Set<ReferenceLetter>();
+
+    protected override void OnModelCreating(ModelBuilder b)
+    {
+        b.Entity<User>(e =>
+        {
+            e.HasIndex(x => x.Email).IsUnique();
+            e.Property(x => x.Email).HasMaxLength(254);
+            e.HasOne(x => x.StudentProfile).WithOne(x => x.User).HasForeignKey<StudentProfile>(x => x.UserId);
+            e.HasOne(x => x.MentorProfile).WithOne(x => x.User).HasForeignKey<MentorProfile>(x => x.UserId);
+        });
+
+        b.Entity<LoginToken>(e =>
+        {
+            e.HasIndex(x => x.TokenHash).IsUnique();
+            e.HasIndex(x => x.Email);
+        });
+
+        b.Entity<Department>(e =>
+        {
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.Name).HasMaxLength(120);
+            e.HasData(Catalog.Departments);
+        });
+
+        b.Entity<StudentProfile>(e =>
+        {
+            e.HasKey(x => x.UserId);
+            e.HasOne(x => x.Department).WithMany().HasForeignKey(x => x.DepartmentId).OnDelete(DeleteBehavior.SetNull);
+            e.Ignore(x => x.LevelKey);
+        });
+
+        b.Entity<MentorProfile>(e => e.HasKey(x => x.UserId));
+
+        b.Entity<Listing>(e =>
+        {
+            e.HasIndex(x => x.Slug).IsUnique();
+            e.HasIndex(x => x.Status);
+            e.Ignore(x => x.Questions);
+            e.Ignore(x => x.IsOpenForApplications);
+            e.HasOne(x => x.Mentor).WithMany().HasForeignKey(x => x.MentorId).OnDelete(DeleteBehavior.Restrict);
+            e.Property(x => x.QuestionsJson).HasColumnType("jsonb");
+        });
+
+        b.Entity<Application>(e =>
+        {
+            e.HasIndex(x => new { x.ListingId, x.StudentId }).IsUnique();
+            e.Ignore(x => x.Answers);
+            e.HasOne(x => x.Listing).WithMany(x => x.Applications).HasForeignKey(x => x.ListingId);
+            e.HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
+            e.Property(x => x.AnswersJson).HasColumnType("jsonb");
+        });
+
+        b.Entity<MatchResult>(e =>
+        {
+            e.HasKey(x => new { x.StudentId, x.ListingId });
+            e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId);
+        });
+
+        b.Entity<Project>(e =>
+        {
+            e.HasOne(x => x.Application).WithOne(x => x.Project).HasForeignKey<Project>(x => x.ApplicationId);
+            e.HasIndex(x => x.ApplicationId).IsUnique();
+        });
+
+        b.Entity<CheckIn>(e => e.HasOne(x => x.Project).WithMany(x => x.CheckIns).HasForeignKey(x => x.ProjectId));
+
+        b.Entity<Evaluation>(e =>
+        {
+            e.Ignore(x => x.Average);
+            e.HasIndex(x => new { x.ProjectId, x.FromUserId }).IsUnique();
+            e.HasOne(x => x.Project).WithMany(x => x.Evaluations).HasForeignKey(x => x.ProjectId);
+        });
+
+        b.Entity<ReferenceLetter>(e =>
+        {
+            e.HasIndex(x => x.ProjectId).IsUnique();
+            e.HasOne(x => x.Project).WithOne(x => x.ReferenceLetter).HasForeignKey<ReferenceLetter>(x => x.ProjectId);
+        });
+    }
+}

@@ -1,0 +1,19 @@
+@model VerifyVm
+@{
+    ViewData["Title"] = "Girişi onayla";
+}
+<div class="container page">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="panel text-center">
+                <h1 class="h2">Girişi onayla</h1>
+                <p class="text-muted">Asisteer'e giriş yapmak için düğmeye bas.</p>
+                <form method="post" asp-controller="Account" asp-action="VerifyPost" data-once>
+                    <input type="hidden" asp-for="Token" />
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <button type="submit" class="btn btn-brand btn-lg">Giriş yap</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

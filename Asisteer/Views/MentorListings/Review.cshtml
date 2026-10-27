@@ -1,0 +1,102 @@
+@model ApplicationReviewVm
+@{
+    var a = Model.Application;
+    var s = Model.Student;
+    ViewData["Title"] = "Başvuru: " + (s?.FullName ?? "Aday");
+    var canAccept = a.Status == ApplicationStatus.Pending && a.Listing.AcceptedCount < a.Listing.Capacity;
+    var canReject = a.Status is ApplicationStatus.Pending or ApplicationStatus.Waitlisted;
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <a class="small" href="/akademisyen/ilanlar/@a.ListingId">← @a.Listing.Title</a>
+            <h1 class="h2 mt-1 mb-0">@(s?.FullName ?? "Aday")</h1>
+            <p>
+                <span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span>
+                · @a.CreatedAt.DateTime() tarihinde başvurdu
+            </p>
+        </div>
+        @if (canReject)
+        {
+            <div class="d-flex gap-2">
+                @if (canAccept)
+                {
+                    <form method="post" asp-controller="MentorListings" asp-action="Decide" asp-route-id="@a.Id" data-once>
+                        <input type="hidden" name="karar" value="kabul" />
+                        <button type="submit" class="btn btn-brand">Kabul et</button>
+                    </form>
+                }
+                <form method="post" asp-controller="MentorListings" asp-action="Decide" asp-route-id="@a.Id"
+                      onsubmit="return confirm('Başvuru reddedilsin mi?');">
+                    <input type="hidden" name="karar" value="red" />
+                    <button type="submit" class="btn btn-danger-line">Reddet</button>
+                </form>
+            </div>
+        }
+        else if (a.Project is not null)
+        {
+            <a class="btn btn-line" href="/projeler/@a.Project.Id">Projeye git</a>
+        }
+    </div>
+
+    @if (a.Status == ApplicationStatus.Pending && !canAccept)
+    {
+        <div class="flash flash-err">İlanın kapasitesi dolu. Kabul etmek için kapasiteyi artırabilirsin.</div>
+    }
+    @if (a.Status == ApplicationStatus.Waitlisted)
+    {
+        <div class="flash" style="background: var(--warn-soft); border-color: #ecd49a; color: var(--warn);">Bu başvuru bekleme listesinde; kapasite açılınca değerlendirmeye alınır. İstersen reddedebilirsin.</div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="panel">
+                <h2 class="h5">Başvuru gerekçesi</h2>
+                <div class="pre-line">@a.Motivation</div>
+            </div>
+            @if (a.Answers.Count > 0)
+            {
+                <div class="panel">
+                    <h2 class="h5 mb-3">Sorularına verdiği cevaplar</h2>
+                    @foreach (var ans in a.Answers)
+                    {
+                        <div class="mb-3">
+                            <div class="small-label">@ans.Text</div>
+                            <div class="pre-line">@ans.Answer</div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            @if (s is not null)
+            {
+                <div class="panel">
+                    <h2 class="h5">Aday</h2>
+                    <dl class="kv">
+                        <dt>Seviye</dt><dd>@Labels.LevelLabel(s.Stage, s.Status)</dd>
+                        <dt>Bölüm</dt><dd>@s.DepartmentLabel</dd>
+                        <dt>Üniversite</dt><dd>@s.University</dd>
+                        <dt>Şehir</dt><dd>@s.City</dd>
+                        <dt>Haftalık saat</dt><dd>@s.HoursPerWeek</dd>
+                        <dt>Çalışma şekli</dt><dd>@s.AcceptedModes.Label()</dd>
+                        <dt>E-posta</dt><dd>@s.User.Email</dd>
+                    </dl>
+                    <div class="mt-3">@foreach (var sk in s.Skills) { <span class="chip">@sk</span> }</div>
+                    <a class="btn btn-line btn-sm mt-3" href="/ogrenciler/@s.UserId">Tam profili gör</a>
+                </div>
+                <div class="panel">
+                    <h2 class="h5">İlanla uyumu</h2>
+                    @if (Model.Mismatch is not null)
+                    {
+                        <p class="text-muted">@Model.Mismatch</p>
+                    }
+                    <ul class="reasons">
+                        @foreach (var r in Model.Reasons) { <li>@r</li> }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</div>

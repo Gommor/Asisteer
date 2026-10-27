@@ -1,0 +1,44 @@
+@model Listing
+@{
+    var reasons = ViewData["Reasons"] as List<string>;
+    var mentor = Model.Mentor?.MentorProfile;
+}
+<a class="listing-card" href="/ilan/@Model.Slug">
+    <div class="d-flex flex-wrap gap-1 mb-1">
+        <span class="badge-x b-info">@Model.WorkMode.Label()</span>
+        <span class="badge-x @(Model.Compensation == Compensation.Paid ? "b-warn" : "b-mute")">@Model.Compensation.Label()</span>
+        @if (Model.Status == ListingStatus.Full)
+        {
+            <span class="badge-x b-warn">Bekleme listesi</span>
+        }
+    </div>
+    <h3>@Model.Title</h3>
+    <div class="meta">
+        @if (mentor is not null)
+        {
+            <span>@mentor.Title @mentor.FullName · @mentor.Institution</span>
+        }
+        <div>
+            @(string.IsNullOrEmpty(Model.City) ? "Uzaktan" : Model.City) · @Model.DurationWeeks hafta · haftada @Model.HoursPerWeek saat
+        </div>
+    </div>
+    @if (Model.Skills.Count > 0)
+    {
+        <div class="mt-2">
+            @foreach (var s in Model.Skills.Take(5))
+            {
+                <span class="chip">@s</span>
+            }
+        </div>
+    }
+    @if (reasons is { Count: > 0 })
+    {
+        <p class="small-label mt-3 mb-1">Neden uyuyor</p>
+        <ul class="reasons">
+            @foreach (var r in reasons.Take(4))
+            {
+                <li>@r</li>
+            }
+        </ul>
+    }
+</a>
