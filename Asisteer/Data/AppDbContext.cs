@@ -5,7 +5,6 @@ namespace Asisteer.Data;
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     public DbSet<User> Users => Set<User>();
-    public DbSet<LoginToken> LoginTokens => Set<LoginToken>();
     public DbSet<Department> Departments => Set<Department>();
     public DbSet<StudentProfile> StudentProfiles => Set<StudentProfile>();
     public DbSet<MentorProfile> MentorProfiles => Set<MentorProfile>();
@@ -23,14 +22,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.HasIndex(x => x.Email).IsUnique();
             e.Property(x => x.Email).HasMaxLength(254);
+            e.Property(x => x.Username).HasMaxLength(24);
+            e.HasIndex(x => x.Username).IsUnique();
+            e.Property(x => x.PasswordHash).HasMaxLength(500);
+            e.Property(x => x.GoogleSubject).HasMaxLength(128);
+            e.HasIndex(x => x.GoogleSubject).IsUnique().HasFilter("\"GoogleSubject\" IS NOT NULL");
             e.HasOne(x => x.StudentProfile).WithOne(x => x.User).HasForeignKey<StudentProfile>(x => x.UserId);
             e.HasOne(x => x.MentorProfile).WithOne(x => x.User).HasForeignKey<MentorProfile>(x => x.UserId);
-        });
-
-        b.Entity<LoginToken>(e =>
-        {
-            e.HasIndex(x => x.TokenHash).IsUnique();
-            e.HasIndex(x => x.Email);
         });
 
         b.Entity<Department>(e =>
@@ -45,6 +43,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasKey(x => x.UserId);
             e.HasOne(x => x.Department).WithMany().HasForeignKey(x => x.DepartmentId).OnDelete(DeleteBehavior.SetNull);
             e.Ignore(x => x.LevelKey);
+            e.Property(x => x.ContactEmail).HasMaxLength(254);
+            e.Property(x => x.GithubUrl).HasMaxLength(300);
+            e.Property(x => x.OtherLinks).HasMaxLength(1000);
         });
 
         b.Entity<MentorProfile>(e => e.HasKey(x => x.UserId));

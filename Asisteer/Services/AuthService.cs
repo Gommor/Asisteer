@@ -1,19 +1,26 @@
-using System.Net;
 using System.Net.Mail;
-using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using Asisteer.Data;
-using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace Asisteer.Services;
 
-public record LoginRequestResult(bool Ok, string? Error, string? Link, bool EmailSent);
-
-public class AuthService(AppDbContext db, IEmailSender mail, ILogger<AuthService> log)
+public sealed class AuthSettings
 {
-    private static readonly TimeSpan TokenLifetime = TimeSpan.FromMinutes(20);
-    private const int MaxRequestsPerHour = 5;
+    public const string ExternalScheme = "External";
+    public bool GoogleEnabled { get; init; }
+}
+
+public record AuthResult(User? User, string? Error, bool NeedsSignup = false)
+{
+    public bool Ok => User is not null;
+}
+
+public partial class AuthService(AppDbContext db)
+{
+    private static readonly string DummyHash = PasswordHasher.Hash("asisteer-zaman-dengeleme");
 
     public static bool IsValidEmail(string? email)
     {
@@ -30,69 +37,146 @@ public class AuthService(AppDbContext db, IEmailSender mail, ILogger<AuthService
         }
     }
 
-    private static string Hash(string token) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
-
-    /// <summary>Giriş bağlantısı üretir ve e-postayla yollar. Rol yalnızca yeni kullanıcıda kullanılır.</summary>
-    public async Task<LoginRequestResult> RequestLoginAsync(string email, UserRole? role, string origin, string? returnUrl)
+    public static bool TryNormalizeUsername(string? raw, out string username, out string? error)
     {
-        if (!IsValidEmail(email)) return new(false, "Geçerli bir e-posta adresi gir.", null, false);
-        var normalized = User.NormalizeEmail(email);
-
-        var since = DateTimeOffset.UtcNow.AddHours(-1);
-        var recent = await db.LoginTokens.CountAsync(t => t.Email == normalized && t.CreatedAt > since);
-        if (recent >= MaxRequestsPerHour)
-            return new(false, "Bu adres için çok fazla giriş bağlantısı istendi. Biraz sonra yeniden dene.", null, false);
-
-        var existing = await db.Users.AnyAsync(u => u.Email == normalized);
-        var token = WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(32));
-        db.LoginTokens.Add(new LoginToken
+        username = (raw ?? "").Trim().ToLowerInvariant();
+        if (username.Length is < 3 or > 24 || !UsernameRegex().IsMatch(username))
         {
-            Email = normalized,
-            Role = existing ? null : role ?? UserRole.Student,
-            TokenHash = Hash(token),
-            ExpiresAt = DateTimeOffset.UtcNow.Add(TokenLifetime),
-        });
-        await db.SaveChangesAsync();
-
-        var link = $"{origin}/giris/dogrula?token={Uri.EscapeDataString(token)}";
-        if (!string.IsNullOrEmpty(returnUrl)) link += $"&returnUrl={Uri.EscapeDataString(returnUrl)}";
-
-        var body = $"""
-            <p>Merhaba,</p>
-            <p>Asisteer'e giriş yapmak için aşağıdaki bağlantıya tıkla. Bağlantı 20 dakika geçerli ve yalnızca bir kez kullanılabilir.</p>
-            <p><a href="{WebUtility.HtmlEncode(link)}">Asisteer'e giriş yap</a></p>
-            <p>Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.</p>
-            """;
-        var sent = await mail.SendAsync(normalized, "Asisteer giriş bağlantın", body);
-        log.LogInformation("Giriş bağlantısı oluşturuldu: {Email}", normalized);
-        return new(true, null, link, sent);
-    }
-
-    /// <summary>Anahtarı doğrular, kullanıcıyı bulur ya da oluşturur. Geçersizse null.</summary>
-    public async Task<User?> ConsumeAsync(string? token)
-    {
-        if (string.IsNullOrWhiteSpace(token)) return null;
-        var hash = Hash(token);
-        var now = DateTimeOffset.UtcNow;
-
-        var lt = await db.LoginTokens.FirstOrDefaultAsync(t => t.TokenHash == hash);
-        if (lt is null || lt.UsedAt is not null || lt.ExpiresAt < now) return null;
-
-        var user = await db.Users.FirstOrDefaultAsync(u => u.Email == lt.Email);
-        if (user is null)
-        {
-            user = new User
-            {
-                Email = lt.Email,
-                Role = lt.Role ?? UserRole.Student,
-                KvkkConsentAt = lt.CreatedAt,
-            };
-            db.Users.Add(user);
+            error = "Kullanıcı adı 3-24 karakter olmalı; yalnızca İngilizce harf, rakam ve alt çizgi.";
+            username = "";
+            return false;
         }
-        if (user.SuspendedAt is not null) return null;
-
-        lt.UsedAt = now;
-        await db.SaveChangesAsync();
-        return user;
+        error = null;
+        return true;
     }
+
+    public async Task<AuthResult> RegisterPasswordAsync(string? rawUsername, string? password, UserRole role)
+    {
+        if (!Enum.IsDefined(role)) return new(null, "Hesap türünü seç.");
+        if (!TryNormalizeUsername(rawUsername, out var username, out var nameError)) return new(null, nameError);
+        if (string.IsNullOrEmpty(password) || password.Length is < 8 or > 72)
+            return new(null, "Şifre 8-72 karakter olmalı.");
+        if (password.Equals(username, StringComparison.OrdinalIgnoreCase))
+            return new(null, "Şifre kullanıcı adınla aynı olmasın.");
+        if (await db.Users.AnyAsync(u => u.Username == username))
+            return new(null, "Bu kullanıcı adı kullanılıyor. Başka bir ad dene.");
+
+        var user = new User
+        {
+            Username = username,
+            PasswordHash = PasswordHasher.Hash(password),
+            Role = role,
+            KvkkConsentAt = DateTimeOffset.UtcNow,
+        };
+        db.Users.Add(user);
+        return await SaveNewUserAsync(user);
+    }
+
+    public async Task<AuthResult> LoginPasswordAsync(string? rawUsername, string? password)
+    {
+        if (!TryNormalizeUsername(rawUsername, out var username, out _))
+            return new(null, "Kullanıcı adı ya da şifre hatalı.");
+
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Username == username);
+        var hash = user?.PasswordHash ?? DummyHash;
+        var matches = PasswordHasher.Verify(password ?? "", hash);
+        if (user is null || user.PasswordHash is null || !matches)
+        {
+            if (user is { PasswordHash: null, GoogleSubject: not null })
+                return new(null, "Bu hesap Google ile açıldı. Google ile giriş yap.");
+            return new(null, "Kullanıcı adı ya da şifre hatalı.");
+        }
+        if (user.SuspendedAt is not null) return new(null, "Bu hesap askıya alınmış.");
+        return new(user, null);
+    }
+
+    /// <summary>Google dönüşündeki kimlikle kullanıcıyı bulur ya da kayıt sayfasından geldiyse oluşturur.</summary>
+    public async Task<AuthResult> CompleteGoogleAsync(string? subject, string? email, bool emailVerified, bool signup, UserRole role)
+    {
+        subject = subject?.Trim() ?? "";
+        if (subject.Length is < 1 or > 128) return new(null, "Google kimliği alınamadı. Yeniden dene.");
+        if (!emailVerified || !IsValidEmail(email))
+            return new(null, "Google e-posta adresini paylaşmadan ve doğrulamadan hesap açılamaz.");
+        var normalized = User.NormalizeEmail(email!);
+
+        var bySubject = await db.Users.FirstOrDefaultAsync(u => u.GoogleSubject == subject);
+        if (bySubject is not null)
+        {
+            if (bySubject.SuspendedAt is not null) return new(null, "Bu hesap askıya alınmış.");
+            if (!string.Equals(bySubject.Email, normalized, StringComparison.Ordinal))
+                bySubject.Email = normalized;
+            await db.SaveChangesAsync();
+            return new(bySubject, null);
+        }
+
+        var byEmail = await db.Users.FirstOrDefaultAsync(u => u.Email == normalized);
+        if (byEmail is not null)
+        {
+            if (byEmail.GoogleSubject is not null && byEmail.GoogleSubject != subject)
+                return new(null, "Bu e-posta başka bir hesaba bağlı.");
+            if (byEmail.SuspendedAt is not null) return new(null, "Bu hesap askıya alınmış.");
+            byEmail.GoogleSubject = subject;
+            await db.SaveChangesAsync();
+            return new(byEmail, null);
+        }
+
+        if (!signup)
+            return new(null, "Bu Google hesabıyla kayıt yok. Önce kayıt ol.", NeedsSignup: true);
+        if (!Enum.IsDefined(role)) role = UserRole.Student;
+
+        var user = new User
+        {
+            Username = await UniqueUsernameAsync(BaseFromEmail(normalized)),
+            Email = normalized,
+            GoogleSubject = subject,
+            Role = role,
+            KvkkConsentAt = DateTimeOffset.UtcNow,
+        };
+        db.Users.Add(user);
+        return await SaveNewUserAsync(user);
+    }
+
+    private async Task<AuthResult> SaveNewUserAsync(User user)
+    {
+        try
+        {
+            await db.SaveChangesAsync();
+            return new(user, null);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23505" })
+        {
+            return new(null, "Bu kullanıcı adı ya da e-posta kullanılıyor. Başka bir ad dene ya da giriş yap.");
+        }
+    }
+
+    private async Task<string> UniqueUsernameAsync(string baseName)
+    {
+        for (var i = 0; i < 100; i++)
+        {
+            var suffix = i == 0 ? "" : $"_{i + 1}";
+            var room = 24 - suffix.Length;
+            var stem = baseName.Length <= room ? baseName : baseName[..room].Trim('_');
+            if (stem.Length < 3) stem = "kullanici";
+            var candidate = stem + suffix;
+            if (!await db.Users.AnyAsync(u => u.Username == candidate)) return candidate;
+        }
+        return "kullanici_" + Guid.NewGuid().ToString("N")[..8];
+    }
+
+    private static string BaseFromEmail(string email)
+    {
+        var local = email.Split('@')[0];
+        var sb = new StringBuilder();
+        foreach (var c in local)
+        {
+            if (c is >= 'a' and <= 'z' or >= '0' and <= '9') sb.Append(c);
+            else if (sb.Length > 0 && sb[^1] != '_') sb.Append('_');
+        }
+        var name = sb.ToString().Trim('_');
+        if (name.Length > 20) name = name[..20].Trim('_');
+        return name.Length >= 3 ? name : "kullanici";
+    }
+
+    [GeneratedRegex("^[a-z0-9_]+$")]
+    private static partial Regex UsernameRegex();
 }

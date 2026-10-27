@@ -36,6 +36,8 @@ public class ProjectsController(AppDbContext db) : AppController
 
         var uid = CurrentUserId;
         var isMentor = p.Application.Listing.MentorId == uid;
+        if (p.Application.Student.StudentProfile is { } studentProfile)
+            studentProfile.User = p.Application.Student;
         return View(new ProjectDetailVm
         {
             Project = p,

@@ -3,6 +3,7 @@ using Asisteer.Data;
 using Asisteer.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -25,7 +26,7 @@ builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<ListingService>();
 builder.Services.AddScoped<ApplicationService>();
 
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+var authBuilder = builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(o =>
     {
         o.LoginPath = "/giris";
@@ -49,7 +50,32 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
                 await ctx.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             }
         };
+    })
+    .AddCookie(AuthSettings.ExternalScheme, o =>
+    {
+        o.Cookie.Name = "asisteer.external";
+        o.ExpireTimeSpan = TimeSpan.FromMinutes(10);
+        o.Cookie.HttpOnly = true;
+        o.Cookie.SameSite = SameSiteMode.Lax;
+        o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
     });
+
+var googleClientId = builder.Configuration["Auth:Google:ClientId"];
+var googleClientSecret = builder.Configuration["Auth:Google:ClientSecret"];
+var googleEnabled = !string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret);
+if (googleEnabled)
+{
+    authBuilder.AddGoogle(o =>
+    {
+        o.ClientId = googleClientId!;
+        o.ClientSecret = googleClientSecret!;
+        o.SignInScheme = AuthSettings.ExternalScheme;
+        o.CallbackPath = "/giris/google/yanit";
+        o.CorrelationCookie.SameSite = SameSiteMode.Lax;
+        o.CorrelationCookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+    });
+}
+builder.Services.AddSingleton(new AuthSettings { GoogleEnabled = googleEnabled });
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
@@ -62,8 +88,23 @@ using (var scope = app.Services.CreateScope())
     {
         await db.Database.EnsureCreatedAsync();
         // EnsureCreated mevcut tabloya yeni sütun eklemez.
-        await db.Database.ExecuteSqlRawAsync(
-            """ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "DepartmentCustom" character varying(120);""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "DepartmentCustom" character varying(120);""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "Username" character varying(24);""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "PasswordHash" character varying(500);""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "GoogleSubject" character varying(128);""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ALTER COLUMN "Email" DROP NOT NULL;""");
+        await db.Database.ExecuteSqlRawAsync("""
+            UPDATE "Users"
+            SET "Username" = 'kullanici_' || substr(replace("Id"::text, '-', ''), 1, 12)
+            WHERE "Username" IS NULL OR btrim("Username") = '';
+            """);
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ALTER COLUMN "Username" SET NOT NULL;""");
+        await db.Database.ExecuteSqlRawAsync("""CREATE UNIQUE INDEX IF NOT EXISTS "IX_Users_Username" ON "Users" ("Username");""");
+        await db.Database.ExecuteSqlRawAsync("""CREATE UNIQUE INDEX IF NOT EXISTS "IX_Users_GoogleSubject" ON "Users" ("GoogleSubject") WHERE "GoogleSubject" IS NOT NULL;""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "ContactEmail" character varying(254);""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "GithubUrl" character varying(300);""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "OtherLinks" character varying(1000);""");
+        await db.Database.ExecuteSqlRawAsync("""DROP TABLE IF EXISTS "LoginTokens";""");
     }
     catch (NpgsqlException ex)
     {

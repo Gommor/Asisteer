@@ -20,6 +20,52 @@ public static partial class TextUtil
 
     public static string JoinTags(IEnumerable<string> tags) => string.Join(", ", tags);
 
+    /// <summary>https adresi. Şema yoksa https eklenir. githubOnly ise host github.com olmalı.</summary>
+    public static bool TryHttpsUrl(string raw, out string url, bool githubOnly = false)
+    {
+        url = "";
+        var t = raw.Trim();
+        if (!t.Contains("://", StringComparison.Ordinal)) t = "https://" + t;
+        if (!Uri.TryCreate(t, UriKind.Absolute, out var uri)) return false;
+        if (uri.Scheme != Uri.UriSchemeHttps || string.IsNullOrEmpty(uri.Host) || !uri.Host.Contains('.')) return false;
+        if (githubOnly
+            && !uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase)
+            && !uri.Host.Equals("www.github.com", StringComparison.OrdinalIgnoreCase))
+            return false;
+        url = uri.GetComponents(UriComponents.AbsoluteUri, UriFormat.UriEscaped);
+        return url.Length <= 300;
+    }
+
+    /// <summary>Satır başına bir https adresi. En fazla 5. Saklanan metin satır sonuyla ayrılır.</summary>
+    public static bool TryLinkList(string raw, out string stored, out string error)
+    {
+        stored = "";
+        var lines = raw.Split('\n', '\r').Select(l => l.Trim()).Where(l => l.Length > 0).ToList();
+        if (lines.Count > 5)
+        {
+            error = "En fazla 5 bağlantı yaz.";
+            return false;
+        }
+        var urls = new List<string>();
+        foreach (var line in lines)
+        {
+            if (!TryHttpsUrl(line, out var url))
+            {
+                error = "Her satıra bir adres yaz (https://...).";
+                return false;
+            }
+            urls.Add(url);
+        }
+        stored = string.Join('\n', urls);
+        if (stored.Length > 1000)
+        {
+            error = "Bağlantılar çok uzun.";
+            return false;
+        }
+        error = "";
+        return true;
+    }
+
     public static string NormalizeCity(string? city) => (city ?? "").Trim().ToLower(Catalog.Tr);
 
     public static string Slugify(string title)

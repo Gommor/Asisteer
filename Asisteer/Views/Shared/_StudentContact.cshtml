@@ -1,0 +1,33 @@
+@model StudentProfile
+@{
+    var email = string.IsNullOrWhiteSpace(Model.ContactEmail) ? Model.User?.Email : Model.ContactEmail;
+    var links = Model.OtherLinkList;
+    var any = !string.IsNullOrWhiteSpace(email) || !string.IsNullOrWhiteSpace(Model.GithubUrl) || links.Count > 0;
+}
+@if (!any)
+{
+    <p class="text-muted mb-0">İletişim bilgisi bırakılmamış.</p>
+}
+else
+{
+    <dl class="kv">
+        @if (!string.IsNullOrWhiteSpace(email))
+        {
+            <dt>E-posta</dt><dd><a href="mailto:@email">@email</a></dd>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.GithubUrl))
+        {
+            <dt>GitHub</dt><dd><a href="@Model.GithubUrl" target="_blank" rel="noopener noreferrer nofollow">@Model.GithubUrl</a></dd>
+        }
+        @if (links.Count > 0)
+        {
+            <dt>Bağlantılar</dt>
+            <dd>
+                @foreach (var link in links)
+                {
+                    <div><a href="@link" target="_blank" rel="noopener noreferrer nofollow">@link</a></div>
+                }
+            </dd>
+        }
+    </dl>
+}

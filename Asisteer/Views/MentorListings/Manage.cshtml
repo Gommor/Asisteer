@@ -42,7 +42,7 @@
                     {
                         var sp = a.Student.StudentProfile;
                         <tr>
-                            <td><a href="/akademisyen/basvurular/@a.Id">@(sp?.FullName ?? a.Student.Email)</a></td>
+                            <td><a href="/akademisyen/basvurular/@a.Id">@(sp?.FullName ?? a.Student.Username)</a></td>
                             <td>@(sp is null ? "-" : Labels.LevelLabel(sp.Stage, sp.Status))</td>
                             <td><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></td>
                             <td>@a.CreatedAt.Date()</td>

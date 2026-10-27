@@ -46,6 +46,7 @@ a:hover { color: var(--brand-dark); }
 .site-header .nav-link { color: var(--ink); font-weight: 500; padding: .45rem .8rem; border-radius: 999px; }
 .site-header .nav-link:hover, .site-header .nav-link.active { background: var(--brand-soft); color: var(--brand-dark); }
 .site-header .navbar-toggler { border-color: var(--line); }
+.account-label { color: var(--muted); font-size: .875rem; white-space: nowrap; flex-shrink: 0; }
 
 /* Düğmeler */
 .btn { border-radius: 10px; font-weight: 600; padding: .55rem 1.1rem; }

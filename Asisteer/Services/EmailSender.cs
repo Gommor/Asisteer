@@ -15,7 +15,7 @@ public class EmailOptions
 public interface IEmailSender
 {
     /// <summary>Gönderilirse true. Anahtar yoksa ya da SendGrid reddederse false döner.</summary>
-    Task<bool> SendAsync(string to, string subject, string htmlBody);
+    Task<bool> SendAsync(string? to, string subject, string htmlBody);
 }
 
 /// <summary>SendGrid v3 mail/send. Anahtar boşsa mektup gönderilmez.</summary>
@@ -23,8 +23,13 @@ public class SendGridEmailSender(HttpClient http, Microsoft.Extensions.Options.I
 {
     private readonly EmailOptions _o = options.Value;
 
-    public async Task<bool> SendAsync(string to, string subject, string htmlBody)
+    public async Task<bool> SendAsync(string? to, string subject, string htmlBody)
     {
+        if (string.IsNullOrWhiteSpace(to) || !to.Contains('@'))
+        {
+            log.LogWarning("Alıcı adresi yok; e-posta gönderilmedi. Konu: {Subject}", subject);
+            return false;
+        }
         if (!_o.IsConfigured)
         {
             log.LogWarning("SendGrid anahtarı yok; e-posta gönderilmedi. Konu: {Subject}", subject);

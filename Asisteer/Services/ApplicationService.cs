@@ -75,7 +75,7 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         }
         await db.SaveChangesAsync();
 
-        await mail.SendAsync(listing.Mentor.Email, "Yeni başvuru: " + listing.Title,
+        await mail.SendAsync(listing.Mentor.ReachableEmail(), "Yeni başvuru: " + listing.Title,
             $"<p>“{WebEncoder(listing.Title)}” ilanına {WebEncoder(profile.FullName)} başvurdu. Başvuruyu Asisteer akademisyen panelinden görebilirsin.</p>");
         return new(true);
     }
@@ -113,7 +113,7 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
     {
         var app = await db.Applications
             .Include(a => a.Listing).ThenInclude(l => l.Mentor)
-            .Include(a => a.Student)
+            .Include(a => a.Student).ThenInclude(u => u.StudentProfile)
             .FirstOrDefaultAsync(a => a.Id == applicationId);
         if (app is null || app.Listing.MentorId != mentorId) return new(false, "Başvuru bulunamadı.");
         var listing = app.Listing;
@@ -155,7 +155,7 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         var body = accept
             ? $"<p>“{WebEncoder(listing.Title)}” ilanına başvurun kabul edildi. Akademisyenle iletişim bilgilerini Asisteer'deki proje sayfandan görebilirsin.</p>"
             : $"<p>“{WebEncoder(listing.Title)}” ilanı için başvurun bu kez olumlu sonuçlanmadı. Asisteer'de sana uyan başka ilanlara göz atabilirsin.</p>";
-        await mail.SendAsync(app.Student.Email, subject, body);
+        await mail.SendAsync(app.Student.ReachableEmail(app.Student.StudentProfile), subject, body);
         return new(true);
     }
 

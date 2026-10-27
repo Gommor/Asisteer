@@ -36,6 +36,15 @@ public class StudentProfileVm
     [Required(ErrorMessage = "Ne üzerine çalışmak istediğini ve kısaca kendini yaz."), StringLength(2000, MinimumLength = 20, ErrorMessage = "Bunu 20-2000 karakterle anlat.")]
     public string Goal { get; set; } = "";
 
+    [StringLength(254)]
+    public string? ContactEmail { get; set; }
+
+    [StringLength(300)]
+    public string? GithubUrl { get; set; }
+
+    [StringLength(1000)]
+    public string? OtherLinks { get; set; }
+
     public bool IsNew { get; set; }
 }
 

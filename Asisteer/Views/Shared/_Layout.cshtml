@@ -1,9 +1,12 @@
-﻿@{
+@using System.Security.Claims
+@{
     var path = Context.Request.Path.Value ?? "/";
     bool Active(string p) => path.StartsWith(p, StringComparison.OrdinalIgnoreCase);
     var signedIn = User.Identity?.IsAuthenticated == true;
     var isStudent = User.IsInRole("Student");
     var isMentor = User.IsInRole("Mentor");
+    var accountLabel = User.FindFirstValue(ClaimTypes.Email);
+    if (string.IsNullOrWhiteSpace(accountLabel)) accountLabel = User.Identity?.Name;
 }
 <!DOCTYPE html>
 <html lang="tr">
@@ -44,7 +47,7 @@
                     <div class="d-flex align-items-center gap-2">
                         @if (signedIn)
                         {
-                            <span class="small text-muted d-none d-lg-inline">@User.Identity!.Name</span>
+                            <span class="account-label" title="@accountLabel">@accountLabel</span>
                             <form method="post" action="/cikis" class="m-0">
                                 @Html.AntiForgeryToken()
                                 <button type="submit" class="btn btn-quiet btn-sm">Çıkış</button>
@@ -52,8 +55,8 @@
                         }
                         else
                         {
-                            <a class="btn btn-quiet btn-sm" href="/giris?rol=ogrenci">Giriş</a>
-                            <a class="btn btn-brand btn-sm" href="/giris?rol=akademisyen">İlan ver</a>
+                            <a class="btn btn-quiet btn-sm" href="/giris">Giriş</a>
+                            <a class="btn btn-brand btn-sm" href="/kayit?rol=akademisyen">İlan ver</a>
                         }
                     </div>
                 </div>

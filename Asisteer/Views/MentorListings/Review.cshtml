@@ -81,8 +81,9 @@
                         <dt>Şehir</dt><dd>@s.City</dd>
                         <dt>Haftalık saat</dt><dd>@s.HoursPerWeek</dd>
                         <dt>Çalışma şekli</dt><dd>@s.AcceptedModes.Label()</dd>
-                        <dt>E-posta</dt><dd>@s.User.Email</dd>
                     </dl>
+                    <h3 class="h6 mt-3">İletişim</h3>
+                    <partial name="_StudentContact" model="s" />
                     <div class="mt-3">@foreach (var sk in s.Skills) { <span class="chip">@sk</span> }</div>
                     <a class="btn btn-line btn-sm mt-3" href="/ogrenciler/@s.UserId">Tam profili gör</a>
                 </div>

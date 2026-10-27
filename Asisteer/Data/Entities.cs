@@ -11,7 +11,18 @@ public static class JsonOpts
 public class User
 {
     public Guid Id { get; init; } = Guid.CreateVersion7();
-    public string Email { get; set; } = "";
+
+    /// <summary>Giriş adı. Küçük harf, rakam ve alt çizgi. Tekil.</summary>
+    public string Username { get; set; } = "";
+
+    /// <summary>Google ile açılan hesapta Google'ın verdiği e-posta. Şifreli hesapta boş kalabilir.</summary>
+    public string? Email { get; set; }
+
+    public string? PasswordHash { get; set; }
+
+    /// <summary>Google hesap kimliği. Şifreli hesapta boş.</summary>
+    public string? GoogleSubject { get; set; }
+
     public UserRole Role { get; set; }
     public DateTimeOffset KvkkConsentAt { get; set; }
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
@@ -22,18 +33,13 @@ public class User
 
     /// <summary>E-postalar küçük harfle ve boşluksuz saklanır; tekillik buna göre.</summary>
     public static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
-}
 
-/// <summary>E-posta ile tek kullanımlık giriş bağlantısı. Yalnızca özeti (hash) saklanır.</summary>
-public class LoginToken
-{
-    public Guid Id { get; init; } = Guid.CreateVersion7();
-    public string Email { get; set; } = "";
-    public UserRole? Role { get; set; }
-    public string TokenHash { get; set; } = "";
-    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
-    public DateTimeOffset ExpiresAt { get; set; }
-    public DateTimeOffset? UsedAt { get; set; }
+    /// <summary>Bildirim adresi. Öğrencide profildeki iletişim e-postası önde gelir.</summary>
+    public string? ReachableEmail(StudentProfile? profile = null)
+    {
+        if (!string.IsNullOrWhiteSpace(profile?.ContactEmail)) return profile.ContactEmail.Trim();
+        return string.IsNullOrWhiteSpace(Email) ? null : Email.Trim();
+    }
 }
 
 public class Department
@@ -69,6 +75,18 @@ public class StudentProfile
     /// <summary>Niyet: neden bir projede yer almak istiyor, ne üzerine çalışmak istiyor.</summary>
     public string Goal { get; set; } = "";
     public string? Bio { get; set; }
+
+    public string? ContactEmail { get; set; }
+    public string? GithubUrl { get; set; }
+
+    /// <summary>Satır başına bir https adresi.</summary>
+    public string? OtherLinks { get; set; }
+
+    [NotMapped]
+    public IReadOnlyList<string> OtherLinkList =>
+        string.IsNullOrWhiteSpace(OtherLinks)
+            ? []
+            : OtherLinks.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
     public DateTimeOffset? PublishedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;

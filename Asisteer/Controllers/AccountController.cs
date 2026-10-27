@@ -4,70 +4,134 @@ using Asisteer.Models;
 using Asisteer.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class AccountController(AuthService auth, AppDbContext db, IWebHostEnvironment env) : AppController
+public class AccountController(AuthService auth, AppDbContext db, AuthSettings settings) : AppController
 {
     [HttpGet("/giris")]
-    public async Task<IActionResult> Login(string? rol, string? returnUrl)
+    public async Task<IActionResult> Login(string? returnUrl)
     {
         if (User.Identity?.IsAuthenticated == true) return await RedirectAfterLoginAsync(CurrentUserId, returnUrl);
-        var role = string.Equals(rol, "akademisyen", StringComparison.OrdinalIgnoreCase) ? UserRole.Mentor : UserRole.Student;
-        return View(new LoginVm { Role = role, ReturnUrl = returnUrl });
+        return View(LoginVm(returnUrl));
     }
 
     [HttpPost("/giris")]
-    public async Task<IActionResult> Login(LoginVm vm)
+    public async Task<IActionResult> Login(PasswordLoginVm vm)
     {
-        if (!vm.KvkkAccepted)
-            ModelState.AddModelError(nameof(vm.KvkkAccepted), "Devam etmek için aydınlatma metnini okuyup onaylaman gerekir.");
+        vm.GoogleEnabled = settings.GoogleEnabled;
+        vm.ReturnUrl = SafeLocal(vm.ReturnUrl);
         if (!ModelState.IsValid) return View(vm);
 
-        var result = await auth.RequestLoginAsync(vm.Email, vm.Role, Origin, SafeLocal(vm.ReturnUrl));
+        var result = await auth.LoginPasswordAsync(vm.Username, vm.Password);
         if (!result.Ok)
         {
-            ModelState.AddModelError(nameof(vm.Email), result.Error!);
+            ModelState.AddModelError(string.Empty, result.Error!);
+            vm.Password = "";
             return View(vm);
         }
 
-        return View("LinkSent", new LinkSentVm
+        await SignInAsync(result.User!);
+        return await RedirectAfterLoginAsync(result.User!.Id, vm.ReturnUrl);
+    }
+
+    [HttpGet("/kayit")]
+    public async Task<IActionResult> Register(string? rol, string? returnUrl)
+    {
+        if (User.Identity?.IsAuthenticated == true) return await RedirectAfterLoginAsync(CurrentUserId, returnUrl);
+        return View(new RegisterVm
         {
-            Email = vm.Email.Trim(),
-            EmailSent = result.EmailSent,
-            DevLink = env.IsDevelopment() && !result.EmailSent ? result.Link : null,
+            Role = string.Equals(rol, "akademisyen", StringComparison.OrdinalIgnoreCase) ? UserRole.Mentor : UserRole.Student,
+            ReturnUrl = SafeLocal(returnUrl),
+            GoogleEnabled = settings.GoogleEnabled,
         });
     }
 
-    // E-posta tarayıcıları bağlantıyı önceden açabildiği için GET yalnızca onay sayfası gösterir; anahtarı POST tüketir.
-    [HttpGet("/giris/dogrula")]
-    public IActionResult Verify(string? token, string? returnUrl) =>
-        View(new VerifyVm { Token = token ?? "", ReturnUrl = SafeLocal(returnUrl) });
-
-    [HttpPost("/giris/dogrula")]
-    public async Task<IActionResult> VerifyPost(VerifyVm vm)
+    [HttpPost("/kayit")]
+    public async Task<IActionResult> Register(RegisterVm vm)
     {
-        var user = await auth.ConsumeAsync(vm.Token);
-        if (user is null)
+        Prepare(vm);
+        if (!vm.KvkkAccepted)
+            ModelState.AddModelError(nameof(vm.KvkkAccepted), "Devam etmek için aydınlatma metnini okuyup onaylaman gerekir.");
+        if (!ModelState.IsValid)
         {
-            FlashError("Bu giriş bağlantısı geçersiz ya da süresi dolmuş. Yeni bir bağlantı iste.");
+            vm.Password = "";
+            vm.PasswordAgain = "";
+            return View(vm);
+        }
+
+        var result = await auth.RegisterPasswordAsync(vm.Username, vm.Password, vm.Role);
+        if (!result.Ok)
+        {
+            ModelState.AddModelError(nameof(vm.Username), result.Error!);
+            vm.Password = "";
+            vm.PasswordAgain = "";
+            return View(vm);
+        }
+
+        await SignInAsync(result.User!);
+        return await RedirectAfterLoginAsync(result.User!.Id, vm.ReturnUrl);
+    }
+
+    [HttpPost("/giris/google")]
+    public IActionResult GoogleLogin(string? returnUrl) =>
+        StartGoogle(signup: false, UserRole.Student, returnUrl);
+
+    [HttpPost("/kayit/google")]
+    public IActionResult GoogleRegister(RegisterVm vm)
+    {
+        ModelState.Clear();
+        Prepare(vm);
+        if (!vm.KvkkAccepted)
+        {
+            ModelState.AddModelError(nameof(vm.KvkkAccepted), "Devam etmek için aydınlatma metnini okuyup onaylaman gerekir.");
+            vm.Password = "";
+            vm.PasswordAgain = "";
+            return View("Register", vm);
+        }
+        return StartGoogle(signup: true, vm.Role, vm.ReturnUrl);
+    }
+
+    [HttpGet("/giris/google/tamam")]
+    public async Task<IActionResult> GoogleComplete()
+    {
+        var external = await HttpContext.AuthenticateAsync(AuthSettings.ExternalScheme);
+        var principal = external.Principal;
+        if (!external.Succeeded || principal is null)
+        {
+            FlashError("Google girişi tamamlanamadı. Yeniden dene.");
             return RedirectToAction(nameof(Login));
         }
 
-        var identity = new ClaimsIdentity(
-        [
-            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-            new Claim(ClaimTypes.Email, user.Email),
-            new Claim(ClaimTypes.Name, user.Email),
-            new Claim(ClaimTypes.Role, user.Role.ToString()),
-        ], CookieAuthenticationDefaults.AuthenticationScheme);
+        var items = external.Properties?.Items;
+        var signup = Item(items, "signup") == "1";
+        var role = Enum.TryParse<UserRole>(Item(items, "role"), out var parsed) ? parsed : UserRole.Student;
+        var returnUrl = SafeLocal(Item(items, "returnUrl"));
+        var kvkk = Item(items, "kvkk") == "1";
+        var subject = principal.FindFirstValue(ClaimTypes.NameIdentifier);
+        var email = principal.FindFirstValue(ClaimTypes.Email);
 
-        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity),
-            new AuthenticationProperties { IsPersistent = true });
-        return await RedirectAfterLoginAsync(user.Id, vm.ReturnUrl);
+        await HttpContext.SignOutAsync(AuthSettings.ExternalScheme);
+
+        if (signup && !kvkk)
+        {
+            FlashError("Devam etmek için aydınlatma metnini okuyup onaylaman gerekir.");
+            return RedirectToAction(nameof(Register));
+        }
+
+        var result = await auth.CompleteGoogleAsync(subject, email, EmailVerified(principal), signup, role);
+        if (!result.Ok)
+        {
+            FlashError(result.Error!);
+            return Redirect(result.NeedsSignup ? "/kayit" : "/giris");
+        }
+
+        await SignInAsync(result.User!);
+        return await RedirectAfterLoginAsync(result.User!.Id, returnUrl);
     }
 
     [Authorize, HttpPost("/cikis")]
@@ -77,7 +141,61 @@ public class AccountController(AuthService auth, AppDbContext db, IWebHostEnviro
         return Redirect("/");
     }
 
+    private IActionResult StartGoogle(bool signup, UserRole role, string? returnUrl)
+    {
+        if (!settings.GoogleEnabled)
+        {
+            FlashError("Google girişi henüz ayarlı değil. Kullanıcı adı ve şifreyle devam et.");
+            return Redirect(signup ? "/kayit" : "/giris");
+        }
+
+        var props = new AuthenticationProperties { RedirectUri = "/giris/google/tamam" };
+        props.Items["signup"] = signup ? "1" : "0";
+        props.Items["role"] = role.ToString();
+        props.Items["kvkk"] = "1";
+        props.Items["returnUrl"] = SafeLocal(returnUrl) ?? "";
+        return Challenge(props, GoogleDefaults.AuthenticationScheme);
+    }
+
+    private PasswordLoginVm LoginVm(string? returnUrl) => new()
+    {
+        ReturnUrl = SafeLocal(returnUrl),
+        GoogleEnabled = settings.GoogleEnabled,
+    };
+
+    private void Prepare(RegisterVm vm)
+    {
+        vm.GoogleEnabled = settings.GoogleEnabled;
+        vm.ReturnUrl = SafeLocal(vm.ReturnUrl);
+    }
+
+    private static string? Item(IDictionary<string, string?>? items, string key) =>
+        items is not null && items.TryGetValue(key, out var value) ? value : null;
+
+    private static bool EmailVerified(ClaimsPrincipal principal)
+    {
+        var value = principal.FindFirst("email_verified")?.Value ?? principal.FindFirst("verified_email")?.Value;
+        return value is null || value.Equals("true", StringComparison.OrdinalIgnoreCase);
+    }
+
     private string? SafeLocal(string? url) => !string.IsNullOrEmpty(url) && Url.IsLocalUrl(url) ? url : null;
+
+    private async Task SignInAsync(User user)
+    {
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new(ClaimTypes.Name, user.Username),
+            new(ClaimTypes.Role, user.Role.ToString()),
+        };
+        if (!string.IsNullOrWhiteSpace(user.Email))
+            claims.Add(new Claim(ClaimTypes.Email, user.Email));
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme)),
+            new AuthenticationProperties { IsPersistent = true });
+    }
 
     private async Task<IActionResult> RedirectAfterLoginAsync(Guid userId, string? returnUrl)
     {

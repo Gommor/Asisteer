@@ -65,6 +65,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                 City = p.City,
                 CanRelocate = p.CanRelocate,
                 Goal = string.IsNullOrWhiteSpace(p.Bio) ? p.Goal : p.Goal.TrimEnd() + "\n\n" + p.Bio.Trim(),
+                ContactEmail = p.ContactEmail,
+                GithubUrl = p.GithubUrl,
+                OtherLinks = p.OtherLinks,
             };
         return View(vm);
     }
@@ -81,6 +84,22 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (vm.DepartmentId is not null) customDept = null;
         if (!vm.Remote && !vm.Hybrid && !vm.OnSite)
             ModelState.AddModelError(nameof(vm.Remote), "En az bir çalışma şeklini seç.");
+
+        string? contactEmail = null;
+        if (!string.IsNullOrWhiteSpace(vm.ContactEmail))
+        {
+            if (!AuthService.IsValidEmail(vm.ContactEmail))
+                ModelState.AddModelError(nameof(vm.ContactEmail), "Geçerli bir e-posta adresi gir.");
+            else
+                contactEmail = Asisteer.Data.User.NormalizeEmail(vm.ContactEmail);
+        }
+        string? github = null;
+        if (!string.IsNullOrWhiteSpace(vm.GithubUrl) && !TextUtil.TryHttpsUrl(vm.GithubUrl, out github, githubOnly: true))
+            ModelState.AddModelError(nameof(vm.GithubUrl), "GitHub adresini github.com/kullanici biçiminde yaz.");
+        string? otherLinks = null;
+        if (!string.IsNullOrWhiteSpace(vm.OtherLinks) && !TextUtil.TryLinkList(vm.OtherLinks, out otherLinks, out var linkError))
+            ModelState.AddModelError(nameof(vm.OtherLinks), linkError);
+
         if (!ModelState.IsValid) return View(vm);
 
         var uid = CurrentUserId;
@@ -105,6 +124,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         p.CanRelocate = vm.CanRelocate;
         p.Goal = vm.Goal.Trim();
         p.Bio = null;
+        p.ContactEmail = contactEmail;
+        p.GithubUrl = github;
+        p.OtherLinks = otherLinks;
         p.UpdatedAt = DateTimeOffset.UtcNow;
         p.PublishedAt ??= DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();

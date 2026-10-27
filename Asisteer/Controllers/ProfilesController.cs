@@ -16,7 +16,7 @@ public class ProfilesController(AppDbContext db) : AppController
         var mentorHasApplication = IsMentor && await db.Applications.AnyAsync(a => a.StudentId == id && a.Listing.MentorId == CurrentUserId);
         if (!self && !mentorHasApplication) return NotFound();
 
-        var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).FirstOrDefaultAsync(p => p.UserId == id);
+        var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).Include(p => p.User).FirstOrDefaultAsync(p => p.UserId == id);
         if (profile is null) return NotFound();
 
         var projects = await db.Projects.AsNoTracking()

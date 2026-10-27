@@ -163,8 +163,16 @@
                         @if (Model.IsMentor) { <a href="/ogrenciler/@Model.Student.Id">@otherName</a> }
                         else { <a href="/akademisyenler/@Model.Mentor.Id">@otherName</a> }
                     </dd>
-                    <dt>E-posta</dt><dd><a href="mailto:@other.Email">@other.Email</a></dd>
+                    @if (!Model.IsMentor && !string.IsNullOrWhiteSpace(other.Email))
+                    {
+                        <dt>E-posta</dt><dd><a href="mailto:@other.Email">@other.Email</a></dd>
+                    }
                 </dl>
+                @if (Model.IsMentor && Model.StudentProfile is not null)
+                {
+                    <h3 class="h6 mt-3">İletişim</h3>
+                    <partial name="_StudentContact" model="Model.StudentProfile" />
+                }
                 <p class="small text-muted mt-3 mb-0">İletişim platform dışında sürer. Asisteer yalnızca check-in, değerlendirme ve referansı tutar.</p>
             </div>
         </div>

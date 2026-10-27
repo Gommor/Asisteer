@@ -98,7 +98,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             TempData["Gerekce"] = gerekce;
             return RedirectToAction(nameof(Details), new { slug });
         }
-        Flash("Başvurun gönderildi. Akademisyen karar verince e-posta alacaksın.");
+        Flash("Başvurun gönderildi. Akademisyenin kararını başvurularım sayfasında görürsün.");
         return RedirectToAction("Applications", "Student");
     }
 

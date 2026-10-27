@@ -153,6 +153,28 @@
             </div>
         </div>
 
+        <div class="panel">
+            <h2 class="h4 mb-3">İletişim</h2>
+            <p class="text-muted">İsteğe bağlı. Başvurunu gören akademisyen buradan sana ulaşır.</p>
+            <div class="row g-3">
+                <div class="col-md-6 field">
+                    <label asp-for="ContactEmail" class="form-label">E-posta</label>
+                    <input asp-for="ContactEmail" class="form-control" type="email" autocomplete="email" placeholder="ornek@eposta.com" maxlength="254" />
+                    <span asp-validation-for="ContactEmail" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-6 field">
+                    <label asp-for="GithubUrl" class="form-label">GitHub</label>
+                    <input asp-for="GithubUrl" class="form-control" placeholder="github.com/kullanici" maxlength="300" />
+                    <span asp-validation-for="GithubUrl" class="field-validation-error"></span>
+                </div>
+                <div class="col-12 field">
+                    <label asp-for="OtherLinks" class="form-label">Diğer bağlantılar</label>
+                    <textarea asp-for="OtherLinks" class="form-control" rows="3" maxlength="1000" placeholder="Her satıra bir adres: kişisel site, LinkedIn, portfolyo"></textarea>
+                    <span asp-validation-for="OtherLinks" class="field-validation-error"></span>
+                </div>
+            </div>
+        </div>
+
         <div class="mt-4 d-flex gap-2">
             <button type="submit" class="btn btn-brand btn-lg">@(Model.IsNew ? "Profilimi yayınla" : "Kaydet")</button>
             @if (!Model.IsNew)

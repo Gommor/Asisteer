@@ -1,52 +1,47 @@
-@model LoginVm
+@model PasswordLoginVm
 @{
     ViewData["Title"] = "Giriş";
-    var isMentor = Model.Role == UserRole.Mentor;
+    var kayit = string.IsNullOrEmpty(Model.ReturnUrl) ? "/kayit" : "/kayit?returnUrl=" + Uri.EscapeDataString(Model.ReturnUrl);
 }
 <div class="container page">
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-5">
             <div class="panel">
-                <h1 class="h2">@(isMentor ? "Akademisyen olarak giriş" : "Öğrenci olarak giriş")</h1>
-                <p class="text-muted">Herhangi bir e-posta adresi yeterli. Adresine tek kullanımlık bir giriş bağlantısı göndeririz; şifre gerekmez.</p>
+                <h1 class="h2">Giriş</h1>
+                <p class="text-muted">Google hesabınla ya da kullanıcı adın ve şifrenle gir.</p>
 
-                <form method="post" asp-controller="Account" asp-action="Login" data-once>
+                <form method="post" action="/giris/google">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+                    <button type="submit" class="btn btn-line w-100">Google ile devam et</button>
+                    @if (!Model.GoogleEnabled)
+                    {
+                        <p class="form-text mb-0">Google anahtarı henüz eklenmedi. Kullanıcı adı ve şifreyle girebilirsin.</p>
+                    }
+                </form>
+
+                <p class="text-center text-muted small my-3">veya</p>
+
+                <form method="post" action="/giris" data-once>
+                    @Html.AntiForgeryToken()
                     <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
                     <input type="hidden" asp-for="ReturnUrl" />
 
                     <div class="field">
-                        <label class="form-label">Hesap türü</label>
-                        <div class="checks">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="Role" id="role-student" value="Student" checked="@(!isMentor)" />
-                                <label class="form-check-label" for="role-student">Öğrenciyim</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="Role" id="role-mentor" value="Mentor" checked="@isMentor" />
-                                <label class="form-check-label" for="role-mentor">Akademisyenim</label>
-                            </div>
-                        </div>
-                        <div class="form-text">Hesap türü yalnızca ilk girişte belirlenir.</div>
+                        <label asp-for="Username" class="form-label">Kullanıcı adı</label>
+                        <input asp-for="Username" class="form-control" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus />
+                        <span asp-validation-for="Username" class="field-validation-error"></span>
                     </div>
-
                     <div class="field">
-                        <label asp-for="Email" class="form-label"></label>
-                        <input asp-for="Email" class="form-control" type="email" autocomplete="email" placeholder="ornek@eposta.com" autofocus />
-                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                        <label asp-for="Password" class="form-label">Şifre</label>
+                        <input asp-for="Password" class="form-control" type="password" autocomplete="current-password" />
+                        <span asp-validation-for="Password" class="field-validation-error"></span>
                     </div>
 
-                    <div class="field">
-                        <div class="form-check">
-                            <input asp-for="KvkkAccepted" class="form-check-input" />
-                            <label asp-for="KvkkAccepted" class="form-check-label">
-                                <a href="/gizlilik" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum ve verilerimin bu amaçla işlenmesini kabul ediyorum.
-                            </label>
-                        </div>
-                        <span asp-validation-for="KvkkAccepted" class="field-validation-error"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-brand w-100">Giriş bağlantısı gönder</button>
+                    <button type="submit" class="btn btn-brand w-100">Giriş yap</button>
                 </form>
+
+                <p class="text-muted small mt-3 mb-0">Hesabın yok mu? <a href="@kayit">Kayıt ol</a></p>
             </div>
         </div>
     </div>
