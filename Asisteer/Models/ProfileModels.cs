@@ -53,13 +53,17 @@ public class MentorProfileVm
     [Required(ErrorMessage = "Adını yaz."), StringLength(100, MinimumLength = 3, ErrorMessage = "Ad 3-100 karakter olmalı.")]
     public string FullName { get; set; } = "";
 
-    [Required(ErrorMessage = "Unvanını yaz."), StringLength(80)]
+    [Required(ErrorMessage = "Unvanını listeden seç ya da Diğer ile yaz."), StringLength(80)]
     public string Title { get; set; } = "";
 
-    [Required(ErrorMessage = "Kurumunu yaz."), StringLength(160)]
+    [Required(ErrorMessage = "Kurumunu listeden seç ya da Diğer ile yaz."), StringLength(160)]
     public string Institution { get; set; } = "";
 
-    public InstitutionType InstitutionType { get; set; } = InstitutionType.University;
+    [Required(ErrorMessage = "Bölümünü listeden seç ya da Diğer ile yaz."), StringLength(120)]
+    public string Department { get; set; } = "";
+
+    [Required(ErrorMessage = "Kurum tipini seç.")]
+    public InstitutionType? InstitutionType { get; set; }
 
     [Required(ErrorMessage = "Şehrini seç.")]
     public string City { get; set; } = "";

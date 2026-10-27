@@ -251,18 +251,42 @@ function initCombo(root) {
     var menu = root.querySelector("[data-combo-menu]");
     var list = root.querySelector("[data-combo-list]");
     var custom = root.querySelector("[data-combo-custom]");
+    var otherBtn = root.querySelector("[data-combo-other]");
     var lower = function (s) { return (s || "").toLocaleLowerCase("tr-TR").trim(); };
     var items = [];
     var valueInput = null;
     var select = null;
 
     if (mode === "text") {
-        var catalogEl = root.querySelector("[data-combo-items]");
-        if (!catalogEl) return;
         valueInput = root.querySelector("[data-combo-value]");
-        items = JSON.parse(catalogEl.textContent).map(function (t) {
-            return { value: t, text: t };
-        });
+        var catalogsEl = root.querySelector("[data-combo-catalogs]");
+        if (catalogsEl) {
+            var catalogs = JSON.parse(catalogsEl.textContent);
+            var typeSelect = document.querySelector(root.getAttribute("data-combo-depends"));
+            var applyCatalog = function (key) {
+                var names = (key && catalogs[key]) || [];
+                items = names.map(function (t) { return { value: t, text: t }; });
+                search.disabled = !key;
+                search.placeholder = key ? "Kurum ara" : "Önce kurum tipini seç";
+            };
+            applyCatalog(typeSelect ? typeSelect.value : "");
+            if (typeSelect) {
+                typeSelect.addEventListener("change", function () {
+                    other = false;
+                    if (custom) { custom.hidden = true; custom.value = ""; }
+                    valueInput.value = "";
+                    search.value = "";
+                    applyCatalog(typeSelect.value);
+                    close();
+                });
+            }
+        } else {
+            var catalogEl = root.querySelector("[data-combo-items]");
+            if (!catalogEl) return;
+            items = JSON.parse(catalogEl.textContent).map(function (t) {
+                return { value: t, text: t };
+            });
+        }
     } else {
         select = root.querySelector("select");
         items = Array.prototype.filter.call(select.options, function (o) { return o.value; }).map(function (o) {
@@ -289,7 +313,7 @@ function initCombo(root) {
             var b = document.createElement("button");
             b.type = "button";
             b.className = "combo-item";
-            if ((mode === "text" && valueInput.value === item.value) || (mode === "id" && select.value === item.value)) b.className += " on";
+            if ((mode === "text" && valueInput.value === item.value) || (mode !== "text" && select.value === item.value)) b.className += " on";
             b.textContent = item.text;
             b.addEventListener("mousedown", function (e) { e.preventDefault(); });
             b.addEventListener("click", function () { pick(item); });
@@ -298,18 +322,17 @@ function initCombo(root) {
         if (!shown) {
             var empty = document.createElement("span");
             empty.className = "combo-empty";
-            empty.textContent = "Listede yok. Diğer ile yazabilirsin.";
+            empty.textContent = otherBtn ? "Listede yok. Diğer ile yazabilirsin." : "Listede yok.";
             list.appendChild(empty);
         }
     }
 
-    function open() { menu.hidden = false; renderList(); }
+    function open() { if (search.disabled) return; menu.hidden = false; renderList(); }
     function close() { menu.hidden = true; }
 
     function pick(item) {
         other = false;
-        custom.hidden = true;
-        custom.value = "";
+        if (custom) { custom.hidden = true; custom.value = ""; }
         search.value = item.text;
         if (mode === "text") valueInput.value = item.text;
         else { select.value = item.value; select.dispatchEvent(new Event("change")); }
@@ -317,6 +340,7 @@ function initCombo(root) {
     }
 
     function pickOther() {
+        if (!custom) return;
         other = true;
         custom.hidden = false;
         search.value = "Diğer";
@@ -328,7 +352,7 @@ function initCombo(root) {
 
     search.addEventListener("focus", function () { search.select(); open(); });
     search.addEventListener("input", function () {
-        if (other) { other = false; custom.hidden = true; custom.value = ""; }
+        if (other && custom) { other = false; custom.hidden = true; custom.value = ""; }
         if (mode === "text") valueInput.value = "";
         else if (select.value) { select.value = ""; select.dispatchEvent(new Event("change")); }
         open();
@@ -340,11 +364,15 @@ function initCombo(root) {
         var first = list.querySelector(".combo-item");
         if (first) first.click();
     });
-    root.querySelector("[data-combo-other]").addEventListener("mousedown", function (e) { e.preventDefault(); });
-    root.querySelector("[data-combo-other]").addEventListener("click", pickOther);
-    custom.addEventListener("input", function () {
-        if (mode === "text") valueInput.value = custom.value.trim();
-    });
+    if (otherBtn) {
+        otherBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        otherBtn.addEventListener("click", pickOther);
+    }
+    if (custom) {
+        custom.addEventListener("input", function () {
+            if (mode === "text") valueInput.value = custom.value.trim();
+        });
+    }
     document.addEventListener("click", function (e) {
         if (!root.contains(e.target)) close();
     });
@@ -355,7 +383,7 @@ function initCombo(root) {
         search.value = known.text;
         if (mode === "text") valueInput.value = known.text;
         if (mode === "id") select.value = known.value;
-    } else if ((mode === "text" && initial) || (custom.value || "").trim()) {
+    } else if (custom && ((mode === "text" && initial) || (custom.value || "").trim())) {
         other = true;
         custom.hidden = false;
         search.value = "Diğer";

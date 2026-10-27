@@ -48,7 +48,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.OtherLinks).HasMaxLength(1000);
         });
 
-        b.Entity<MentorProfile>(e => e.HasKey(x => x.UserId));
+        b.Entity<MentorProfile>(e =>
+        {
+            e.HasKey(x => x.UserId);
+            e.Property(x => x.Title).HasMaxLength(80);
+            e.Property(x => x.Institution).HasMaxLength(160);
+            e.Property(x => x.Department).HasMaxLength(120);
+        });
 
         b.Entity<Listing>(e =>
         {

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 
 namespace Asisteer.Data;
 
@@ -31,6 +32,18 @@ public static partial class Catalog
     /// <summary>Türkçe alfabe sırasıyla bölümler (seçim listeleri için).</summary>
     public static IReadOnlyList<Department> DepartmentsSorted { get; } =
         Departments.OrderBy(d => d.Name, StringComparer.Create(new CultureInfo("tr-TR"), false)).ToList();
+
+    public static string DepartmentsJson { get; } = JsonSerializer.Serialize(DepartmentsSorted.Select(d => d.Name));
+
+    /// <summary>Akademik unvanlar, kıdem sırasıyla.</summary>
+    public static IReadOnlyList<string> AcademicTitles { get; } =
+    [
+        "Prof. Dr.", "Prof.", "Doç. Dr.", "Doç.", "Dr. Öğr. Üyesi", "Dr. Öğr. Gör.", "Öğr. Gör. Dr.", "Öğr. Gör.",
+        "Arş. Gör. Dr.", "Arş. Gör.", "Dr.", "Uzm. Dr.", "Uzm.", "Okutman",
+        "Doktora öğrencisi", "Postdoktora araştırmacısı", "Araştırmacı",
+    ];
+
+    public static string AcademicTitlesJson { get; } = JsonSerializer.Serialize(AcademicTitles);
 
     public static IReadOnlyList<string> Cities { get; } =
     [

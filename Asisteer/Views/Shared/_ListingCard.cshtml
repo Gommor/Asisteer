@@ -16,7 +16,7 @@
     <div class="meta">
         @if (mentor is not null)
         {
-            <span>@mentor.Title @mentor.FullName · @mentor.Institution</span>
+            <span>@mentor.Title @mentor.FullName · @mentor.Institution@(!string.IsNullOrWhiteSpace(mentor.Department) ? ", " + mentor.Department : "")</span>
         }
         <div>
             @(string.IsNullOrEmpty(Model.City) ? "Uzaktan" : Model.City) · @Model.DurationWeeks hafta · haftada @Model.HoursPerWeek saat

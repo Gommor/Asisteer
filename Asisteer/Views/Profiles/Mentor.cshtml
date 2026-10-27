@@ -7,7 +7,7 @@
     <div class="page-head">
         <div>
             <h1 class="h2 mb-0">@p.Title @p.FullName</h1>
-            <p>@p.Institution · @p.InstitutionType.Label() · @p.City</p>
+            <p>@p.Institution@(!string.IsNullOrWhiteSpace(p.Department) ? " · " + p.Department : "") · @p.InstitutionType.Label() · @p.City</p>
         </div>
         @if (Model.Rating is not null)
         {

@@ -7,7 +7,7 @@
     <div class="page-head">
         <div>
             <h1 class="h2 mb-0">@Model.Profile.Title @Model.Profile.FullName</h1>
-            <p>@Model.Profile.Institution · @Model.Profile.City</p>
+            <p>@Model.Profile.Institution@(!string.IsNullOrWhiteSpace(Model.Profile.Department) ? " · " + Model.Profile.Department : "") · @Model.Profile.City</p>
         </div>
         <form method="post" asp-controller="MentorListings" asp-action="Create" data-once>
             <button type="submit" class="btn btn-accent btn-lg">Yeni ilan ver</button>

@@ -106,6 +106,7 @@ a:hover { color: var(--brand-dark); }
 .combo-menu[hidden] { display: none !important; }
 .combo-other, .combo-item { display: block; width: 100%; text-align: left; border: 0; background: transparent; border-radius: 8px; padding: .4rem .65rem; color: var(--ink); }
 .combo-other { font-weight: 700; }
+.combo-other-hint { font-weight: 400; color: var(--muted); opacity: .45; font-size: .88rem; }
 .combo-other:hover, .combo-item:hover, .combo-other.on, .combo-item.on { background: var(--brand-soft); }
 .combo-rule { margin: .45rem .65rem .2rem; color: var(--muted); opacity: .5; letter-spacing: .2em; line-height: 1; user-select: none; }
 .combo-empty { display: block; padding: .35rem .65rem .5rem; color: var(--muted); font-size: .88rem; }

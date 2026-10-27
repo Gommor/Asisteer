@@ -28,7 +28,7 @@
                         <input type="search" id="uni-search" class="form-control" placeholder="Üniversite ara" autocomplete="off" data-combo-search />
                         <input type="hidden" asp-for="University" data-combo-value />
                         <div class="combo-menu" data-combo-menu hidden>
-                            <button type="button" class="combo-other" data-combo-other>Diğer</button>
+                            <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
                             <div class="combo-rule" aria-hidden="true">----</div>
                             <div data-combo-list></div>
                         </div>
@@ -65,7 +65,7 @@
                             }
                         </select>
                         <div class="combo-menu" data-combo-menu hidden>
-                            <button type="button" class="combo-other" data-combo-other>Diğer</button>
+                            <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
                             <div class="combo-rule" aria-hidden="true">----</div>
                             <div data-combo-list></div>
                         </div>

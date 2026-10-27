@@ -102,6 +102,7 @@ public class MentorProfile
     public string FullName { get; set; } = "";
     public string Title { get; set; } = "";
     public string Institution { get; set; } = "";
+    public string Department { get; set; } = "";
     public InstitutionType InstitutionType { get; set; }
     public string City { get; set; } = "";
     public List<string> Fields { get; set; } = [];

@@ -21,30 +21,69 @@
                     <span asp-validation-for="FullName" class="field-validation-error"></span>
                 </div>
                 <div class="col-md-6 field">
-                    <label asp-for="Title" class="form-label">Unvan</label>
-                    <input asp-for="Title" class="form-control" list="titles" placeholder="Doç. Dr." />
-                    <datalist id="titles">
-                        <option value="Prof. Dr."></option><option value="Doç. Dr."></option><option value="Dr. Öğr. Üyesi"></option>
-                        <option value="Dr."></option><option value="Arş. Gör. Dr."></option><option value="Arş. Gör."></option>
-                        <option value="Doktora öğrencisi"></option><option value="Araştırmacı"></option>
-                    </datalist>
+                    <label class="form-label" for="title-search">Unvan</label>
+                    <div class="combo" data-combo data-combo-mode="text">
+                        <input type="search" id="title-search" class="form-control" placeholder="Unvan ara" autocomplete="off" data-combo-search />
+                        <input type="hidden" asp-for="Title" data-combo-value />
+                        <div class="combo-menu" data-combo-menu hidden>
+                            <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
+                            <div class="combo-rule" aria-hidden="true">----</div>
+                            <div data-combo-list></div>
+                        </div>
+                        <input type="text" class="form-control combo-custom" data-combo-custom hidden maxlength="80" placeholder="Unvanını yaz" />
+                        <script type="application/json" data-combo-items>@Html.Raw(Catalog.AcademicTitlesJson)</script>
+                    </div>
                     <span asp-validation-for="Title" class="field-validation-error"></span>
                 </div>
                 <div class="col-md-6 field">
-                    <label asp-for="Institution" class="form-label">Kurum</label>
-                    <input asp-for="Institution" class="form-control" placeholder="Ege Üniversitesi, Sosyoloji Bölümü" />
+                    <label class="form-label" for="type-search">Kurum tipi</label>
+                    <div class="combo" data-combo data-combo-mode="id">
+                        <input type="search" id="type-search" class="form-control" placeholder="Kurum tipi ara" autocomplete="off" data-combo-search />
+                        <select asp-for="InstitutionType" class="combo-native" tabindex="-1" aria-hidden="true">
+                            <option value="">Seç…</option>
+                            @foreach (var t in Enum.GetValues<InstitutionType>())
+                            {
+                                <option value="@t" selected="@(Model.InstitutionType == t)">@t.Label()</option>
+                            }
+                        </select>
+                        <div class="combo-menu" data-combo-menu hidden>
+                            <div data-combo-list></div>
+                        </div>
+                    </div>
+                    <div class="form-text">Kurum listesi seçtiğin tipe göre açılır.</div>
+                    <span asp-validation-for="InstitutionType" class="field-validation-error"></span>
+                </div>
+                <div class="col-md-6 field">
+                    <label class="form-label" for="inst-search">Kurum</label>
+                    <div class="combo" data-combo data-combo-mode="text" data-combo-depends="#InstitutionType">
+                        <input type="search" id="inst-search" class="form-control" placeholder="@(Model.InstitutionType is null ? "Önce kurum tipini seç" : "Kurum ara")" autocomplete="off" data-combo-search @(Model.InstitutionType is null ? "disabled" : null) />
+                        <input type="hidden" asp-for="Institution" data-combo-value />
+                        <div class="combo-menu" data-combo-menu hidden>
+                            <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
+                            <div class="combo-rule" aria-hidden="true">----</div>
+                            <div data-combo-list></div>
+                        </div>
+                        <input type="text" class="form-control combo-custom" data-combo-custom hidden maxlength="160" placeholder="Kurumun adını yaz" />
+                        <script type="application/json" data-combo-catalogs>@Html.Raw(Catalog.InstitutionsByTypeJson)</script>
+                    </div>
                     <span asp-validation-for="Institution" class="field-validation-error"></span>
                 </div>
-                <div class="col-md-3 field">
-                    <label asp-for="InstitutionType" class="form-label">Kurum tipi</label>
-                    <select asp-for="InstitutionType" class="form-select">
-                        @foreach (var t in Enum.GetValues<InstitutionType>())
-                        {
-                            <option value="@t" selected="@(Model.InstitutionType == t)">@t.Label()</option>
-                        }
-                    </select>
+                <div class="col-md-6 field">
+                    <label class="form-label" for="mentor-dept-search">Bölüm</label>
+                    <div class="combo" data-combo data-combo-mode="text">
+                        <input type="search" id="mentor-dept-search" class="form-control" placeholder="Bölüm ara" autocomplete="off" data-combo-search />
+                        <input type="hidden" asp-for="Department" data-combo-value />
+                        <div class="combo-menu" data-combo-menu hidden>
+                            <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
+                            <div class="combo-rule" aria-hidden="true">----</div>
+                            <div data-combo-list></div>
+                        </div>
+                        <input type="text" class="form-control combo-custom" data-combo-custom hidden maxlength="120" placeholder="Bölümün adını yaz" />
+                        <script type="application/json" data-combo-items>@Html.Raw(Catalog.DepartmentsJson)</script>
+                    </div>
+                    <span asp-validation-for="Department" class="field-validation-error"></span>
                 </div>
-                <div class="col-md-3 field">
+                <div class="col-md-6 field">
                     <label asp-for="City" class="form-label">Şehir</label>
                     <select asp-for="City" class="form-select">
                         <option value="">Seç…</option>

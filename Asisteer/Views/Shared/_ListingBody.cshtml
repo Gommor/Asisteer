@@ -13,7 +13,7 @@
 @if (m is not null)
 {
     <p class="text-muted mb-4">
-        <a href="/akademisyenler/@m.UserId">@m.Title @m.FullName</a> · @m.Institution (@m.InstitutionType.Label()) · @m.City
+        <a href="/akademisyenler/@m.UserId">@m.Title @m.FullName</a> · @m.Institution@(!string.IsNullOrWhiteSpace(m.Department) ? ", " + m.Department : "") (@m.InstitutionType.Label()) · @m.City
         @if (Model.MentorRating is not null)
         {
             <span class="badge-x b-ok ms-1" title="@Model.MentorRating.Count öğrenci değerlendirmesi">Öğrenci puanı @Model.MentorRating.Average.ToString("0.0")/5</span>

@@ -48,6 +48,7 @@ public class MentorController(AppDbContext db) : AppController
                 FullName = p.FullName,
                 Title = p.Title,
                 Institution = p.Institution,
+                Department = p.Department,
                 InstitutionType = p.InstitutionType,
                 City = p.City,
                 FieldsText = TextUtil.JoinTags(p.Fields),
@@ -59,6 +60,8 @@ public class MentorController(AppDbContext db) : AppController
     [HttpPost("/akademisyen/profil")]
     public async Task<IActionResult> Profile(MentorProfileVm vm)
     {
+        if (vm.InstitutionType is InstitutionType institutionType && !Enum.IsDefined(institutionType))
+            ModelState.AddModelError(nameof(vm.InstitutionType), "Listeden bir kurum tipi seç.");
         if (!Catalog.IsCity(vm.City)) ModelState.AddModelError(nameof(vm.City), "Listeden bir şehir seç.");
         var fields = TextUtil.ParseTags(vm.FieldsText, 12);
         if (fields.Count == 0) ModelState.AddModelError(nameof(vm.FieldsText), "En az bir çalışma alanı yaz.");
@@ -79,7 +82,8 @@ public class MentorController(AppDbContext db) : AppController
         p.FullName = vm.FullName.Trim();
         p.Title = vm.Title.Trim();
         p.Institution = vm.Institution.Trim();
-        p.InstitutionType = vm.InstitutionType;
+        p.Department = vm.Department.Trim();
+        p.InstitutionType = vm.InstitutionType!.Value;
         p.City = vm.City;
         p.Fields = fields;
         p.ProfileUrl = string.IsNullOrWhiteSpace(vm.ProfileUrl) ? null : vm.ProfileUrl.Trim();
