@@ -17,7 +17,10 @@ Veritabanı ve tablolar ilk açılışta kendiliğinden oluşur.
 
 ## Çalıştırma
 
+PowerShell aç ve proje klasörüne geç. Repo başka bir yerdeyse `cd` satırındaki yolu kendi klasörünle değiştir:
+
 ```powershell
+cd C:\Users\b\source\repos\new_Asisteer\Asisteer
 dotnet run --launch-profile http --project Asisteer
 ```
 
@@ -25,6 +28,14 @@ Tarayıcıda **http://localhost:5019** adresini aç.
 
 Visual Studio kullanıyorsan `Asisteer.slnx` dosyasını aç, profil olarak **http** seç ve çalıştır.
 
-## Giriş
+## Google OAuth
 
-Şifre yok. E-posta adresine gelen bağlantıyla girilir. Geliştirme ortamında SendGrid anahtarı yoksa bu bağlantı ekranda gösterilir. Anahtar eklenince bağlantı yalnızca e-postayla gider.
+Google ile kayıt için Cloud Console'da bir web istemcisi aç. Yönlendirme adresine `http://localhost:5019/giris/google/yanit` yaz. Client ID ve Client secret değerlerini PowerShell'de proje klasöründen gir. `BURAYA_CLIENT_ID` ve `BURAYA_CLIENT_SECRET` yerine Google'ın verdiği değerleri koy:
+
+```powershell
+cd C:\Users\b\source\repos\new_Asisteer\Asisteer
+dotnet user-secrets set "Auth:Google:ClientId" "BURAYA_CLIENT_ID" --project Asisteer
+dotnet user-secrets set "Auth:Google:ClientSecret" "BURAYA_CLIENT_SECRET" --project Asisteer
+```
+
+Bu değerler GitHub'a gitmez. Repoyu kopyalayan herkes aynı iki satırı kendi bilgisayarında çalıştırır. Anahtarlar yazıldıktan sonra site yeniden başlatılır. Anahtar yokken kullanıcı adı ve şifreyle kayıt çalışır.
