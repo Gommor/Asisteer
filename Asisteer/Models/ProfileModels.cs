@@ -78,6 +78,9 @@ public class MentorProfileVm
     public string? About { get; set; }
 
     public bool IsNew { get; set; }
+
+    /// <summary>Profil kaydından sonra ilan sayfası açılır.</summary>
+    public bool ContinueToListing { get; set; }
 }
 
 public class MatchCardVm

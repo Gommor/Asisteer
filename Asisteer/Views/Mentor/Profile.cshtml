@@ -6,12 +6,13 @@
     <div class="page-head">
         <div>
             <h1 class="h2 mb-0">@(Model.IsNew ? "Akademisyen profilini oluştur" : "Profilim")</h1>
-            <p>Öğrenciler ilanını görürken bu bilgileri de görür.</p>
+            <p>@(Model.ContinueToListing ? "Bu bilgiler ilanında görünecek. Kaydedince ilan sayfası açılır." : "Öğrenciler ilanını görürken bu bilgileri de görür.")</p>
         </div>
     </div>
 
     <form method="post" asp-controller="Mentor" asp-action="Profile" data-once>
         <input type="hidden" asp-for="IsNew" />
+        <input type="hidden" asp-for="ContinueToListing" />
         <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
         <div class="panel">
             <div class="row g-3">

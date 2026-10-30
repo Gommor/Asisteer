@@ -89,13 +89,24 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
 
     // ---- Sihirbaz ----
 
-    [HttpPost("/akademisyen/ilanlar/yeni")]
-    public async Task<IActionResult> Create()
-    {
-        var mentorHasProfile = await db.MentorProfiles.AnyAsync(p => p.UserId == CurrentUserId);
-        if (!mentorHasProfile) return RedirectToAction("Profile", "Mentor");
+    [HttpGet("/akademisyen/ilan-ver")]
+    public Task<IActionResult> Start() => OpenListingAsync();
 
-        var profile = await db.MentorProfiles.AsNoTracking().FirstAsync(p => p.UserId == CurrentUserId);
+    [HttpPost("/akademisyen/ilanlar/yeni")]
+    public Task<IActionResult> Create() => OpenListingAsync();
+
+    private async Task<IActionResult> OpenListingAsync()
+    {
+        var profile = await db.MentorProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
+        if (profile is null) return Redirect("/akademisyen/profil?devam=ilan");
+
+        var draft = await db.Listings
+            .Where(l => l.MentorId == CurrentUserId && l.Status == ListingStatus.Draft && l.Title == "")
+            .OrderByDescending(l => l.UpdatedAt)
+            .FirstOrDefaultAsync();
+        if (draft is not null)
+            return RedirectToAction(nameof(Wizard), new { id = draft.Id, step = Math.Clamp(draft.WizardStep, 1, WizardVm.StepCount) });
+
         var l = new Listing
         {
             MentorId = CurrentUserId,

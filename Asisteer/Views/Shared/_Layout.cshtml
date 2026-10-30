@@ -40,6 +40,7 @@
                         @if (isMentor)
                         {
                             <li class="nav-item"><a class="nav-link @(path == "/akademisyen" ? "active" : "")" href="/akademisyen">Panelim</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/akademisyen/ilan") ? "active" : "")" href="/akademisyen/ilan-ver">İlan ver</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/projeler") ? "active" : "")" href="/projeler">Projelerim</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/akademisyen/profil") ? "active" : "")" href="/akademisyen/profil">Profilim</a></li>
                         }

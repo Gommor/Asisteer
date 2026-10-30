@@ -117,7 +117,9 @@ function initSkillPicker(root) {
         if (selected.length === 0) {
             var empty = document.createElement("span");
             empty.className = "skill-empty";
-            empty.textContent = "Henüz beceri seçmedin.";
+            empty.textContent = root.hasAttribute("data-skill-pop")
+                ? "Tıkla: ara, listeden seç veya yazıp Enter'a bas"
+                : "Henüz beceri seçmedin.";
             box.appendChild(empty);
         }
         selected.forEach(function (s) {
@@ -237,10 +239,50 @@ function initSkillPicker(root) {
     el("[data-skill-search]").addEventListener("keydown", function (e) {
         if (e.key !== "Enter") return;
         e.preventDefault();
-        var first = el("[data-skill-results] .skill-chip:not(.on)");
-        if (first) first.click();
+        var search = el("[data-skill-search]");
+        var raw = search.value.trim().replace(/\s+/g, " ").replace(/,/g, "");
+        if (raw.length < 2 || raw.length > 40) return;
+        var known = allSkills.filter(function (s) { return s.key === lower(raw); })[0];
+        var label = known ? known.label : raw;
+        search.value = "";
+        if (!isSelected(label)) toggle(label);
+        else render();
     });
     if (deptSelect) deptSelect.addEventListener("change", function () { deptOn = true; openKey = ""; render(); });
+
+    var pop = el("[data-skill-pop-panel]");
+    var launch = el("[data-skill-pop-open]");
+    if (pop && launch) {
+        function openPop() {
+            pop.hidden = false;
+            launch.setAttribute("aria-expanded", "true");
+            el("[data-skill-search]").focus();
+        }
+        function closePop() {
+            pop.hidden = true;
+            launch.setAttribute("aria-expanded", "false");
+        }
+        launch.addEventListener("click", function (e) {
+            if (e.target.closest(".skill-chip")) return;
+            if (pop.hidden) openPop();
+        });
+        launch.addEventListener("keydown", function (e) {
+            if (e.target.closest(".skill-chip")) return;
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            if (pop.hidden) openPop();
+        });
+        var pointerInside = false;
+        document.addEventListener("mousedown", function (e) {
+            pointerInside = root.contains(e.target);
+        });
+        document.addEventListener("click", function () {
+            if (!pointerInside) closePop();
+        });
+        root.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closePop();
+        });
+    }
 
     render();
 }

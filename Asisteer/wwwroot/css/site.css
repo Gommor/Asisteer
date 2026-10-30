@@ -147,6 +147,15 @@ a:hover { color: var(--brand-dark); }
 .skill-chip.on:hover { background: var(--brand-dark); color: #fff; }
 .skill-chip.removable::after { content: "×"; margin-left: .45rem; opacity: .8; }
 .skill-chip.add { border-style: dashed; color: var(--accent-dark); border-color: var(--accent); background: var(--accent-soft); }
+.skill-pop-anchor { position: relative; }
+.skill-launch { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .15rem; width: 100%; min-height: 2.85rem; text-align: left; border: 1px solid #cfc7b6; border-radius: 10px; background: #fff; padding: .45rem .7rem; cursor: pointer; }
+.skill-launch:hover, .skill-launch:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 .2rem rgba(20, 80, 110, .15); }
+.skill-launch .skill-count { margin-left: auto; }
+.skill-launch .skill-empty { cursor: pointer; }
+.skill-pop { position: absolute; z-index: 50; left: 0; right: 0; top: calc(100% + .35rem); background: #fff; border: 1px solid #cfc7b6; border-radius: 12px; box-shadow: 0 14px 36px rgba(16, 50, 74, .14); padding: 1rem 1.05rem 1.1rem; }
+.skill-pop[hidden] { display: none !important; }
+.skill-pop .form-label { margin-top: .15rem; }
+.skill-pop-groups { max-height: 240px; overflow: auto; margin-top: .35rem; }
 
 /* Ana sayfa */
 .hero { padding: 4.5rem 0 3.5rem; background:

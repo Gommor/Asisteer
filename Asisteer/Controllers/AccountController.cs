@@ -205,7 +205,7 @@ public class AccountController(AuthService auth, AppDbContext db, AuthSettings s
         if (user is null) return Redirect("/");
 
         var onboarded = user.Role == UserRole.Student ? user.StudentProfile?.PublishedAt != null : user.MentorProfile != null;
-        if (!onboarded) return Redirect(user.Role == UserRole.Student ? "/ogrenci/profil" : "/akademisyen/profil");
+        if (!onboarded) return Redirect(user.Role == UserRole.Student ? "/ogrenci/profil" : "/akademisyen/profil?devam=ilan");
 
         var safe = SafeLocal(returnUrl);
         if (safe is not null) return LocalRedirect(safe);

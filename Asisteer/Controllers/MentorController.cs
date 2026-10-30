@@ -38,10 +38,10 @@ public class MentorController(AppDbContext db) : AppController
     }
 
     [HttpGet("/akademisyen/profil")]
-    public async Task<IActionResult> Profile()
+    public async Task<IActionResult> Profile(string? devam)
     {
         var p = await db.MentorProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
-        return View(p is null
+        var vm = p is null
             ? new MentorProfileVm { IsNew = true }
             : new MentorProfileVm
             {
@@ -54,7 +54,9 @@ public class MentorController(AppDbContext db) : AppController
                 FieldsText = TextUtil.JoinTags(p.Fields),
                 ProfileUrl = p.ProfileUrl,
                 About = p.About,
-            });
+            };
+        vm.ContinueToListing = devam == "ilan";
+        return View(vm);
     }
 
     [HttpPost("/akademisyen/profil")]
@@ -90,6 +92,12 @@ public class MentorController(AppDbContext db) : AppController
         p.About = string.IsNullOrWhiteSpace(vm.About) ? null : vm.About.Trim();
         p.UpdatedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
+
+        if (vm.ContinueToListing)
+        {
+            Flash(isNew ? "Profilin hazır. İlanını yazabilirsin." : "Profilin güncellendi.");
+            return Redirect("/akademisyen/ilan-ver");
+        }
 
         Flash(isNew ? "Profilin hazır. İlk ilanını verebilirsin." : "Profilin güncellendi.");
         return RedirectToAction(nameof(Index));

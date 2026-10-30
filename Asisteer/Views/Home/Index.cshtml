@@ -51,7 +51,7 @@
                         <li>Başvuruları tek ekranda gör; karar her zaman senin.</li>
                         <li>Proje bitince referans mektubunu sen yazar, sen onaylarsın.</li>
                     </ul>
-                    <a class="btn btn-brand" href="/kayit?rol=akademisyen">İlan ver</a>
+                    <a class="btn btn-brand" href="@(signedIn && User.IsInRole("Mentor") ? "/akademisyen/ilan-ver" : "/kayit?rol=akademisyen")">İlan ver</a>
                 </div>
             </div>
             <div class="col-md-6">
