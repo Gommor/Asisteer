@@ -60,4 +60,82 @@ public static partial class Catalog
     public static readonly CultureInfo Tr = new("tr-TR");
 
     public static bool IsCity(string? value) => value is not null && Cities.Contains(value);
+
+    /// <summary>CV'deki adı listedeki kayıtla eşler. Tek karşılık yoksa null.</summary>
+    public static string? MatchUniversity(string raw) => Match(raw, Universities, UniversityAliases);
+
+    public static Department? MatchDepartment(string raw)
+    {
+        var name = Match(raw, Departments.Select(d => d.Name).ToList(), DepartmentAliases);
+        return name is null ? null : Departments.First(d => d.Name == name);
+    }
+
+    private static readonly (string Alias, string Phrase)[] UniversityAliases =
+    [
+        ("odtu", "orta dogu teknik"),
+        ("metu", "orta dogu teknik"),
+        ("itu", "istanbul teknik"),
+        ("ytu", "yildiz teknik"),
+        ("ktu", "karadeniz teknik"),
+        ("gtu", "gebze teknik"),
+        ("deu", "dokuz eylul"),
+    ];
+
+    private static readonly (string Alias, string Phrase)[] DepartmentAliases =
+    [
+        ("ybs", "yonetim bilisim sistemleri"),
+        ("mbg", "molekuler biyoloji ve genetik"),
+    ];
+
+    private static string? Match(string raw, IReadOnlyList<string> catalog, (string Alias, string Phrase)[] aliases)
+    {
+        var folded = Fold(raw);
+        var core = Core(folded);
+        if (core.Length < 2 && folded.Length < 2) return null;
+
+        var alias = aliases.FirstOrDefault(a => a.Alias == folded || a.Alias == core).Phrase;
+        if (alias is not null)
+        {
+            var hits = catalog.Where(c => Core(Fold(c)).Contains(alias, StringComparison.Ordinal)).ToList();
+            if (hits.Count == 1) return hits[0];
+        }
+
+        var exact = catalog.FirstOrDefault(c =>
+        {
+            var f = Fold(c);
+            return f == folded || Core(f) == core;
+        });
+        if (exact is not null) return exact;
+        if (core.Length < 6) return null;
+
+        var contains = catalog.Where(c =>
+        {
+            var item = Core(Fold(c));
+            return item.Contains(core, StringComparison.Ordinal) || core.Contains(item, StringComparison.Ordinal);
+        }).ToList();
+        return contains.Count == 1 ? contains[0] : null;
+    }
+
+    private static string Fold(string raw)
+    {
+        var s = raw.ToLower(Tr).Replace("müh.", "mühendisliği").Replace("muh.", "mühendisliği");
+        var sb = new System.Text.StringBuilder();
+        foreach (var ch in s)
+        {
+            var c = ch switch
+            {
+                'ç' => 'c', 'ğ' => 'g', 'ı' => 'i', 'ö' => 'o', 'ş' => 's', 'ü' => 'u',
+                _ => ch,
+            };
+            if (char.IsLetterOrDigit(c)) sb.Append(c);
+            else sb.Append(' ');
+        }
+        return string.Join(' ', sb.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries));
+    }
+
+    private static string Core(string folded)
+    {
+        string[] drop = ["universitesi", "universite", "univ", "bolumu", "fakultesi", "yuksekokulu", "meslek"];
+        return string.Join(' ', folded.Split(' ').Where(w => !drop.Contains(w)));
+    }
 }

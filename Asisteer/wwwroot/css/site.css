@@ -184,6 +184,12 @@ a:hover { color: var(--brand-dark); }
 .reasons { list-style: none; padding: 0; margin: .75rem 0 0; font-size: .88rem; }
 .reasons li { padding-left: 1.2rem; position: relative; color: #3f4b55; }
 .reasons li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.fit-name { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .01em; padding: .12rem .55rem; border-radius: 999px; }
+.fit-name.fit-0 { background: #cfe8d8; color: #1c7a36; }
+.fit-name.fit-1 { background: var(--ok-soft); color: #3d8f4e; }
+.fit-name.fit-2 { background: var(--accent-soft); color: var(--accent-dark); }
+.fit-name.fit-3 { background: #f8e4e1; color: #b04438; }
+.fit-name.fit-4 { background: var(--bad-soft); color: #8f2d24; }
 
 /* Sihirbaz */
 .wizard-nav { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.5rem; }

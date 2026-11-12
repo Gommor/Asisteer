@@ -35,6 +35,9 @@ public class ListingDetailVm
     public bool Eligible { get; set; }
     public string? BlockReason { get; set; }
     public List<string> Reasons { get; set; } = [];
+
+    /// <summary>Öğrencinin sıralamasındaki yer. Yoksa bu ilan sıralamada değildir.</summary>
+    public int? Fit { get; set; }
 }
 
 public class StudentPublicVm

@@ -10,6 +10,23 @@
         </div>
     </div>
 
+    <form method="post" asp-controller="Student" asp-action="ReadCv" enctype="multipart/form-data" data-once class="panel">
+        <h2 class="h4 mb-2">CV'den doldur</h2>
+        <p class="text-muted">PDF veya Word yükle. Ad, üniversite, bölüm, beceriler ve tanıtım önerilir. Listede olan üniversite ve bölüm seçilir. Kaydete basmadan profile yazılmaz.</p>
+        @if (ViewData["CvError"] is string cvError)
+        {
+            <p class="field-validation-error">@cvError</p>
+        }
+        @if (ViewData["CvFilled"] is true)
+        {
+            <p class="form-text">CV okundu. Adı, üniversiteyi, bölümü, becerileri ve tanıtımı kontrol edip kaydet.</p>
+        }
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <input class="form-control" style="max-width: 28rem" type="file" name="cv" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <button type="submit" class="btn btn-line">Oku</button>
+        </div>
+    </form>
+
     <form method="post" asp-controller="Student" asp-action="Profile" data-once>
         <input type="hidden" asp-for="IsNew" />
         <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>

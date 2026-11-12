@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Asisteer.Data;
 using Asisteer.Models;
 using Asisteer.Services;
@@ -8,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Student))]
-public class StudentController(AppDbContext db, MatchService matches, ApplicationService applications) : AppController
+public class StudentController(AppDbContext db, MatchService matches, ApplicationService applications, GeminiClient gemini) : AppController
 {
     [HttpGet("/ogrenci")]
     public async Task<IActionResult> Index()
@@ -20,10 +21,27 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         var matchRows = await db.MatchResults.AsNoTracking()
             .Where(m => m.StudentId == uid && m.Listing.Status == ListingStatus.Published
                 && !db.Applications.Any(a => a.ListingId == m.ListingId && a.StudentId == uid && a.Status != ApplicationStatus.Withdrawn))
-            .OrderByDescending(m => m.Score).ThenByDescending(m => m.Listing.PublishedAt)
-            .Take(12)
             .Include(m => m.Listing).ThenInclude(l => l.Mentor).ThenInclude(u => u.MentorProfile)
             .ToListAsync();
+
+        var matches = matchRows
+            .Select(m => new
+            {
+                Card = new MatchCardVm
+                {
+                    Listing = m.Listing,
+                    Reasons = m.Reasons,
+                    Fit = FitScale.FromSkills(profile.Skills, m.Listing.Skills),
+                },
+                m.Score,
+                m.Listing.PublishedAt,
+            })
+            .OrderBy(x => x.Card.Fit)
+            .ThenByDescending(x => x.Score)
+            .ThenByDescending(x => x.PublishedAt)
+            .Take(12)
+            .Select(x => x.Card)
+            .ToList();
 
         var apps = await db.Applications.AsNoTracking()
             .Where(a => a.StudentId == uid && a.Status != ApplicationStatus.Withdrawn)
@@ -36,7 +54,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         return View(new StudentDashboardVm
         {
             Profile = profile,
-            Matches = matchRows.Select(m => new MatchCardVm { Listing = m.Listing, Reasons = m.Reasons }).ToList(),
+            Matches = matches,
             Applications = apps,
             Projects = projects,
         });
@@ -46,30 +64,83 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     public async Task<IActionResult> Profile()
     {
         var p = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
-        var vm = p is null
-            ? new StudentProfileVm { IsNew = true }
-            : new StudentProfileVm
+        return View(ToVm(p));
+    }
+
+    [HttpPost("/ogrenci/profil/cv"), RequestSizeLimit(6 * 1024 * 1024)]
+    public async Task<IActionResult> ReadCv(IFormFile? cv)
+    {
+        var existing = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        var vm = ToVm(existing);
+        if (!gemini.Enabled)
+        {
+            ViewData["CvError"] = "Gemini anahtarı ayarlı değil. Alanları kendin doldur.";
+            return View(nameof(Profile), vm);
+        }
+        if (cv is null || cv.Length == 0)
+        {
+            ViewData["CvError"] = "Bir CV dosyası seç.";
+            return View(nameof(Profile), vm);
+        }
+
+        byte[] bytes;
+        await using (var buffer = new MemoryStream())
+        {
+            await cv.CopyToAsync(buffer);
+            bytes = buffer.ToArray();
+        }
+        if (!CvFile.TryRead(cv.FileName, bytes, out var pdf, out var text, out var error))
+        {
+            ViewData["CvError"] = error;
+            return View(nameof(Profile), vm);
+        }
+
+        try
+        {
+            var suggestion = await gemini.ReadCvAsync(pdf, text);
+            var tags = TextUtil.ParseTags(string.Join(", ", suggestion.Skills));
+            var hasIdentity = suggestion.FullName.Length >= 3
+                || suggestion.University.Length >= 2
+                || suggestion.Department.Length >= 2;
+            if (tags.Count == 0 && suggestion.Goal.Length < 20 && !hasIdentity)
             {
-                IsNew = p.PublishedAt is null,
-                FullName = p.FullName,
-                Stage = p.Stage,
-                Status = p.Status,
-                DepartmentId = p.DepartmentId,
-                DepartmentCustom = p.DepartmentId is null ? p.DepartmentCustom : null,
-                University = p.University,
-                SkillsText = TextUtil.JoinTags(p.Skills),
-                HoursPerWeek = p.HoursPerWeek,
-                Remote = p.AcceptedModes.HasFlag(WorkModes.Remote),
-                Hybrid = p.AcceptedModes.HasFlag(WorkModes.Hybrid),
-                OnSite = p.AcceptedModes.HasFlag(WorkModes.OnSite),
-                City = p.City,
-                CanRelocate = p.CanRelocate,
-                Goal = string.IsNullOrWhiteSpace(p.Bio) ? p.Goal : p.Goal.TrimEnd() + "\n\n" + p.Bio.Trim(),
-                ContactEmail = p.ContactEmail,
-                GithubUrl = p.GithubUrl,
-                OtherLinks = p.OtherLinks,
-            };
-        return View(vm);
+                ViewData["CvError"] = "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.";
+                return View(nameof(Profile), vm);
+            }
+            if (suggestion.FullName.Length >= 3) vm.FullName = suggestion.FullName;
+            if (suggestion.University.Length >= 2)
+                vm.University = Catalog.MatchUniversity(suggestion.University) ?? suggestion.University;
+            if (suggestion.Department.Length >= 2)
+            {
+                var department = Catalog.MatchDepartment(suggestion.Department);
+                if (department is not null)
+                {
+                    vm.DepartmentId = department.Id;
+                    vm.DepartmentCustom = null;
+                }
+                else
+                {
+                    vm.DepartmentId = null;
+                    vm.DepartmentCustom = suggestion.Department;
+                }
+            }
+            if (tags.Count > 0) vm.SkillsText = TextUtil.JoinTags(tags);
+            if (suggestion.Goal.Length >= 20) vm.Goal = suggestion.Goal;
+            ViewData["CvFilled"] = true;
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
+        {
+            ViewData["CvError"] = "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.";
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
+        {
+            ViewData["CvError"] = "Gemini anahtarı geçersiz. Alanları kendin doldur.";
+        }
+        catch (Exception ex) when (ex is GeminiException or JsonException)
+        {
+            ViewData["CvError"] = "CV şu an okunamadı. Biraz sonra tekrar dene.";
+        }
+        return View(nameof(Profile), vm);
     }
 
     [HttpPost("/ogrenci/profil")]
@@ -131,10 +202,55 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         p.PublishedAt ??= DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
 
-        await matches.RecomputeForStudentAsync(uid);
-        Flash(isNew || vm.IsNew ? "Profilin yayında. Sana uyan ilanlar aşağıda." : "Profilin güncellendi.");
+        var rank = await matches.RecomputeForStudentAsync(uid);
+        var rankNote = rank switch
+        {
+            RankOutcome.Llm => " Sana uyan ilanlar uyum sırasına göre dizildi.",
+            RankOutcome.Unavailable => " Sıralama şu an yenilenemedi. Eşleşmeler kurala göre duruyor.",
+            _ => "",
+        };
+        Flash((isNew || vm.IsNew ? "Profilin yayında. Sana uyan ilanlar aşağıda." : "Profilin güncellendi.") + rankNote);
         return RedirectToAction(nameof(Index));
     }
+
+    [HttpPost("/ogrenci/eslesmeler")]
+    public async Task<IActionResult> RefreshMatches()
+    {
+        var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
+        if (profile?.PublishedAt is null) return RedirectToAction(nameof(Profile));
+        var rank = await matches.RecomputeForStudentAsync(CurrentUserId);
+        Flash(rank switch
+        {
+            RankOutcome.Llm => "İlanlar uyum sırasına göre dizildi.",
+            RankOutcome.Unavailable => "Sıralama şu an yenilenemedi. Eşleşmeler kurala göre duruyor.",
+            _ => "İlanlar profiline göre dizildi.",
+        });
+        return RedirectToAction(nameof(Index));
+    }
+
+    private static StudentProfileVm ToVm(StudentProfile? p) => p is null
+        ? new StudentProfileVm { IsNew = true }
+        : new StudentProfileVm
+        {
+            IsNew = p.PublishedAt is null,
+            FullName = p.FullName,
+            Stage = p.Stage,
+            Status = p.Status,
+            DepartmentId = p.DepartmentId,
+            DepartmentCustom = p.DepartmentId is null ? p.DepartmentCustom : null,
+            University = p.University,
+            SkillsText = TextUtil.JoinTags(p.Skills),
+            HoursPerWeek = p.HoursPerWeek,
+            Remote = p.AcceptedModes.HasFlag(WorkModes.Remote),
+            Hybrid = p.AcceptedModes.HasFlag(WorkModes.Hybrid),
+            OnSite = p.AcceptedModes.HasFlag(WorkModes.OnSite),
+            City = p.City,
+            CanRelocate = p.CanRelocate,
+            Goal = string.IsNullOrWhiteSpace(p.Bio) ? p.Goal : p.Goal.TrimEnd() + "\n\n" + p.Bio.Trim(),
+            ContactEmail = p.ContactEmail,
+            GithubUrl = p.GithubUrl,
+            OtherLinks = p.OtherLinks,
+        };
 
     [HttpGet("/ogrenci/basvurular")]
     public async Task<IActionResult> Applications()

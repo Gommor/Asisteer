@@ -21,6 +21,8 @@ builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
 
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.AddHttpClient<IEmailSender, SendGridEmailSender>();
+builder.Services.Configure<GeminiOptions>(builder.Configuration.GetSection("Gemini"));
+builder.Services.AddHttpClient<GeminiClient>(c => c.Timeout = TimeSpan.FromSeconds(50));
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<ListingService>();

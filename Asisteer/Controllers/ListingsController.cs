@@ -77,7 +77,10 @@ public class ListingsController(AppDbContext db, ApplicationService applications
                 var ev = MatchService.Evaluate(profile, listing);
                 vm.Eligible = ev.Eligible;
                 vm.BlockReason = ev.BlockReason;
-                vm.Reasons = ev.Reasons;
+                var stored = await db.MatchResults.AsNoTracking()
+                    .FirstOrDefaultAsync(m => m.StudentId == uid && m.ListingId == listing.Id);
+                vm.Reasons = stored is { Reasons.Count: > 0 } ? stored.Reasons : ev.Reasons;
+                if (ev.PassesFilters) vm.Fit = FitScale.FromSkills(profile.Skills, listing.Skills);
             }
         }
         return View(vm);

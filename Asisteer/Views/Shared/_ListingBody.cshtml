@@ -8,6 +8,10 @@
     <span class="badge-x b-info">@l.WorkMode.Label()</span>
     <span class="badge-x @(l.Compensation == Compensation.Paid ? "b-warn" : "b-mute")">@l.Compensation.Label()</span>
     <span class="badge-x b-mute">@l.OutputType.Label()</span>
+    @if (Model.Fit is int fit)
+    {
+        <span class="fit-name @FitScale.Css(fit)">@FitScale.Label(fit)</span>
+    }
 </div>
 <h1 class="h2">@(string.IsNullOrWhiteSpace(l.Title) ? "Başlıksız ilan" : l.Title)</h1>
 @if (m is not null)

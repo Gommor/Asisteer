@@ -87,6 +87,9 @@ public class MatchCardVm
 {
     public Listing Listing { get; set; } = null!;
     public List<string> Reasons { get; set; } = [];
+
+    /// <summary>0 çok uyumlu, 4 çok uyumsuz. Sıradaki yerine göre.</summary>
+    public int Fit { get; set; }
 }
 
 public class StudentDashboardVm

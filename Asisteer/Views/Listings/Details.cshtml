@@ -15,6 +15,10 @@
 
         <div class="col-lg-4">
             <div class="panel" style="position: sticky; top: 90px;">
+                @if (Model.Fit is int fitLabel)
+                {
+                    <p class="fit-name @FitScale.Css(fitLabel) mb-3">@FitScale.Label(fitLabel)</p>
+                }
                 @if (Model.IsOwner)
                 {
                     <h2 class="h5">Bu senin ilanın</h2>
