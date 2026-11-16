@@ -42,6 +42,16 @@ public class User
     }
 }
 
+/// <summary>Öğrencinin profile eklediği CV. Yalnızca PDF. Profil sorgularına katılmaz.</summary>
+public class StudentCv
+{
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
+    public string FileName { get; set; } = "";
+    public byte[] Content { get; set; } = [];
+    public DateTimeOffset UploadedAt { get; set; }
+}
+
 public class Department
 {
     public int Id { get; set; }
@@ -272,7 +282,18 @@ public class Evaluation
     public double Average => (Score1 + Score2 + Score3) / 3.0;
 }
 
+/// <summary>Bir öğrenci ve ilan için üretilmiş özet. PDF burada tutulmaz. Text öğrenciye, MentorText akademisyene yazılır.</summary>
+public class ListingSummary
+{
+    public Guid StudentId { get; set; }
+    public Guid ListingId { get; set; }
+    public string Text { get; set; } = "";
+    public string MentorText { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+}
+
 /// <summary>Referans mektubunu akademisyen yazar ve onaylar. Onaylanmayan mektup öğrenciye görünmez.</summary>
+
 public class ReferenceLetter
 {
     public Guid Id { get; init; } = Guid.CreateVersion7();

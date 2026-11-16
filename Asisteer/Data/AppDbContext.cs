@@ -7,10 +7,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<User> Users => Set<User>();
     public DbSet<Department> Departments => Set<Department>();
     public DbSet<StudentProfile> StudentProfiles => Set<StudentProfile>();
+    public DbSet<StudentCv> StudentCvs => Set<StudentCv>();
     public DbSet<MentorProfile> MentorProfiles => Set<MentorProfile>();
     public DbSet<Listing> Listings => Set<Listing>();
     public DbSet<Application> Applications => Set<Application>();
     public DbSet<MatchResult> MatchResults => Set<MatchResult>();
+    public DbSet<ListingSummary> ListingSummaries => Set<ListingSummary>();
     public DbSet<Project> Projects => Set<Project>();
     public DbSet<CheckIn> CheckIns => Set<CheckIn>();
     public DbSet<Evaluation> Evaluations => Set<Evaluation>();
@@ -36,6 +38,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.Id).ValueGeneratedNever();
             e.Property(x => x.Name).HasMaxLength(120);
             e.HasData(Catalog.Departments);
+        });
+
+        b.Entity<StudentCv>(e =>
+        {
+            e.HasKey(x => x.UserId);
+            e.Property(x => x.FileName).HasMaxLength(120);
+            e.HasOne(x => x.User).WithOne().HasForeignKey<StudentCv>(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         });
 
         b.Entity<StudentProfile>(e =>
@@ -79,6 +88,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.HasKey(x => new { x.StudentId, x.ListingId });
             e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId);
+        });
+
+        b.Entity<ListingSummary>(e =>
+        {
+            e.HasKey(x => new { x.StudentId, x.ListingId });
+            e.Property(x => x.Text).HasMaxLength(2000);
+            e.Property(x => x.MentorText).HasMaxLength(2000);
+            e.HasOne<User>().WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<Listing>().WithMany().HasForeignKey(x => x.ListingId).OnDelete(DeleteBehavior.Cascade);
         });
 
         b.Entity<Project>(e =>
