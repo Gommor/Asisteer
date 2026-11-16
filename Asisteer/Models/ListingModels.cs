@@ -95,4 +95,6 @@ public class ApplicationReviewVm
     public StudentProfile? Student { get; set; }
     public List<string> Reasons { get; set; } = [];
     public string? Mismatch { get; set; }
+    public bool HasCv { get; set; }
+    public string? Summary { get; set; }
 }

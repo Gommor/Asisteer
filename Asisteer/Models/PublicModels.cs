@@ -38,12 +38,16 @@ public class ListingDetailVm
 
     /// <summary>Öğrencinin sıralamasındaki yer. Yoksa bu ilan sıralamada değildir.</summary>
     public int? Fit { get; set; }
+
+    public bool HasCv { get; set; }
+    public string? Summary { get; set; }
 }
 
 public class StudentPublicVm
 {
     public StudentProfile Profile { get; set; } = null!;
     public bool IsSelf { get; set; }
+    public bool HasCv { get; set; }
     public List<CompletedProjectVm> Projects { get; set; } = [];
 }
 
@@ -69,6 +73,7 @@ public class ProjectDetailVm
     public bool IsMentor { get; set; }
     public User Student { get; set; } = null!;
     public StudentProfile? StudentProfile { get; set; }
+    public bool HasCv { get; set; }
     public User Mentor { get; set; } = null!;
     public MentorProfile? MentorProfile { get; set; }
     public List<CheckIn> CheckIns { get; set; } = [];
