@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Asisteer.Data;
 using Asisteer.Models;
 using Asisteer.Services;
@@ -7,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class ListingsController(AppDbContext db, ApplicationService applications) : AppController
+public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini) : AppController
 {
     private const int PageSize = 12;
 
@@ -77,13 +78,85 @@ public class ListingsController(AppDbContext db, ApplicationService applications
                 var ev = MatchService.Evaluate(profile, listing);
                 vm.Eligible = ev.Eligible;
                 vm.BlockReason = ev.BlockReason;
-                var stored = await db.MatchResults.AsNoTracking()
-                    .FirstOrDefaultAsync(m => m.StudentId == uid && m.ListingId == listing.Id);
-                vm.Reasons = stored is { Reasons.Count: > 0 } ? stored.Reasons : ev.Reasons;
+                vm.Reasons = ev.Reasons;
                 if (ev.PassesFilters) vm.Fit = FitScale.FromSkills(profile.Skills, listing.Skills);
+                vm.HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == uid);
+                vm.Summary = await db.ListingSummaries.AsNoTracking()
+                    .Where(s => s.StudentId == uid && s.ListingId == listing.Id)
+                    .Select(s => s.Text)
+                    .FirstOrDefaultAsync();
             }
         }
         return View(vm);
+    }
+
+    [Authorize(Roles = nameof(UserRole.Student)), HttpPost("/ilan/{slug}/ozet")]
+    public async Task<IActionResult> Summary(string slug)
+    {
+        var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Slug == slug && l.Status != ListingStatus.Draft);
+        if (listing is null) return NotFound();
+
+        var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department)
+            .FirstOrDefaultAsync(p => p.UserId == CurrentUserId && p.PublishedAt != null);
+        if (profile is null)
+        {
+            FlashError("Özet için önce profilini yayınla.");
+            return RedirectToAction(nameof(Details), new { slug });
+        }
+        if (!gemini.Enabled)
+        {
+            FlashError("Gemini anahtarı ayarlı değil. Özet çıkarılamadı.");
+            return RedirectToAction(nameof(Details), new { slug });
+        }
+
+        var pdf = await db.StudentCvs.AsNoTracking()
+            .Where(c => c.UserId == profile.UserId)
+            .Select(c => c.Content)
+            .FirstOrDefaultAsync();
+        try
+        {
+            var text = await gemini.SummarizeListingAsync(
+                pdf,
+                new StudentBrief(
+                    Labels.LevelLabel(profile.Stage, profile.Status),
+                    profile.University,
+                    profile.DepartmentLabel,
+                    string.Join(", ", profile.Skills),
+                    profile.Goal),
+                listing.Title,
+                listing.Description,
+                string.Join(", ", listing.Skills));
+
+            var row = await db.ListingSummaries.FirstOrDefaultAsync(s => s.StudentId == profile.UserId && s.ListingId == listing.Id);
+            if (row is null)
+            {
+                db.ListingSummaries.Add(new ListingSummary
+                {
+                    StudentId = profile.UserId,
+                    ListingId = listing.Id,
+                    Text = text,
+                });
+            }
+            else
+            {
+                row.Text = text;
+                row.CreatedAt = DateTimeOffset.UtcNow;
+            }
+            await db.SaveChangesAsync();
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
+        {
+            FlashError("Ücretsiz kota doldu. Yarın tekrar dene.");
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
+        {
+            FlashError("Gemini anahtarı geçersiz. Özet çıkarılamadı.");
+        }
+        catch (Exception ex) when (ex is GeminiException or JsonException)
+        {
+            FlashError("Özet şu an çıkarılamadı. Biraz sonra tekrar dene.");
+        }
+        return RedirectToAction(nameof(Details), new { slug });
     }
 
     [Authorize(Roles = nameof(UserRole.Student)), HttpPost("/ilan/{slug}/basvur")]

@@ -25,18 +25,27 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .ToListAsync();
 
         var matches = matchRows
-            .Select(m => new
+            .Select(m =>
             {
-                Card = new MatchCardVm
+                var coverage = FitScale.Coverage(profile.Skills, m.Listing.Skills);
+                var live = MatchService.Evaluate(profile, m.Listing);
+                return new
                 {
-                    Listing = m.Listing,
-                    Reasons = m.Reasons,
-                    Fit = FitScale.FromSkills(profile.Skills, m.Listing.Skills),
-                },
-                m.Score,
-                m.Listing.PublishedAt,
+                    Card = new MatchCardVm
+                    {
+                        Listing = m.Listing,
+                        Reasons = live.PassesFilters ? live.Reasons : m.Reasons,
+                        Fit = FitScale.FromSkills(profile.Skills, m.Listing.Skills),
+                    },
+                    coverage.Ratio,
+                    coverage.Matched,
+                    m.Score,
+                    m.Listing.PublishedAt,
+                };
             })
             .OrderBy(x => x.Card.Fit)
+            .ThenByDescending(x => x.Ratio)
+            .ThenByDescending(x => x.Matched)
             .ThenByDescending(x => x.Score)
             .ThenByDescending(x => x.PublishedAt)
             .Take(12)
@@ -64,6 +73,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     public async Task<IActionResult> Profile()
     {
         var p = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        await SetCvViewAsync();
         return View(ToVm(p));
     }
 
@@ -72,6 +82,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     {
         var existing = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
         var vm = ToVm(existing);
+        await SetCvViewAsync();
         if (!gemini.Enabled)
         {
             ViewData["CvError"] = "Gemini anahtarı ayarlı değil. Alanları kendin doldur.";
@@ -143,6 +154,79 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         return View(nameof(Profile), vm);
     }
 
+    [HttpPost("/ogrenci/profil/cv/ekle"), RequestSizeLimit(6 * 1024 * 1024)]
+    public async Task<IActionResult> SaveCv(IFormFile? cv, string? onay)
+    {
+        var existing = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        var vm = ToVm(existing);
+        await SetCvViewAsync();
+        if (onay != "evet")
+        {
+            ViewData["CvError"] = "CV'yi eklemek için, yalnızca başvurduğun projenin akademisyeninin göreceğini onayla.";
+            return View(nameof(Profile), vm);
+        }
+        if (cv is null || cv.Length == 0)
+        {
+            ViewData["CvError"] = "Profile eklemek için bir PDF seç.";
+            return View(nameof(Profile), vm);
+        }
+
+        byte[] bytes;
+        await using (var buffer = new MemoryStream())
+        {
+            await cv.CopyToAsync(buffer);
+            bytes = buffer.ToArray();
+        }
+        if (!CvFile.TryRead(cv.FileName, bytes, out var pdf, out _, out var error) || pdf is null)
+        {
+            ViewData["CvError"] = string.IsNullOrEmpty(error)
+                ? "Profile yalnızca PDF eklenebilir. Word dosyasını Oku ile forma doldurabilirsin."
+                : error;
+            return View(nameof(Profile), vm);
+        }
+
+        var name = Path.GetFileName(cv.FileName);
+        if (string.IsNullOrWhiteSpace(name)) name = "cv.pdf";
+        if (name.Length > 120) name = name[..120];
+
+        var uid = CurrentUserId;
+        var row = await db.StudentCvs.FirstOrDefaultAsync(c => c.UserId == uid);
+        if (row is null)
+        {
+            row = new StudentCv { UserId = uid };
+            db.StudentCvs.Add(row);
+        }
+        row.FileName = name;
+        row.Content = pdf;
+        row.UploadedAt = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync();
+        Flash("CV profiline eklendi. Yalnızca başvurduğun projenin akademisyeni görebilir.");
+        return RedirectToAction(nameof(Profile));
+    }
+
+    [HttpPost("/ogrenci/profil/cv/kaldir")]
+    public async Task<IActionResult> RemoveCv()
+    {
+        var row = await db.StudentCvs.FirstOrDefaultAsync(c => c.UserId == CurrentUserId);
+        if (row is not null)
+        {
+            db.StudentCvs.Remove(row);
+            await db.SaveChangesAsync();
+        }
+        Flash("CV profilden kaldırıldı.");
+        return RedirectToAction(nameof(Profile));
+    }
+
+    private async Task SetCvViewAsync()
+    {
+        var cv = await db.StudentCvs.AsNoTracking()
+            .Where(c => c.UserId == CurrentUserId)
+            .Select(c => c.FileName)
+            .FirstOrDefaultAsync();
+        ViewData["HasCv"] = cv is not null;
+        ViewData["CvName"] = cv;
+    }
+
     [HttpPost("/ogrenci/profil")]
     public async Task<IActionResult> Profile(StudentProfileVm vm)
     {
@@ -171,7 +255,11 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (!string.IsNullOrWhiteSpace(vm.OtherLinks) && !TextUtil.TryLinkList(vm.OtherLinks, out otherLinks, out var linkError))
             ModelState.AddModelError(nameof(vm.OtherLinks), linkError);
 
-        if (!ModelState.IsValid) return View(vm);
+        if (!ModelState.IsValid)
+        {
+            await SetCvViewAsync();
+            return View(vm);
+        }
 
         var uid = CurrentUserId;
         var p = await db.StudentProfiles.FirstOrDefaultAsync(x => x.UserId == uid);

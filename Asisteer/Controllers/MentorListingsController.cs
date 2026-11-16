@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Asisteer.Data;
 using Asisteer.Models;
 using Asisteer.Services;
@@ -8,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Mentor))]
-public class MentorListingsController(AppDbContext db, ListingService listings, MatchService matches, ApplicationService applications)
+public class MentorListingsController(AppDbContext db, ListingService listings, MatchService matches, ApplicationService applications, GeminiClient gemini)
     : AppController
 {
     // ---- Panel: ilanın başvuruları ----
@@ -46,8 +47,86 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             var ev = MatchService.Evaluate(student, app.Listing);
             vm.Reasons = ev.Reasons;
             vm.Mismatch = ev.BlockReason;
+            vm.HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == student.UserId);
+            var summary = await db.ListingSummaries.AsNoTracking()
+                .Where(s => s.StudentId == student.UserId && s.ListingId == app.ListingId)
+                .Select(s => s.MentorText)
+                .FirstOrDefaultAsync();
+            vm.Summary = string.IsNullOrWhiteSpace(summary) ? null : summary;
         }
         return View(vm);
+    }
+
+    [HttpPost("/akademisyen/basvurular/{id:guid}/uyum")]
+    public async Task<IActionResult> Fit(Guid id)
+    {
+        var app = await db.Applications.AsNoTracking()
+            .Include(a => a.Listing)
+            .FirstOrDefaultAsync(a => a.Id == id && a.Listing.MentorId == CurrentUserId);
+        if (app is null) return NotFound();
+
+        var student = await db.StudentProfiles.AsNoTracking().Include(s => s.Department)
+            .FirstOrDefaultAsync(s => s.UserId == app.StudentId);
+        if (student is null)
+        {
+            FlashError("Adayın profili yok. Uyum yazısı çıkarılamadı.");
+            return RedirectToAction(nameof(Review), new { id });
+        }
+        if (!gemini.Enabled)
+        {
+            FlashError("Gemini anahtarı ayarlı değil. Uyum yazısı çıkarılamadı.");
+            return RedirectToAction(nameof(Review), new { id });
+        }
+
+        var pdf = await db.StudentCvs.AsNoTracking()
+            .Where(c => c.UserId == student.UserId)
+            .Select(c => c.Content)
+            .FirstOrDefaultAsync();
+        try
+        {
+            var text = await gemini.SummarizeListingAsync(
+                pdf,
+                new StudentBrief(
+                    Labels.LevelLabel(student.Stage, student.Status),
+                    student.University,
+                    student.DepartmentLabel,
+                    string.Join(", ", student.Skills),
+                    student.Goal),
+                app.Listing.Title,
+                app.Listing.Description,
+                string.Join(", ", app.Listing.Skills),
+                forMentor: true);
+
+            var row = await db.ListingSummaries.FirstOrDefaultAsync(s => s.StudentId == student.UserId && s.ListingId == app.ListingId);
+            if (row is null)
+            {
+                db.ListingSummaries.Add(new ListingSummary
+                {
+                    StudentId = student.UserId,
+                    ListingId = app.ListingId,
+                    MentorText = text,
+                });
+            }
+            else
+            {
+                row.MentorText = text;
+                row.CreatedAt = DateTimeOffset.UtcNow;
+            }
+            await db.SaveChangesAsync();
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
+        {
+            FlashError("Ücretsiz kota doldu. Yarın tekrar dene.");
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
+        {
+            FlashError("Gemini anahtarı geçersiz. Uyum yazısı çıkarılamadı.");
+        }
+        catch (Exception ex) when (ex is GeminiException or JsonException)
+        {
+            FlashError("Uyum yazısı şu an çıkarılamadı. Biraz sonra tekrar dene.");
+        }
+        return RedirectToAction(nameof(Review), new { id });
     }
 
     [HttpPost("/akademisyen/basvurular/{id:guid}/karar")]

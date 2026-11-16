@@ -30,6 +30,7 @@ public class ProfilesController(AppDbContext db) : AppController
         {
             Profile = profile,
             IsSelf = self,
+            HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == id),
             Projects = projects.Select(p => new CompletedProjectVm
             {
                 Project = p,
@@ -39,6 +40,20 @@ public class ProfilesController(AppDbContext db) : AppController
                 LetterText = p.ReferenceLetter is { Status: LetterStatus.Approved } l ? l.Text : null,
             }).ToList(),
         });
+    }
+
+    /// <summary>CV'yi öğrenci kendisi, başvurduğu ilanın akademisyeni de açar.</summary>
+    [Authorize, HttpGet("/cv/{id:guid}")]
+    public async Task<IActionResult> Cv(Guid id)
+    {
+        var self = id == CurrentUserId;
+        var mentorHasApplication = IsMentor && await db.Applications.AnyAsync(a =>
+            a.StudentId == id && a.Listing.MentorId == CurrentUserId);
+        if (!self && !mentorHasApplication) return NotFound();
+
+        var cv = await db.StudentCvs.AsNoTracking().FirstOrDefaultAsync(c => c.UserId == id);
+        if (cv is null) return NotFound();
+        return File(cv.Content, "application/pdf");
     }
 
     [HttpGet("/akademisyenler/{id:guid}")]

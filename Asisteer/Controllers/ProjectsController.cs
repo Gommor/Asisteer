@@ -50,6 +50,7 @@ public class ProjectsController(AppDbContext db) : AppController
             MyEvaluation = p.Evaluations.FirstOrDefault(e => e.FromUserId == uid),
             MentorsEvaluationOfStudent = p.Evaluations.FirstOrDefault(e => e.FromSide == UserRole.Mentor),
             Letter = isMentor || p.ReferenceLetter?.Status == LetterStatus.Approved ? p.ReferenceLetter : null,
+            HasCv = isMentor && await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == p.Application.StudentId),
         });
     }
 
