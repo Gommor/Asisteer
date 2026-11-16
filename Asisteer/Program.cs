@@ -107,7 +107,28 @@ using (var scope = app.Services.CreateScope())
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "ContactEmail" character varying(254);""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "GithubUrl" character varying(300);""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "OtherLinks" character varying(1000);""");
+        await db.Database.ExecuteSqlRawAsync("""
+            CREATE TABLE IF NOT EXISTS "ListingSummaries" (
+                "StudentId" uuid NOT NULL REFERENCES "Users" ("Id") ON DELETE CASCADE,
+                "ListingId" uuid NOT NULL REFERENCES "Listings" ("Id") ON DELETE CASCADE,
+                "Text" character varying(2000) NOT NULL,
+                "MentorText" character varying(2000) NOT NULL DEFAULT '',
+                "CreatedAt" timestamp with time zone NOT NULL,
+                PRIMARY KEY ("StudentId", "ListingId")
+            );
+            """);
+        await db.Database.ExecuteSqlRawAsync("""
+            CREATE TABLE IF NOT EXISTS "StudentCvs" (
+                "UserId" uuid NOT NULL PRIMARY KEY REFERENCES "Users" ("Id") ON DELETE CASCADE,
+                "FileName" character varying(120) NOT NULL,
+                "Content" bytea NOT NULL,
+                "UploadedAt" timestamp with time zone NOT NULL
+            );
+            """);
         await db.Database.ExecuteSqlRawAsync("""DROP TABLE IF EXISTS "LoginTokens";""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "ListingSummaries" ADD COLUMN IF NOT EXISTS "MentorText" character varying(2000) NOT NULL DEFAULT '';""");
+        if (app.Environment.IsDevelopment())
+            await DemoListings.EnsureAsync(db);
     }
     catch (NpgsqlException ex)
     {
