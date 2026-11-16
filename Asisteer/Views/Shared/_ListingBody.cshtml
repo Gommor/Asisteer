@@ -33,6 +33,20 @@
         <h3 class="h6 mt-4">Aranan beceriler</h3>
         <div>@foreach (var s in l.Skills) { <span class="chip">@s</span> }</div>
     }
+    @if (Model.IsStudent && Model.StudentProfileReady)
+    {
+        <div class="mt-4 pt-3" style="border-top: 1px solid var(--line);">
+            <h3 class="h6">Sana göre özet</h3>
+            <p class="text-muted small">Profilin@(Model.HasCv ? " ve CV'n" : "") ile ilan birlikte okunur. İkisinde de yazmayan bir deneyim eklenmez.</p>
+            @if (!string.IsNullOrWhiteSpace(Model.Summary))
+            {
+                <div class="pre-line mb-3">@Model.Summary</div>
+            }
+            <form method="post" asp-controller="Listings" asp-action="Summary" asp-route-slug="@l.Slug" data-once>
+                <button type="submit" class="btn btn-line">@(string.IsNullOrWhiteSpace(Model.Summary) ? "Proje özetini çıkar" : "Özeti yenile")</button>
+            </form>
+        </div>
+    }
 </div>
 
 <div class="panel">

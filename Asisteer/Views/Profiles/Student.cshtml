@@ -61,6 +61,10 @@
             <div class="panel">
                 <h2 class="h5">İletişim</h2>
                 <partial name="_StudentContact" model="p" />
+                @if (Model.HasCv)
+                {
+                    <a class="btn btn-line btn-sm mt-3" href="/cv/@p.UserId" target="_blank" rel="noopener">CV'yi görüntüle</a>
+                }
             </div>
             <div class="panel">
                 <h2 class="h5">Çalışma tercihleri</h2>

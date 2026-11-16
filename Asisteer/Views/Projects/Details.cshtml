@@ -172,6 +172,10 @@
                 {
                     <h3 class="h6 mt-3">İletişim</h3>
                     <partial name="_StudentContact" model="Model.StudentProfile" />
+                    @if (Model.HasCv)
+                    {
+                        <a class="btn btn-line btn-sm mt-3" href="/cv/@Model.Student.Id" target="_blank" rel="noopener">CV'yi görüntüle</a>
+                    }
                 }
                 <p class="small text-muted mt-3 mb-0">İletişim platform dışında sürer. Asisteer yalnızca check-in, değerlendirme ve referansı tutar.</p>
             </div>
