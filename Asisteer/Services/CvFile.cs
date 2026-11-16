@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 namespace Asisteer.Services;
 
-/// <summary>CV dosyasını bellekte doğrular. Diske yazılmaz.</summary>
+/// <summary>CV dosyasını bellekte doğrular. Profile eklenen PDF ayrıca saklanır.</summary>
 public static partial class CvFile
 {
     public const int MaxBytes = 5 * 1024 * 1024;

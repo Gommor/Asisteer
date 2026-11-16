@@ -41,13 +41,10 @@ public class MatchService(AppDbContext db, GeminiClient gemini, ILogger<MatchSer
 
         double score = 0;
 
-        // Beceri örtüşmesi (40).
-        var common = new List<string>();
+        // Beceri örtüşmesi (40). Karşılaştırma harf büyüklüğünden bağımsızdır; cümle istenen becerilerin hepsini sayar.
+        var common = l.Skills.Where(ls => s.Skills.Any(ss => SkillsMatch(ss, ls))).ToList();
         if (l.Skills.Count > 0)
-        {
-            common = l.Skills.Where(ls => s.Skills.Any(ss => SkillsMatch(ss, ls))).Take(4).ToList();
-            score += 40.0 * l.Skills.Count(ls => s.Skills.Any(ss => SkillsMatch(ss, ls))) / l.Skills.Count;
-        }
+            score += 40.0 * common.Count / l.Skills.Count;
         else score += 20;
 
         // İlgi ve metin örtüşmesi (20). Ortak beceriler cümlede ayrıca sayıldığı için çıkarılır.
@@ -70,32 +67,25 @@ public class MatchService(AppDbContext db, GeminiClient gemini, ILogger<MatchSer
             score += s.HoursPerWeek >= l.HoursPerWeek ? 10 : 10.0 * s.HoursPerWeek / l.HoursPerWeek;
         else score += 10;
 
-        return new(true, true, Math.Round(score, 1), [FitSentence(common, shared)], null);
+        return new(true, true, Math.Round(score, 1), [FitSentence(common, l.Skills.Count, shared)], null);
     }
 
-    /// <summary>Aynı profil ve ilan için her seferinde aynı cümle. Edilgen, eşleşen beceri ve ifadelerden kurulur.</summary>
-    private static string FitSentence(IReadOnlyList<string> skills, IReadOnlyList<string> words)
+    /// <summary>Aynı profil ve ilan için her seferinde aynı cümle. Örtüşen her beceri ve oranı yazılır.</summary>
+    private static string FitSentence(IReadOnlyList<string> matched, int requested, IReadOnlyList<string> words)
     {
-        var skillText = skills.Count switch
+        if (requested == 0)
         {
-            0 => null,
-            1 => $"{skills[0]} becerisi",
-            _ => $"{JoinTr(skills)} becerileri",
-        };
-        var wordText = words.Count switch
-        {
-            0 => null,
-            1 => $"{words[0]} ifadesi",
-            _ => $"{JoinTr(words)} ifadeleri",
-        };
-
-        if (skillText is not null && wordText is not null)
-            return $"{skillText} eşleştirilmiş, {wordText} üzerinden örtüşme kurulmuştur.";
-        if (skillText is not null)
-            return $"{skillText} üzerinden eşleşme sağlanmıştır.";
-        if (wordText is not null)
+            if (words.Count == 0) return "Düzey, bölüm ve çalışma koşulları üzerinden uygunluk sağlanmıştır.";
+            var wordText = words.Count == 1 ? $"{words[0]} ifadesi" : $"{JoinTr(words)} ifadeleri";
             return $"Profil ve ilan metnindeki {wordText} üzerinden örtüşme kurulmuştur.";
-        return "Düzey, bölüm ve çalışma koşulları üzerinden uygunluk sağlanmıştır.";
+        }
+        if (matched.Count == 0) return "İstenen becerilerden hiçbiri örtüşmemektedir.";
+        var names = JoinTr(matched);
+        if (matched.Count == requested)
+            return requested == 1
+                ? $"İstenen beceri örtüşmektedir: {names}."
+                : $"İstenen {requested} becerinin tamamı örtüşmektedir: {names}.";
+        return $"İstenen {requested} beceriden {matched.Count} tanesi örtüşmektedir: {names}.";
     }
 
     private static string JoinTr(IReadOnlyList<string> items) =>
@@ -103,10 +93,18 @@ public class MatchService(AppDbContext db, GeminiClient gemini, ILogger<MatchSer
             ? items.FirstOrDefault() ?? ""
             : string.Join(", ", items.Take(items.Count - 1)) + " ve " + items[^1];
 
-    internal static bool SkillsMatch(string studentSkill, string listingSkill) =>
-        studentSkill == listingSkill
-        || (studentSkill.Length >= 4 && listingSkill.Contains(studentSkill))
-        || (listingSkill.Length >= 4 && studentSkill.Contains(listingSkill));
+    internal static bool SkillsMatch(string studentSkill, string listingSkill)
+    {
+        var student = NormalizeSkill(studentSkill);
+        var listing = NormalizeSkill(listingSkill);
+        if (student.Length < 2 || listing.Length < 2) return false;
+        if (student == listing) return true;
+        if (student.Length >= 4 && listing.Contains(student, StringComparison.Ordinal)) return true;
+        return listing.Length >= 4 && student.Contains(listing, StringComparison.Ordinal);
+    }
+
+    private static string NormalizeSkill(string value) =>
+        string.Join(' ', value.Trim().ToLower(Catalog.Tr).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
     /// <summary>Öğrencinin tüm yayındaki ilanlarla eşleşmelerini yeniden hesaplar ve saklar.</summary>
     public async Task<RankOutcome> RecomputeForStudentAsync(Guid studentId)

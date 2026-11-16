@@ -27,6 +27,7 @@ public sealed class GeminiException(GeminiFailure failure) : Exception
 
 public sealed record CvSuggestion(string FullName, string University, string Department, IReadOnlyList<string> Skills, string Goal);
 public sealed record RankedItem(Guid Id, string Reason);
+public sealed record StudentBrief(string Level, string University, string Department, string Skills, string Goal);
 
 /// <summary>Google AI Studio Gemini API. Anahtar user-secrets içindedir.</summary>
 public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILogger<GeminiClient> log)
@@ -90,6 +91,63 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
 
         var raw = await GenerateAsync(new JsonArray(new JsonObject { ["text"] = instruction }), ct, temperature: 0);
         return ParseRank(raw);
+    }
+
+    public async Task<string> SummarizeListingAsync(byte[]? pdf, StudentBrief student, string title, string description, string skills, bool forMentor = false, CancellationToken ct = default)
+    {
+        var instruction = forMentor
+            ? """
+            Akademisyene, bu adayın ilanla uyumunu Türkçe yaz.
+            JSON dön: {"summary":"..."}
+            summary: üç kısa paragraf, toplam 400-1600 karakter.
+            İlk paragraf ilanın ne istediğini yalnızca ilan metninden anlatır.
+            Sonraki paragraflar adayın profilinde ve özgeçmişinde bu istekle örtüşen noktaları, sonra da metinlerde görünen eksiği söyler.
+            İlanda, profilde veya özgeçmişte yazmayan beceri, okul, iş, yayın veya sonuç yazma.
+            Adayın adını yazma. "Aday" de.
+            Kabul veya red önerme.
+            Özgeçmiş yoksa yalnızca profili kullan.
+            """
+            : """
+            Aşağıdaki ilanı, öğrencinin profiline ve varsa ekteki özgeçmişe göre Türkçe özetle.
+            JSON dön: {"summary":"..."}
+            summary: üç kısa paragraf, toplam 400-1600 karakter.
+            İlk paragraf projenin ne üzerine olduğunu ve ne istendiğini yalnızca ilan metninden anlatır.
+            Sonraki paragraflar öğrencinin profilindeki ve özgeçmişindeki hangi beceri ve deneyimin bu işle örtüştüğünü söyler.
+            İlanda, profilde veya özgeçmişte yazmayan beceri, okul, iş, yayın veya sonuç yazma.
+            Öğrencinin adını yazma.
+            Özgeçmiş yoksa yalnızca profili kullan.
+            """;
+        var body = $"""
+            ÖĞRENCİ
+            düzey: {Trim(student.Level, 80)}
+            üniversite: {Trim(student.University, 160)}
+            bölüm: {Trim(student.Department, 120)}
+            beceriler: {Trim(student.Skills, 500)}
+            metin: {Trim(student.Goal, 1500)}
+
+            İLAN
+            başlık: {Trim(title, 200)}
+            aranan beceriler: {Trim(skills, 400)}
+            metin: {Trim(description, 4000)}
+            """;
+        var parts = new JsonArray(new JsonObject { ["text"] = instruction + "\n" + body });
+        if (pdf is { Length: > 0 })
+        {
+            parts.Add(new JsonObject
+            {
+                ["inlineData"] = new JsonObject
+                {
+                    ["mimeType"] = "application/pdf",
+                    ["data"] = Convert.ToBase64String(pdf),
+                },
+            });
+        }
+
+        var raw = await GenerateAsync(parts, ct);
+        using var doc = JsonDocument.Parse(ExtractJson(raw));
+        var summary = doc.RootElement.TryGetProperty("summary", out var el) ? el.GetString()?.Trim() ?? "" : "";
+        if (summary.Length < 40) throw new GeminiException(GeminiFailure.Unavailable);
+        return summary.Length <= 2000 ? summary : summary[..2000].Trim();
     }
 
     private async Task<string> GenerateAsync(JsonArray parts, CancellationToken ct, double temperature = 0.2)
