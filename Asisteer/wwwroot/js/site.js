@@ -49,7 +49,45 @@ document.addEventListener("DOMContentLoaded", function () {
             form.querySelectorAll("button[type=submit]").forEach(function (b) { b.disabled = true; });
         });
     });
+
+    initVerifiedBadge();
 });
+
+// Profil rozeti: gri ipucu kapanır, düğme doğrulama penceresini açar.
+function initVerifiedBadge() {
+    var root = document.getElementById("dogrulama");
+    if (!root || root.getAttribute("data-ready") === "1") return;
+    root.setAttribute("data-ready", "1");
+
+    var pop = root.querySelector("[data-verify-pop]");
+    var key = "asisteer.verifyTip";
+    if (pop) {
+        try {
+            if (localStorage.getItem(key) === "1") pop.hidden = true;
+        } catch (e) { /* gizli pencerede depo kapalı olabilir */ }
+        var closePop = root.querySelector("[data-verify-pop-close]");
+        if (closePop) {
+            closePop.addEventListener("click", function (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                pop.hidden = true;
+                try { localStorage.setItem(key, "1"); } catch (e) { /* yok say */ }
+            });
+        }
+    }
+
+    var dialog = document.querySelector("dialog.verify-dialog");
+    var openBtn = root.querySelector("[data-verify-open]");
+    if (openBtn && dialog) {
+        if (dialog.parentElement !== document.body) document.body.appendChild(dialog);
+        openBtn.addEventListener("click", function () {
+            if (!dialog.open) dialog.showModal();
+        });
+        var closeBtn = dialog.querySelector("[data-verify-close]");
+        if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
+        if (root.getAttribute("data-open") === "1" && !dialog.open) dialog.showModal();
+    }
+}
 
 function initSkillPicker(root) {
     var catalogEl = root.querySelector("[data-skill-catalog]");

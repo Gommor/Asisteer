@@ -27,6 +27,8 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<ListingService>();
 builder.Services.AddScoped<ApplicationService>();
+builder.Services.AddScoped<EmailVerificationService>();
+builder.Services.AddSingleton(TimeProvider.System);
 
 var authBuilder = builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(o =>
@@ -127,6 +129,22 @@ using (var scope = app.Services.CreateScope())
             """);
         await db.Database.ExecuteSqlRawAsync("""DROP TABLE IF EXISTS "LoginTokens";""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "ListingSummaries" ADD COLUMN IF NOT EXISTS "MentorText" character varying(2000) NOT NULL DEFAULT '';""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "VerifiedEmail" character varying(254);""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "EmailVerifiedAt" timestamp with time zone;""");
+        await db.Database.ExecuteSqlRawAsync("""CREATE UNIQUE INDEX IF NOT EXISTS "IX_Users_VerifiedEmail" ON "Users" ("VerifiedEmail") WHERE "VerifiedEmail" IS NOT NULL;""");
+        await db.Database.ExecuteSqlRawAsync("""
+            CREATE TABLE IF NOT EXISTS "EmailVerifications" (
+                "Id" uuid NOT NULL PRIMARY KEY,
+                "UserId" uuid NOT NULL REFERENCES "Users" ("Id") ON DELETE CASCADE,
+                "Email" character varying(254) NOT NULL,
+                "TokenHash" character varying(64) NOT NULL,
+                "ExpiresAt" timestamp with time zone NOT NULL,
+                "CreatedAt" timestamp with time zone NOT NULL,
+                "ConsumedAt" timestamp with time zone
+            );
+            """);
+        await db.Database.ExecuteSqlRawAsync("""CREATE UNIQUE INDEX IF NOT EXISTS "IX_EmailVerifications_TokenHash" ON "EmailVerifications" ("TokenHash");""");
+        await db.Database.ExecuteSqlRawAsync("""CREATE INDEX IF NOT EXISTS "IX_EmailVerifications_UserId" ON "EmailVerifications" ("UserId");""");
         if (app.Environment.IsDevelopment())
             await DemoListings.EnsureAsync(db);
     }
