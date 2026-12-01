@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace Asisteer.Services;
 
 /// <summary>
-/// Kısa tanıtım: CV'deki okul, beceri, proje ve stajdan iki ile dört cümle.
+/// Kısa tanıtım: CV'deki okul, beceri, proje ve stajdan beş ile sekiz cümle.
 /// Model düzgün bir metin yazdıysa o durur. Adres, telefon, doğum bilgisi ve bağlantı yazılmaz.
 /// </summary>
 public static partial class StudentVoice
@@ -14,9 +14,9 @@ public static partial class StudentVoice
         foreach (var sentence in ModelSentences(modelGoal, cvText))
             Add(spoken, sentence, "");
 
-        if (spoken.Count < 2 && !string.IsNullOrWhiteSpace(cvText))
+        if (spoken.Count < MinSentences && !string.IsNullOrWhiteSpace(cvText))
         {
-            foreach (var sentence in SplitSentences(About(cvText)).Where(s => HasPersonVoice(s) && !IsPrivate(s)).Take(2))
+            foreach (var sentence in SplitSentences(About(cvText)).Where(s => HasPersonVoice(s) && !IsPrivate(s)).Take(MinSentences))
                 Add(spoken, sentence, "");
             foreach (var sentence in Opening(university, department, skills))
                 Add(spoken, sentence, "");
@@ -28,7 +28,7 @@ public static partial class StudentVoice
             foreach (var sentence in Opening(university, department, skills))
                 Add(spoken, sentence, "");
 
-        if (spoken.Count > 4) spoken.RemoveRange(4, spoken.Count - 4);
+        if (spoken.Count > MaxSentences) spoken.RemoveRange(MaxSentences, spoken.Count - MaxSentences);
         return string.Join(' ', spoken).Trim();
     }
 
@@ -49,8 +49,11 @@ public static partial class StudentVoice
         sentences.RemoveAll(existing => Covered(existing, sentence) && !Covered(sentence, existing));
         if (IsSkillPitch(sentence) && sentences.Any(IsSkillPitch)) return;
         sentences.Add(sentence);
-        if (sentences.Count > 4) sentences.RemoveRange(4, sentences.Count - 4);
+        if (sentences.Count > MaxSentences) sentences.RemoveRange(MaxSentences, sentences.Count - MaxSentences);
     }
+
+    private const int MinSentences = 5;
+    private const int MaxSentences = 8;
 
     private static bool Repeats(string sentence, string earlier)
     {

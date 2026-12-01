@@ -65,8 +65,8 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
-            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. İki ya da üç kısa cümle; dörtten fazla yazma.
-            CV'deki okul, bölüm, beceri, proje ve staj bilgilerinden kısa ve akıcı bir tanıtım yaz. Hakkındaki paragrafı olduğu gibi yapıştırma.
+            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Beş ile sekiz cümle yaz. İki veya üç cümlede bırakma.
+            Okul, bölüm, beceriler, her proje ve her staj için ayrı bir cümle kur. Akıcı yaz. Hakkındaki paragrafı olduğu gibi yapıştırma.
             Örnek anlatım: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım."
             Adres, mahalle, sokak, telefon, e-posta, doğum bilgisi ve bağlantı yazma.
             Yalnızca belgede geçen bilgiyi kullan. Belgede olmayan iş, yıl, kurum veya beceri yazma. Üçüncü kişi kullanma.
@@ -272,7 +272,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["university"] = Str("Belgede yazan üniversite; yoksa boş."),
         ["department"] = Str("Belgede yazan bölüm; yoksa boş."),
         ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
-        ["goal"] = Str("CV'deki okul, beceri, proje ve stajdan iki ya da üç kısa cümle."),
+        ["goal"] = Str("CV'deki okul, beceri, proje ve stajdan beş ile sekiz cümle."),
     }, "fullName", "university", "department", "skills", "goal");
 
     private static JsonObject SummarySchema => Schema(new JsonObject
