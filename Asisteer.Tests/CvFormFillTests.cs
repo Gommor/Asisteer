@@ -162,6 +162,39 @@ public class CvFormFillTests
     }
 
     [Fact]
+    public void About_prose_stays_and_the_address_and_a_second_skill_list_do_not()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Ahmet Yesevi Mah. Pendik/İstanbul
+            Hakkında
+            Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.
+            Eğitim
+            İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği
+            Beceriler: Unreal Engine, C#, Blender
+            başarımı projelerle birlikte
+            Proje: Bir oyun sahnesi tasarladım.
+            """;
+
+        var goal = StudentVoice.Intro(
+            "İstanbul Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Unreal Engine", "C#", "Blender", "ASP.NET Core"],
+            "Unreal Engine, Python, Blender ve C++ alanlarında çalışmaktayım. Ahmet Yesevi Mah. Pendik/İstanbul.",
+            cv);
+
+        var parts = goal.Split("\n\n");
+        Assert.Equal(2, parts.Length);
+        Assert.Equal("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", parts[0]);
+        Assert.DoesNotContain("Ahmet Yesevi", goal);
+        Assert.DoesNotContain("Pendik", goal);
+        Assert.DoesNotContain("başarımı", goal);
+        Assert.Contains("İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", parts[1]);
+        Assert.Equal(1, parts[1].Split("alanlarında çalışmaktayım").Length - 1);
+        Assert.Contains("Bir oyun sahnesi tasarladım.", parts[1]);
+    }
+
+    [Fact]
     public void Cv_without_an_about_section_still_gets_an_intro()
     {
         var goal = StudentVoice.Intro(

@@ -43,6 +43,7 @@ public static partial class StudentVoice
     {
         sentence = EnsurePeriod(Collapse(sentence));
         if (sentence.Length < 20 || IsPrivate(sentence)) return;
+        if (IsSkillPitch(sentence) && sentences.Any(IsSkillPitch)) return;
         if (sentences.Any(existing => Covered(sentence, existing))) return;
         sentences.Add(sentence);
         if (sentences.Count > 4) sentences.RemoveRange(4, sentences.Count - 4);
@@ -128,18 +129,47 @@ public static partial class StudentVoice
     private static string ToSentence(string line)
     {
         var text = Collapse(line).Trim().TrimEnd('.', '!', '?');
+        var label = "";
+        var rawLabel = "";
         var colon = text.IndexOf(':');
         if (colon is > 0 and <= 40)
         {
-            var label = PromptGuard.Fold(text[..colon].Trim());
-            text = WorkLabels.Contains(label)
-                ? text[(colon + 1)..].Trim()
-                : text[..colon].Trim() + " " + text[(colon + 1)..].Trim();
-            text = text.Trim().TrimEnd('.', '!', '?');
+            rawLabel = text[..colon].Trim();
+            label = PromptGuard.Fold(rawLabel);
+            var value = text[(colon + 1)..].Trim().TrimEnd('.', '!', '?');
+            text = IsWorkLabel(label) ? value : rawLabel + " " + value;
         }
         if (text.Length > 280) text = text[..280].Trim();
         if (text.Length == 0 || IsPrivate(text)) return "";
-        return IsFirstPerson(text) ? text : text + " üzerinde çalışmaktayım";
+        if (IsFirstPerson(text) || SoundsFinished(text)) return text;
+        if (IsWorkLabel(label) && text.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= 3)
+            return rawLabel + " " + text + " üzerinde çalışmaktayım";
+        return "";
+    }
+
+    private static bool IsSkillPitch(string sentence)
+    {
+        var folded = PromptGuard.Fold(sentence);
+        return folded.Contains("alanlarinda calismaktayim", StringComparison.Ordinal)
+            || folded.Contains("alaninda calismaktayim", StringComparison.Ordinal);
+    }
+
+    private static bool SoundsFinished(string text)
+    {
+        var last = PromptGuard.Fold(text).Split(' ', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? "";
+        return last.Length >= 5 && (last.EndsWith("dim", StringComparison.Ordinal) || last.EndsWith("dum", StringComparison.Ordinal)
+            || last.EndsWith("tim", StringComparison.Ordinal) || last.EndsWith("tum", StringComparison.Ordinal)
+            || last.EndsWith("yorum", StringComparison.Ordinal) || last.EndsWith("maktayim", StringComparison.Ordinal));
+    }
+
+    private static bool IsWorkLabel(string label)
+    {
+        if (label.Length == 0) return false;
+        var first = label.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
+        return first.StartsWith("proje", StringComparison.Ordinal)
+            || first.StartsWith("staj", StringComparison.Ordinal)
+            || first.StartsWith("bitirme", StringComparison.Ordinal)
+            || first.StartsWith("deneyim", StringComparison.Ordinal);
     }
 
     private static bool Covered(string sentence, string existing)
@@ -322,7 +352,7 @@ public static partial class StudentVoice
     [GeneratedRegex(@"\b(?:oturuyorum|yasiyorum|ikamet)\w*", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex ResidenceRegex();
 
-    [GeneratedRegex(@"\bmah(?:\.|alle|allesi)\b|\bcad(?:\.|de|desi)\b|\bsok(?:\.|ak)\b|\bbulvar\b|\bapartman\b|\bdaire\b|\bno\s*[:.]\s*\d", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    [GeneratedRegex(@"\bmah(?=\.|alle)|\bcad(?=\.|de)|\bsok(?=\.|ak)|\bbulvar\b|\bapartman\b|\bdaire\b|\bno\s*[:.]\s*\d|\b[a-z]{3,}/[a-z]{3,}", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex StreetRegex();
 
     [GeneratedRegex(@"\b(?:ogrencisiyim|ogrenciyim|calismaktayim|calisiyorum|calistim|istiyorum|yaptim|yapiyorum|ilgileniyorum|gelistirdim|ogreniyorum|kullaniyorum|biliyorum|yazdim|aldim|oturuyorum|yasiyorum)\b", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
