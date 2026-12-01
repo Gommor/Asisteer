@@ -335,7 +335,7 @@ public class CvFormFillTests
             Unreal Engine kullanılarak geliştirilen bir oyundur. Proje kapsamında mekanikler üzerine odaklanılmıştır.
             """;
 
-        var goal = StudentVoice.Intro("İstanbul Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Unreal Engine", "C#"], "", cv);
+        var goal = StudentVoice.FromDocument(cv, "İstanbul Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Unreal Engine", "C#"]);
 
         var parts = goal.Split("\n\n");
         Assert.Equal(

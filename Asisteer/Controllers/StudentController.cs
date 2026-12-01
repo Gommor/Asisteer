@@ -80,28 +80,12 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     [HttpPost("/ogrenci/profil/cv"), RequestSizeLimit(6 * 1024 * 1024)]
     public async Task<IActionResult> ReadCv(IFormFile? cv, string? llmonay)
     {
-        var existing = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        var existing = await db.StudentProfiles.AsNoTracking().Include(x => x.Department).FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
         var vm = ToVm(existing);
         await SetCvViewAsync();
-        if (!gemini.Enabled)
-        {
-            ViewData["CvError"] = "Gemini anahtarı ayarlı değil. Alanları kendin doldur.";
-            return View(nameof(Profile), vm);
-        }
-        if (!await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay))
-        {
-            ViewData["CvError"] = "CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin.";
-            return View(nameof(Profile), vm);
-        }
-        ViewData["LlmConsent"] = true;
         if (cv is null || cv.Length == 0)
         {
             ViewData["CvError"] = "Bir CV dosyası seç.";
-            return View(nameof(Profile), vm);
-        }
-        if (!throttle.TryAcquire(CurrentUserId, out var wait))
-        {
-            ViewData["CvError"] = LlmThrottle.Message(wait);
             return View(nameof(Profile), vm);
         }
 
@@ -117,6 +101,23 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             return View(nameof(Profile), vm);
         }
 
+        var introFilled = FillIntro(vm, existing, pdf, text);
+        var canAskModel = gemini.Enabled && await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay);
+        if (!canAskModel)
+        {
+            if (introFilled) ViewData["CvFilled"] = true;
+            else if (!gemini.Enabled) ViewData["CvError"] = "Gemini anahtarı ayarlı değil. Alanları kendin doldur.";
+            else ViewData["CvError"] = "CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin.";
+            return View(nameof(Profile), vm);
+        }
+        ViewData["LlmConsent"] = true;
+        if (!throttle.TryAcquire(CurrentUserId, out var wait))
+        {
+            if (introFilled) ViewData["CvFilled"] = true;
+            else ViewData["CvError"] = LlmThrottle.Message(wait);
+            return View(nameof(Profile), vm);
+        }
+
         try
         {
             var result = await gemini.ReadCvAsync(pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing));
@@ -126,7 +127,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             var hasIdentity = suggestion.FullName.Length >= 3
                 || suggestion.University.Length >= 2
                 || suggestion.Department.Length >= 2;
-            if (tags.Count == 0 && suggestion.Goal.Length < 20 && !hasIdentity)
+            if (tags.Count == 0 && suggestion.Goal.Length < 20 && !hasIdentity && !introFilled)
             {
                 ViewData["CvError"] = "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.";
                 return View(nameof(Profile), vm);
@@ -156,21 +157,39 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
         {
-            ViewData["CvError"] = "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.";
+            if (introFilled) ViewData["CvFilled"] = true;
+            else ViewData["CvError"] = "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.";
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
         {
-            ViewData["CvError"] = "Gemini anahtarı geçersiz. Alanları kendin doldur.";
+            if (introFilled) ViewData["CvFilled"] = true;
+            else ViewData["CvError"] = "Gemini anahtarı geçersiz. Alanları kendin doldur.";
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
         {
-            ViewData["CvError"] = "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.";
+            if (introFilled) ViewData["CvFilled"] = true;
+            else ViewData["CvError"] = "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.";
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {
-            ViewData["CvError"] = "CV şu an okunamadı. Biraz sonra tekrar dene.";
+            if (introFilled) ViewData["CvFilled"] = true;
+            else ViewData["CvError"] = "CV şu an okunamadı. Biraz sonra tekrar dene.";
         }
         return View(nameof(Profile), vm);
+    }
+
+    private static bool FillIntro(StudentProfileVm vm, StudentProfile? existing, byte[]? pdf, string? text)
+    {
+        var document = text;
+        if (string.IsNullOrWhiteSpace(document) && pdf is { Length: > 0 })
+        {
+            var extracted = PdfText.TryExtract(pdf);
+            if (extracted.Success) document = extracted.Text;
+        }
+        var intro = StudentVoice.FromDocument(document, existing?.University, existing?.DepartmentLabel, existing?.Skills);
+        if (intro.Length < 20) return false;
+        vm.Goal = intro.Length <= 2000 ? intro : intro[..2000];
+        return true;
     }
 
     [HttpPost("/ogrenci/profil/cv/ekle"), RequestSizeLimit(6 * 1024 * 1024)]

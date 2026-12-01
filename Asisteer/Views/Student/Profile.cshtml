@@ -44,14 +44,14 @@
 
     <form id="cv" method="post" asp-controller="Student" asp-action="ReadCv" enctype="multipart/form-data" data-once class="panel">
         <h2 class="h4 mb-2">CV'den doldur</h2>
-        <p class="text-muted">PDF veya Word yükle. Oku, adı, üniversiteyi, bölümü, becerileri, tanıtımı ve CV'deki bağlantıları forma yazar; kaydete basmadan profile geçmez. Profiline ekle, PDF'i profilde saklar.</p>
+        <p class="text-muted">PDF veya Word yükle. Oku, kısa tanıtımı CV'de yazılan metinden doldurur. Ad, üniversite, bölüm, beceriler ve bağlantılar da okunursa forma yazılır. Kaydete basmadan profile geçmez. Profiline ekle, PDF'i profilde saklar.</p>
         @if (ViewData["CvError"] is string cvError)
         {
             <p class="field-validation-error">@cvError</p>
         }
         @if (ViewData["CvFilled"] is true)
         {
-            <p class="form-text">CV okundu. Adı, üniversiteyi, bölümü, becerileri, tanıtımı ve iletişim bağlantılarını kontrol edip kaydet.</p>
+            <p class="form-text">CV okundu. Kısa tanıtım, CV'de yazılan metinden dolduruldu. Alanları kontrol edip kaydet.</p>
         }
         @if (ViewData["HasCv"] is true)
         {

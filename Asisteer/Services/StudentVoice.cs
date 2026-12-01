@@ -42,6 +42,14 @@ public static partial class StudentVoice
         return about.Length > 0 ? about : ai;
     }
 
+    /// <summary>CV Oku: kısa tanıtım, belgenin kendi metninden yazılır.</summary>
+    public static string FromDocument(string? documentText, string? university, string? department, IReadOnlyList<string>? skills)
+    {
+        if (string.IsNullOrWhiteSpace(documentText)) return "";
+        var guarded = PromptGuard.Sanitize(documentText, PdfText.MaxChars);
+        return Intro(university, department, skills, null, guarded.Text);
+    }
+
     private static void Add(List<string> sentences, string sentence, string about)
     {
         sentence = EnsurePeriod(Collapse(sentence));
