@@ -65,11 +65,12 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
-            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından, 40-800 karakter.
-            Belgede okul veya bölüm varsa onu söyle: "Bilgisayar Mühendisliği öğrencisiyim" gibi.
-            Belgede yazan ders, proje, beceri ve çalışma alanlarını "şu alanlarda çalışmaktayım" diye anlat.
-            Yalnızca belgede geçen okul, bölüm, ders, proje ve beceriyi kullan. Belgede olmayan iş, yıl, okul, beceri veya sonuç yazma.
-            Üçüncü kişi kullanma. E-posta, telefon, adres ve bağlantı yazma.
+            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Dört ile altı cümle, yaklaşık 400-1500 karakter.
+            İlk cümle belgedeki okul ve bölümü söyler: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim" gibi. Okul yoksa bu cümleyi kurma.
+            Sonraki cümleler belgede yazan ders, proje, staj ve çalışma alanını ayrı ayrı anlatır. Her cümle belgedeki bir bilgiyi taşır.
+            Becerileri "şu alanlarda çalışmaktayım" diye topla. Proje ve staj cümlelerinde belgede yazan işi söyle.
+            Yalnızca belgede geçen okul, bölüm, ders, proje, staj ve beceriyi kullan. Belgede olmayan iş, yıl, kurum, beceri veya sonuç yazma.
+            Üçüncü kişi kullanma. E-posta, telefon, adres, doğum bilgisi ve bağlantı yazma.
 
             {PromptGuard.DataRules(nonce)}
             """;
@@ -272,7 +273,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["university"] = Str("Belgede yazan üniversite; yoksa boş."),
         ["department"] = Str("Belgede yazan bölüm; yoksa boş."),
         ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
-        ["goal"] = Str("Öğrencinin ağzından, belgede yazanlara dayanan birinci tekil kişi tanıtım."),
+        ["goal"] = Str("Öğrencinin ağzından, belgedeki eğitim, proje, staj ve becerileri anlatan birkaç cümle."),
     }, "fullName", "university", "department", "skills", "goal");
 
     private static JsonObject SummarySchema => Schema(new JsonObject

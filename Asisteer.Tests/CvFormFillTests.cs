@@ -45,15 +45,17 @@ public class CvFormFillTests
             "Sensör verisi üzerinde çalışmak isteyen bir öğrenci.",
             Cv);
 
-        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım.", goal);
+        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım. Rulman titreşim verisi üzerinde bitirme projesi yaptım.", goal);
     }
 
     [Fact]
     public void First_person_text_that_stays_inside_the_document_is_kept()
     {
         const string spoken = "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Rulman titreşim verisi üzerinde bitirme projesi yaptım. Python ve SQL alanlarında çalışmaktayım.";
-        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], spoken, Cv);
-        Assert.Equal(spoken, goal);
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python", "SQL"], spoken, Cv);
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Rulman titreşim verisi üzerinde bitirme projesi yaptım.", goal);
+        Assert.Contains("Python ve SQL alanlarında çalışmaktayım.", goal);
     }
 
     [Fact]
@@ -66,9 +68,35 @@ public class CvFormFillTests
             "Bilgisayar Mühendisliği öğrencisiyim. Kubernetes ile beş yıl Google'da çalıştım.",
             Cv);
 
-        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python alanlarında çalışmaktayım.", goal);
+        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python alanlarında çalışmaktayım. Rulman titreşim verisi üzerinde bitirme projesi yaptım.", goal);
         Assert.DoesNotContain("Kubernetes", goal);
         Assert.DoesNotContain("Google", goal);
+    }
+
+    [Fact]
+    public void Project_and_internship_lines_are_added_and_personal_lines_are_not()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Gedik Üniversitesi Bilgisayar Mühendisliği
+            Doğum Tarihi: 01.01.2000
+            Adres: Örnek Mah. No 5
+            Beceriler: Python, SQL
+            Staj: Kent kart verisi üzerinde raporlama yaptım.
+            Bitirme projesi: Rulman titreşim verisi analizi
+            https://github.com/ornek-kisi
+            """;
+
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python", "SQL"], "kısa", cv);
+
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Python ve SQL alanlarında çalışmaktayım.", goal);
+        Assert.Contains("Kent kart verisi üzerinde raporlama yaptım.", goal);
+        Assert.Contains("Bitirme projesi Rulman titreşim verisi analizi üzerinde çalışmaktayım.", goal);
+        Assert.DoesNotContain("01.01.2000", goal);
+        Assert.DoesNotContain("Örnek Mah", goal);
+        Assert.DoesNotContain("github.com", goal);
+        Assert.True(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length >= 4);
     }
 
     [Fact]
