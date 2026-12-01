@@ -3,43 +3,33 @@ using System.Text.RegularExpressions;
 namespace Asisteer.Services;
 
 /// <summary>
-/// Kısa tanıtım: CV'deki Hakkında metni olduğu gibi durur. Altına, öğrencinin ağzından iki ile dört cümle eklenir.
-/// Cümleler okul, beceri, proje ve stajdan gelir. Adres, telefon, doğum bilgisi ve bağlantı yazılmaz.
+/// Kısa tanıtım: CV'deki okul, beceri, proje ve stajdan iki ile dört cümle.
+/// Model düzgün bir metin yazdıysa o durur. Adres, telefon, doğum bilgisi ve bağlantı yazılmaz.
 /// </summary>
 public static partial class StudentVoice
 {
-    public static string Intro(string? university, string? department, IReadOnlyList<string>? skills, string? modelGoal, string? cvText, string? modelAbout = null)
+    public static string Intro(string? university, string? department, IReadOnlyList<string>? skills, string? modelGoal, string? cvText)
     {
-        if (string.IsNullOrWhiteSpace(cvText))
+        var spoken = new List<string>();
+        foreach (var sentence in ModelSentences(modelGoal, cvText))
+            Add(spoken, sentence, "");
+
+        if (spoken.Count < 2 && !string.IsNullOrWhiteSpace(cvText))
         {
-            var copied = QuotedAbout(modelAbout, null);
-            var only = ModelSentences(modelGoal, null).Select(EnsurePeriod).Where(s => s.Length >= 20 && !IsPrivate(s)).Take(4).ToList();
-            var tail = string.Join(' ', only);
-            if (copied.Length > 0 && tail.Length > 0) return copied + "\n\n" + tail;
-            if (copied.Length > 0) return copied;
-            if (tail.Length > 0) return tail;
-            return string.Join(' ', Opening(university, department, skills));
+            foreach (var sentence in SplitSentences(About(cvText)).Where(s => HasPersonVoice(s) && !IsPrivate(s)).Take(2))
+                Add(spoken, sentence, "");
+            foreach (var sentence in Opening(university, department, skills))
+                Add(spoken, sentence, "");
+            foreach (var sentence in WorkSentences(cvText))
+                Add(spoken, sentence, "");
         }
 
-        var local = About(cvText);
-        var quoted = QuotedAbout(modelAbout, cvText);
-        var about = local.Length >= quoted.Length ? local : quoted;
-        var spoken = new List<string>();
-        if (about.Length == 0)
+        if (spoken.Count == 0)
             foreach (var sentence in Opening(university, department, skills))
-                Add(spoken, sentence, about);
-        foreach (var sentence in WorkSentences(cvText))
-            Add(spoken, sentence, about);
-        foreach (var sentence in ModelSentences(modelGoal, cvText))
-            Add(spoken, sentence, about);
-        if (spoken.Count < 2)
-            foreach (var sentence in Opening(university, department, skills))
-                Add(spoken, sentence, about);
+                Add(spoken, sentence, "");
 
         if (spoken.Count > 4) spoken.RemoveRange(4, spoken.Count - 4);
-        var ai = string.Join(' ', spoken).Trim();
-        if (about.Length > 0 && ai.Length > 0) return about + "\n\n" + ai;
-        return about.Length > 0 ? about : ai;
+        return string.Join(' ', spoken).Trim();
     }
 
     /// <summary>CV Oku: kısa tanıtım, belgenin kendi metninden yazılır.</summary>
@@ -55,8 +45,9 @@ public static partial class StudentVoice
         sentence = EnsurePeriod(Collapse(sentence));
         if (sentence.Length < 20 || IsPrivate(sentence)) return;
         if (about.Length > 0 && (Covered(sentence, about) || Repeats(sentence, about))) return;
-        if (IsSkillPitch(sentence) && sentences.Any(IsSkillPitch)) return;
         if (sentences.Any(existing => Covered(sentence, existing) || Repeats(sentence, existing))) return;
+        sentences.RemoveAll(existing => Covered(existing, sentence) && !Covered(sentence, existing));
+        if (IsSkillPitch(sentence) && sentences.Any(IsSkillPitch)) return;
         sentences.Add(sentence);
         if (sentences.Count > 4) sentences.RemoveRange(4, sentences.Count - 4);
     }
@@ -79,7 +70,7 @@ public static partial class StudentVoice
     {
         foreach (var sentence in SplitSentences(modelGoal))
         {
-            if (!IsFirstPerson(sentence) || IsPrivate(sentence)) continue;
+            if (!HasPersonVoice(sentence) || IsPrivate(sentence)) continue;
             if (!string.IsNullOrWhiteSpace(cvText) && !Grounded(sentence, cvText)) continue;
             yield return sentence;
         }

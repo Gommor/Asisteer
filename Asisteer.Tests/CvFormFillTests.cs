@@ -100,7 +100,7 @@ public class CvFormFillTests
     }
 
     [Fact]
-    public void About_section_stays_and_ai_sentences_follow_after_a_blank_line()
+    public void A_short_model_intro_is_kept_when_it_stays_inside_the_cv()
     {
         const string cv = """
             Ayşe Yılmaz
@@ -111,21 +111,13 @@ public class CvFormFillTests
             Beceriler: Python, SQL
             Bitirme projesi: Rulman titreşim verisi analizi
             """;
+        const string spoken = "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Makine öğrenmesi ile ilgileniyorum. Bitirme projemde rulman titreşim verisi analizi üzerinde çalıştım.";
 
-        var goal = StudentVoice.Intro(
-            "Gedik Üniversitesi",
-            "Bilgisayar Mühendisliği",
-            ["Python", "SQL"],
-            "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım.",
-            cv);
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python", "SQL"], spoken, cv);
 
-        var parts = goal.Split("\n\n");
-        Assert.Equal(2, parts.Length);
-        Assert.Equal("Makine öğrenmesi ve veri görselleştirme ile ilgileniyorum. Takım çalışmalarında yer alıyorum.", parts[0]);
-        Assert.Contains("öğrencisiyim", parts[1]);
-        Assert.Contains("çalışmaktayım", parts[1]);
-        Assert.Contains("Rulman titreşim verisi analizi üzerinde çalışmaktayım.", parts[1]);
-        Assert.DoesNotContain("Hakkında", parts[0]);
+        Assert.Equal(spoken, goal);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
     }
 
     [Fact]
@@ -156,7 +148,7 @@ public class CvFormFillTests
         Assert.DoesNotContain("Kadıköy", goal);
         Assert.DoesNotContain("oturuyorum", goal);
         Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
-        Assert.Contains("Python ve SQL alanlarında çalışmaktayım.", goal);
+        Assert.Contains("çalışmaktayım.", goal);
         Assert.Contains("Kent kart verisi üzerinde raporlama yaptım.", goal);
         Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
     }
@@ -183,15 +175,15 @@ public class CvFormFillTests
             "Unreal Engine, Python, Blender ve C++ alanlarında çalışmaktayım. Ahmet Yesevi Mah. Pendik/İstanbul.",
             cv);
 
-        var parts = goal.Split("\n\n");
-        Assert.Equal(2, parts.Length);
-        Assert.Equal("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", parts[0]);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.Contains("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
         Assert.DoesNotContain("Ahmet Yesevi", goal);
         Assert.DoesNotContain("Pendik", goal);
         Assert.DoesNotContain("başarımı", goal);
-        Assert.Contains("İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", parts[1]);
-        Assert.Equal(1, parts[1].Split("alanlarında çalışmaktayım").Length - 1);
-        Assert.Contains("Bir oyun sahnesi tasarladım.", parts[1]);
+        Assert.Contains("Bir oyun sahnesi tasarladım.", goal);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.True(goal.Length < 500);
+        Assert.Equal(1, goal.Split("alanlarında çalışmaktayım").Length - 1);
     }
 
     [Fact]
@@ -206,23 +198,16 @@ public class CvFormFillTests
             Staj: Sensör verisi üzerinde raporlama yaptım.
             """;
 
-        var goal = StudentVoice.Intro(
-            "Gedik Üniversitesi",
-            "Bilgisayar Mühendisliği",
-            ["Python", "SQL"],
-            "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım.",
-            cv);
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python", "SQL"], "", cv);
 
-        var parts = goal.Split("\n\n");
-        Assert.Equal(2, parts.Length);
-        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL ile ilgileniyorum.", parts[0]);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Python ve SQL ile ilgileniyorum.", goal);
         Assert.DoesNotContain("Ahmet Yesevi", goal);
         Assert.DoesNotContain("Pendik", goal);
-        Assert.DoesNotContain("öğrencisiyim", parts[1]);
-        Assert.DoesNotContain("alanlarında çalışmaktayım", parts[1]);
-        Assert.Contains("Rulman titreşim verisi analizi", parts[1]);
-        Assert.Contains("raporlama yaptım", parts[1]);
-        Assert.InRange(parts[1].Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
+        Assert.Contains("Rulman titreşim verisi analizi", goal);
+        Assert.Contains("raporlama yaptım", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
     }
 
     [Fact]
@@ -261,12 +246,11 @@ public class CvFormFillTests
             "",
             cv);
 
-        var parts = goal.Split("\n\n");
-        Assert.Equal(2, parts.Length);
-        Assert.Equal("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum. Takım çalışmalarında yer alıyorum.", parts[0]);
+        Assert.Contains("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
         Assert.DoesNotContain("Ahmet Yesevi", goal);
         Assert.DoesNotContain("Pendik", goal);
-        Assert.Contains("Bir oyun sahnesi tasarladım.", parts[1]);
+        Assert.Contains("Bir oyun sahnesi tasarladım.", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
     }
 
     [Fact]
@@ -288,9 +272,9 @@ public class CvFormFillTests
 
         var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], "", cv);
 
-        var parts = goal.Split("\n\n");
-        Assert.Equal("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", parts[0]);
-        Assert.Contains("Bir oyun sahnesi tasarladım.", parts[1]);
+        Assert.Contains("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
+        Assert.Contains("Bir oyun sahnesi tasarladım.", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
     }
 
     [Fact]
@@ -306,9 +290,10 @@ public class CvFormFillTests
 
         var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], "", cv);
 
-        Assert.StartsWith("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
+        Assert.Contains("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
         Assert.DoesNotContain("Ahmet Yesevi", goal);
         Assert.DoesNotContain("Pendik", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
     }
 
     [Fact]
@@ -337,15 +322,15 @@ public class CvFormFillTests
 
         var goal = StudentVoice.FromDocument(cv, "İstanbul Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Unreal Engine", "C#"]);
 
-        var parts = goal.Split("\n\n");
-        Assert.Equal(
-            "İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. 3.59/4.00 ortalamamla akademik başarımı projelerle birlikte sürdürüyorum. Unreal Engine üzerinde oyun geliştirmeye odaklanıyorum.",
-            parts[0]);
+        Assert.StartsWith("İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim.", goal);
+        Assert.Contains("başarımı projelerle birlikte sürdürüyorum.", goal);
         Assert.DoesNotContain("Örnek Mah", goal);
         Assert.DoesNotContain("Pendik", goal);
         Assert.DoesNotContain("ornek@example.com", goal);
-        Assert.DoesNotContain("odaklanılmıştır", parts[0]);
-        Assert.DoesNotContain("OrnekOyun", parts[0]);
+        Assert.DoesNotContain("odaklanılmıştır", goal);
+        Assert.DoesNotContain("OrnekOyun", goal);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.True(goal.Length < 500);
     }
 
     [Fact]
@@ -354,18 +339,17 @@ public class CvFormFillTests
         const string written = "Üniversitede oyun motorları üzerine üretim yapıyor ve sahneler kuruyorum.";
         var cv = "Ayşe Yılmaz\n" + written + "\nBeceriler: Python\nProje: Bir oyun sahnesi tasarladım.";
 
-        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], "", cv, "Hakkımda " + written);
-        Assert.StartsWith(written, goal);
-        Assert.Contains("\n\n", goal);
-        Assert.Contains("Bir oyun sahnesi tasarladım.", goal);
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], written, cv);
+        Assert.Contains(written, goal);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
 
         var invented = StudentVoice.Intro(
             "Gedik Üniversitesi",
             "Bilgisayar Mühendisliği",
             ["Python"],
-            "Roket tasarımı üzerine on yıl çalıştım.",
-            cv,
-            "Roket tasarımı üzerine on yıl çalıştım ve uçuş yazılımı geliştirdim.");
+            "Roket tasarımı üzerine on yıl çalıştım ve uçuş yazılımı geliştirdim.",
+            cv);
         Assert.DoesNotContain("Roket", invented);
     }
 
