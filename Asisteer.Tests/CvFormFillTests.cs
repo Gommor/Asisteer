@@ -129,6 +129,39 @@ public class CvFormFillTests
     }
 
     [Fact]
+    public void Address_at_the_top_of_the_cv_is_left_out_and_the_intro_stays_short()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Adres
+            Örnek Mah. Cumhuriyet Cad. No:12
+            Kadıköy / İstanbul
+            Eğitim
+            Gedik Üniversitesi Bilgisayar Mühendisliği
+            Beceriler: Python, SQL
+            Staj: Kent kart verisi üzerinde raporlama yaptım.
+            Proje: Rulman titreşim verisi analizi
+            Proje: Sensör panosu tasarladım.
+            """;
+
+        var goal = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python", "SQL"],
+            "Örnek Mah. Cumhuriyet Cad. No:12 adresinde oturuyorum. Python alanlarında çalışmaktayım.",
+            cv);
+
+        Assert.DoesNotContain("Örnek Mah", goal);
+        Assert.DoesNotContain("Cumhuriyet", goal);
+        Assert.DoesNotContain("Kadıköy", goal);
+        Assert.DoesNotContain("oturuyorum", goal);
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Python ve SQL alanlarında çalışmaktayım.", goal);
+        Assert.Contains("Kent kart verisi üzerinde raporlama yaptım.", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
+    }
+
+    [Fact]
     public void Cv_without_an_about_section_still_gets_an_intro()
     {
         var goal = StudentVoice.Intro(
