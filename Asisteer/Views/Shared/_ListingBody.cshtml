@@ -43,6 +43,13 @@
                 <div class="pre-line mb-3">@Model.Summary</div>
             }
             <form method="post" asp-controller="Listings" asp-action="Summary" asp-route-slug="@l.Slug" data-once>
+                @if (!Model.LlmConsent)
+                {
+                    <label class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="llmonay" value="evet" required />
+                        <span class="form-check-label small">Profilimin ve varsa CV'min, tanınan kişisel bilgiler (ad, e-posta, telefon, kimlik numarası, IBAN, bağlantılar) gizlendikten sonra Google Gemini ile işlenmesine izin veriyorum. <a href="/gizlilik#yapay-zeka" target="_blank" rel="noopener">Ayrıntı</a></span>
+                    </label>
+                }
                 <button type="submit" class="btn btn-line">@(string.IsNullOrWhiteSpace(Model.Summary) ? "Proje özetini çıkar" : "Özeti yenile")</button>
             </form>
         </div>
