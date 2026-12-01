@@ -23,6 +23,7 @@ builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email
 builder.Services.AddHttpClient<IEmailSender, SendGridEmailSender>();
 builder.Services.Configure<GeminiOptions>(builder.Configuration.GetSection("Gemini"));
 builder.Services.AddHttpClient<GeminiClient>(c => c.Timeout = TimeSpan.FromSeconds(50));
+builder.Services.AddSingleton<LlmThrottle>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<ListingService>();
@@ -84,6 +85,9 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+// Anahtar appsettings*.json gibi depoya girebilecek bir dosyada dolu ise uygulama açılmaz.
+SecretGuard.EnsureNoFileSecrets(app.Configuration);
+
 // Veritabanı ve tablolar ilk çalıştırmada oluşturulur.
 using (var scope = app.Services.CreateScope())
 {
@@ -129,6 +133,8 @@ using (var scope = app.Services.CreateScope())
             """);
         await db.Database.ExecuteSqlRawAsync("""DROP TABLE IF EXISTS "LoginTokens";""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "ListingSummaries" ADD COLUMN IF NOT EXISTS "MentorText" character varying(2000) NOT NULL DEFAULT '';""");
+        // Yapay zekâ ile işleme için açık rıza. Mevcut öğrencilerde boş başlar: onay verene kadar model çağrılmaz.
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "LlmConsentAt" timestamp with time zone;""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "VerifiedEmail" character varying(254);""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "EmailVerifiedAt" timestamp with time zone;""");
         await db.Database.ExecuteSqlRawAsync("""CREATE UNIQUE INDEX IF NOT EXISTS "IX_Users_VerifiedEmail" ON "Users" ("VerifiedEmail") WHERE "VerifiedEmail" IS NOT NULL;""");
