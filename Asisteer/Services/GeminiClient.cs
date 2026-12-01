@@ -18,6 +18,9 @@ public enum GeminiFailure
     RateLimit,
     BadKey,
     Unavailable,
+
+    /// <summary>Model yanıt verdi ama çıktı doğrulamadan geçmedi (şema, uydurma beceri, karar dili vb.).</summary>
+    InvalidOutput,
 }
 
 public sealed class GeminiException(GeminiFailure failure) : Exception
@@ -26,131 +29,245 @@ public sealed class GeminiException(GeminiFailure failure) : Exception
 }
 
 public sealed record CvSuggestion(string FullName, string University, string Department, IReadOnlyList<string> Skills, string Goal);
-public sealed record RankedItem(Guid Id, string Reason);
-public sealed record StudentBrief(string Level, string University, string Department, string Skills, string Goal);
 
-/// <summary>Google AI Studio Gemini API. Anahtar user-secrets içindedir.</summary>
+/// <summary>Modele giden öğrenci özeti. Üniversite ve ad bilerek yoktur: ilan uyumu için gerekmez.</summary>
+public sealed record StudentBrief(string Level, string Department, string Skills, string Goal);
+
+/// <summary>
+/// Google AI Studio Gemini API. Anahtar user-secrets veya ortam değişkenindedir ve yalnızca x-goog-api-key
+/// başlığında gider. Her çağrıda: metin temizlenir, kişisel veri maskelenir, talimat systemInstruction'a,
+/// veri rastgele işaretli bloklara konur, çıktı doğrulanır.
+/// </summary>
 public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILogger<GeminiClient> log)
 {
     public bool Enabled => options.Value.Enabled;
 
-    public async Task<CvSuggestion> ReadCvAsync(byte[]? pdf, string? text, CancellationToken ct = default)
+    // ------------------------------------------------------------------ CV okuma
+
+    /// <param name="known">Profilden bilinen e-posta ve bağlantılar. Ad forma yazılacağı için CV'de maskelenmez.</param>
+    public async Task<GeminiResult<CvSuggestion>> ReadCvAsync(byte[]? pdf, string? text, KnownPersonalData? known = null, CancellationToken ct = default)
     {
-        var instruction = """
-            Aşağıdaki özgeçmişten yalnızca belgede yazan bilgileri çıkar.
-            JSON dön: {"fullName":"","university":"","department":"","skills":["..."],"goal":"..."}
+        var info = new LlmCallInfo();
+        var nonce = PromptGuard.NewNonce();
+        var cv = await PrepareCvAsync(pdf, text, known, maskName: false, info, ct);
+        if (cv.Text is null && cv.RawPdf is null) throw new GeminiException(GeminiFailure.Unavailable);
+
+        var system = $"""
+            Sen bir özgeçmiş okuyucususun. Kullanıcı mesajındaki CV bloğundan yalnızca belgede yazan bilgileri çıkar.
             fullName: belgedeki kişinin ad soyadı. Yoksa boş.
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
             goal: Türkçe, 20-800 karakter. Kişinin deneyimini ve hangi konularda çalışabileceğini belgedeki ifadelerle özetle. Belgede olmayan iş, okul veya beceri yazma.
-            Belgede olmayan ad, okul veya bölüm yazma.
+            Belgede olmayan ad, okul veya bölüm yazma. E-posta, telefon, adres ve bağlantı yazma.
+
+            {PromptGuard.DataRules(nonce)}
             """;
-        var parts = new JsonArray(new JsonObject { ["text"] = instruction });
-        if (pdf is { Length: > 0 })
-        {
-            parts.Add(new JsonObject
-            {
-                ["inlineData"] = new JsonObject
-                {
-                    ["mimeType"] = "application/pdf",
-                    ["data"] = Convert.ToBase64String(pdf),
-                },
-            });
-        }
+
+        var parts = new JsonArray();
+        if (cv.Text is not null) parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", cv.Text, nonce) });
         else
         {
-            parts.Add(new JsonObject { ["text"] = "ÖZGEÇMİŞ METNİ:\n" + text });
+            parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", "Özgeçmiş ekteki PDF dosyasındadır.", nonce) });
+            parts.Add(PdfPart(cv.RawPdf!));
         }
 
-        var raw = await GenerateAsync(parts, ct);
-        return ParseCv(raw);
+        var raw = await GenerateAsync("cv", system, parts, CvSchema, 0.2, info, ct);
+        var checkedOutput = LlmOutputGuard.ValidateCv(raw, cv.Text, known, nonce);
+        info.Output = checkedOutput.Report;
+        if (!checkedOutput.Ok) throw Rejected("cv", checkedOutput.Report, info);
+        LogDone("cv", info);
+        return new GeminiResult<CvSuggestion>(checkedOutput.Value!, info);
     }
 
-    public async Task<IReadOnlyList<RankedItem>> RankAsync(string skills, string goal, IReadOnlyList<(Guid Id, string Title, string Description, string Skills)> listings, CancellationToken ct = default)
+    // ------------------------------------------------------------------ ilan özeti ve uyum
+
+    public async Task<GeminiResult<string>> SummarizeListingAsync(
+        byte[]? pdf, StudentBrief student, string title, string description, string skills,
+        bool forMentor = false, KnownPersonalData? known = null, CancellationToken ct = default)
     {
-        var sb = new StringBuilder();
-        sb.AppendLine("Öğrencinin becerileri: " + skills);
-        sb.AppendLine("Öğrencinin metni: " + Trim(goal, 1500));
-        sb.AppendLine("İlanlar:");
+        var info = new LlmCallInfo();
+        var nonce = PromptGuard.NewNonce();
+
+        var level = Prepare(student.Level, 80, known, true, info);
+        var department = Prepare(student.Department, 120, known, true, info);
+        var studentSkills = Prepare(student.Skills, 500, known, true, info);
+        var goal = Prepare(student.Goal, 1500, known, true, info);
+        var listingTitle = Prepare(title, 200, null, true, info);
+        var listingSkills = Prepare(skills, 400, null, true, info);
+        var listingText = Prepare(description, 4000, null, true, info);
+        var cv = await PrepareCvAsync(pdf, null, known, maskName: true, info, ct);
+
+        var task = forMentor
+            ? """
+              Akademisyene, bu adayın ilanla uyumunu Türkçe yaz.
+              summary: üç kısa paragraf, toplam 400-1600 karakter.
+              İlk paragraf ilanın ne istediğini yalnızca ilan metninden anlatır.
+              Sonraki paragraflar adayın profilinde ve özgeçmişinde bu istekle örtüşen noktaları, sonra da metinlerde görünen eksiği söyler.
+              İlanda, profilde veya özgeçmişte yazmayan beceri, okul, iş, yayın veya sonuç yazma.
+              Adayın adını yazma. "Aday" de.
+              Kabul veya red önerme, puan veya yüzde verme.
+              Özgeçmiş yoksa yalnızca profili kullan.
+              """
+            : """
+              Aşağıdaki ilanı, öğrencinin profiline ve varsa özgeçmişe göre Türkçe özetle.
+              summary: üç kısa paragraf, toplam 400-1600 karakter.
+              İlk paragraf projenin ne üzerine olduğunu ve ne istendiğini yalnızca ilan metninden anlatır.
+              Sonraki paragraflar öğrencinin profilindeki ve özgeçmişindeki hangi beceri ve deneyimin bu işle örtüştüğünü söyler.
+              İlanda, profilde veya özgeçmişte yazmayan beceri, okul, iş, yayın veya sonuç yazma.
+              Öğrencinin adını yazma. Puan veya yüzde verme.
+              Özgeçmiş yoksa yalnızca profili kullan.
+              """;
+        var system = $"""
+            {task}
+            mentionedSkills: özette adı geçen tüm beceri ve teknoloji adları; her biri öğrenci, ilan veya CV bloğunda yazıldığı gibi.
+
+            {PromptGuard.DataRules(nonce)}
+            """;
+
+        var studentBlock = $"düzey: {level}\nbölüm: {department}\nbeceriler: {studentSkills}\nmetin: {goal}";
+        var listingBlock = $"başlık: {listingTitle}\naranan beceriler: {listingSkills}\nmetin: {listingText}";
+
+        var parts = new JsonArray
+        {
+            new JsonObject { ["text"] = PromptGuard.Block("OGRENCI", studentBlock, nonce) },
+            new JsonObject { ["text"] = PromptGuard.Block("ILAN", listingBlock, nonce) },
+        };
+        if (cv.Text is not null) parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", cv.Text, nonce) });
+        else if (cv.RawPdf is not null)
+        {
+            parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", "Özgeçmiş ekteki PDF dosyasındadır.", nonce) });
+            parts.Add(PdfPart(cv.RawPdf));
+        }
+
+        var raw = await GenerateAsync(forMentor ? "fit" : "summary", system, parts, SummarySchema, 0.2, info, ct);
+        var grounding = new Grounding(
+            [level, department, studentSkills, goal, listingTitle, listingSkills, listingText, cv.Text],
+            skipSkillCheck: info.RawPdfSent);
+        var checkedOutput = LlmOutputGuard.ValidateSummary(raw, grounding, known, nonce);
+        info.Output = checkedOutput.Report;
+        if (!checkedOutput.Ok) throw Rejected(forMentor ? "fit" : "summary", checkedOutput.Report, info);
+        LogDone(forMentor ? "fit" : "summary", info);
+        return new GeminiResult<string>(checkedOutput.Value!.Text, info);
+    }
+
+    // ------------------------------------------------------------------ sıralama
+
+    /// <summary>İlanları en uygundan aza sıralar. Yalnızca kimlik sırası döner; model gerekçe yazmaz.</summary>
+    public async Task<GeminiResult<IReadOnlyList<Guid>>> RankAsync(
+        string skills, string goal,
+        IReadOnlyList<(Guid Id, string Title, string Description, string Skills)> listings,
+        KnownPersonalData? known = null, CancellationToken ct = default)
+    {
+        var info = new LlmCallInfo();
+        var nonce = PromptGuard.NewNonce();
+
+        var studentBlock = $"beceriler: {Prepare(skills, 500, known, true, info)}\nmetin: {Prepare(goal, 1500, known, true, info)}";
+        var parts = new JsonArray { new JsonObject { ["text"] = PromptGuard.Block("OGRENCI", studentBlock, nonce) } };
         foreach (var l in listings)
         {
-            sb.AppendLine("---");
-            sb.AppendLine("id: " + l.Id.ToString("D"));
-            sb.AppendLine("başlık: " + Trim(l.Title, 200));
-            sb.AppendLine("beceriler: " + Trim(l.Skills, 300));
-            sb.AppendLine("metin: " + Trim(l.Description, 700));
+            var body = $"id: {l.Id:D}\nbaşlık: {Prepare(l.Title, 200, null, true, info)}\nbeceriler: {Prepare(l.Skills, 300, null, true, info)}\nmetin: {Prepare(l.Description, 700, null, true, info)}";
+            parts.Add(new JsonObject { ["text"] = PromptGuard.Block("ILAN", body, nonce) });
         }
-        var instruction = """
+
+        var system = $"""
             Verilen ilanlar öğrencinin düzey, bölüm, şehir ve çalışma biçimi elemesinden geçmiştir. Bu elemeyi yeniden yapma.
-            İlanları en uygun olandan daha az uygun olana sırala.
-            Her ilan için tek Türkçe cümle yaz. Cümle yalnızca öğrencinin becerilerinden, öğrencinin metninden ve ilan metninden kurulsun. Yeni beceri veya deneyim uydurma.
-            JSON dön: {"items":[{"id":"...","reason":"..."}]}
-            Verilen her id tam bir kez geçsin.
-            """ + "\n" + sb;
+            İlanları öğrencinin becerilerine ve metnine göre en uygun olandan daha az uygun olana sırala.
+            order: yalnızca ilanların id değerleri, sıralı. Verilen her id tam bir kez geçsin. Gerekçe veya başka metin yazma.
 
-        var raw = await GenerateAsync(new JsonArray(new JsonObject { ["text"] = instruction }), ct, temperature: 0);
-        return ParseRank(raw);
+            {PromptGuard.DataRules(nonce)}
+            """;
+
+        var raw = await GenerateAsync("rank", system, parts, RankSchema, 0, info, ct);
+        var checkedOutput = LlmOutputGuard.ValidateRank(raw, listings.Select(l => l.Id).ToList());
+        info.Output = checkedOutput.Report;
+        if (!checkedOutput.Ok) throw Rejected("rank", checkedOutput.Report, info);
+        LogDone("rank", info);
+        return new GeminiResult<IReadOnlyList<Guid>>(checkedOutput.Value!, info);
     }
 
-    public async Task<string> SummarizeListingAsync(byte[]? pdf, StudentBrief student, string title, string description, string skills, bool forMentor = false, CancellationToken ct = default)
-    {
-        var instruction = forMentor
-            ? """
-            Akademisyene, bu adayın ilanla uyumunu Türkçe yaz.
-            JSON dön: {"summary":"..."}
-            summary: üç kısa paragraf, toplam 400-1600 karakter.
-            İlk paragraf ilanın ne istediğini yalnızca ilan metninden anlatır.
-            Sonraki paragraflar adayın profilinde ve özgeçmişinde bu istekle örtüşen noktaları, sonra da metinlerde görünen eksiği söyler.
-            İlanda, profilde veya özgeçmişte yazmayan beceri, okul, iş, yayın veya sonuç yazma.
-            Adayın adını yazma. "Aday" de.
-            Kabul veya red önerme.
-            Özgeçmiş yoksa yalnızca profili kullan.
-            """
-            : """
-            Aşağıdaki ilanı, öğrencinin profiline ve varsa ekteki özgeçmişe göre Türkçe özetle.
-            JSON dön: {"summary":"..."}
-            summary: üç kısa paragraf, toplam 400-1600 karakter.
-            İlk paragraf projenin ne üzerine olduğunu ve ne istendiğini yalnızca ilan metninden anlatır.
-            Sonraki paragraflar öğrencinin profilindeki ve özgeçmişindeki hangi beceri ve deneyimin bu işle örtüştüğünü söyler.
-            İlanda, profilde veya özgeçmişte yazmayan beceri, okul, iş, yayın veya sonuç yazma.
-            Öğrencinin adını yazma.
-            Özgeçmiş yoksa yalnızca profili kullan.
-            """;
-        var body = $"""
-            ÖĞRENCİ
-            düzey: {Trim(student.Level, 80)}
-            üniversite: {Trim(student.University, 160)}
-            bölüm: {Trim(student.Department, 120)}
-            beceriler: {Trim(student.Skills, 500)}
-            metin: {Trim(student.Goal, 1500)}
+    // ------------------------------------------------------------------ hazırlık
 
-            İLAN
-            başlık: {Trim(title, 200)}
-            aranan beceriler: {Trim(skills, 400)}
-            metin: {Trim(description, 4000)}
-            """;
-        var parts = new JsonArray(new JsonObject { ["text"] = instruction + "\n" + body });
-        if (pdf is { Length: > 0 })
+    private sealed record CvInput(string? Text, byte[]? RawPdf);
+
+    /// <summary>Önce metin yolu: PDF/DOCX metne çevrilir, temizlenir, maskelenir. Metin çıkmazsa ham PDF'e düşülür.</summary>
+    private static async Task<CvInput> PrepareCvAsync(byte[]? pdf, string? text, KnownPersonalData? known, bool maskName, LlmCallInfo info, CancellationToken ct)
+    {
+        if (!string.IsNullOrWhiteSpace(text)) return new CvInput(Prepare(text, PdfText.MaxChars, known, maskName, info), null);
+        if (pdf is not { Length: > 0 }) return new CvInput(null, null);
+
+        var extracted = await Task.Run(() => PdfText.TryExtract(pdf), ct);
+        if (extracted.Success)
         {
-            parts.Add(new JsonObject
-            {
-                ["inlineData"] = new JsonObject
-                {
-                    ["mimeType"] = "application/pdf",
-                    ["data"] = Convert.ToBase64String(pdf),
-                },
-            });
+            info.PdfTruncated = extracted.Truncated;
+            return new CvInput(Prepare(extracted.Text, PdfText.MaxChars, known, maskName, info), null);
         }
 
-        var raw = await GenerateAsync(parts, ct);
-        using var doc = JsonDocument.Parse(ExtractJson(raw));
-        var summary = doc.RootElement.TryGetProperty("summary", out var el) ? el.GetString()?.Trim() ?? "" : "";
-        if (summary.Length < 40) throw new GeminiException(GeminiFailure.Unavailable);
-        return summary.Length <= 2000 ? summary : summary[..2000].Trim();
+        // Karar (fallback_raw): metin çıkmayan PDF ham gönderilir; maskeleme bu dosyaya uygulanamaz, kullanıcıya bildirilir.
+        info.RawPdfSent = true;
+        return new CvInput(null, pdf);
     }
 
-    private async Task<string> GenerateAsync(JsonArray parts, CancellationToken ct, double temperature = 0.2)
+    private static string Prepare(string? value, int max, KnownPersonalData? known, bool maskName, LlmCallInfo info)
+    {
+        var guarded = PromptGuard.Sanitize(value, max);
+        info.Guarded.Add(guarded.Report);
+        var masked = PiiMasker.Mask(guarded.Text, known, maskName);
+        info.Masked.Add(masked.Report);
+        return masked.Text;
+    }
+
+    private static JsonObject PdfPart(byte[] pdf) => new()
+    {
+        ["inlineData"] = new JsonObject
+        {
+            ["mimeType"] = "application/pdf",
+            ["data"] = Convert.ToBase64String(pdf),
+        },
+    };
+
+    // ------------------------------------------------------------------ şemalar
+
+    private static JsonObject Str(string description) => new() { ["type"] = "string", ["description"] = description };
+
+    private static JsonObject StrArray(string description, int maxItems) => new()
+    {
+        ["type"] = "array",
+        ["description"] = description,
+        ["maxItems"] = maxItems,
+        ["items"] = new JsonObject { ["type"] = "string" },
+    };
+
+    private static JsonObject Schema(JsonObject properties, params string[] required) => new()
+    {
+        ["type"] = "object",
+        ["properties"] = properties,
+        ["required"] = new JsonArray(required.Select(r => (JsonNode)JsonValue.Create(r)!).ToArray()),
+    };
+
+    private static JsonObject CvSchema => Schema(new JsonObject
+    {
+        ["fullName"] = Str("Belgedeki kişinin adı soyadı; yoksa boş."),
+        ["university"] = Str("Belgede yazan üniversite; yoksa boş."),
+        ["department"] = Str("Belgede yazan bölüm; yoksa boş."),
+        ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
+        ["goal"] = Str("Belgedeki ifadelerle Türkçe kısa özet."),
+    }, "fullName", "university", "department", "skills", "goal");
+
+    private static JsonObject SummarySchema => Schema(new JsonObject
+    {
+        ["summary"] = Str("Türkçe, üç kısa paragraf."),
+        ["mentionedSkills"] = StrArray("Özette adı geçen beceri ve teknoloji adları.", 20),
+    }, "summary", "mentionedSkills");
+
+    private static JsonObject RankSchema => Schema(new JsonObject
+    {
+        ["order"] = StrArray("İlan kimlikleri, en uygundan aza.", 40),
+    }, "order");
+
+    // ------------------------------------------------------------------ HTTP
+
+    private async Task<string> GenerateAsync(string operation, string systemInstruction, JsonArray parts, JsonObject schema, double temperature, LlmCallInfo info, CancellationToken ct)
     {
         var opt = options.Value;
         if (!opt.Enabled) throw new GeminiException(GeminiFailure.BadKey);
@@ -158,12 +275,14 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         var url = "https://generativelanguage.googleapis.com/v1beta/models/" + Uri.EscapeDataString(model) + ":generateContent";
         var body = new JsonObject
         {
-            ["contents"] = new JsonArray(new JsonObject { ["parts"] = parts }),
+            ["systemInstruction"] = new JsonObject { ["parts"] = new JsonArray(new JsonObject { ["text"] = systemInstruction }) },
+            ["contents"] = new JsonArray(new JsonObject { ["role"] = "user", ["parts"] = parts }),
             ["generationConfig"] = new JsonObject
             {
                 ["temperature"] = temperature,
                 ["maxOutputTokens"] = 2048,
                 ["responseMimeType"] = "application/json",
+                ["responseJsonSchema"] = schema,
             },
         };
 
@@ -178,7 +297,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
-            log.LogWarning("Gemini çağrısı ulaşmadı.");
+            log.LogWarning("Gemini çağrısı ulaşmadı. işlem={Operation}", operation);
             throw new GeminiException(GeminiFailure.Unavailable);
         }
 
@@ -186,24 +305,28 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         {
             if (res.StatusCode == HttpStatusCode.TooManyRequests)
             {
-                log.LogWarning("Gemini kotası doldu.");
+                log.LogWarning("Gemini kotası doldu. işlem={Operation}", operation);
                 throw new GeminiException(GeminiFailure.RateLimit);
             }
             if (res.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
             {
-                log.LogWarning("Gemini anahtarı reddedildi.");
+                log.LogWarning("Gemini anahtarı reddedildi. işlem={Operation}", operation);
                 throw new GeminiException(GeminiFailure.BadKey);
             }
             if (!res.IsSuccessStatusCode)
             {
-                log.LogWarning("Gemini çağrısı başarısız: {Status}", (int)res.StatusCode);
+                log.LogWarning("Gemini çağrısı başarısız: {Status} işlem={Operation}", (int)res.StatusCode, operation);
                 throw new GeminiException(GeminiFailure.Unavailable);
             }
 
             await using var stream = await res.Content.ReadAsStreamAsync(ct);
             using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
             var text = ReadCandidateText(doc.RootElement);
-            if (string.IsNullOrWhiteSpace(text)) throw new GeminiException(GeminiFailure.Unavailable);
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                log.LogWarning("Gemini boş veya engellenmiş yanıt verdi. işlem={Operation}", operation);
+                throw new GeminiException(GeminiFailure.Unavailable);
+            }
             return text;
         }
     }
@@ -220,59 +343,13 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         return sb.ToString();
     }
 
-    private static CvSuggestion ParseCv(string raw)
+    private GeminiException Rejected(string operation, OutputReport report, LlmCallInfo info)
     {
-        using var doc = JsonDocument.Parse(ExtractJson(raw));
-        var root = doc.RootElement;
-        var skills = new List<string>();
-        if (root.TryGetProperty("skills", out var arr) && arr.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var item in arr.EnumerateArray())
-            {
-                var s = item.GetString()?.Trim();
-                if (!string.IsNullOrWhiteSpace(s)) skills.Add(s);
-            }
-        }
-        var goal = root.TryGetProperty("goal", out var g) ? g.GetString()?.Trim() ?? "" : "";
-        if (goal.Length > 2000) goal = goal[..2000];
-        return new CvSuggestion(Field(root, "fullName", 100), Field(root, "university", 160), Field(root, "department", 120), skills, goal);
+        // Yalnızca sayılar yazılır; model çıktısının kendisi günlüğe girmez.
+        log.LogWarning("Model çıktısı reddedildi. işlem={Operation} {Output} {Call}", operation, report.ToLogString(), info.ToLogString());
+        return new GeminiException(GeminiFailure.InvalidOutput);
     }
 
-    private static IReadOnlyList<RankedItem> ParseRank(string raw)
-    {
-        using var doc = JsonDocument.Parse(ExtractJson(raw));
-        var root = doc.RootElement;
-        if (!root.TryGetProperty("items", out var arr) || arr.ValueKind != JsonValueKind.Array)
-            return [];
-        var list = new List<RankedItem>();
-        foreach (var item in arr.EnumerateArray())
-        {
-            var idText = item.TryGetProperty("id", out var idEl) ? idEl.GetString() : null;
-            var reason = item.TryGetProperty("reason", out var reasonEl) ? reasonEl.GetString()?.Trim() ?? "" : "";
-            if (!Guid.TryParse(idText, out var id)) continue;
-            if (reason.Length > 300) reason = reason[..300].Trim();
-            list.Add(new RankedItem(id, reason));
-        }
-        return list;
-    }
-
-    private static string Field(JsonElement root, string name, int max)
-    {
-        var value = root.TryGetProperty(name, out var el) ? el.GetString()?.Trim() ?? "" : "";
-        return value.Length <= max ? value : value[..max].Trim();
-    }
-
-    private static string ExtractJson(string raw)
-    {
-        var start = raw.IndexOf('{');
-        var end = raw.LastIndexOf('}');
-        if (start < 0 || end <= start) throw new GeminiException(GeminiFailure.Unavailable);
-        return raw[start..(end + 1)];
-    }
-
-    private static string Trim(string? value, int max)
-    {
-        var t = (value ?? "").Trim();
-        return t.Length <= max ? t : t[..max];
-    }
+    private void LogDone(string operation, LlmCallInfo info)
+        => log.LogInformation("Model çağrısı tamamlandı. işlem={Operation} {Call} {Output}", operation, info.ToLogString(), info.Output?.ToLogString());
 }
