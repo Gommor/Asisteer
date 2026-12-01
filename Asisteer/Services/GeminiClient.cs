@@ -65,11 +65,11 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
-            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından, 40-800 karakter.
-            Belgede okul veya bölüm varsa onu söyle: "Bilgisayar Mühendisliği öğrencisiyim" gibi.
-            Belgede yazan ders, proje, beceri ve çalışma alanlarını "şu alanlarda çalışmaktayım" diye anlat.
-            Yalnızca belgede geçen okul, bölüm, ders, proje ve beceriyi kullan. Belgede olmayan iş, yıl, okul, beceri veya sonuç yazma.
-            Üçüncü kişi kullanma. E-posta, telefon, adres ve bağlantı yazma.
+            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Beş ile sekiz cümle yaz. İki veya üç cümlede bırakma.
+            Okul, bölüm, beceriler, her proje ve her staj için ayrı bir cümle kur. Akıcı yaz. Hakkındaki paragrafı olduğu gibi yapıştırma.
+            Örnek anlatım: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım."
+            Adres, mahalle, sokak, telefon, e-posta, doğum bilgisi ve bağlantı yazma.
+            Yalnızca belgede geçen bilgiyi kullan. Belgede olmayan iş, yıl, kurum veya beceri yazma. Üçüncü kişi kullanma.
 
             {PromptGuard.DataRules(nonce)}
             """;
@@ -272,7 +272,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["university"] = Str("Belgede yazan üniversite; yoksa boş."),
         ["department"] = Str("Belgede yazan bölüm; yoksa boş."),
         ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
-        ["goal"] = Str("Öğrencinin ağzından, belgede yazanlara dayanan birinci tekil kişi tanıtım."),
+        ["goal"] = Str("CV'deki okul, beceri, proje ve stajdan beş ile sekiz cümle."),
     }, "fullName", "university", "department", "skills", "goal");
 
     private static JsonObject SummarySchema => Schema(new JsonObject

@@ -45,15 +45,17 @@ public class CvFormFillTests
             "Sensör verisi üzerinde çalışmak isteyen bir öğrenci.",
             Cv);
 
-        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım.", goal);
+        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım. Rulman titreşim verisi üzerinde bitirme projesi yaptım.", goal);
     }
 
     [Fact]
     public void First_person_text_that_stays_inside_the_document_is_kept()
     {
         const string spoken = "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Rulman titreşim verisi üzerinde bitirme projesi yaptım. Python ve SQL alanlarında çalışmaktayım.";
-        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], spoken, Cv);
-        Assert.Equal(spoken, goal);
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python", "SQL"], spoken, Cv);
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Rulman titreşim verisi üzerinde bitirme projesi yaptım.", goal);
+        Assert.Contains("Python ve SQL alanlarında çalışmaktayım.", goal);
     }
 
     [Fact]
@@ -66,9 +68,291 @@ public class CvFormFillTests
             "Bilgisayar Mühendisliği öğrencisiyim. Kubernetes ile beş yıl Google'da çalıştım.",
             Cv);
 
-        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python alanlarında çalışmaktayım.", goal);
+        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python alanlarında çalışmaktayım. Rulman titreşim verisi üzerinde bitirme projesi yaptım.", goal);
         Assert.DoesNotContain("Kubernetes", goal);
         Assert.DoesNotContain("Google", goal);
+    }
+
+    [Fact]
+    public void Project_and_internship_lines_are_added_and_personal_lines_are_not()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Gedik Üniversitesi Bilgisayar Mühendisliği
+            Doğum Tarihi: 01.01.2000
+            Adres: Örnek Mah. No 5
+            Beceriler: Python, SQL
+            Staj: Kent kart verisi üzerinde raporlama yaptım.
+            Bitirme projesi: Rulman titreşim verisi analizi
+            https://github.com/ornek-kisi
+            """;
+
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python", "SQL"], "kısa", cv);
+
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Python ve SQL alanlarında çalışmaktayım.", goal);
+        Assert.Contains("Kent kart verisi üzerinde raporlama yaptım.", goal);
+        Assert.Contains("Bitirme projesi Rulman titreşim verisi analizi üzerinde çalışmaktayım.", goal);
+        Assert.DoesNotContain("01.01.2000", goal);
+        Assert.DoesNotContain("Örnek Mah", goal);
+        Assert.DoesNotContain("github.com", goal);
+        Assert.True(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length >= 4);
+    }
+
+    [Fact]
+    public void A_short_model_intro_is_kept_when_it_stays_inside_the_cv()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Hakkında
+            Makine öğrenmesi ve veri görselleştirme ile ilgileniyorum. Takım çalışmalarında yer alıyorum.
+            Eğitim
+            Gedik Üniversitesi Bilgisayar Mühendisliği
+            Beceriler: Python, SQL
+            Bitirme projesi: Rulman titreşim verisi analizi
+            """;
+        const string spoken = "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Makine öğrenmesi ile ilgileniyorum. Bitirme projemde rulman titreşim verisi analizi üzerinde çalıştım.";
+
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python", "SQL"], spoken, cv);
+
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Makine öğrenmesi", goal);
+        Assert.Contains("rulman titreşim verisi analizi", goal);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 4, 8);
+    }
+
+    [Fact]
+    public void Address_at_the_top_of_the_cv_is_left_out_and_the_intro_stays_short()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Adres
+            Örnek Mah. Cumhuriyet Cad. No:12
+            Kadıköy / İstanbul
+            Eğitim
+            Gedik Üniversitesi Bilgisayar Mühendisliği
+            Beceriler: Python, SQL
+            Staj: Kent kart verisi üzerinde raporlama yaptım.
+            Proje: Rulman titreşim verisi analizi
+            Proje: Sensör panosu tasarladım.
+            """;
+
+        var goal = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python", "SQL"],
+            "Örnek Mah. Cumhuriyet Cad. No:12 adresinde oturuyorum. Python alanlarında çalışmaktayım.",
+            cv);
+
+        Assert.DoesNotContain("Örnek Mah", goal);
+        Assert.DoesNotContain("Cumhuriyet", goal);
+        Assert.DoesNotContain("Kadıköy", goal);
+        Assert.DoesNotContain("oturuyorum", goal);
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("çalışmaktayım.", goal);
+        Assert.Contains("Kent kart verisi üzerinde raporlama yaptım.", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 8);
+    }
+
+    [Fact]
+    public void About_prose_stays_and_the_address_and_a_second_skill_list_do_not()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Ahmet Yesevi Mah. Pendik/İstanbul
+            Hakkında
+            Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.
+            Eğitim
+            İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği
+            Beceriler: Unreal Engine, C#, Blender
+            başarımı projelerle birlikte
+            Proje: Bir oyun sahnesi tasarladım.
+            """;
+
+        var goal = StudentVoice.Intro(
+            "İstanbul Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Unreal Engine", "C#", "Blender", "ASP.NET Core"],
+            "Unreal Engine, Python, Blender ve C++ alanlarında çalışmaktayım. Ahmet Yesevi Mah. Pendik/İstanbul.",
+            cv);
+
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.Contains("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
+        Assert.DoesNotContain("Ahmet Yesevi", goal);
+        Assert.DoesNotContain("Pendik", goal);
+        Assert.DoesNotContain("başarımı", goal);
+        Assert.Contains("Bir oyun sahnesi tasarladım.", goal);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.True(goal.Length < 1200);
+        Assert.Equal(1, goal.Split("alanlarında çalışmaktayım").Length - 1);
+    }
+
+    [Fact]
+    public void Profile_heading_is_copied_and_the_extra_sentences_do_not_repeat_it()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Ahmet Yesevi Mah. Pendik/İstanbul
+            Profil
+            Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL ile ilgileniyorum.
+            Bitirme projesi: Rulman titreşim verisi analizi
+            Staj: Sensör verisi üzerinde raporlama yaptım.
+            """;
+
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python", "SQL"], "", cv);
+
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Python ve SQL ile ilgileniyorum.", goal);
+        Assert.DoesNotContain("Ahmet Yesevi", goal);
+        Assert.DoesNotContain("Pendik", goal);
+        Assert.Contains("Rulman titreşim verisi analizi", goal);
+        Assert.Contains("raporlama yaptım", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 8);
+    }
+
+    [Fact]
+    public void Cv_without_an_about_section_still_gets_an_intro()
+    {
+        var goal = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python", "SQL"],
+            "",
+            Cv);
+
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Python ve SQL alanlarında çalışmaktayım.", goal);
+        Assert.Contains("Rulman titreşim verisi üzerinde bitirme projesi yaptım.", goal);
+    }
+
+    [Fact]
+    public void Intro_on_the_same_line_as_its_heading_is_copied_as_written()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Ahmet Yesevi Mah. Pendik/İstanbul
+            Hakkımda: Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum. Takım çalışmalarında yer alıyorum.
+            Eğitim
+            İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği
+            Beceriler: Unreal Engine, C#
+            Proje: Bir oyun sahnesi tasarladım.
+            """;
+
+        var goal = StudentVoice.Intro(
+            "İstanbul Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Unreal Engine", "C#"],
+            "",
+            cv);
+
+        Assert.Contains("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
+        Assert.DoesNotContain("Ahmet Yesevi", goal);
+        Assert.DoesNotContain("Pendik", goal);
+        Assert.Contains("Bir oyun sahnesi tasarladım.", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 8);
+    }
+
+    [Fact]
+    public void Wrapped_intro_lines_are_joined_back_into_the_paragraph()
+    {
+        const string cv = """
+            Tanıtım
+
+            Oyun geliştirme
+
+            ve üç boyutlu
+
+            modelleme ile ilgileniyorum.
+
+            Eğitim
+            Gedik Üniversitesi Bilgisayar Mühendisliği
+            Proje: Bir oyun sahnesi tasarladım.
+            """;
+
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], "", cv);
+
+        Assert.Contains("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
+        Assert.Contains("Bir oyun sahnesi tasarladım.", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 8);
+    }
+
+    [Fact]
+    public void Address_sentence_in_the_intro_block_is_left_out()
+    {
+        const string cv = """
+            Hakkımda
+            Ahmet Yesevi Mah. Pendik/İstanbul. Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.
+            Eğitim
+            Gedik Üniversitesi Bilgisayar Mühendisliği
+            Proje: Bir oyun sahnesi tasarladım.
+            """;
+
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], "", cv);
+
+        Assert.Contains("Oyun geliştirme ve üç boyutlu modelleme ile ilgileniyorum.", goal);
+        Assert.DoesNotContain("Ahmet Yesevi", goal);
+        Assert.DoesNotContain("Pendik", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 8);
+    }
+
+    [Fact]
+    public void Two_column_cv_copies_the_intro_even_when_the_heading_comes_later()
+    {
+        const string cv = """
+            Unreal Engine
+            C#
+            Diller
+            İstanbul Gedik Üniversitesi Bilgisayar
+            Mühendisliği 3. sınıf öğrencisiyim.
+            3.59/4.00 ortalamamla akademik
+            başarımı projelerle birlikte
+            sürdürüyorum. Unreal Engine
+            üzerinde oyun geliştirmeye
+            odaklanıyorum.
+            OrnekOyun: Unreal Engine ile geliştirilmiş bir simülasyon
+            Projeler
+            Hakkımda
+            Örnek Mah. Pendik/İstanbul
+            ornek@example.com
+            Eğitim
+            Gedik Üniversitesi
+            Unreal Engine kullanılarak geliştirilen bir oyundur. Proje kapsamında mekanikler üzerine odaklanılmıştır.
+            """;
+
+        var goal = StudentVoice.FromDocument(cv, "İstanbul Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Unreal Engine", "C#"]);
+
+        Assert.StartsWith("İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim.", goal);
+        Assert.Contains("başarımı projelerle birlikte sürdürüyorum.", goal);
+        Assert.DoesNotContain("Örnek Mah", goal);
+        Assert.DoesNotContain("Pendik", goal);
+        Assert.DoesNotContain("ornek@example.com", goal);
+        Assert.DoesNotContain("odaklanılmıştır", goal);
+        Assert.DoesNotContain("OrnekOyun", goal);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.True(goal.Length < 1200);
+    }
+
+    [Fact]
+    public void Copied_intro_is_kept_only_when_it_is_actually_in_the_cv()
+    {
+        const string written = "Üniversitede oyun motorları üzerine üretim yapıyor ve sahneler kuruyorum.";
+        var cv = "Ayşe Yılmaz\n" + written + "\nBeceriler: Python\nProje: Bir oyun sahnesi tasarladım.";
+
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], written, cv);
+        Assert.Contains(written, goal);
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.InRange(goal.Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 8);
+
+        var invented = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python"],
+            "Roket tasarımı üzerine on yıl çalıştım ve uçuş yazılımı geliştirdim.",
+            cv);
+        Assert.DoesNotContain("Roket", invented);
     }
 
     [Fact]
