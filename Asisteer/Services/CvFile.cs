@@ -63,7 +63,9 @@ public static partial class CvFile
             xml = ParagraphRegex().Replace(xml, "\n");
             xml = TagRegex().Replace(xml, "");
             text = WebUtility.HtmlDecode(xml);
-            text = WhitespaceRegex().Replace(text, " ").Trim();
+            // Satır sonları korunur: "Doğum tarihi: ..." gibi etiketli satırların maskelenmesi satıra dayanır.
+            text = WhitespaceRegex().Replace(text, " ");
+            text = BlankLinesRegex().Replace(text, "\n").Trim();
             if (text.Length > 12_000) text = text[..12_000];
             return text.Length >= 40;
         }
@@ -79,6 +81,9 @@ public static partial class CvFile
     [GeneratedRegex("<[^>]+>")]
     private static partial Regex TagRegex();
 
-    [GeneratedRegex(@"\s+")]
+    [GeneratedRegex(@"[ \t\f\v\u00A0]+")]
     private static partial Regex WhitespaceRegex();
+
+    [GeneratedRegex(@"\s*\n\s*")]
+    private static partial Regex BlankLinesRegex();
 }
