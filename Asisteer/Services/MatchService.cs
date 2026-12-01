@@ -14,12 +14,13 @@ public enum RankOutcome
 }
 
 /// <summary>
-/// Sert filtre (seviye, bölüm, çalışma şekli, şehir) kuraldır. Geçen ilanlar Gemini ile
-/// sıralanır ve gerekçesi saklanır. Anahtar yoksa veya çağrı düşerse kural puanı durur.
-/// Gerekçe, eşleşen beceri ve ifadelerden kurulmuş sabit bir edilgen cümledir.
+/// Sert filtre (seviye, bölüm, çalışma şekli, şehir) kuraldır. Geçen ilanlar, öğrenci yapay zekâ ile işlemeye
+/// onay verdiyse Gemini ile sıralanır; model yalnızca ilan kimliklerinin sırasını döndürür. Anahtar, onay yoksa
+/// veya çağrı düşerse kural puanı durur.
+/// Gerekçe, eşleşen beceri ve ifadelerden kurulmuş sabit bir edilgen cümledir; modelden gelmez.
 /// Sayfa açılışında yeniden hesaplanmaz.
 /// </summary>
-public class MatchService(AppDbContext db, GeminiClient gemini, ILogger<MatchService> log)
+public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle throttle, ILogger<MatchService> log)
 {
     public static MatchEvaluation Evaluate(StudentProfile s, Listing l)
     {
@@ -125,17 +126,21 @@ public class MatchService(AppDbContext db, GeminiClient gemini, ILogger<MatchSer
             }
             passing = passing.OrderByDescending(x => x.Eval.Score).Take(20).ToList();
 
-            IReadOnlyList<RankedItem>? ranked = null;
-            if (gemini.Enabled && passing.Count > 0)
+            IReadOnlyList<Guid>? ranked = null;
+            // Onay yoksa profil metni modele gitmez; eşleşme yalnızca kuralla sıralanır.
+            if (gemini.Enabled && passing.Count > 0 && await LlmConsent.HasAsync(db, studentId))
             {
                 try
                 {
-                    ranked = await gemini.RankAsync(
+                    if (!throttle.TryAcquire(studentId, out _))
+                        throw new GeminiException(GeminiFailure.RateLimit);
+                    var result = await gemini.RankAsync(
                         string.Join(", ", student.Skills),
                         student.Goal,
-                        passing.Select(x => (x.Listing.Id, x.Listing.Title, x.Listing.Description, string.Join(", ", x.Listing.Skills))).ToList());
-                    outcome = ranked.Count == 0 ? RankOutcome.Unavailable : RankOutcome.Llm;
-                    if (ranked.Count == 0) ranked = null;
+                        passing.Select(x => (x.Listing.Id, x.Listing.Title, x.Listing.Description, string.Join(", ", x.Listing.Skills))).ToList(),
+                        KnownPersonalData.ForStudent(student));
+                    ranked = result.Value;
+                    outcome = RankOutcome.Llm;
                 }
                 catch (GeminiException ex)
                 {
@@ -153,14 +158,13 @@ public class MatchService(AppDbContext db, GeminiClient gemini, ILogger<MatchSer
             for (var i = 0; i < ordered.Count; i++)
             {
                 var row = ordered[i];
-                var reasons = row.Eval.Reasons;
                 var score = ranked is null ? row.Eval.Score : 1000 - i;
                 db.MatchResults.Add(new MatchResult
                 {
                     StudentId = studentId,
                     ListingId = row.Listing.Id,
                     Score = score,
-                    Reasons = reasons,
+                    Reasons = row.Eval.Reasons,
                 });
             }
         }
@@ -168,25 +172,24 @@ public class MatchService(AppDbContext db, GeminiClient gemini, ILogger<MatchSer
         return outcome;
     }
 
-    private static List<(Listing Listing, MatchEvaluation Eval, string? Reason)> Order(
+    /// <summary>Model yalnızca sıra verir. Listede olmayan kimlikler atılır; eksik kalanlar kural sırasıyla sona eklenir.</summary>
+    internal static List<(Listing Listing, MatchEvaluation Eval)> Order(
         List<(Listing Listing, MatchEvaluation Eval)> passing,
-        IReadOnlyList<RankedItem>? ranked)
+        IReadOnlyList<Guid>? ranked)
     {
-        if (ranked is null)
-            return passing.Select(x => (x.Listing, x.Eval, (string?)null)).ToList();
+        if (ranked is null) return passing.ToList();
 
         var byId = passing.ToDictionary(x => x.Listing.Id);
         var seen = new HashSet<Guid>();
-        var ordered = new List<(Listing Listing, MatchEvaluation Eval, string? Reason)>();
-        foreach (var item in ranked)
+        var ordered = new List<(Listing Listing, MatchEvaluation Eval)>();
+        foreach (var id in ranked)
         {
-            if (!byId.TryGetValue(item.Id, out var row) || !seen.Add(item.Id)) continue;
-            var reason = item.Reason.Length >= 8 ? item.Reason : null;
-            ordered.Add((row.Listing, row.Eval, reason));
+            if (!byId.TryGetValue(id, out var row) || !seen.Add(id)) continue;
+            ordered.Add(row);
         }
         foreach (var row in passing)
             if (seen.Add(row.Listing.Id))
-                ordered.Add((row.Listing, row.Eval, null));
+                ordered.Add(row);
         return ordered;
     }
 
