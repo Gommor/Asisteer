@@ -16,5 +16,11 @@ public abstract class AppController : Controller
     protected void Flash(string message) => TempData["Ok"] = message;
     protected void FlashError(string message) => TempData["Hata"] = message;
 
+    /// <summary>Yapay zekâ çağrısında gizlenen bilgi sayısı ve uyarılar. Boşsa gösterilmez.</summary>
+    protected void FlashNotice(string? message)
+    {
+        if (!string.IsNullOrWhiteSpace(message)) TempData["Bilgi"] = message;
+    }
+
     protected string Origin => $"{Request.Scheme}://{Request.Host}";
 }
