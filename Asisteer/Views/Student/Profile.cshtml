@@ -14,7 +14,35 @@
         </div>
     </div>
 
-    <form method="post" asp-controller="Student" asp-action="ReadCv" enctype="multipart/form-data" data-once class="panel">
+    @{
+        var llmConsent = ViewData["LlmConsent"] is true;
+        var llmConsentAt = ViewData["LlmConsentAt"] as DateTimeOffset?;
+    }
+    <div class="panel" id="yapay-zeka-onay">
+        <h2 class="h4 mb-2">Yapay zekâ ile işleme</h2>
+        <p class="text-muted">CV okuma, ilan özeti ve öneri sıralaması Google Gemini ile yapılır. Modele gitmeden önce ad, e-posta, telefon, kimlik numarası, IBAN ve bağlantıların gizlenir. İstemezsen kullanma: eşleşmelerin kurala göre çalışmaya devam eder, akademisyen de kararını kendi okumasıyla verir. <a href="/gizlilik#yapay-zeka">Ayrıntılar</a></p>
+        @if (llmConsent)
+        {
+            <p class="mb-2">Onay verdin@(llmConsentAt is DateTimeOffset at ? $" ({at.ToLocalTime():dd.MM.yyyy})" : "").</p>
+            <form method="post" action="/ogrenci/yapay-zeka/onay-geri-al" data-once onsubmit="return confirm('Onay geri alınsın mı? Modelle üretilmiş özetlerin silinir.');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-quiet btn-sm">Onayı geri al</button>
+            </form>
+        }
+        else
+        {
+            <form method="post" action="/ogrenci/yapay-zeka/onay" data-once>
+                @Html.AntiForgeryToken()
+                <label class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" name="llmonay" value="evet" required />
+                    <span class="form-check-label">Profilimin ve CV'min tanınan kişisel bilgiler gizlendikten sonra Google Gemini ile işlenmesine izin veriyorum. İstediğim zaman geri alabilirim.</span>
+                </label>
+                <button type="submit" class="btn btn-line btn-sm">Onay ver</button>
+            </form>
+        }
+    </div>
+
+    <form id="cv" method="post" asp-controller="Student" asp-action="ReadCv" enctype="multipart/form-data" data-once class="panel">
         <h2 class="h4 mb-2">CV'den doldur</h2>
         <p class="text-muted">PDF veya Word yükle. Oku, adı, üniversiteyi, bölümü, becerileri ve tanıtımı forma yazar; kaydete basmadan profile geçmez. Profiline ekle, PDF'i profilde saklar.</p>
         @if (ViewData["CvError"] is string cvError)
@@ -42,6 +70,13 @@
             <input class="form-check-input" type="checkbox" id="cv-onay" name="onay" value="evet" />
             <span class="form-check-label">CV bilgilerim yalnızca başvurduğum projenin akademisyeni tarafından görülebilir.</span>
         </label>
+        @if (!llmConsent)
+        {
+            <label class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" name="llmonay" value="evet" />
+                <span class="form-check-label">Oku için: CV'min tanınan kişisel bilgiler gizlendikten sonra Google Gemini ile işlenmesine izin veriyorum.</span>
+            </label>
+        }
     </form>
     @if (ViewData["HasCv"] is true)
     {
