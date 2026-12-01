@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Student))]
-public class StudentController(AppDbContext db, MatchService matches, ApplicationService applications, GeminiClient gemini) : AppController
+public class StudentController(AppDbContext db, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle) : AppController
 {
     [HttpGet("/ogrenci")]
     public async Task<IActionResult> Index()
@@ -78,7 +78,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     }
 
     [HttpPost("/ogrenci/profil/cv"), RequestSizeLimit(6 * 1024 * 1024)]
-    public async Task<IActionResult> ReadCv(IFormFile? cv)
+    public async Task<IActionResult> ReadCv(IFormFile? cv, string? llmonay)
     {
         var existing = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
         var vm = ToVm(existing);
@@ -88,9 +88,20 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             ViewData["CvError"] = "Gemini anahtarı ayarlı değil. Alanları kendin doldur.";
             return View(nameof(Profile), vm);
         }
+        if (!await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay))
+        {
+            ViewData["CvError"] = "CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin.";
+            return View(nameof(Profile), vm);
+        }
+        ViewData["LlmConsent"] = true;
         if (cv is null || cv.Length == 0)
         {
             ViewData["CvError"] = "Bir CV dosyası seç.";
+            return View(nameof(Profile), vm);
+        }
+        if (!throttle.TryAcquire(CurrentUserId, out var wait))
+        {
+            ViewData["CvError"] = LlmThrottle.Message(wait);
             return View(nameof(Profile), vm);
         }
 
@@ -108,7 +119,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
 
         try
         {
-            var suggestion = await gemini.ReadCvAsync(pdf, text);
+            var result = await gemini.ReadCvAsync(pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing));
+            var suggestion = result.Value;
+            FlashNotice(result.Info.Notice());
             var tags = TextUtil.ParseTags(string.Join(", ", suggestion.Skills));
             var hasIdentity = suggestion.FullName.Length >= 3
                 || suggestion.University.Length >= 2
@@ -146,6 +159,10 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
         {
             ViewData["CvError"] = "Gemini anahtarı geçersiz. Alanları kendin doldur.";
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
+        {
+            ViewData["CvError"] = "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.";
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {
@@ -225,6 +242,38 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .FirstOrDefaultAsync();
         ViewData["HasCv"] = cv is not null;
         ViewData["CvName"] = cv;
+
+        var consentAt = await db.Users.AsNoTracking()
+            .Where(u => u.Id == CurrentUserId)
+            .Select(u => u.LlmConsentAt)
+            .FirstOrDefaultAsync();
+        ViewData["LlmConsent"] = consentAt is not null;
+        ViewData["LlmConsentAt"] = consentAt;
+    }
+
+    [HttpPost("/ogrenci/yapay-zeka/onay")]
+    public async Task<IActionResult> GiveLlmConsent(string? llmonay)
+    {
+        if (llmonay != LlmConsent.FormValue)
+        {
+            FlashError("Onay vermek için kutuyu işaretle.");
+            return RedirectToAction(nameof(Profile));
+        }
+        await LlmConsent.GrantAsync(db, CurrentUserId);
+        Flash("Onayın kaydedildi. İstediğin zaman geri alabilirsin. Öneri sıralaması bir sonraki yenilemede yapay zekâ ile yapılır.");
+        return RedirectToAction(nameof(Profile));
+    }
+
+    /// <summary>Onayı geri alır: modelle üretilmiş özetler silinir, eşleşmeler yalnızca kurala göre yeniden dizilir.</summary>
+    [HttpPost("/ogrenci/yapay-zeka/onay-geri-al")]
+    public async Task<IActionResult> WithdrawLlmConsent()
+    {
+        var uid = CurrentUserId;
+        await LlmConsent.WithdrawAsync(db, uid);
+        var published = await db.StudentProfiles.AsNoTracking().AnyAsync(p => p.UserId == uid && p.PublishedAt != null);
+        if (published) await matches.RecomputeForStudentAsync(uid);
+        Flash("Onayın geri alındı. Üretilmiş özetlerin silindi, eşleşmelerin yalnızca kurala göre sıralanıyor.");
+        return RedirectToAction(nameof(Profile));
     }
 
     [HttpPost("/ogrenci/profil")]
