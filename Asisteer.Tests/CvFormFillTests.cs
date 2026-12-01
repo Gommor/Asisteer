@@ -100,6 +100,51 @@ public class CvFormFillTests
     }
 
     [Fact]
+    public void About_section_stays_and_ai_sentences_follow_after_a_blank_line()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Hakkında
+            Makine öğrenmesi ve veri görselleştirme ile ilgileniyorum. Takım çalışmalarında yer alıyorum.
+            Eğitim
+            Gedik Üniversitesi Bilgisayar Mühendisliği
+            Beceriler: Python, SQL
+            Bitirme projesi: Rulman titreşim verisi analizi
+            """;
+
+        var goal = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python", "SQL"],
+            "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım.",
+            cv);
+
+        var parts = goal.Split("\n\n");
+        Assert.Equal(2, parts.Length);
+        Assert.Equal("Makine öğrenmesi ve veri görselleştirme ile ilgileniyorum. Takım çalışmalarında yer alıyorum.", parts[0]);
+        Assert.Contains("öğrencisiyim", parts[1]);
+        Assert.Contains("çalışmaktayım", parts[1]);
+        Assert.Contains("Rulman titreşim verisi analizi üzerinde çalışmaktayım.", parts[1]);
+        Assert.DoesNotContain("Hakkında", parts[0]);
+    }
+
+    [Fact]
+    public void Cv_without_an_about_section_still_gets_an_intro()
+    {
+        var goal = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python", "SQL"],
+            "",
+            Cv);
+
+        Assert.DoesNotContain("\n\n", goal);
+        Assert.Contains("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.", goal);
+        Assert.Contains("Python ve SQL alanlarında çalışmaktayım.", goal);
+        Assert.Contains("Rulman titreşim verisi üzerinde bitirme projesi yaptım.", goal);
+    }
+
+    [Fact]
     public void Raw_pdf_without_text_keeps_a_first_person_sentence()
     {
         const string spoken = "Veri analizi alanında çalışmaktayım ve bitirme projemi sürdürüyorum.";

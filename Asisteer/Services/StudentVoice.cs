@@ -36,8 +36,15 @@ public static partial class StudentVoice
             if (added >= 4 || sentences.Count >= 8) break;
         }
 
-        var text = string.Join(' ', sentences).Trim();
-        return text.Length <= 1600 ? text : Cut(text, 1600);
+        var about = About(cvText);
+        if (about.Length > 0)
+            sentences.RemoveAll(sentence => Covered(sentence, about));
+
+        var ai = string.Join(' ', sentences).Trim();
+        var text = about.Length > 0 && ai.Length > 0 ? about + "\n\n" + ai
+            : about.Length > 0 ? about
+            : ai;
+        return text.Length <= 1900 ? text : Cut(text, 1900);
     }
 
     private static string Opening(string? university, string? department, IReadOnlyList<string>? skills)
@@ -95,24 +102,80 @@ public static partial class StudentVoice
         }
     }
 
+    /// <summary>Hakkında bölümünün kendi metni. Başlık alınmaz; bölüm bir sonraki başlıkta biter.</summary>
+    private static string About(string cv)
+    {
+        var parts = new List<string>();
+        var collecting = false;
+        foreach (var raw in cv.Split('\n'))
+        {
+            var line = raw.Trim();
+            var folded = PromptGuard.Fold(line);
+            if (!collecting)
+            {
+                if (!IsAboutHeader(folded)) continue;
+                collecting = true;
+                var rest = ValueAfterLabel(line);
+                if (rest.Length > 0 && !IsContact(PromptGuard.Fold(rest))) parts.Add(rest);
+                continue;
+            }
+            if (line.Length == 0) continue;
+            if (IsSectionBreak(folded)) break;
+            if (IsContact(folded)) continue;
+            parts.Add(line.TrimStart('-', '*', '•', '·', '–').Trim());
+        }
+        return EnsurePeriod(Collapse(string.Join(' ', parts)));
+    }
+
     private static IEnumerable<string> DetailLines(string cv)
     {
         var seen = false;
+        var skipAbout = false;
         foreach (var raw in cv.Split('\n'))
         {
             var line = raw.Trim().TrimStart('-', '*', '•', '·', '–').Trim();
             if (line.Length == 0) continue;
+            var folded = PromptGuard.Fold(line);
+            if (IsAboutHeader(folded))
+            {
+                skipAbout = true;
+                continue;
+            }
+            if (skipAbout)
+            {
+                if (!IsSectionBreak(folded)) continue;
+                skipAbout = false;
+            }
             if (!seen)
             {
                 seen = true;
                 if (LooksLikeName(line)) continue;
             }
             if (line.Length < 12) continue;
-            var folded = PromptGuard.Fold(line);
-            if (folded.Contains('@') || folded.Contains("http") || folded.Contains("www.")) continue;
-            if (IsHeader(folded) || IsPersonal(folded) || IsSkillList(folded)) continue;
+            if (IsContact(folded) || IsHeader(folded) || IsPersonal(folded) || IsSkillList(folded)) continue;
             yield return line;
         }
+    }
+
+    private static bool IsAboutHeader(string folded)
+    {
+        var text = folded.Trim().TrimEnd(':', '.', ' ');
+        var label = LabelOf(folded);
+        var probe = label.Length > 0 ? label : text;
+        return probe is "hakkinda" or "hakkimda" or "about" or "ozet" or "summary";
+    }
+
+    private static bool IsSectionBreak(string folded)
+        => IsHeader(folded) || IsSkillList(folded) || IsPersonal(folded) || GenericLabels.Contains(LabelOf(folded));
+
+    private static bool IsContact(string folded)
+        => folded.Contains('@') || folded.Contains("http") || folded.Contains("www.");
+
+    private static string ValueAfterLabel(string line)
+    {
+        var colon = line.IndexOf(':');
+        if (colon is <= 0 or > 40) return "";
+        return line[(colon + 1)..].Trim();
     }
 
     private static string ToSentence(string line)

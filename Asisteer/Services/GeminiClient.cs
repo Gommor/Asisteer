@@ -65,10 +65,11 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
-            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Dört ile altı cümle, yaklaşık 400-1500 karakter.
-            İlk cümle belgedeki okul ve bölümü söyler: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim" gibi. Okul yoksa bu cümleyi kurma.
-            Sonraki cümleler belgede yazan ders, proje, staj ve çalışma alanını ayrı ayrı anlatır. Her cümle belgedeki bir bilgiyi taşır.
-            Becerileri "şu alanlarda çalışmaktayım" diye topla. Proje ve staj cümlelerinde belgede yazan işi söyle.
+            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Üç veya dört cümle.
+            Hakkında, Hakkımda veya Özet bölümü varsa onu kopyalama; o metin ayrıca konur. Yine de goal boş kalmasın.
+            Belgede hakkında bölümü olmasa da goal yaz. İlk cümle belgedeki okul ve bölümü söyler: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim" gibi. Okul yoksa bu cümleyi kurma.
+            Sonraki cümleler belgede yazan ders, proje, staj ve çalışma alanını ayrı ayrı anlatır.
+            Becerileri "şu alanlarda çalışmaktayım" diye topla.
             Yalnızca belgede geçen okul, bölüm, ders, proje, staj ve beceriyi kullan. Belgede olmayan iş, yıl, kurum, beceri veya sonuç yazma.
             Üçüncü kişi kullanma. E-posta, telefon, adres, doğum bilgisi ve bağlantı yazma.
 
