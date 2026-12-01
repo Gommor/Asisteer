@@ -19,19 +19,16 @@ public static partial class StudentVoice
 
         var about = About(cvText);
         var spoken = new List<string>();
-
-        foreach (var sentence in Opening(university, department, skills))
-            Add(spoken, sentence);
+        if (about.Length == 0)
+            foreach (var sentence in Opening(university, department, skills))
+                Add(spoken, sentence, about);
+        foreach (var sentence in WorkSentences(cvText))
+            Add(spoken, sentence, about);
         foreach (var sentence in ModelSentences(modelGoal, cvText))
-            Add(spoken, sentence);
-        if (!string.IsNullOrWhiteSpace(cvText))
-        {
-            foreach (var sentence in WorkSentences(cvText))
-            {
-                Add(spoken, sentence);
-                if (spoken.Count >= 4) break;
-            }
-        }
+            Add(spoken, sentence, about);
+        if (spoken.Count < 2)
+            foreach (var sentence in Opening(university, department, skills))
+                Add(spoken, sentence, about);
 
         if (spoken.Count > 4) spoken.RemoveRange(4, spoken.Count - 4);
         var ai = string.Join(' ', spoken).Trim();
@@ -39,14 +36,21 @@ public static partial class StudentVoice
         return about.Length > 0 ? about : ai;
     }
 
-    private static void Add(List<string> sentences, string sentence)
+    private static void Add(List<string> sentences, string sentence, string about)
     {
         sentence = EnsurePeriod(Collapse(sentence));
         if (sentence.Length < 20 || IsPrivate(sentence)) return;
+        if (about.Length > 0 && (Covered(sentence, about) || Repeats(sentence, about))) return;
         if (IsSkillPitch(sentence) && sentences.Any(IsSkillPitch)) return;
-        if (sentences.Any(existing => Covered(sentence, existing))) return;
+        if (sentences.Any(existing => Covered(sentence, existing) || Repeats(sentence, existing))) return;
         sentences.Add(sentence);
         if (sentences.Count > 4) sentences.RemoveRange(4, sentences.Count - 4);
+    }
+
+    private static bool Repeats(string sentence, string earlier)
+    {
+        var core = sentence.Trim().TrimEnd('.', '!', '?');
+        return core.Length >= 24 && PromptGuard.Fold(earlier).Contains(PromptGuard.Fold(core), StringComparison.Ordinal);
     }
 
     private static IEnumerable<string> Opening(string? university, string? department, IReadOnlyList<string>? skills)
@@ -89,7 +93,11 @@ public static partial class StudentVoice
                 section = IsWorkHeader(folded) ? Section.Work : Section.Other;
                 continue;
             }
-            if (section == Section.About) continue;
+            if (section == Section.About)
+            {
+                if (!IsSectionBreak(folded)) continue;
+                section = Section.Other;
+            }
             if (!seen)
             {
                 seen = true;
@@ -101,29 +109,95 @@ public static partial class StudentVoice
         }
     }
 
-    /// <summary>Hakkında bölümünün kendi metni. Adres ve iletişim satırları alınmaz.</summary>
+    /// <summary>CV'de hazır duran tanıtım. Başlıklı bölüm yoksa, tanıtım gibi duran paragraf.</summary>
     private static string About(string cv)
+    {
+        var headed = ProseAfterAboutHeader(cv);
+        if (headed.Length > 0) return headed;
+        return LooseProse(cv);
+    }
+
+    private static string ProseAfterAboutHeader(string cv)
     {
         var parts = new List<string>();
         var collecting = false;
         foreach (var raw in cv.Split('\n'))
         {
-            var line = raw.Trim();
+            var line = raw.Trim().TrimStart('-', '*', '•', '·', '–').Trim();
             if (line.Length == 0) continue;
             var folded = PromptGuard.Fold(line);
             if (!collecting)
             {
                 if (!IsAboutHeader(folded)) continue;
                 collecting = true;
-                var rest = ValueAfterLabel(line);
-                if (rest.Length > 0 && !IsPrivate(rest)) parts.Add(rest);
+                var rest = TextAfterAboutLabel(line, folded);
+                if (rest.Length > 0) parts.Add(rest);
                 continue;
             }
             if (IsSectionBreak(folded)) break;
-            if (IsPrivate(line)) continue;
-            parts.Add(line.TrimStart('-', '*', '•', '·', '–').Trim());
+            parts.Add(line);
         }
-        return EnsurePeriod(Collapse(string.Join(' ', parts)));
+        return KeepProse(string.Join(' ', parts));
+    }
+
+    private static string LooseProse(string cv)
+    {
+        var best = "";
+        var buf = new List<string>();
+        void Flush()
+        {
+            var text = KeepProse(string.Join(' ', buf));
+            if (text.Length > best.Length && text.Length >= 40 && IsBio(text)) best = text;
+            buf.Clear();
+        }
+
+        foreach (var raw in cv.Split('\n'))
+        {
+            var line = raw.Trim().TrimStart('-', '*', '•', '·', '–').Trim();
+            if (line.Length == 0) { Flush(); continue; }
+            var folded = PromptGuard.Fold(line);
+            if (IsHeader(folded) || IsAboutHeader(folded) || IsAddressHeader(folded) || IsPersonal(folded) || IsSkillList(folded))
+            {
+                Flush();
+                continue;
+            }
+            if (LooksLikeName(line)) continue;
+            buf.Add(line);
+        }
+        Flush();
+        return best;
+    }
+
+    private static string KeepProse(string text)
+    {
+        var kept = SplitSentences(text).Where(sentence => sentence.Length >= 20 && !IsPrivate(sentence)).ToList();
+        return EnsurePeriod(Collapse(string.Join(' ', kept)));
+    }
+
+    private static bool IsBio(string text)
+    {
+        var folded = PromptGuard.Fold(text);
+        return folded.Contains("ilgilen", StringComparison.Ordinal)
+            || folded.Contains("merak", StringComparison.Ordinal)
+            || folded.Contains("hedefl", StringComparison.Ordinal)
+            || folded.Contains("kendimi", StringComparison.Ordinal)
+            || folded.Contains("tutku", StringComparison.Ordinal)
+            || folded.Contains("odaklan", StringComparison.Ordinal)
+            || folded.Contains("ogrencisiyim", StringComparison.Ordinal)
+            || folded.Contains("ogrenciyim", StringComparison.Ordinal);
+    }
+
+    private static string TextAfterAboutLabel(string line, string folded)
+    {
+        foreach (var key in AboutKeys.OrderByDescending(key => key.Length))
+        {
+            if (!folded.StartsWith(key, StringComparison.Ordinal)) continue;
+            if (folded.Length == key.Length) return "";
+            var next = folded[key.Length];
+            if (next is not (' ' or ':' or '-' or '–')) continue;
+            return line[key.Length..].TrimStart(' ', ':', '-', '–').Trim();
+        }
+        return "";
     }
 
     private static string ToSentence(string line)
@@ -217,11 +291,18 @@ public static partial class StudentVoice
         return StreetRegex().IsMatch(folded);
     }
 
+    private static readonly string[] AboutKeys =
+    [
+        "hakkimda", "hakkinda", "kisisel profil", "profil ozeti", "profesyonel ozet", "kisa ozet",
+        "kariyer hedefi", "kariyer hedefim", "about me", "about", "summary", "ozet", "profil", "profile",
+        "tanitim", "objective",
+    ];
+
     private static bool IsAboutHeader(string folded)
     {
         var label = LabelOf(folded);
-        var probe = label.Length > 0 ? label : folded.Trim().TrimEnd(':', '.', ' ');
-        return probe is "hakkinda" or "hakkimda" or "about" or "ozet" or "summary";
+        var probe = (label.Length > 0 ? label : folded).Trim().TrimEnd(':', '.', '-', '–', ' ');
+        return AboutKeys.Any(key => probe.Equals(key, StringComparison.Ordinal) || probe.StartsWith(key + " ", StringComparison.Ordinal));
     }
 
     private static bool IsAddressHeader(string folded)
@@ -241,7 +322,7 @@ public static partial class StudentVoice
     }
 
     private static bool IsSectionBreak(string folded)
-        => IsHeader(folded) || IsSkillList(folded) || IsPersonal(folded) || IsAddressHeader(folded) || WorkLabels.Contains(LabelOf(folded));
+        => IsHeader(folded) || IsSkillList(folded) || IsPersonal(folded) || IsAddressHeader(folded) || IsWorkHeader(folded) || IsWorkLabel(LabelOf(folded));
 
     private static bool IsHeader(string folded)
     {

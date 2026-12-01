@@ -195,6 +195,37 @@ public class CvFormFillTests
     }
 
     [Fact]
+    public void Profile_heading_is_copied_and_the_extra_sentences_do_not_repeat_it()
+    {
+        const string cv = """
+            Ayşe Yılmaz
+            Ahmet Yesevi Mah. Pendik/İstanbul
+            Profil
+            Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL ile ilgileniyorum.
+            Bitirme projesi: Rulman titreşim verisi analizi
+            Staj: Sensör verisi üzerinde raporlama yaptım.
+            """;
+
+        var goal = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python", "SQL"],
+            "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım.",
+            cv);
+
+        var parts = goal.Split("\n\n");
+        Assert.Equal(2, parts.Length);
+        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL ile ilgileniyorum.", parts[0]);
+        Assert.DoesNotContain("Ahmet Yesevi", goal);
+        Assert.DoesNotContain("Pendik", goal);
+        Assert.DoesNotContain("öğrencisiyim", parts[1]);
+        Assert.DoesNotContain("alanlarında çalışmaktayım", parts[1]);
+        Assert.Contains("Rulman titreşim verisi analizi", parts[1]);
+        Assert.Contains("raporlama yaptım", parts[1]);
+        Assert.InRange(parts[1].Split('.', StringSplitOptions.RemoveEmptyEntries).Length, 2, 4);
+    }
+
+    [Fact]
     public void Cv_without_an_about_section_still_gets_an_intro()
     {
         var goal = StudentVoice.Intro(
