@@ -8,16 +8,22 @@ namespace Asisteer.Services;
 /// </summary>
 public static partial class StudentVoice
 {
-    public static string Intro(string? university, string? department, IReadOnlyList<string>? skills, string? modelGoal, string? cvText)
+    public static string Intro(string? university, string? department, IReadOnlyList<string>? skills, string? modelGoal, string? cvText, string? modelAbout = null)
     {
         if (string.IsNullOrWhiteSpace(cvText))
         {
-            var only = ModelSentences(modelGoal, null).Select(EnsurePeriod).Where(s => s.Length >= 20).Take(4).ToList();
-            if (only.Count > 0) return string.Join(' ', only);
+            var copied = QuotedAbout(modelAbout, null);
+            var only = ModelSentences(modelGoal, null).Select(EnsurePeriod).Where(s => s.Length >= 20 && !IsPrivate(s)).Take(4).ToList();
+            var tail = string.Join(' ', only);
+            if (copied.Length > 0 && tail.Length > 0) return copied + "\n\n" + tail;
+            if (copied.Length > 0) return copied;
+            if (tail.Length > 0) return tail;
             return string.Join(' ', Opening(university, department, skills));
         }
 
-        var about = About(cvText);
+        var local = About(cvText);
+        var quoted = QuotedAbout(modelAbout, cvText);
+        var about = local.Length >= quoted.Length ? local : quoted;
         var spoken = new List<string>();
         if (about.Length == 0)
             foreach (var sentence in Opening(university, department, skills))
@@ -119,25 +125,78 @@ public static partial class StudentVoice
 
     private static string ProseAfterAboutHeader(string cv)
     {
-        var parts = new List<string>();
-        var collecting = false;
-        foreach (var raw in cv.Split('\n'))
+        var text = cv.Replace("\r\n", "\n").Replace('\r', '\n');
+        var folded = PromptGuard.Fold(text);
+        var start = -1;
+        var keyLen = 0;
+        foreach (var key in AboutKeys.OrderByDescending(key => key.Length))
         {
-            var line = raw.Trim().TrimStart('-', '*', '•', '·', '–').Trim();
-            if (line.Length == 0) continue;
-            var folded = PromptGuard.Fold(line);
-            if (!collecting)
-            {
-                if (!IsAboutHeader(folded)) continue;
-                collecting = true;
-                var rest = TextAfterAboutLabel(line, folded);
-                if (rest.Length > 0) parts.Add(rest);
-                continue;
-            }
-            if (IsSectionBreak(folded)) break;
-            parts.Add(line);
+            var at = HeadingAt(folded, key, 0, allowMidLine: key.Length >= 8);
+            if (at < 0 || (start >= 0 && at >= start)) continue;
+            start = at;
+            keyLen = key.Length;
         }
-        return KeepProse(string.Join(' ', parts));
+        if (start < 0) return "";
+
+        var from = start + keyLen;
+        while (from < text.Length && text[from] is ' ' or ':' or '-' or '–' or '\n') from++;
+        var end = NextSection(folded, from);
+        var slice = end > from ? text[from..end] : "";
+        var prose = KeepProse(slice);
+        return prose.Length > 900 ? Cut(prose, 900) : prose;
+    }
+
+    private static int NextSection(string folded, int from)
+    {
+        var end = InlineSection(folded, from);
+        var line = from;
+        for (var i = from; i <= folded.Length; i++)
+        {
+            if (i < folded.Length && folded[i] != '\n') continue;
+            var content = folded[line..i].Trim();
+            if (content.Length > 0 && IsSectionBreak(content)) return Math.Min(line, end);
+            if (i == folded.Length) break;
+            line = i + 1;
+        }
+        return end;
+    }
+
+    private static int InlineSection(string folded, int from)
+    {
+        var best = folded.Length;
+        foreach (var key in new[] { "is deneyimi", "egitim", "deneyimler", "beceriler", "yetenekler", "projeler", "projects", "stajlar", "iletisim", "sertifikalar" })
+        {
+            var at = from;
+            while (at < folded.Length)
+            {
+                at = folded.IndexOf(key, at, StringComparison.Ordinal);
+                if (at < 0) break;
+                var after = at + key.Length;
+                var beforeOk = at == 0 || !char.IsLetter(folded[at - 1]);
+                var afterOk = after >= folded.Length || folded[after] is ':' or '\n';
+                if (beforeOk && afterOk && at < best) best = at;
+                at += key.Length;
+            }
+        }
+        return best;
+    }
+
+    private static int HeadingAt(string folded, string key, int from, bool allowMidLine)
+    {
+        var at = from;
+        while (at >= 0 && at < folded.Length)
+        {
+            at = folded.IndexOf(key, at, StringComparison.Ordinal);
+            if (at < 0) return -1;
+            var beforeOk = at == 0 || !char.IsLetter(folded[at - 1]);
+            var after = at + key.Length;
+            var afterOk = after >= folded.Length || !char.IsLetter(folded[after]);
+            var lineStart = at == 0 || folded[at - 1] == '\n';
+            var colon = after < folded.Length && folded[after] == ':';
+            if (beforeOk && afterOk && (lineStart || colon || allowMidLine)) return at;
+            at += Math.Max(key.Length, 1);
+        }
+        return -1;
     }
 
     private static string LooseProse(string cv)
@@ -147,25 +206,60 @@ public static partial class StudentVoice
         void Flush()
         {
             var text = KeepProse(string.Join(' ', buf));
-            if (text.Length > best.Length && text.Length >= 40 && IsBio(text)) best = text;
+            if (text.Length > best.Length && IsLooseIntro(text)) best = text;
             buf.Clear();
         }
 
-        foreach (var raw in cv.Split('\n'))
+        foreach (var raw in cv.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
         {
             var line = raw.Trim().TrimStart('-', '*', '•', '·', '–').Trim();
-            if (line.Length == 0) { Flush(); continue; }
+            if (line.Length == 0)
+            {
+                if (KeepProse(string.Join(' ', buf)).Length >= 40) Flush();
+                continue;
+            }
             var folded = PromptGuard.Fold(line);
-            if (IsHeader(folded) || IsAboutHeader(folded) || IsAddressHeader(folded) || IsPersonal(folded) || IsSkillList(folded))
+            if (IsHeader(folded) || IsAboutHeader(folded) || IsAddressHeader(folded) || IsPersonal(folded) || IsSkillList(folded) || IsTitleLine(line, folded))
             {
                 Flush();
                 continue;
             }
-            if (LooksLikeName(line)) continue;
+            if (buf.Count == 0 && LooksLikeName(line)) continue;
             buf.Add(line);
         }
         Flush();
         return best;
+    }
+
+    /// <summary>Modelin kopyaladığı tanıtım, CV metninde gerçekten geçiyorsa kullanılır.</summary>
+    private static string QuotedAbout(string? modelAbout, string? cv)
+    {
+        if (string.IsNullOrWhiteSpace(modelAbout)) return "";
+        var sentences = SplitSentences(modelAbout).Select(StripHeading).Where(sentence => sentence.Length >= 20 && !IsPrivate(sentence)).ToList();
+        if (sentences.Count == 0) return "";
+        if (!string.IsNullOrWhiteSpace(cv))
+            sentences = sentences.Where(sentence => AppearsIn(sentence, cv)).ToList();
+        return KeepProse(string.Join(' ', sentences));
+    }
+
+    private static string StripHeading(string sentence)
+    {
+        var folded = PromptGuard.Fold(sentence);
+        foreach (var key in AboutKeys.OrderByDescending(key => key.Length))
+        {
+            if (!folded.StartsWith(key, StringComparison.Ordinal)) continue;
+            if (folded.Length == key.Length) return "";
+            if (folded[key.Length] is not (' ' or ':' or '-' or '–')) continue;
+            return sentence[key.Length..].TrimStart(' ', ':', '-', '–').Trim();
+        }
+        return sentence;
+    }
+
+    private static bool AppearsIn(string sentence, string cv)
+    {
+        var needle = Collapse(PromptGuard.Fold(sentence)).TrimEnd('.', '!', '?');
+        if (needle.Length < 24) return false;
+        return Collapse(PromptGuard.Fold(cv)).Contains(needle, StringComparison.Ordinal);
     }
 
     private static string KeepProse(string text)
@@ -174,30 +268,45 @@ public static partial class StudentVoice
         return EnsurePeriod(Collapse(string.Join(' ', kept)));
     }
 
-    private static bool IsBio(string text)
+    private static bool IsLooseIntro(string text)
     {
+        if (text.Length < 40 || !HasPersonVoice(text)) return false;
         var folded = PromptGuard.Fold(text);
-        return folded.Contains("ilgilen", StringComparison.Ordinal)
-            || folded.Contains("merak", StringComparison.Ordinal)
-            || folded.Contains("hedefl", StringComparison.Ordinal)
+        var count = SplitSentences(text).Count(sentence => sentence.Length >= 20);
+        if (count >= 2) return true;
+        return folded.Contains("ogrencisiyim", StringComparison.Ordinal)
+            || folded.Contains("ogrenciyim", StringComparison.Ordinal)
+            || folded.Contains("ilgilen", StringComparison.Ordinal)
             || folded.Contains("kendimi", StringComparison.Ordinal)
-            || folded.Contains("tutku", StringComparison.Ordinal)
-            || folded.Contains("odaklan", StringComparison.Ordinal)
-            || folded.Contains("ogrencisiyim", StringComparison.Ordinal)
-            || folded.Contains("ogrenciyim", StringComparison.Ordinal);
+            || folded.Contains("hedefl", StringComparison.Ordinal)
+            || folded.Contains("merak", StringComparison.Ordinal)
+            || folded.Contains("odaklaniyorum", StringComparison.Ordinal)
+            || folded.Contains("calisiyorum", StringComparison.Ordinal)
+            || folded.Contains("calismaktayim", StringComparison.Ordinal);
     }
 
-    private static string TextAfterAboutLabel(string line, string folded)
+    private static bool HasPersonVoice(string text)
     {
-        foreach (var key in AboutKeys.OrderByDescending(key => key.Length))
-        {
-            if (!folded.StartsWith(key, StringComparison.Ordinal)) continue;
-            if (folded.Length == key.Length) return "";
-            var next = folded[key.Length];
-            if (next is not (' ' or ':' or '-' or '–')) continue;
-            return line[key.Length..].TrimStart(' ', ':', '-', '–').Trim();
-        }
-        return "";
+        var folded = PromptGuard.Fold(text);
+        return FirstPersonRegex().IsMatch(folded) || PersonEndingRegex().IsMatch(folded);
+    }
+
+    private static bool IsTitleLine(string line, string folded)
+    {
+        var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length >= 4 && words.All(word => word.Length == 1)) return true;
+        if (IsWorkLabel(LabelOf(folded))) return true;
+        var colon = line.IndexOf(':');
+        if (colon is <= 0 or > 32) return false;
+        return !HasPersonVoice(line);
+    }
+
+    private static string Cut(string text, int max)
+    {
+        if (text.Length <= max) return text;
+        var slice = text[..max];
+        var dot = slice.LastIndexOfAny(['.', '!', '?']);
+        return (dot >= 40 ? slice[..(dot + 1)] : slice).Trim();
     }
 
     private static string ToSentence(string line)
@@ -295,7 +404,8 @@ public static partial class StudentVoice
     [
         "hakkimda", "hakkinda", "kisisel profil", "profil ozeti", "profesyonel ozet", "kisa ozet",
         "kariyer hedefi", "kariyer hedefim", "about me", "about", "summary", "ozet", "profil", "profile",
-        "tanitim", "objective",
+        "tanitim", "kisa tanitim", "objective", "ben kimim", "ozet bilgi", "kisisel ozet", "kariyer ozeti",
+        "amac", "hedef", "hedefim",
     ];
 
     private static bool IsAboutHeader(string folded)
@@ -348,9 +458,9 @@ public static partial class StudentVoice
 
     private static bool LooksLikeName(string line)
     {
-        if (line.Length > 48 || line.Any(char.IsDigit) || line.Contains(':') || line.Contains('-')) return false;
+        if (line.Length > 40 || line.Any(char.IsDigit) || line.Contains(':') || line.Contains('-')) return false;
         var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        return words.Length is >= 2 and <= 4 && words.All(word => word.All(char.IsLetter));
+        return words.Length is >= 2 and <= 3 && words.All(word => word.All(char.IsLetter));
     }
 
     private static string LabelOf(string folded)
@@ -439,10 +549,13 @@ public static partial class StudentVoice
     [GeneratedRegex(@"\b(?:ogrencisiyim|ogrenciyim|calismaktayim|calisiyorum|calistim|istiyorum|yaptim|yapiyorum|ilgileniyorum|gelistirdim|ogreniyorum|kullaniyorum|biliyorum|yazdim|aldim|oturuyorum|yasiyorum)\b", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex FirstPersonRegex();
 
+    [GeneratedRegex(@"\b[a-z0-9+#]{4,30}(?:yorum|yim)\b", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex PersonEndingRegex();
+
     [GeneratedRegex(@"[a-z0-9+#]+", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex TokenRegex();
 
-    [GeneratedRegex(@"(?<=[.!?])\s+", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    [GeneratedRegex(@"(?<=(?<!\d)[.!?])\s+", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex SentenceRegex();
 
     [GeneratedRegex(@"\s+", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]

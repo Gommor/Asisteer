@@ -65,8 +65,8 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
-            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. En az iki, en fazla dört cümle.
-            Hakkında, Hakkımda, Özet veya Profil metnini kopyalama; o metin ayrıca konur. Orada yazılan cümleyi tekrarlama.
+            about: Hakkımda, Hakkında, Özet, Profil, Tanıtım, Amaç veya Hedef başlığının altındaki paragrafı harfiyen kopyala. Başlığı yazma. Adres, telefon, e-posta ve bağlantı yazma. Yeni cümle kurma, kelime değiştirme. Böyle bir paragraf yoksa boş.
+            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. En az iki, en fazla dört cümle. about alanındaki cümleleri tekrarlama.
             Belgede hakkında bölümü olmasa da goal yaz. Proje ve staj cümlelerini öne al.
             Okul cümlesi ancak hakkında metninde yoksa yazılır: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim" gibi.
             Beceri cümlesi tek olsun: "şu alanlarda çalışmaktayım". Adres, mahalle, sokak, telefon, e-posta, doğum bilgisi ve bağlantı yazma.
@@ -90,7 +90,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         LogDone("cv", info);
         var value = checkedOutput.Value!;
         var links = CvLinks.From(cv.Source);
-        var spoken = StudentVoice.Intro(value.University, value.Department, value.Skills, value.Goal, cv.Source);
+        var spoken = StudentVoice.Intro(value.University, value.Department, value.Skills, value.Goal, cv.Source, ReadString(raw, "about"));
         return new GeminiResult<CvSuggestion>(value with { Goal = spoken, GithubUrl = links.GithubUrl, OtherLinks = links.OtherLinks }, info);
     }
 
@@ -273,8 +273,9 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["university"] = Str("Belgede yazan üniversite; yoksa boş."),
         ["department"] = Str("Belgede yazan bölüm; yoksa boş."),
         ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
-        ["goal"] = Str("Öğrencinin ağzından, belgedeki eğitim, proje, staj ve becerileri anlatan birkaç cümle."),
-    }, "fullName", "university", "department", "skills", "goal");
+        ["about"] = Str("Hazır tanıtım paragrafının belgedeki kopyası. Yoksa boş."),
+        ["goal"] = Str("Tanıtımda yazılmayan proje ve stajları anlatan iki ile dört cümle."),
+    }, "fullName", "university", "department", "skills", "about", "goal");
 
     private static JsonObject SummarySchema => Schema(new JsonObject
     {
@@ -351,6 +352,14 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             }
             return text;
         }
+    }
+
+    private static string ReadString(string? raw, string name)
+    {
+        using var doc = LlmOutputGuard.ParseObject(raw);
+        if (doc is null || !doc.RootElement.TryGetProperty(name, out var el) || el.ValueKind != JsonValueKind.String)
+            return "";
+        return el.GetString() ?? "";
     }
 
     private static string? ReadCandidateText(JsonElement root)
