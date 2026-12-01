@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Mentor))]
-public class MentorListingsController(AppDbContext db, ListingService listings, MatchService matches, ApplicationService applications, GeminiClient gemini)
+public class MentorListingsController(AppDbContext db, ListingService listings, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle)
     : AppController
 {
     // ---- Panel: ilanın başvuruları ----
@@ -48,6 +48,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             vm.Reasons = ev.Reasons;
             vm.Mismatch = ev.BlockReason;
             vm.HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == student.UserId);
+            vm.StudentLlmConsent = await LlmConsent.HasAsync(db, student.UserId);
             var summary = await db.ListingSummaries.AsNoTracking()
                 .Where(s => s.StudentId == student.UserId && s.ListingId == app.ListingId)
                 .Select(s => s.MentorText)
@@ -77,6 +78,17 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             FlashError("Gemini anahtarı ayarlı değil. Uyum yazısı çıkarılamadı.");
             return RedirectToAction(nameof(Review), new { id });
         }
+        // Aday yapay zekâ ile işlemeye onay vermediyse verisi modele gitmez; akademisyenin kararı bundan etkilenmez.
+        if (!await LlmConsent.HasAsync(db, student.UserId))
+        {
+            FlashError("Bu aday verilerinin yapay zekâ ile işlenmesine onay vermedi. Uyum yazısı çıkarılamadı.");
+            return RedirectToAction(nameof(Review), new { id });
+        }
+        if (!throttle.TryAcquire(CurrentUserId, out var wait))
+        {
+            FlashError(LlmThrottle.Message(wait));
+            return RedirectToAction(nameof(Review), new { id });
+        }
 
         var pdf = await db.StudentCvs.AsNoTracking()
             .Where(c => c.UserId == student.UserId)
@@ -84,18 +96,20 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             .FirstOrDefaultAsync();
         try
         {
-            var text = await gemini.SummarizeListingAsync(
+            var result = await gemini.SummarizeListingAsync(
                 pdf,
                 new StudentBrief(
                     Labels.LevelLabel(student.Stage, student.Status),
-                    student.University,
                     student.DepartmentLabel,
                     string.Join(", ", student.Skills),
                     student.Goal),
                 app.Listing.Title,
                 app.Listing.Description,
                 string.Join(", ", app.Listing.Skills),
-                forMentor: true);
+                forMentor: true,
+                known: KnownPersonalData.ForStudent(student));
+            var text = result.Value;
+            FlashNotice(result.Info.Notice());
 
             var row = await db.ListingSummaries.FirstOrDefaultAsync(s => s.StudentId == student.UserId && s.ListingId == app.ListingId);
             if (row is null)
@@ -121,6 +135,10 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
         {
             FlashError("Gemini anahtarı geçersiz. Uyum yazısı çıkarılamadı.");
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
+        {
+            FlashError("Yapay zekâ çıktısı doğrulamadan geçmedi, gösterilmedi. Tekrar dene.");
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {
