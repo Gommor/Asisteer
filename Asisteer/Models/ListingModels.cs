@@ -97,4 +97,7 @@ public class ApplicationReviewVm
     public string? Mismatch { get; set; }
     public bool HasCv { get; set; }
     public string? Summary { get; set; }
+
+    /// <summary>Aday yapay zekâ ile işlemeye onay vermediyse uyum yazısı üretilemez.</summary>
+    public bool StudentLlmConsent { get; set; }
 }
