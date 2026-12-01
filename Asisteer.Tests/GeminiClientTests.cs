@@ -266,6 +266,36 @@ public class GeminiClientTests
     }
 
     [Fact]
+    public async Task Cv_intro_is_first_person_and_links_come_from_the_document()
+    {
+        var body = CvBody + "\nGitHub: https://github.com/ornek-kisi\nLinkedIn: https://www.linkedin.com/in/ornek-kisi\nSite: https://ornek.dev/projeler";
+        var (client, handler, log) = Create((_, _) => Ok(new
+        {
+            fullName = "Isil Ornek",
+            university = "",
+            department = "",
+            skills = new[] { "Python", "SQL" },
+            goal = "Kubernetes ile çalıştım. Profilim https://evil.example/cv adresinde.",
+        }));
+
+        var result = await client.ReadCvAsync(TestPdf.Make(body), null, null);
+
+        var (system, user, _, _) = Parse(handler.Calls.Single().Body);
+        Assert.Contains("öğrencisiyim", system);
+        Assert.Contains("çalışmaktayım", system);
+        Assert.DoesNotContain("github.com/ornek-kisi", user, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("linkedin.com/in/ornek-kisi", user, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("https://github.com/ornek-kisi", result.Value.GithubUrl);
+        Assert.Contains("https://www.linkedin.com/in/ornek-kisi", result.Value.OtherLinks);
+        Assert.Contains("https://ornek.dev/projeler", result.Value.OtherLinks);
+        Assert.DoesNotContain("evil.example", result.Value.GithubUrl);
+        Assert.DoesNotContain("evil.example", string.Join('\n', result.Value.OtherLinks));
+        Assert.DoesNotContain("Kubernetes", result.Value.Goal);
+        Assert.Contains("çalışmaktayım", result.Value.Goal);
+        Assert.All(log.Lines, line => Assert.DoesNotContain("github.com/ornek-kisi", line, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public async Task Word_text_goes_through_the_same_masking()
     {
         var (client, handler, _) = Create((_, _) => Ok(new { fullName = "", university = "", department = "", skills = new[] { "Python" }, goal = "" }));

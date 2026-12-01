@@ -1,0 +1,81 @@
+using Asisteer.Services;
+
+namespace Asisteer.Tests;
+
+public class CvFormFillTests
+{
+    private const string Cv = "Işıl Örnekoğlu\nGedik Üniversitesi - Bilgisayar Mühendisliği\nBeceriler: Python, SQL, Veri Analizi\nRulman titreşim verisi üzerinde bitirme projesi yaptım.\nhttps://github.com/ornek-kisi\nhttps://www.linkedin.com/in/ornek-kisi\nhttps://ornek.dev/projeler";
+
+    [Fact]
+    public void Links_go_to_github_and_the_other_list()
+    {
+        var pick = CvLinks.From(Cv + "\nhttps://github.com/ornek-kisi.\nhttps://github.com/ikinci-hesap");
+
+        Assert.Equal("https://github.com/ornek-kisi", pick.GithubUrl);
+        Assert.Contains("https://www.linkedin.com/in/ornek-kisi", pick.OtherLinks);
+        Assert.Contains("https://ornek.dev/projeler", pick.OtherLinks);
+        Assert.Contains("https://github.com/ikinci-hesap", pick.OtherLinks);
+        Assert.DoesNotContain("https://github.com/ornek-kisi", pick.OtherLinks);
+    }
+
+    [Fact]
+    public void Plain_profile_addresses_and_emails_are_separated()
+    {
+        var pick = CvLinks.From("GitHub: github.com/ornek-kisi\nLinkedIn: linkedin.com/in/ornek-kisi\nPosta: a.b@example.com");
+
+        Assert.Equal("https://github.com/ornek-kisi", pick.GithubUrl);
+        Assert.Equal(["https://linkedin.com/in/ornek-kisi"], pick.OtherLinks);
+    }
+
+    [Fact]
+    public void Empty_text_has_no_links()
+    {
+        var pick = CvLinks.From("   ");
+        Assert.Equal("", pick.GithubUrl);
+        Assert.Empty(pick.OtherLinks);
+    }
+
+    [Fact]
+    public void Third_person_summary_is_rewritten_from_the_document()
+    {
+        var goal = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python", "SQL"],
+            "Sensör verisi üzerinde çalışmak isteyen bir öğrenci.",
+            Cv);
+
+        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım.", goal);
+    }
+
+    [Fact]
+    public void First_person_text_that_stays_inside_the_document_is_kept()
+    {
+        const string spoken = "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Rulman titreşim verisi üzerinde bitirme projesi yaptım. Python ve SQL alanlarında çalışmaktayım.";
+        var goal = StudentVoice.Intro("Gedik Üniversitesi", "Bilgisayar Mühendisliği", ["Python"], spoken, Cv);
+        Assert.Equal(spoken, goal);
+    }
+
+    [Fact]
+    public void Invented_first_person_claim_is_replaced()
+    {
+        var goal = StudentVoice.Intro(
+            "Gedik Üniversitesi",
+            "Bilgisayar Mühendisliği",
+            ["Python"],
+            "Bilgisayar Mühendisliği öğrencisiyim. Kubernetes ile beş yıl Google'da çalıştım.",
+            Cv);
+
+        Assert.Equal("Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python alanlarında çalışmaktayım.", goal);
+        Assert.DoesNotContain("Kubernetes", goal);
+        Assert.DoesNotContain("Google", goal);
+    }
+
+    [Fact]
+    public void Raw_pdf_without_text_keeps_a_first_person_sentence()
+    {
+        const string spoken = "Veri analizi alanında çalışmaktayım ve bitirme projemi sürdürüyorum.";
+        var goal = StudentVoice.Intro("", "", ["Python"], spoken, cvText: null);
+        Assert.Equal(spoken, goal);
+    }
+}

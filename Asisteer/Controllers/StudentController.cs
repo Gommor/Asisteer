@@ -150,6 +150,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             }
             if (tags.Count > 0) vm.SkillsText = TextUtil.JoinTags(tags);
             if (suggestion.Goal.Length >= 20) vm.Goal = suggestion.Goal;
+            if (!string.IsNullOrWhiteSpace(suggestion.GithubUrl)) vm.GithubUrl = suggestion.GithubUrl;
+            if (suggestion.OtherLinks.Count > 0) vm.OtherLinks = string.Join('\n', suggestion.OtherLinks);
             ViewData["CvFilled"] = true;
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
