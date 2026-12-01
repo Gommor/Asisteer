@@ -51,6 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     initVerifiedBadge();
+    initAccountMenu();
 });
 
 // Profil rozeti: gri ipucu kapanır, düğme doğrulama penceresini açar.
@@ -85,7 +86,73 @@ function initVerifiedBadge() {
         });
         var closeBtn = dialog.querySelector("[data-verify-close]");
         if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
-        if (root.getAttribute("data-open") === "1" && !dialog.open) dialog.showModal();
+        var dogrula = new URLSearchParams(location.search).get("dogrula") === "1";
+        if ((root.getAttribute("data-open") === "1" || dogrula) && !dialog.open) dialog.showModal();
+        if (dogrula) {
+            var params = new URLSearchParams(location.search);
+            params.delete("dogrula");
+            var qs = params.toString();
+            history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        }
+    }
+}
+
+function initAccountMenu() {
+    var root = document.querySelector("[data-account-menu]");
+    if (!root) return;
+    var btn = root.querySelector("[data-account-open]");
+    var pop = root.querySelector("[data-account-pop]");
+    if (!btn || !pop) return;
+    var timer = 0;
+
+    function open() {
+        clearTimeout(timer);
+        pop.hidden = false;
+        root.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+    }
+    function close() {
+        clearTimeout(timer);
+        pop.hidden = true;
+        root.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+    }
+    root.addEventListener("mouseenter", open);
+    root.addEventListener("mouseleave", function () {
+        timer = setTimeout(close, 160);
+    });
+    document.addEventListener("click", function (ev) {
+        if (!root.contains(ev.target)) close();
+    });
+    document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && !pop.hidden) close();
+    });
+
+    var verifyGo = root.querySelector("[data-verify-go]");
+    if (verifyGo) {
+        verifyGo.addEventListener("click", function (ev) {
+            var dialog = document.querySelector("dialog.verify-dialog");
+            if (!dialog) return;
+            ev.preventDefault();
+            close();
+            if (!dialog.open) dialog.showModal();
+        });
+    }
+
+    var logout = document.querySelector("dialog.logout-dialog");
+    var openLogout = root.querySelector("[data-logout-open]");
+    if (logout && openLogout) {
+        if (logout.parentElement !== document.body) document.body.appendChild(logout);
+        openLogout.addEventListener("click", function () {
+            close();
+            if (!logout.open) logout.showModal();
+        });
+        logout.querySelectorAll("[data-logout-cancel]").forEach(function (b) {
+            b.addEventListener("click", function () { logout.close(); });
+        });
+        logout.addEventListener("click", function (ev) {
+            if (ev.target === logout) logout.close();
+        });
     }
 }
 
