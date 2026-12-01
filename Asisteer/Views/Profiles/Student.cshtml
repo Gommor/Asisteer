@@ -6,7 +6,10 @@
 <div class="container page">
     <div class="page-head">
         <div>
-            <h1 class="h2 mb-0">@p.FullName</h1>
+            <div class="name-line">
+                <h1 class="h2 mb-0">@p.FullName</h1>
+                @await Component.InvokeAsync("VerifiedBadge", new { userId = p.UserId })
+            </div>
             <p>@Labels.LevelLabel(p.Stage, p.Status) · @p.DepartmentLabel · @p.University</p>
         </div>
         @if (Model.IsSelf)

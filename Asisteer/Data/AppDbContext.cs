@@ -17,6 +17,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<CheckIn> CheckIns => Set<CheckIn>();
     public DbSet<Evaluation> Evaluations => Set<Evaluation>();
     public DbSet<ReferenceLetter> ReferenceLetters => Set<ReferenceLetter>();
+    public DbSet<EmailVerification> EmailVerifications => Set<EmailVerification>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -29,6 +30,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.PasswordHash).HasMaxLength(500);
             e.Property(x => x.GoogleSubject).HasMaxLength(128);
             e.HasIndex(x => x.GoogleSubject).IsUnique().HasFilter("\"GoogleSubject\" IS NOT NULL");
+            e.Property(x => x.VerifiedEmail).HasMaxLength(254);
+            e.HasIndex(x => x.VerifiedEmail).IsUnique().HasFilter("\"VerifiedEmail\" IS NOT NULL");
             e.HasOne(x => x.StudentProfile).WithOne(x => x.User).HasForeignKey<StudentProfile>(x => x.UserId);
             e.HasOne(x => x.MentorProfile).WithOne(x => x.User).HasForeignKey<MentorProfile>(x => x.UserId);
         });
@@ -38,6 +41,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.Id).ValueGeneratedNever();
             e.Property(x => x.Name).HasMaxLength(120);
             e.HasData(Catalog.Departments);
+        });
+
+        b.Entity<EmailVerification>(e =>
+        {
+            e.Property(x => x.Email).HasMaxLength(254);
+            e.Property(x => x.TokenHash).HasMaxLength(64);
+            e.HasIndex(x => x.TokenHash).IsUnique();
+            e.HasIndex(x => x.UserId);
+            e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         });
 
         b.Entity<StudentCv>(e =>

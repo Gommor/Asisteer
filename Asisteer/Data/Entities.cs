@@ -25,6 +25,21 @@ public class User
 
     public UserRole Role { get; set; }
     public DateTimeOffset KvkkConsentAt { get; set; }
+
+    /// <summary>
+    /// Öğrencinin verilerinin yapay zekâ (Google Gemini) ile işlenmesine açık rızası. Boşsa öğrenci için
+    /// CV okuma, ilan özeti, uyum yazısı ve öneri sıralaması modele gitmez. Geri alınca boşaltılır.
+    /// </summary>
+    public DateTimeOffset? LlmConsentAt { get; set; }
+
+    /// <summary>
+    /// Profil rozeti için onaylanmış kurumsal adres. Giriş e-postasından ayrıdır; giriş yöntemi değişmez.
+    /// Boşsa rozet başkalarına görünmez. Adresin kendisi profilde yazılmaz.
+    /// </summary>
+    public string? VerifiedEmail { get; set; }
+
+    public DateTimeOffset? EmailVerifiedAt { get; set; }
+
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
     public DateTimeOffset? SuspendedAt { get; set; }
 
@@ -40,6 +55,22 @@ public class User
         if (!string.IsNullOrWhiteSpace(profile?.ContactEmail)) return profile.ContactEmail.Trim();
         return string.IsNullOrWhiteSpace(Email) ? null : Email.Trim();
     }
+}
+
+/// <summary>
+/// Kurumsal e-posta doğrulamasının tek kullanımlık bağlantısı. Ham jeton saklanmaz, yalnızca özeti durur.
+/// </summary>
+public class EmailVerification
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
+
+    public string Email { get; set; } = "";
+    public string TokenHash { get; set; } = "";
+    public DateTimeOffset ExpiresAt { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public DateTimeOffset? ConsumedAt { get; set; }
 }
 
 /// <summary>Öğrencinin profile eklediği CV. Yalnızca PDF. Profil sorgularına katılmaz.</summary>

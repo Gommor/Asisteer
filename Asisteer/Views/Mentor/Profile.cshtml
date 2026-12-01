@@ -1,11 +1,15 @@
 @model MentorProfileVm
 @{
     ViewData["Title"] = Model.IsNew ? "Akademisyen profilini oluştur" : "Profilim";
+    Guid.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var selfId);
 }
 <div class="container page">
     <div class="page-head">
         <div>
-            <h1 class="h2 mb-0">@(Model.IsNew ? "Akademisyen profilini oluştur" : "Profilim")</h1>
+            <div class="name-line">
+                <h1 class="h2 mb-0">@(Model.IsNew ? "Akademisyen profilini oluştur" : "Profilim")</h1>
+                @await Component.InvokeAsync("VerifiedBadge", new { userId = selfId })
+            </div>
             <p>@(Model.ContinueToListing ? "Bu bilgiler ilanında görünecek. Kaydedince ilan sayfası açılır." : "Öğrenciler ilanını görürken bu bilgileri de görür.")</p>
         </div>
     </div>

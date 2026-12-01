@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini) : AppController
+public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle) : AppController
 {
     private const int PageSize = 12;
 
@@ -81,6 +81,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
                 vm.Reasons = ev.Reasons;
                 if (ev.PassesFilters) vm.Fit = FitScale.FromSkills(profile.Skills, listing.Skills);
                 vm.HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == uid);
+                vm.LlmConsent = await LlmConsent.HasAsync(db, uid);
                 vm.Summary = await db.ListingSummaries.AsNoTracking()
                     .Where(s => s.StudentId == uid && s.ListingId == listing.Id)
                     .Select(s => s.Text)
@@ -91,7 +92,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
     }
 
     [Authorize(Roles = nameof(UserRole.Student)), HttpPost("/ilan/{slug}/ozet")]
-    public async Task<IActionResult> Summary(string slug)
+    public async Task<IActionResult> Summary(string slug, string? llmonay)
     {
         var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Slug == slug && l.Status != ListingStatus.Draft);
         if (listing is null) return NotFound();
@@ -108,6 +109,16 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             FlashError("Gemini anahtarı ayarlı değil. Özet çıkarılamadı.");
             return RedirectToAction(nameof(Details), new { slug });
         }
+        if (!await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay))
+        {
+            FlashError("Özet için verilerinin yapay zekâ ile işlenmesine onay vermelisin.");
+            return RedirectToAction(nameof(Details), new { slug });
+        }
+        if (!throttle.TryAcquire(CurrentUserId, out var wait))
+        {
+            FlashError(LlmThrottle.Message(wait));
+            return RedirectToAction(nameof(Details), new { slug });
+        }
 
         var pdf = await db.StudentCvs.AsNoTracking()
             .Where(c => c.UserId == profile.UserId)
@@ -115,17 +126,19 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             .FirstOrDefaultAsync();
         try
         {
-            var text = await gemini.SummarizeListingAsync(
+            var result = await gemini.SummarizeListingAsync(
                 pdf,
                 new StudentBrief(
                     Labels.LevelLabel(profile.Stage, profile.Status),
-                    profile.University,
                     profile.DepartmentLabel,
                     string.Join(", ", profile.Skills),
                     profile.Goal),
                 listing.Title,
                 listing.Description,
-                string.Join(", ", listing.Skills));
+                string.Join(", ", listing.Skills),
+                known: KnownPersonalData.ForStudent(profile));
+            var text = result.Value;
+            FlashNotice(result.Info.Notice());
 
             var row = await db.ListingSummaries.FirstOrDefaultAsync(s => s.StudentId == profile.UserId && s.ListingId == listing.Id);
             if (row is null)
@@ -151,6 +164,10 @@ public class ListingsController(AppDbContext db, ApplicationService applications
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
         {
             FlashError("Gemini anahtarı geçersiz. Özet çıkarılamadı.");
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
+        {
+            FlashError("Yapay zekâ çıktısı doğrulamadan geçmedi, gösterilmedi. Tekrar dene.");
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {

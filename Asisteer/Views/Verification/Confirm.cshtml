@@ -1,0 +1,22 @@
+@model Asisteer.Services.EmailConfirmVm
+@{
+    ViewData["Title"] = "E-posta doğrulama";
+}
+<div class="container page">
+    <div class="panel" style="max-width: 34rem;">
+        <h1 class="h3">E-posta doğrulama</h1>
+        @if (Model.CanConfirm)
+        {
+            <p>E-postadaki düğme seni buraya getirdi. <strong>@Model.Email</strong> adresini, isteği gönderen Asisteer hesabına onay olarak yazmak için aşağıdaki düğmeye bas.</p>
+            <form method="post" action="/dogrula/eposta" data-once>
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="t" value="@Model.Token" />
+                <button type="submit" class="btn btn-brand">E-postamı onayla</button>
+            </form>
+        }
+        else
+        {
+            <p class="mb-0">@(Model.Error ?? "Bağlantı geçersiz ya da süresi dolmuş. Profilinden yeni bir doğrulama e-postası iste.")</p>
+        }
+    </div>
+</div>

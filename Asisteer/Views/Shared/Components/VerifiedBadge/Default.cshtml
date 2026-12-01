@@ -1,0 +1,53 @@
+@model VerificationBadgeVm
+<span class="verify-anchor" id="dogrulama" data-open="@(Model.Open ? "1" : "0")">
+    @if (Model.IsSelf)
+    {
+        <button type="button" class="verify-badge @(Model.Mark == VerificationMark.Blue ? "verify-blue" : "verify-gray")" data-verify-open aria-haspopup="dialog" aria-label="@Model.Tip">
+            <partial name="~/Views/Shared/_VerifyMark.cshtml" />
+            <span class="verify-tip" role="tooltip">@Model.Tip</span>
+        </button>
+        @if (Model.Mark == VerificationMark.Gray)
+        {
+            <span class="verify-pop" data-verify-pop>
+                <button type="button" class="verify-pop-x" data-verify-pop-close aria-label="Kapat">×</button>
+                Kurumsal e-postanı buradan doğrulayabilirsin.
+            </span>
+        }
+    }
+    else
+    {
+        <span class="verify-badge verify-blue" tabindex="0" role="img" aria-label="@Model.Tip">
+            <partial name="~/Views/Shared/_VerifyMark.cshtml" />
+            <span class="verify-tip" role="tooltip">@Model.Tip</span>
+        </span>
+    }
+</span>
+@if (Model.IsSelf)
+{
+    <dialog class="verify-dialog" aria-labelledby="dogrulama-baslik">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <h2 class="h5 mb-2" id="dogrulama-baslik">E-posta doğrulama</h2>
+            <button type="button" class="verify-pop-x" data-verify-close aria-label="Kapat">×</button>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Model.VerifiedEmail))
+        {
+            <p class="mb-2">Onaylı adresin: <strong>@Model.VerifiedEmail</strong>. Başkaları adresi görmez, yalnızca mavi rozeti görür. Yeni bir kurumsal adres onaylanırsa eskisinin yerine geçer.</p>
+        }
+        else
+        {
+            <p class="mb-2">Üniversite, okul veya kamu kurumu adresini onaylayınca adının yanında mavi rozet görünür. Gmail, Hotmail gibi kişisel adresler kabul edilmez. Giriş yöntemin değişmez.</p>
+        }
+        <p class="text-muted small">Kabul edilen alan adları: .edu.tr, .edu, .ac.uk, .gov.tr, .bel.tr, .pol.tr, .mil.tr, .k12.tr ve benzeri üniversite veya kamu sonları.</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Error))
+        {
+            <p class="field-validation-error">@Model.Error</p>
+        }
+        <form method="post" action="/profil/eposta-dogrula" data-once>
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="donus" value="@Model.ReturnPath" />
+            <label class="form-label" for="dogrulama-eposta">Kurumsal e-posta</label>
+            <input class="form-control" id="dogrulama-eposta" name="eposta" type="email" maxlength="254" autocomplete="email" required value="@Model.DraftEmail" />
+            <button type="submit" class="btn btn-brand mt-3">Doğrulama e-postası gönder</button>
+        </form>
+    </dialog>
+}

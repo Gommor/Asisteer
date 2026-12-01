@@ -105,9 +105,17 @@
                     {
                         <div class="pre-line mb-3">@Model.Summary</div>
                     }
-                    <form method="post" asp-controller="MentorListings" asp-action="Fit" asp-route-id="@a.Id" data-once>
-                        <button type="submit" class="btn btn-line w-100">İlanla olan uyumu</button>
-                    </form>
+                    @if (Model.StudentLlmConsent)
+                    {
+                        <form method="post" asp-controller="MentorListings" asp-action="Fit" asp-route-id="@a.Id" data-once>
+                            <button type="submit" class="btn btn-line w-100">İlanla olan uyumu</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-line w-100" disabled>İlanla olan uyumu</button>
+                        <p class="text-muted small mt-2 mb-0">Bu aday verilerinin yapay zekâ ile işlenmesine onay vermedi. Profilini ve CV'sini kendin okuyarak karar verebilirsin.</p>
+                    }
                 </div>
             }
         </div>

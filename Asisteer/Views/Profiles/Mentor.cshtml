@@ -6,7 +6,10 @@
 <div class="container page">
     <div class="page-head">
         <div>
-            <h1 class="h2 mb-0">@p.Title @p.FullName</h1>
+            <div class="name-line">
+                <h1 class="h2 mb-0">@p.Title @p.FullName</h1>
+                @await Component.InvokeAsync("VerifiedBadge", new { userId = p.UserId })
+            </div>
             <p>@p.Institution@(!string.IsNullOrWhiteSpace(p.Department) ? " · " + p.Department : "") · @p.InstitutionType.Label() · @p.City</p>
         </div>
         @if (Model.Rating is not null)

@@ -361,3 +361,12 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Anahtarlar ve yerel ayar dosyalari: gizli degerler yalnizca user-secrets veya ortam degiskeninde durur.
+appsettings.Local.json
+appsettings.*.local.json
+*.secrets.json
+secrets.json
+.env
+.env.*
+!.env.example

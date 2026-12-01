@@ -7,6 +7,21 @@
     var isMentor = User.IsInRole("Mentor");
     var accountLabel = User.FindFirstValue(ClaimTypes.Email);
     if (string.IsNullOrWhiteSpace(accountLabel)) accountLabel = User.Identity?.Name;
+    var profileHref = isMentor ? "/akademisyen/profil" : "/ogrenci/profil";
+    var accountMark = AccountMark(accountLabel);
+}
+@functions {
+    private static string AccountMark(string? label)
+    {
+        var source = (label ?? "").Trim();
+        var at = source.IndexOf('@');
+        if (at > 0) source = source[..at];
+        var parts = source.Split(['.', '_', '-', ' '], StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length >= 2 && parts[0].Length > 0 && parts[1].Length > 0)
+            return string.Concat(char.ToUpperInvariant(parts[0][0]), char.ToUpperInvariant(parts[1][0]));
+        if (source.Length >= 2) return source[..2].ToUpperInvariant();
+        return source.Length == 1 ? source.ToUpperInvariant() : "•";
+    }
 }
 <!DOCTYPE html>
 <html lang="tr">
@@ -48,11 +63,21 @@
                     <div class="d-flex align-items-center gap-2">
                         @if (signedIn)
                         {
-                            <span class="account-label" title="@accountLabel">@accountLabel</span>
-                            <form method="post" action="/cikis" class="m-0">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-quiet btn-sm">Çıkış</button>
-                            </form>
+                            <div class="account-menu" data-account-menu>
+                                <a class="account-btn" href="@profileHref" data-account-open aria-haspopup="menu" aria-expanded="false" title="@accountLabel">
+                                    <span class="account-mark" aria-hidden="true">@accountMark</span>
+                                    <span class="account-name">@accountLabel</span>
+                                </a>
+                                <div class="account-pop" data-account-pop role="menu" hidden>
+                                    <a role="menuitem" href="@profileHref">Profil</a>
+                                    <a role="menuitem" href="@(profileHref + "?dogrula=1")" data-verify-go>Hesabını doğrula</a>
+                                    @if (isStudent)
+                                    {
+                                        <a role="menuitem" href="/ogrenci/profil#cv">CV entegre et</a>
+                                    }
+                                    <button type="button" class="account-logout" role="menuitem" data-logout-open>Çıkış</button>
+                                </div>
+                            </div>
                         }
                         else
                         {
@@ -75,6 +100,10 @@
             {
                 <div class="flash flash-err" role="alert">@err</div>
             }
+            @if (TempData["Bilgi"] is string note)
+            {
+                <div class="flash flash-note" role="status">@note</div>
+            }
         </div>
         @RenderBody()
     </main>
@@ -85,6 +114,20 @@
             <span><a href="/ilanlar">İlanlar</a> · <a href="/gizlilik">Gizlilik ve KVKK</a></span>
         </div>
     </footer>
+
+    @if (signedIn)
+    {
+        <dialog class="logout-dialog" aria-labelledby="cikis-baslik">
+            <div class="logout-mark" aria-hidden="true">↗</div>
+            <h2 class="h5 mb-2" id="cikis-baslik">Çıkış</h2>
+            <p class="mb-3">Çıkış yapmaya emin misiniz?</p>
+            <form method="post" action="/cikis" class="logout-actions" data-once>
+                @Html.AntiForgeryToken()
+                <button type="button" class="btn btn-quiet" data-logout-cancel>Vazgeç</button>
+                <button type="submit" class="btn btn-danger-line">Çıkış yap</button>
+            </form>
+        </dialog>
+    }
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

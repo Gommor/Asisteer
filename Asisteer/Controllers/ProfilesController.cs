@@ -1,5 +1,6 @@
 using Asisteer.Data;
 using Asisteer.Models;
+using Asisteer.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -13,8 +14,7 @@ public class ProfilesController(AppDbContext db) : AppController
     public async Task<IActionResult> Student(Guid id)
     {
         var self = id == CurrentUserId;
-        var mentorHasApplication = IsMentor && await db.Applications.AnyAsync(a => a.StudentId == id && a.Listing.MentorId == CurrentUserId);
-        if (!self && !mentorHasApplication) return NotFound();
+        if (!await StudentDataAccess.CanViewAsync(db, CurrentUserId, IsMentor, id)) return NotFound();
 
         var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).Include(p => p.User).FirstOrDefaultAsync(p => p.UserId == id);
         if (profile is null) return NotFound();
@@ -46,13 +46,11 @@ public class ProfilesController(AppDbContext db) : AppController
     [Authorize, HttpGet("/cv/{id:guid}")]
     public async Task<IActionResult> Cv(Guid id)
     {
-        var self = id == CurrentUserId;
-        var mentorHasApplication = IsMentor && await db.Applications.AnyAsync(a =>
-            a.StudentId == id && a.Listing.MentorId == CurrentUserId);
-        if (!self && !mentorHasApplication) return NotFound();
+        if (!await StudentDataAccess.CanViewAsync(db, CurrentUserId, IsMentor, id)) return NotFound();
 
         var cv = await db.StudentCvs.AsNoTracking().FirstOrDefaultAsync(c => c.UserId == id);
         if (cv is null) return NotFound();
+        StudentDataAccess.ApplyCvHeaders(Response.Headers);
         return File(cv.Content, "application/pdf");
     }
 
