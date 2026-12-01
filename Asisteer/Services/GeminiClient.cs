@@ -28,7 +28,14 @@ public sealed class GeminiException(GeminiFailure failure) : Exception
     public GeminiFailure Failure { get; } = failure;
 }
 
-public sealed record CvSuggestion(string FullName, string University, string Department, IReadOnlyList<string> Skills, string Goal);
+public sealed record CvSuggestion(string FullName, string University, string Department, IReadOnlyList<string> Skills, string Goal)
+{
+    /// <summary>CV metninden ayrılmış GitHub adresi. Modelden gelmez.</summary>
+    public string GithubUrl { get; init; } = "";
+
+    /// <summary>CV metnindeki LinkedIn ve diğer adresler. Modelden gelmez.</summary>
+    public IReadOnlyList<string> OtherLinks { get; init; } = [];
+}
 
 /// <summary>Modele giden öğrenci özeti. Üniversite ve ad bilerek yoktur: ilan uyumu için gerekmez.</summary>
 public sealed record StudentBrief(string Level, string Department, string Skills, string Goal);
@@ -58,8 +65,11 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
-            goal: Türkçe, 20-800 karakter. Kişinin deneyimini ve hangi konularda çalışabileceğini belgedeki ifadelerle özetle. Belgede olmayan iş, okul veya beceri yazma.
-            Belgede olmayan ad, okul veya bölüm yazma. E-posta, telefon, adres ve bağlantı yazma.
+            goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından, 40-800 karakter.
+            Belgede okul veya bölüm varsa onu söyle: "Bilgisayar Mühendisliği öğrencisiyim" gibi.
+            Belgede yazan ders, proje, beceri ve çalışma alanlarını "şu alanlarda çalışmaktayım" diye anlat.
+            Yalnızca belgede geçen okul, bölüm, ders, proje ve beceriyi kullan. Belgede olmayan iş, yıl, okul, beceri veya sonuç yazma.
+            Üçüncü kişi kullanma. E-posta, telefon, adres ve bağlantı yazma.
 
             {PromptGuard.DataRules(nonce)}
             """;
@@ -77,7 +87,10 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         info.Output = checkedOutput.Report;
         if (!checkedOutput.Ok) throw Rejected("cv", checkedOutput.Report, info);
         LogDone("cv", info);
-        return new GeminiResult<CvSuggestion>(checkedOutput.Value!, info);
+        var value = checkedOutput.Value!;
+        var links = CvLinks.From(cv.Source);
+        var spoken = StudentVoice.Intro(value.University, value.Department, value.Skills, value.Goal, cv.Source);
+        return new GeminiResult<CvSuggestion>(value with { Goal = spoken, GithubUrl = links.GithubUrl, OtherLinks = links.OtherLinks }, info);
     }
 
     // ------------------------------------------------------------------ ilan özeti ve uyum
@@ -188,24 +201,32 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
 
     // ------------------------------------------------------------------ hazırlık
 
-    private sealed record CvInput(string? Text, byte[]? RawPdf);
+    private sealed record CvInput(string? Text, byte[]? RawPdf, string? Source);
 
-    /// <summary>Önce metin yolu: PDF/DOCX metne çevrilir, temizlenir, maskelenir. Metin çıkmazsa ham PDF'e düşülür.</summary>
+    /// <summary>Önce metin yolu: PDF/DOCX metne çevrilir, temizlenir, maskelenir. Metin çıkmazsa ham PDF'e düşülür. Source maskelenmemiş metindir; bağlantılar oradan alınır.</summary>
     private static async Task<CvInput> PrepareCvAsync(byte[]? pdf, string? text, KnownPersonalData? known, bool maskName, LlmCallInfo info, CancellationToken ct)
     {
-        if (!string.IsNullOrWhiteSpace(text)) return new CvInput(Prepare(text, PdfText.MaxChars, known, maskName, info), null);
-        if (pdf is not { Length: > 0 }) return new CvInput(null, null);
-
-        var extracted = await Task.Run(() => PdfText.TryExtract(pdf), ct);
-        if (extracted.Success)
+        string? raw = null;
+        if (!string.IsNullOrWhiteSpace(text)) raw = text;
+        else if (pdf is { Length: > 0 })
         {
+            var extracted = await Task.Run(() => PdfText.TryExtract(pdf), ct);
+            if (!extracted.Success)
+            {
+                // Karar (fallback_raw): metin çıkmayan PDF ham gönderilir; maskeleme bu dosyaya uygulanamaz, kullanıcıya bildirilir.
+                info.RawPdfSent = true;
+                return new CvInput(null, pdf, null);
+            }
             info.PdfTruncated = extracted.Truncated;
-            return new CvInput(Prepare(extracted.Text, PdfText.MaxChars, known, maskName, info), null);
+            raw = extracted.Text;
         }
+        if (raw is null) return new CvInput(null, null, null);
 
-        // Karar (fallback_raw): metin çıkmayan PDF ham gönderilir; maskeleme bu dosyaya uygulanamaz, kullanıcıya bildirilir.
-        info.RawPdfSent = true;
-        return new CvInput(null, pdf);
+        var guarded = PromptGuard.Sanitize(raw, PdfText.MaxChars);
+        info.Guarded.Add(guarded.Report);
+        var masked = PiiMasker.Mask(guarded.Text, known, maskName);
+        info.Masked.Add(masked.Report);
+        return new CvInput(masked.Text, null, guarded.Text);
     }
 
     private static string Prepare(string? value, int max, KnownPersonalData? known, bool maskName, LlmCallInfo info)
@@ -251,7 +272,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["university"] = Str("Belgede yazan üniversite; yoksa boş."),
         ["department"] = Str("Belgede yazan bölüm; yoksa boş."),
         ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
-        ["goal"] = Str("Belgedeki ifadelerle Türkçe kısa özet."),
+        ["goal"] = Str("Öğrencinin ağzından, belgede yazanlara dayanan birinci tekil kişi tanıtım."),
     }, "fullName", "university", "department", "skills", "goal");
 
     private static JsonObject SummarySchema => Schema(new JsonObject
