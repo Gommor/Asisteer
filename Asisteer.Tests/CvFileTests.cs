@@ -48,4 +48,31 @@ public class CvFileTests
         Assert.NotNull(pdf);
         Assert.Null(text);
     }
+
+    [Fact]
+    public void Docx_reads_header_table_cells_and_relationship_hyperlinks()
+    {
+        using var ms = new MemoryStream();
+        using (var zip = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            var header = zip.CreateEntry("word/header1.xml");
+            using (var w = new StreamWriter(header.Open(), new UTF8Encoding(false)))
+                w.Write("<w:hdr><w:p><w:r><w:t>Ayşe Yılmaz</w:t></w:r></w:p></w:hdr>");
+
+            var doc = zip.CreateEntry("word/document.xml");
+            using (var w = new StreamWriter(doc.Open(), new UTF8Encoding(false)))
+                w.Write("<w:document><w:body><w:tbl><w:tr><w:tc><w:p><w:r><w:t>Beceriler:</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Python, SQL, Veri Analizi</w:t></w:r></w:p></w:tc></w:tr></w:tbl></w:body></w:document>");
+
+            var rels = zip.CreateEntry("word/_rels/document.xml.rels");
+            using (var w = new StreamWriter(rels.Open(), new UTF8Encoding(false)))
+                w.Write("""<Relationships><Relationship Id="rId1" Target="https://github.com/ayse-ornek"/><Relationship Id="rId2" Target="mailto:ayse@example.com"/></Relationships>""");
+        }
+
+        Assert.True(CvFile.TryRead("cv.docx", ms.ToArray(), out _, out var text, out var links, out var error), error);
+        Assert.Contains("Ayşe Yılmaz", text);
+        Assert.Contains("Beceriler:", text);
+        Assert.Contains("Python, SQL", text);
+        Assert.Contains("https://github.com/ayse-ornek", links);
+        Assert.Contains("mailto:ayse@example.com", links);
+    }
 }

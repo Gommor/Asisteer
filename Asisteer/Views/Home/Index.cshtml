@@ -6,21 +6,67 @@
 <section class="hero">
     <div class="container">
         <div class="row g-5 align-items-center">
-            <div class="col-lg-9">
-                <p class="small-label">Araştırma projeleri için öğrenci ve akademisyen buluşması</p>
-                <h1 class="mt-2">Projesine öğrenci arayan akademisyenlerle, deneyim arayan öğrencileri buluşturuyoruz.</h1>
-                <p class="lead mt-3">Akademisyen ilanını verir, öğrenci profilini kurar. Asisteer ikisini eşleştirir; öğrenci başvurur, karar akademisyenin.</p>
+            <div class="col-lg-7">
+                <span class="hero-pill">
+                    <span class="hero-pill-dot" aria-hidden="true"></span>
+                    Akademik proje &amp; araştırma eşleştirme platformu
+                </span>
+                <h1 class="mt-3">Projesine öğrenci arayan akademisyenlerle, deneyim arayan öğrencileri buluşturuyoruz.</h1>
+                <p class="lead mt-3">Akademisyen ilanını verir, öğrenci profilini kurar. Asisteer ikisini beceri ve çalışma koşullarına göre eşleştirir; öğrenci başvurur, karar akademisyenin.</p>
                 <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
                     @if (signedIn)
                     {
                         <a class="btn btn-brand btn-lg" href="@(User.IsInRole("Mentor") ? "/akademisyen" : "/ogrenci")">Panelime git</a>
-                        <a class="btn btn-line btn-lg" href="/ilanlar">İlanlara göz at</a>
+                        <a class="btn btn-quiet btn-lg" href="/ilanlar">İlanlara göz at</a>
                     }
                     else
                     {
                         <a class="btn btn-brand btn-lg" href="/kayit?rol=ogrenci">Öğrenci olarak başla</a>
-                        <a class="btn btn-line btn-lg" href="/kayit?rol=akademisyen">Akademisyen olarak ilan ver</a>
+                        <a class="btn btn-quiet btn-lg" href="/kayit?rol=akademisyen">Akademisyen olarak ilan ver</a>
                     }
+                </div>
+                <div class="hero-trust">
+                    <span>
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+                        Ön lisanstan doktoraya açık
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+                        CV'den hızlı profil kurulumu
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+                        Doğrulanmış kurumsal rozet
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-showcase" aria-hidden="true">
+                    <div class="hero-showcase-head">
+                        <span>Örnek eşleşme kartı</span>
+                        <span class="hero-showcase-score">Çok yüksek uyum</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1 mb-2">
+                        <span class="badge-x b-info">Hibrit</span>
+                        <span class="badge-x b-warn">Burslu</span>
+                    </div>
+                    <h3>Türkçe Akademik Metinlerde İstatistiksel ve Yapay Zekâ Tabanlı Sınıflandırma</h3>
+                    <div class="hero-showcase-meta">
+                        Dr. Öğr. Üyesi · Bilgisayar Mühendisliği · 12 hafta · 8 saat/hafta
+                    </div>
+                    <div>
+                        <span class="chip">Python</span>
+                        <span class="chip">NLP</span>
+                        <span class="chip">PyTorch</span>
+                        <span class="chip">Veri Analizi</span>
+                    </div>
+                    <div class="hero-showcase-box">
+                        <strong>Neden uyuyor</strong>
+                        <ul class="reasons mb-0">
+                            <li>İstenen 4 beceriden 3 tanesi örtüşmektedir: Python, NLP ve PyTorch.</li>
+                            <li>Hibrit çalışma ve haftalık saat uygun.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -29,12 +75,44 @@
 
 <section class="py-5">
     <div class="container">
-        <h2 class="mb-4">Nasıl çalışır</h2>
+        <div class="mb-4">
+            <span class="section-kicker">Süreç</span>
+            <h2 class="mb-1">Nasıl çalışır</h2>
+            <p class="text-muted mb-0">İlan yayınından onaylı referans mektubuna kadar sade ve şeffaf akış.</p>
+        </div>
         <div class="steps">
-            <div class="step"><h3>Akademisyen ilan verir</h3><p>Başlık, beceriler, süre, çalışma şekli ve aday kriterleri. Kendi başvuru sorularını ekler ve yayınlar.</p></div>
-            <div class="step"><h3>Öğrenci profilini kurar</h3><p>Seviyesini, bölümünü, becerilerini ve ne üzerine çalışmak istediğini yazar.</p></div>
-            <div class="step"><h3>Platform eşleştirir</h3><p>Seviyesi, çalışma şekli ve şehri uyan ilanlar sıralanır; neden uyduğu yazılır.</p></div>
-            <div class="step"><h3>Akademisyen karar verir</h3><p>Öğrenci başvurur, akademisyen kabul eder. Proje platform dışında yürür; bitince referans mektubu hazırlanır.</p></div>
+            <div class="step">
+                <div class="step-top">
+                    <span class="step-num">1</span>
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </div>
+                <h3>Akademisyen ilan verir</h3>
+                <p>Başlık, beceriler, süre, çalışma şekli ve aday kriterleri. Kendi başvuru sorularını ekler ve yayınlar.</p>
+            </div>
+            <div class="step">
+                <div class="step-top">
+                    <span class="step-num">2</span>
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+                </div>
+                <h3>Öğrenci profilini kurar</h3>
+                <p>Seviyesini, bölümünü, becerilerini ve hedefini yazar; isterse PDF/Word CV'sinden formu otomatik doldurur.</p>
+            </div>
+            <div class="step">
+                <div class="step-top">
+                    <span class="step-num">3</span>
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                </div>
+                <h3>Platform eşleştirir</h3>
+                <p>Seviyesi, çalışma şekli ve şehri uyan ilanlar sıralanır; neden uyduğu açık gerekçelerle gösterilir.</p>
+            </div>
+            <div class="step">
+                <div class="step-top">
+                    <span class="step-num">4</span>
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+                </div>
+                <h3>Akademisyen karar verir</h3>
+                <p>Öğrenci başvurur, akademisyen kabul eder. Proje yürür; bitince karşılıklı değerlendirme ve referans mektubu hazırlanır.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -43,27 +121,33 @@
     <div class="container">
         <div class="row g-4">
             <div class="col-md-6">
-                <div class="panel h-100">
-                    <h2>Akademisyenler için</h2>
-                    <ul class="audience">
+                <div class="panel h-100 d-flex flex-column">
+                    <span class="section-kicker align-self-start">Akademisyenler için</span>
+                    <h2>Doğru adayı zahmetsizce bulun</h2>
+                    <ul class="audience flex-grow-1">
                         <li>Altı adımlı sihirbazla ilan; yarım kalan ilan taslak olarak saklanır.</li>
-                        <li>Kendi başvuru soruların: tarih, seçim, kısa cevap.</li>
-                        <li>Başvuruları tek ekranda gör; karar her zaman senin.</li>
+                        <li>Kendi başvuru soruların: tarih, seçim, kısa cevap ve paragraf.</li>
+                        <li>Başvuruları ve yapay zekâ uyum özetlerini tek ekranda gör; karar her zaman senin.</li>
                         <li>Proje bitince referans mektubunu sen yazar, sen onaylarsın.</li>
                     </ul>
-                    <a class="btn btn-brand" href="@(signedIn && User.IsInRole("Mentor") ? "/akademisyen/ilan-ver" : "/kayit?rol=akademisyen")">İlan ver</a>
+                    <div>
+                        <a class="btn btn-brand" href="@(signedIn && User.IsInRole("Mentor") ? "/akademisyen/ilan-ver" : "/kayit?rol=akademisyen")">İlan ver</a>
+                    </div>
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="panel h-100">
-                    <h2>Öğrenciler için</h2>
-                    <ul class="audience">
-                        <li>Ön lisanstan doktoraya, seviyene uyan ilanlar.</li>
-                        <li>Her önerinin yanında neden uyduğunu anlatan gerekçeler.</li>
+                <div class="panel h-100 d-flex flex-column">
+                    <span class="section-kicker align-self-start">Öğrenciler için</span>
+                    <h2>Gerçek projelerde yer alın</h2>
+                    <ul class="audience flex-grow-1">
+                        <li>Ön lisanstan doktoraya, seviyene ve bölümüne uyan ilanlar.</li>
+                        <li>Her önerinin yanında neden uyduğunu anlatan net gerekçeler.</li>
                         <li>Tek bir gerekçe yazısıyla başvur; kapasite dolsa bile bekleme listesine gir.</li>
-                        <li>Tamamlanan projeler ve onaylı mektup profilinde kalır.</li>
+                        <li>Tamamlanan projeler ve onaylı referans mektubu profilinde kalır.</li>
                     </ul>
-                    <a class="btn btn-brand" href="/kayit?rol=ogrenci">Profilini oluştur</a>
+                    <div>
+                        <a class="btn btn-brand" href="/kayit?rol=ogrenci">Profilini oluştur</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -74,7 +158,7 @@
     <div class="container py-5 d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
             <h2 class="mb-1">Kayıt birkaç dakika sürer.</h2>
-            <p class="mb-0 opacity-75">Google hesabınla ya da kullanıcı adı ve şifreyle.</p>
+            <p class="mb-0 opacity-75">Google hesabınla ya da kullanıcı adı ve şifreyle hemen katıl.</p>
         </div>
         <a class="btn btn-accent btn-lg" href="/ilanlar">Açık ilanlara bak</a>
     </div>

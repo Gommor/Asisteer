@@ -95,39 +95,50 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             await cv.CopyToAsync(buffer);
             bytes = buffer.ToArray();
         }
-        if (!CvFile.TryRead(cv.FileName, bytes, out var pdf, out var text, out var error))
+        if (!CvFile.TryRead(cv.FileName, bytes, out var pdf, out var text, out var docxLinks, out var error))
         {
             ViewData["CvError"] = error;
             return View(nameof(Profile), vm);
         }
 
-        var introFilled = FillIntro(vm, existing, pdf, text);
+        string? documentText = text;
+        IReadOnlyList<string> documentLinks = docxLinks;
+        if (string.IsNullOrWhiteSpace(documentText) && pdf is { Length: > 0 })
+        {
+            var extracted = PdfText.TryExtract(pdf);
+            documentLinks = extracted.Links;
+            if (extracted.Success) documentText = extracted.Text;
+        }
+
+        var local = CvExtractor.Extract(documentText, documentLinks, existing?.University, existing?.DepartmentLabel, existing?.Skills);
+        ApplyLocalToVm(vm, local);
+
         var canAskModel = gemini.Enabled && await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay);
         if (!canAskModel)
         {
-            if (introFilled) ViewData["CvFilled"] = true;
-            else if (!gemini.Enabled) ViewData["CvError"] = "Gemini anahtarı ayarlı değil. Alanları kendin doldur.";
-            else ViewData["CvError"] = "CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin.";
+            if (local.HasAnyData) ViewData["CvFilled"] = true;
+            else if (!gemini.Enabled) ViewData["CvError"] = "CV'den okunabilir bilgi çıkmadı ve Gemini anahtarı ayarlı değil. Alanları kendin doldur.";
+            else ViewData["CvError"] = "Bu CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin.";
             return View(nameof(Profile), vm);
         }
         ViewData["LlmConsent"] = true;
         if (!throttle.TryAcquire(CurrentUserId, out var wait))
         {
-            if (introFilled) ViewData["CvFilled"] = true;
+            if (local.HasAnyData) ViewData["CvFilled"] = true;
             else ViewData["CvError"] = LlmThrottle.Message(wait);
             return View(nameof(Profile), vm);
         }
 
         try
         {
-            var result = await gemini.ReadCvAsync(pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing));
+            var result = await gemini.ReadCvAsync(pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing), extraLinks: documentLinks);
             var suggestion = result.Value;
             FlashNotice(result.Info.Notice());
-            var tags = TextUtil.ParseTags(string.Join(", ", suggestion.Skills));
+            var tags = TextUtil.ParseTags(string.Join(", ", suggestion.Skills.Concat(local.Skills)));
             var hasIdentity = suggestion.FullName.Length >= 3
                 || suggestion.University.Length >= 2
                 || suggestion.Department.Length >= 2;
-            if (tags.Count == 0 && suggestion.Goal.Length < 20 && !hasIdentity && !introFilled)
+            if (tags.Count == 0 && suggestion.Goal.Length < 20 && !hasIdentity && !local.HasAnyData)
             {
                 ViewData["CvError"] = "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.";
                 return View(nameof(Profile), vm);
@@ -151,45 +162,53 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             }
             if (tags.Count > 0) vm.SkillsText = TextUtil.JoinTags(tags);
             if (suggestion.Goal.Length >= 20) vm.Goal = suggestion.Goal;
+            if (!string.IsNullOrWhiteSpace(suggestion.ContactEmail)) vm.ContactEmail = suggestion.ContactEmail;
             if (!string.IsNullOrWhiteSpace(suggestion.GithubUrl)) vm.GithubUrl = suggestion.GithubUrl;
             if (suggestion.OtherLinks.Count > 0) vm.OtherLinks = string.Join('\n', suggestion.OtherLinks);
             ViewData["CvFilled"] = true;
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
         {
-            if (introFilled) ViewData["CvFilled"] = true;
+            if (local.HasAnyData) ViewData["CvFilled"] = true;
             else ViewData["CvError"] = "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.";
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
         {
-            if (introFilled) ViewData["CvFilled"] = true;
+            if (local.HasAnyData) ViewData["CvFilled"] = true;
             else ViewData["CvError"] = "Gemini anahtarı geçersiz. Alanları kendin doldur.";
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
         {
-            if (introFilled) ViewData["CvFilled"] = true;
+            if (local.HasAnyData) ViewData["CvFilled"] = true;
             else ViewData["CvError"] = "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.";
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {
-            if (introFilled) ViewData["CvFilled"] = true;
+            if (local.HasAnyData) ViewData["CvFilled"] = true;
             else ViewData["CvError"] = "CV şu an okunamadı. Biraz sonra tekrar dene.";
         }
         return View(nameof(Profile), vm);
     }
 
-    private static bool FillIntro(StudentProfileVm vm, StudentProfile? existing, byte[]? pdf, string? text)
+    private static void ApplyLocalToVm(StudentProfileVm vm, CvLocalExtraction local)
     {
-        var document = text;
-        if (string.IsNullOrWhiteSpace(document) && pdf is { Length: > 0 })
+        if (local.FullName.Length >= 3) vm.FullName = local.FullName;
+        if (local.University.Length >= 2) vm.University = local.University;
+        if (local.DepartmentId is not null)
         {
-            var extracted = PdfText.TryExtract(pdf);
-            if (extracted.Success) document = extracted.Text;
+            vm.DepartmentId = local.DepartmentId;
+            vm.DepartmentCustom = null;
         }
-        var intro = StudentVoice.FromDocument(document, existing?.University, existing?.DepartmentLabel, existing?.Skills);
-        if (intro.Length < 20) return false;
-        vm.Goal = intro.Length <= 2000 ? intro : intro[..2000];
-        return true;
+        if (local.Skills.Count > 0)
+            vm.SkillsText = TextUtil.JoinTags(TextUtil.ParseTags(string.Join(", ", local.Skills)));
+        if (local.Goal.Length >= 20)
+            vm.Goal = local.Goal.Length <= 2000 ? local.Goal : local.Goal[..2000];
+        if (!string.IsNullOrWhiteSpace(local.ContactEmail)) vm.ContactEmail = local.ContactEmail;
+        if (!string.IsNullOrWhiteSpace(local.GithubUrl)) vm.GithubUrl = local.GithubUrl;
+        if (local.OtherLinks.Count > 0) vm.OtherLinks = string.Join('\n', local.OtherLinks);
+        if (!string.IsNullOrWhiteSpace(local.City)) vm.City = local.City;
+        if (local.Stage is not null) vm.Stage = local.Stage.Value;
+        if (local.Status is not null) vm.Status = local.Status.Value;
     }
 
     [HttpPost("/ogrenci/profil/cv/ekle"), RequestSizeLimit(6 * 1024 * 1024)]

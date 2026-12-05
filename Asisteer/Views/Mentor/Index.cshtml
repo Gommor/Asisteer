@@ -6,6 +6,7 @@
 <div class="container page">
     <div class="page-head">
         <div>
+            <span class="section-kicker">Akademisyen paneli</span>
             <h1 class="h2 mb-0">@Model.Profile.Title @Model.Profile.FullName</h1>
             <p>@Model.Profile.Institution@(!string.IsNullOrWhiteSpace(Model.Profile.Department) ? " · " + Model.Profile.Department : "") · @Model.Profile.City</p>
         </div>
@@ -15,10 +16,10 @@
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-6 col-md-3"><div class="panel stat"><div class="n">@Model.Listings.Count(l => l.Status is ListingStatus.Published or ListingStatus.Full)</div><div class="small text-muted">Yayındaki ilan</div></div></div>
-        <div class="col-6 col-md-3"><div class="panel stat"><div class="n">@totalPending</div><div class="small text-muted">Karar bekleyen başvuru</div></div></div>
-        <div class="col-6 col-md-3"><div class="panel stat"><div class="n">@Model.Projects.Count</div><div class="small text-muted">Devam eden proje</div></div></div>
-        <div class="col-6 col-md-3"><div class="panel stat"><div class="n">@Model.Drafts.Count</div><div class="small text-muted">Taslak</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat h-100"><div class="n">@Model.Listings.Count(l => l.Status is ListingStatus.Published or ListingStatus.Full)</div><div class="small text-muted fw-medium">Yayındaki ilan</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat h-100"><div class="n">@totalPending</div><div class="small text-muted fw-medium">Karar bekleyen başvuru</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat h-100"><div class="n">@Model.Projects.Count</div><div class="small text-muted fw-medium">Devam eden proje</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat h-100"><div class="n">@Model.Drafts.Count</div><div class="small text-muted fw-medium">Taslak</div></div></div>
     </div>
 
     @if (Model.Drafts.Count > 0)
@@ -62,7 +63,7 @@
                     @foreach (var l in Model.Listings)
                     {
                         <tr>
-                            <td><a href="/akademisyen/ilanlar/@l.Id">@l.Title</a></td>
+                            <td><a href="/akademisyen/ilanlar/@l.Id" class="fw-semibold text-decoration-none">@l.Title</a></td>
                             <td><span class="badge-x @l.Status.BadgeClass()">@l.Status.Label()</span></td>
                             <td>@l.AcceptedCount / @l.Capacity</td>
                             <td>@(Model.PendingByListing.TryGetValue(l.Id, out var n) ? n : 0)</td>
@@ -83,9 +84,9 @@
                     @foreach (var p in Model.Projects)
                     {
                         <tr>
-                            <td><a href="/projeler/@p.Id">@p.Application.Listing.Title</a></td>
+                            <td><a href="/projeler/@p.Id" class="fw-semibold text-decoration-none">@p.Application.Listing.Title</a></td>
                             <td>@p.Application.Student.StudentProfile?.FullName</td>
-                            <td>@p.StartedAt.Date() tarihinde başladı</td>
+                            <td class="text-muted">@p.StartedAt.Date() tarihinde başladı</td>
                         </tr>
                     }
                 </tbody>

@@ -362,4 +362,51 @@ public class CvFormFillTests
         var goal = StudentVoice.Intro("", "", ["Python"], spoken, cvText: null);
         Assert.Equal(spoken, goal);
     }
+
+    [Fact]
+    public void Links_extract_contact_email_upgrade_http_and_read_extra_hyperlinks()
+    {
+        var pick = CvLinks.From(
+            "GitHub: http://github.com/ornek-kisi\nLinkedIn: https://linkedin.com/\nE-posta: Ornek.Ogrenci@gmail.com",
+            ["mailto:etiket@uni.edu.tr", "https://www.linkedin.com/in/ornek-kisi"]);
+
+        Assert.Equal("etiket@uni.edu.tr", pick.ContactEmail);
+        Assert.Equal("https://github.com/ornek-kisi", pick.GithubUrl);
+        Assert.Contains("https://www.linkedin.com/in/ornek-kisi", pick.OtherLinks);
+        Assert.DoesNotContain("https://linkedin.com/", pick.OtherLinks);
+    }
+
+    [Fact]
+    public void Local_extractor_fills_email_github_education_skills_city_and_intro()
+    {
+        const string sampleCv = """
+            Şükrü Fındık
+            İstanbul Gedik Üniversitesi - Bilgisayar Mühendisliği
+            Lisans Öğrencisi · Kadıköy / İstanbul
+            E-posta: sukru.ornek@gmail.com
+            GitHub: github.com/sukryfnd
+            LinkedIn: linkedin.com/in/sukryfnd
+            Beceriler: Python, C#, ASP.NET Core, SQL, Docker, React
+            Proje: Doğal dil işleme kullanarak metin sınıflandırma uygulaması geliştirdim.
+            """;
+
+        var extracted = CvExtractor.Extract(sampleCv);
+
+        Assert.Equal("Şükrü Fındık", extracted.FullName);
+        Assert.Equal("sukru.ornek@gmail.com", extracted.ContactEmail);
+        Assert.Equal("https://github.com/sukryfnd", extracted.GithubUrl);
+        Assert.Contains("https://linkedin.com/in/sukryfnd", extracted.OtherLinks);
+        Assert.Equal("İstanbul Gedik Üniversitesi", extracted.University);
+        Assert.NotNull(extracted.DepartmentId);
+        Assert.Equal("İstanbul", extracted.City);
+        Assert.Equal(Asisteer.Data.Stage.Undergraduate, extracted.Stage);
+        Assert.Equal(Asisteer.Data.StudyStatus.Student, extracted.Status);
+        Assert.Contains("Python", extracted.Skills);
+        Assert.Contains("C#", extracted.Skills);
+        Assert.Contains("ASP.NET Core", extracted.Skills);
+        Assert.Contains("React", extracted.Skills);
+        Assert.DoesNotContain("C", extracted.Skills);
+        Assert.DoesNotContain("R", extracted.Skills);
+        Assert.True(extracted.Goal.Length >= 20);
+    }
 }

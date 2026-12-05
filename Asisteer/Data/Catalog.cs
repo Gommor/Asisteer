@@ -84,7 +84,21 @@ public static partial class Catalog
     private static readonly (string Alias, string Phrase)[] DepartmentAliases =
     [
         ("ybs", "yonetim bilisim sistemleri"),
+        ("mis", "yonetim bilisim sistemleri"),
         ("mbg", "molekuler biyoloji ve genetik"),
+        ("computer engineering", "bilgisayar muhendisligi"),
+        ("computer science", "bilgisayar muhendisligi"),
+        ("software engineering", "yazilim muhendisligi"),
+        ("electrical and electronics engineering", "elektrik elektronik muhendisligi"),
+        ("electrical electronics engineering", "elektrik elektronik muhendisligi"),
+        ("industrial engineering", "endustri muhendisligi"),
+        ("mechanical engineering", "makine muhendisligi"),
+        ("civil engineering", "insaat muhendisligi"),
+        ("management information systems", "yonetim bilisim sistemleri"),
+        ("artificial intelligence", "yapay zeka ve veri muhendisligi"),
+        ("psychology", "psikoloji"),
+        ("economics", "iktisat"),
+        ("business administration", "isletme"),
     ];
 
     private static string? Match(string raw, IReadOnlyList<string> catalog, (string Alias, string Phrase)[] aliases)
@@ -135,7 +149,12 @@ public static partial class Catalog
 
     private static string Core(string folded)
     {
-        string[] drop = ["universitesi", "universite", "univ", "bolumu", "fakultesi", "yuksekokulu", "meslek"];
+        string[] drop =
+        [
+            "universitesi", "universite", "univ", "university",
+            "bolumu", "department", "dept", "fakultesi", "faculty",
+            "yuksekokulu", "meslek", "institute", "enstitusu",
+        ];
         return string.Join(' ', folded.Split(' ').Where(w => !drop.Contains(w)));
     }
 }

@@ -43,16 +43,196 @@ document.addEventListener("DOMContentLoaded", function () {
     // Beceri seçicisi: bölüme göre gruplu beceriler, bölüm işareti kaldırılınca tüm beceriler içinde arama.
     document.querySelectorAll("[data-skill-picker]").forEach(initSkillPicker);
 
-    // Çift gönderimi engelle.
+    // Çift gönderimi engelle ve varsa yükleniyor göstergesi ekle.
     document.querySelectorAll("form[data-once]").forEach(function (form) {
-        form.addEventListener("submit", function () {
+        form.addEventListener("submit", function (ev) {
+            var submitter = ev.submitter;
+            if (submitter && submitter.hasAttribute("data-loading-text")) {
+                var label = submitter.getAttribute("data-loading-text") || "İşleniyor...";
+                submitter.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span>' + label;
+            }
             form.querySelectorAll("button[type=submit]").forEach(function (b) { b.disabled = true; });
         });
     });
 
     initVerifiedBadge();
     initAccountMenu();
+    initThemeToggle();
+    initCvDropzone();
+    initRoleHeading();
+    initPasswordToggles();
+    initLiveAuthValidation();
+    initCharCounters();
+    initConfirmDialogs();
 });
+
+function initPasswordToggles() {
+    document.querySelectorAll("[data-pw-toggle]").forEach(function (btn) {
+        var wrap = btn.closest(".pw-wrap");
+        var input = wrap ? wrap.querySelector("input") : null;
+        if (!input) return;
+        btn.addEventListener("click", function () {
+            var show = input.type === "password";
+            input.type = show ? "text" : "password";
+            btn.setAttribute("aria-pressed", show ? "true" : "false");
+            btn.setAttribute("aria-label", show ? "Şifreyi gizle" : "Şifreyi göster");
+        });
+    });
+}
+
+function initLiveAuthValidation() {
+    var form = document.querySelector("[data-register-form]");
+    if (!form) return;
+    var user = form.querySelector("input[name='Username']");
+    var pw = form.querySelector("input[name='Password']");
+    var pw2 = form.querySelector("input[name='PasswordAgain']");
+    var userHint = form.querySelector("[data-username-check]");
+    var pwHint = form.querySelector("[data-pw-check]");
+    var pw2Hint = form.querySelector("[data-pw-match]");
+
+    if (user && userHint) {
+        user.addEventListener("input", function () {
+            var v = user.value.trim();
+            if (!v) { userHint.textContent = "Küçük harf, rakam ve alt çizgi. Girişte bunu kullanırsın."; userHint.className = "live-hint"; return; }
+            var ok = /^[a-z0-9_]{3,24}$/.test(v);
+            userHint.textContent = ok ? "✓ Kullanıcı adı uygun." : "3-24 karakter; yalnızca küçük İngilizce harf, rakam ve _ kullan.";
+            userHint.className = "live-hint " + (ok ? "is-ok" : "is-bad");
+        });
+    }
+    function syncPw() {
+        if (pw && pwHint) {
+            var v = pw.value;
+            if (!v) { pwHint.textContent = ""; pwHint.className = "live-hint"; }
+            else if (v.length < 8) { pwHint.textContent = "En az 8 karakter olmalı (" + v.length + "/8)."; pwHint.className = "live-hint is-bad"; }
+            else if (user && v.toLowerCase() === user.value.trim().toLowerCase()) { pwHint.textContent = "Şifre kullanıcı adıyla aynı olmasın."; pwHint.className = "live-hint is-bad"; }
+            else { pwHint.textContent = "✓ Şifre uzunluğu uygun."; pwHint.className = "live-hint is-ok"; }
+        }
+        if (pw && pw2 && pw2Hint) {
+            var a = pw.value, b = pw2.value;
+            if (!b) { pw2Hint.textContent = ""; pw2Hint.className = "live-hint"; }
+            else if (a === b) { pw2Hint.textContent = "✓ Şifreler eşleşiyor."; pw2Hint.className = "live-hint is-ok"; }
+            else { pw2Hint.textContent = "Şifreler henüz eşleşmiyor."; pw2Hint.className = "live-hint is-bad"; }
+        }
+    }
+    if (pw) pw.addEventListener("input", syncPw);
+    if (pw2) pw2.addEventListener("input", syncPw);
+    if (user) user.addEventListener("input", syncPw);
+}
+
+function initCharCounters() {
+    document.querySelectorAll("[data-char-counter]").forEach(function (ta) {
+        var parts = (ta.getAttribute("data-char-counter") || "0:1000").split(":");
+        var min = parseInt(parts[0], 10) || 0;
+        var max = parseInt(parts[1], 10) || 1000;
+        var out = document.querySelector(ta.getAttribute("data-counter-target"));
+        if (!out) return;
+        function update() {
+            var len = ta.value.trim().length;
+            if (min > 0 && len < min) {
+                out.textContent = len + " / " + max + " (en az " + min + " karakter)";
+                out.className = "char-counter " + (len > 0 ? "is-warn" : "");
+            } else {
+                out.textContent = "✓ Hazır · " + len + " / " + max;
+                out.className = "char-counter is-ok";
+            }
+        }
+        ta.addEventListener("input", update);
+        update();
+    });
+}
+
+function initConfirmDialogs() {
+    document.querySelectorAll("[data-confirm-open]").forEach(function (btn) {
+        var sel = btn.getAttribute("data-confirm-open");
+        var dialog = sel ? document.querySelector(sel) : null;
+        if (!dialog) return;
+        if (dialog.parentElement !== document.body) document.body.appendChild(dialog);
+        btn.addEventListener("click", function () {
+            if (!dialog.open) dialog.showModal();
+        });
+        dialog.querySelectorAll("[data-confirm-cancel]").forEach(function (c) {
+            c.addEventListener("click", function () { dialog.close(); });
+        });
+        dialog.addEventListener("click", function (ev) {
+            if (ev.target === dialog) dialog.close();
+        });
+    });
+}
+
+function initRoleHeading() {
+    var heading = document.querySelector("[data-role-heading]");
+    if (!heading) return;
+    document.querySelectorAll("input[name='Role']").forEach(function (radio) {
+        radio.addEventListener("change", function () {
+            if (!radio.checked) return;
+            heading.textContent = radio.value === "Mentor" ? "Akademisyen olarak kayıt" : "Öğrenci olarak kayıt";
+        });
+    });
+}
+
+function initThemeToggle() {
+    var buttons = document.querySelectorAll("[data-theme-toggle]");
+    if (!buttons.length) return;
+    function sync() {
+        var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        buttons.forEach(function (btn) {
+            btn.setAttribute("aria-pressed", current === "dark" ? "true" : "false");
+            btn.setAttribute("title", current === "dark" ? "Açık temaya geç" : "Koyu temaya geç");
+        });
+    }
+    sync();
+    buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("asisteer.theme", next); } catch (e) { /* yok say */ }
+            sync();
+        });
+    });
+}
+
+function initCvDropzone() {
+    document.querySelectorAll("[data-cv-dropzone]").forEach(function (zone) {
+        var input = zone.querySelector("input[type='file']");
+        var pill = zone.querySelector("[data-cv-file-pill]");
+        if (!input || !pill) return;
+
+        function showFile(file) {
+            if (!file) { pill.hidden = true; pill.textContent = ""; return; }
+            var kb = Math.max(1, Math.round(file.size / 1024));
+            var sizeLabel = kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB";
+            pill.textContent = file.name + " (" + sizeLabel + ")";
+            pill.hidden = false;
+        }
+
+        input.addEventListener("change", function () {
+            showFile(input.files && input.files[0]);
+        });
+
+        ["dragenter", "dragover"].forEach(function (evName) {
+            zone.addEventListener(evName, function (ev) {
+                ev.preventDefault();
+                zone.classList.add("is-dragover");
+            });
+        });
+        ["dragleave", "drop"].forEach(function (evName) {
+            zone.addEventListener(evName, function (ev) {
+                ev.preventDefault();
+                zone.classList.remove("is-dragover");
+            });
+        });
+        zone.addEventListener("drop", function (ev) {
+            var files = ev.dataTransfer && ev.dataTransfer.files;
+            if (!files || !files.length) return;
+            try {
+                var dt = new DataTransfer();
+                dt.items.add(files[0]);
+                input.files = dt.files;
+            } catch (e) { /* eski tarayıcı */ }
+            showFile(files[0]);
+        });
+    });
+}
 
 // Profil rozeti: gri ipucu kapanır, düğme doğrulama penceresini açar.
 function initVerifiedBadge() {

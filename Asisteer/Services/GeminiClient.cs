@@ -30,6 +30,9 @@ public sealed class GeminiException(GeminiFailure failure) : Exception
 
 public sealed record CvSuggestion(string FullName, string University, string Department, IReadOnlyList<string> Skills, string Goal)
 {
+    /// <summary>CV metninden veya köprülerinden ayrılmış e-posta adresi. Modelden gelmez.</summary>
+    public string ContactEmail { get; init; } = "";
+
     /// <summary>CV metninden ayrılmış GitHub adresi. Modelden gelmez.</summary>
     public string GithubUrl { get; init; } = "";
 
@@ -52,7 +55,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
     // ------------------------------------------------------------------ CV okuma
 
     /// <param name="known">Profilden bilinen e-posta ve bağlantılar. Ad forma yazılacağı için CV'de maskelenmez.</param>
-    public async Task<GeminiResult<CvSuggestion>> ReadCvAsync(byte[]? pdf, string? text, KnownPersonalData? known = null, CancellationToken ct = default)
+    public async Task<GeminiResult<CvSuggestion>> ReadCvAsync(byte[]? pdf, string? text, KnownPersonalData? known = null, CancellationToken ct = default, IEnumerable<string>? extraLinks = null)
     {
         var info = new LlmCallInfo();
         var nonce = PromptGuard.NewNonce();
@@ -88,9 +91,16 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         if (!checkedOutput.Ok) throw Rejected("cv", checkedOutput.Report, info);
         LogDone("cv", info);
         var value = checkedOutput.Value!;
-        var links = CvLinks.From(cv.Source);
+        var mergedLinks = (cv.Links ?? []).Concat(extraLinks ?? []);
+        var links = CvLinks.From(cv.Source, mergedLinks);
         var spoken = StudentVoice.Intro(value.University, value.Department, value.Skills, value.Goal, cv.Source);
-        return new GeminiResult<CvSuggestion>(value with { Goal = spoken, GithubUrl = links.GithubUrl, OtherLinks = links.OtherLinks }, info);
+        return new GeminiResult<CvSuggestion>(value with
+        {
+            Goal = spoken,
+            ContactEmail = links.ContactEmail,
+            GithubUrl = links.GithubUrl,
+            OtherLinks = links.OtherLinks,
+        }, info);
     }
 
     // ------------------------------------------------------------------ ilan özeti ve uyum
@@ -201,32 +211,34 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
 
     // ------------------------------------------------------------------ hazırlık
 
-    private sealed record CvInput(string? Text, byte[]? RawPdf, string? Source);
+    private sealed record CvInput(string? Text, byte[]? RawPdf, string? Source, IReadOnlyList<string>? Links = null);
 
     /// <summary>Önce metin yolu: PDF/DOCX metne çevrilir, temizlenir, maskelenir. Metin çıkmazsa ham PDF'e düşülür. Source maskelenmemiş metindir; bağlantılar oradan alınır.</summary>
     private static async Task<CvInput> PrepareCvAsync(byte[]? pdf, string? text, KnownPersonalData? known, bool maskName, LlmCallInfo info, CancellationToken ct)
     {
         string? raw = null;
+        IReadOnlyList<string>? pdfLinks = null;
         if (!string.IsNullOrWhiteSpace(text)) raw = text;
         else if (pdf is { Length: > 0 })
         {
             var extracted = await Task.Run(() => PdfText.TryExtract(pdf), ct);
+            pdfLinks = extracted.Links;
             if (!extracted.Success)
             {
                 // Karar (fallback_raw): metin çıkmayan PDF ham gönderilir; maskeleme bu dosyaya uygulanamaz, kullanıcıya bildirilir.
                 info.RawPdfSent = true;
-                return new CvInput(null, pdf, null);
+                return new CvInput(null, pdf, null, pdfLinks);
             }
             info.PdfTruncated = extracted.Truncated;
             raw = extracted.Text;
         }
-        if (raw is null) return new CvInput(null, null, null);
+        if (raw is null) return new CvInput(null, null, null, pdfLinks);
 
         var guarded = PromptGuard.Sanitize(raw, PdfText.MaxChars);
         info.Guarded.Add(guarded.Report);
         var masked = PiiMasker.Mask(guarded.Text, known, maskName);
         info.Masked.Add(masked.Report);
-        return new CvInput(masked.Text, null, guarded.Text);
+        return new CvInput(masked.Text, null, guarded.Text, pdfLinks);
     }
 
     private static string Prepare(string? value, int max, KnownPersonalData? known, bool maskName, LlmCallInfo info)
