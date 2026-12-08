@@ -484,26 +484,42 @@ a:hover { color: var(--brand-dark); }
 .hero-trust span { display: inline-flex; align-items: center; gap: .4rem; }
 .hero-trust svg { width: 1rem; height: 1rem; color: var(--ok); flex-shrink: 0; }
 
-/* Örnek eşleşme: ilan kartıyla aynı boy ve biçim. Yan kartlar aynı boyda, soluk ve kenarda. */
+/* Örnek eşleşme: ilan kartının boyu ve biçimi. Solda geçmiş, sağda gelecek kart aynı boyda ve soluk. */
 .hero-stage { position: relative; }
+@media (min-width: 992px) {
+    .hero-stage { margin-left: -1.25rem; margin-right: -1.25rem; }
+}
+@media (min-width: 1200px) {
+    .hero-stage { margin-left: -7.5rem; margin-right: -2.5rem; }
+}
 .hero-stage-deck {
     position: relative;
     min-height: 280px;
     overflow: hidden;
 }
+@media (min-width: 1200px) {
+    .hero-stage-deck {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3.25rem, #000 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 3.25rem, #000 100%);
+    }
+}
 .hero-slot {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 50%;
+    width: min(22rem, 72%);
+    height: 100%;
     opacity: 0;
     z-index: 0;
     pointer-events: none;
+    transform: translateX(-50%);
     transition: transform .7s cubic-bezier(.22, .8, .24, 1), opacity .55s ease;
 }
-.hero-slot .listing-card { height: 100%; cursor: default; }
+.hero-slot .listing-card { height: 100%; width: 100%; cursor: default; }
 .hero-slot .listing-card:hover { transform: none; border-color: var(--line); box-shadow: var(--shadow-sm); }
 .hero-slot .listing-card:hover::before { opacity: 0; }
 .hero-slot[data-pos="0"] {
-    transform: translateX(0);
+    transform: translateX(-50%);
     opacity: 1;
     z-index: 3;
     pointer-events: auto;
@@ -514,10 +530,10 @@ a:hover { color: var(--brand-dark); }
     transform: translateY(-3px);
 }
 .hero-slot[data-pos="0"] .listing-card:hover::before { opacity: 1; }
-.hero-slot[data-pos="-1"] { transform: translateX(-78%); opacity: .45; z-index: 1; }
-.hero-slot[data-pos="1"] { transform: translateX(78%); opacity: .45; z-index: 2; }
-.hero-slot[data-pos="-2"] { transform: translateX(-110%); opacity: 0; }
-.hero-slot[data-pos="2"] { transform: translateX(110%); opacity: 0; }
+.hero-slot[data-pos="-1"] { transform: translateX(calc(-50% - 44%)); opacity: .5; z-index: 1; }
+.hero-slot[data-pos="1"] { transform: translateX(calc(-50% + 96%)); opacity: .5; z-index: 2; }
+.hero-slot[data-pos="-2"] { transform: translateX(calc(-50% - 200%)); opacity: 0; }
+.hero-slot[data-pos="2"] { transform: translateX(calc(-50% + 200%)); opacity: 0; }
 .hero-slot.is-teleport { transition: none; }
 @media (prefers-reduced-motion: reduce) {
     .hero-slot { transition: none; }
