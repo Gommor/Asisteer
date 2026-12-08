@@ -126,11 +126,15 @@ function initHeroShowcase() {
 
     function fit() {
         var tallest = 0;
-        cards.forEach(function (card) {
-            var h = card.scrollHeight;
+        cards.forEach(function (slot) {
+            var inner = slot.querySelector(".listing-card") || slot;
+            var prev = inner.style.height;
+            inner.style.height = "auto";
+            var h = inner.offsetHeight;
+            inner.style.height = prev;
             if (h > tallest) tallest = h;
         });
-        if (tallest > 0) deck.style.height = (tallest + 28) + "px";
+        if (tallest > 0) deck.style.height = tallest + "px";
     }
 
     function go(next) {
