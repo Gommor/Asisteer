@@ -111,83 +111,105 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         }
 
         var local = CvExtractor.Extract(documentText, documentLinks, existing?.University, existing?.DepartmentLabel, existing?.Skills);
-        ApplyLocalToVm(vm, local);
 
         var canAskModel = gemini.Enabled && await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay);
         if (!canAskModel)
         {
-            if (local.HasAnyData) ViewData["CvFilled"] = true;
-            else if (!gemini.Enabled) ViewData["CvError"] = "CV'den okunabilir bilgi çıkmadı ve Gemini anahtarı ayarlı değil. Alanları kendin doldur.";
-            else ViewData["CvError"] = "Bu CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin.";
-            return View(nameof(Profile), vm);
+            return CvReadLocal(vm, local, gemini.Enabled
+                ? "Bu CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin."
+                : "CV'den okunabilir bilgi çıkmadı ve Gemini anahtarı ayarlı değil. Alanları kendin doldur.");
         }
         ViewData["LlmConsent"] = true;
         if (!throttle.TryAcquire(CurrentUserId, out var wait))
-        {
-            if (local.HasAnyData) ViewData["CvFilled"] = true;
-            else ViewData["CvError"] = LlmThrottle.Message(wait);
-            return View(nameof(Profile), vm);
-        }
+            return CvReadLocal(vm, local, LlmThrottle.Message(wait));
 
+        using var waitCts = CancellationTokenSource.CreateLinkedTokenSource(HttpContext.RequestAborted);
+        waitCts.CancelAfter(CvModelWait);
         try
         {
-            var result = await gemini.ReadCvAsync(pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing), extraLinks: documentLinks);
+            var result = await gemini.ReadCvAsync(
+                pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing), waitCts.Token, documentLinks);
             var suggestion = result.Value;
+            if (!ModelFilledProfile(suggestion))
+                return CvReadLocal(vm, local, "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.");
+
             FlashNotice(result.Info.Notice());
-            var tags = TextUtil.ParseTags(string.Join(", ", suggestion.Skills.Concat(local.Skills)));
-            var hasIdentity = suggestion.FullName.Length >= 3
-                || suggestion.University.Length >= 2
-                || suggestion.Department.Length >= 2;
-            if (tags.Count == 0 && suggestion.Goal.Length < 20 && !hasIdentity && !local.HasAnyData)
-            {
-                ViewData["CvError"] = "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.";
-                return View(nameof(Profile), vm);
-            }
-            if (suggestion.FullName.Length >= 3) vm.FullName = suggestion.FullName;
-            if (suggestion.University.Length >= 2)
-                vm.University = Catalog.MatchUniversity(suggestion.University) ?? suggestion.University;
-            if (suggestion.Department.Length >= 2)
-            {
-                var department = Catalog.MatchDepartment(suggestion.Department);
-                if (department is not null)
-                {
-                    vm.DepartmentId = department.Id;
-                    vm.DepartmentCustom = null;
-                }
-                else
-                {
-                    vm.DepartmentId = null;
-                    vm.DepartmentCustom = suggestion.Department;
-                }
-            }
-            if (tags.Count > 0) vm.SkillsText = TextUtil.JoinTags(tags);
-            if (suggestion.Goal.Length >= 20) vm.Goal = suggestion.Goal;
-            if (!string.IsNullOrWhiteSpace(suggestion.ContactEmail)) vm.ContactEmail = suggestion.ContactEmail;
-            if (!string.IsNullOrWhiteSpace(suggestion.GithubUrl)) vm.GithubUrl = suggestion.GithubUrl;
-            if (suggestion.OtherLinks.Count > 0) vm.OtherLinks = string.Join('\n', suggestion.OtherLinks);
+            ApplyModelToVm(vm, suggestion);
+            if (!string.IsNullOrWhiteSpace(local.City)) vm.City = local.City;
+            if (local.Stage is not null) vm.Stage = local.Stage.Value;
+            if (local.Status is not null) vm.Status = local.Status.Value;
             ViewData["CvFilled"] = true;
+        }
+        catch (OperationCanceledException) when (!HttpContext.RequestAborted.IsCancellationRequested)
+        {
+            return CvReadLocal(vm, local, "CV şu an okunamadı. Biraz sonra tekrar dene.");
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
         {
-            if (local.HasAnyData) ViewData["CvFilled"] = true;
-            else ViewData["CvError"] = "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.";
+            return CvReadLocal(vm, local, "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.");
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
         {
-            if (local.HasAnyData) ViewData["CvFilled"] = true;
-            else ViewData["CvError"] = "Gemini anahtarı geçersiz. Alanları kendin doldur.";
+            return CvReadLocal(vm, local, "Gemini anahtarı geçersiz. Alanları kendin doldur.");
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
         {
-            if (local.HasAnyData) ViewData["CvFilled"] = true;
-            else ViewData["CvError"] = "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.";
+            return CvReadLocal(vm, local, "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.");
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {
-            if (local.HasAnyData) ViewData["CvFilled"] = true;
-            else ViewData["CvError"] = "CV şu an okunamadı. Biraz sonra tekrar dene.";
+            return CvReadLocal(vm, local, "CV şu an okunamadı. Biraz sonra tekrar dene.");
         }
         return View(nameof(Profile), vm);
+    }
+
+    /// <summary>Model cevap vermezse yerel okuma kullanılır. On iki saniye, kota ve anahtar bu süreye girer.</summary>
+    private static readonly TimeSpan CvModelWait = TimeSpan.FromSeconds(12);
+
+    private IActionResult CvReadLocal(StudentProfileVm vm, CvLocalExtraction local, string emptyMessage)
+    {
+        if (!local.HasAnyData)
+        {
+            ViewData["CvError"] = emptyMessage;
+            return View(nameof(Profile), vm);
+        }
+        ApplyLocalToVm(vm, local);
+        ViewData["CvFilled"] = true;
+        return View(nameof(Profile), vm);
+    }
+
+    private static bool ModelFilledProfile(CvSuggestion suggestion) =>
+        suggestion.FullName.Length >= 3
+        || suggestion.University.Length >= 2
+        || suggestion.Department.Length >= 2
+        || suggestion.Skills.Count > 0
+        || suggestion.Goal.Length >= 20;
+
+    private static void ApplyModelToVm(StudentProfileVm vm, CvSuggestion suggestion)
+    {
+        if (suggestion.FullName.Length >= 3) vm.FullName = suggestion.FullName;
+        if (suggestion.University.Length >= 2)
+            vm.University = Catalog.MatchUniversity(suggestion.University) ?? suggestion.University;
+        if (suggestion.Department.Length >= 2)
+        {
+            var department = Catalog.MatchDepartment(suggestion.Department);
+            if (department is not null)
+            {
+                vm.DepartmentId = department.Id;
+                vm.DepartmentCustom = null;
+            }
+            else
+            {
+                vm.DepartmentId = null;
+                vm.DepartmentCustom = suggestion.Department;
+            }
+        }
+        var tags = TextUtil.ParseTags(string.Join(", ", suggestion.Skills));
+        if (tags.Count > 0) vm.SkillsText = TextUtil.JoinTags(tags);
+        if (suggestion.Goal.Length >= 20) vm.Goal = suggestion.Goal;
+        if (!string.IsNullOrWhiteSpace(suggestion.ContactEmail)) vm.ContactEmail = suggestion.ContactEmail;
+        if (!string.IsNullOrWhiteSpace(suggestion.GithubUrl)) vm.GithubUrl = suggestion.GithubUrl;
+        if (suggestion.OtherLinks.Count > 0) vm.OtherLinks = string.Join('\n', suggestion.OtherLinks);
     }
 
     private static void ApplyLocalToVm(StudentProfileVm vm, CvLocalExtraction local)

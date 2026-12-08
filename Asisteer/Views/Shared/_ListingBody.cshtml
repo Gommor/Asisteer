@@ -51,6 +51,10 @@
                     </label>
                 }
                 <button type="submit" class="btn btn-line" data-loading-text="Özet çıkarılıyor...">@(string.IsNullOrWhiteSpace(Model.Summary) ? "Proje özetini çıkar" : "Özeti yenile")</button>
+                @if (!Model.LlmConsent)
+                {
+                    <div class="flash flash-err mt-3 mb-0" role="status">Yapay zekâ onayı olmadığı için proje özeti kullanılamamaktadır.</div>
+                }
             </form>
         </div>
     }

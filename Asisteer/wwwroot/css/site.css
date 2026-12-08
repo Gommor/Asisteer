@@ -499,6 +499,26 @@ a:hover { color: var(--brand-dark); }
     padding: .24rem .7rem; border-radius: 999px;
     background: var(--ok-soft); color: var(--ok); font-weight: 700; font-size: .78rem;
 }
+.hero-showcase-window {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    width: 100%;
+}
+.hero-showcase-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    min-width: 0;
+    transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+}
+.hero-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
 .hero-showcase h3 { font-size: 1.2rem; margin: 0 0 .35rem; }
 .hero-showcase-meta { font-size: .86rem; color: var(--muted); margin-bottom: .9rem; }
 .hero-showcase-box {
