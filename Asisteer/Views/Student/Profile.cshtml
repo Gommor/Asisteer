@@ -24,10 +24,17 @@
         @if (llmConsent)
         {
             <p class="mb-2">Onay verdin@(llmConsentAt is DateTimeOffset at ? $" ({at.ToLocalTime():dd.MM.yyyy})" : "").</p>
-            <form method="post" action="/ogrenci/yapay-zeka/onay-geri-al" data-once onsubmit="return confirm('Onay geri alınsın mı? Modelle üretilmiş özetlerin silinir.');">
-                @Html.AntiForgeryToken()
-                <button type="submit" class="btn btn-quiet btn-sm">Onayı geri al</button>
-            </form>
+            <button type="button" class="btn btn-quiet btn-sm" data-confirm-open="#onay-geri-al">Onayı geri al</button>
+            <dialog id="onay-geri-al" class="logout-dialog" aria-labelledby="onay-geri-baslik">
+                <div class="logout-mark" aria-hidden="true">!</div>
+                <h2 class="h5 mb-2" id="onay-geri-baslik">Onayı geri al</h2>
+                <p class="mb-3">Onayı geri almaya emin misiniz? Modelle üretilmiş özetlerin silinir.</p>
+                <form method="post" action="/ogrenci/yapay-zeka/onay-geri-al" class="logout-actions" data-once>
+                    @Html.AntiForgeryToken()
+                    <button type="button" class="btn btn-quiet" data-confirm-cancel>Vazgeç</button>
+                    <button type="submit" class="btn btn-danger-line">Onayı geri al</button>
+                </form>
+            </dialog>
         }
         else
         {
@@ -66,7 +73,10 @@
                 <span class="small fw-semibold">
                     Profilinde kayıtlı CV: @(ViewData["CvName"] is string cvName ? cvName : "cv.pdf")
                 </span>
-                <a class="btn btn-quiet btn-sm" href="/cv/@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" target="_blank" rel="noopener">PDF'i görüntüle</a>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-quiet btn-sm" href="/cv/@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" target="_blank" rel="noopener">PDF'i görüntüle</a>
+                    <button type="button" class="btn btn-quiet btn-sm" data-confirm-open="#cv-kaldir">CV'yi kaldır</button>
+                </div>
             </div>
         }
         <div class="cv-dropzone" data-cv-dropzone>
@@ -97,10 +107,16 @@
     </form>
     @if (ViewData["HasCv"] is true)
     {
-        <form method="post" action="/ogrenci/profil/cv/kaldir" class="mt-2" data-once onsubmit="return confirm('CV profilden kaldırılsın mı?');">
-            @Html.AntiForgeryToken()
-            <button type="submit" class="btn btn-quiet btn-sm">CV'yi kaldır</button>
-        </form>
+        <dialog id="cv-kaldir" class="logout-dialog" aria-labelledby="cv-kaldir-baslik">
+            <div class="logout-mark" aria-hidden="true">!</div>
+            <h2 class="h5 mb-2" id="cv-kaldir-baslik">CV'yi kaldır</h2>
+            <p class="mb-3">CV'yi kaldırmaya emin misiniz?</p>
+            <form method="post" action="/ogrenci/profil/cv/kaldir" class="logout-actions" data-once>
+                @Html.AntiForgeryToken()
+                <button type="button" class="btn btn-quiet" data-confirm-cancel>Vazgeç</button>
+                <button type="submit" class="btn btn-danger-line">CV'yi kaldır</button>
+            </form>
+        </dialog>
     }
 
     <form method="post" asp-controller="Student" asp-action="Profile" data-once>
