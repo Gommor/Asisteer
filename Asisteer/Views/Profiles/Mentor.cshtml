@@ -12,10 +12,16 @@
             </div>
             <p>@p.Institution@(!string.IsNullOrWhiteSpace(p.Department) ? " · " + p.Department : "") · @p.InstitutionType.Label() · @p.City</p>
         </div>
-        @if (Model.Rating is not null)
-        {
-            <span class="badge-x b-ok" title="@Model.Rating.Count öğrenci değerlendirmesi">Öğrenci puanı @Model.Rating.Average.ToString("0.0")/5</span>
-        }
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            @if (Model.Rating is not null)
+            {
+                <span class="badge-x b-ok" title="@Model.Rating.Count öğrenci değerlendirmesi">Öğrenci puanı @Model.Rating.Average.ToString("0.0")/5</span>
+            }
+            @if (Model.IsSelf)
+            {
+                <a class="btn btn-brand" href="/akademisyen/profil/duzenle">Düzenle</a>
+            }
+        </div>
     </div>
 
     <div class="row g-4">

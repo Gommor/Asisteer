@@ -204,8 +204,8 @@ public class AccountController(AuthService auth, AppDbContext db, AuthSettings s
             .FirstOrDefaultAsync(u => u.Id == userId);
         if (user is null) return Redirect("/");
 
-        var onboarded = user.Role == UserRole.Student ? user.StudentProfile?.PublishedAt != null : user.MentorProfile != null;
-        if (!onboarded) return Redirect(user.Role == UserRole.Student ? "/ogrenci/profil" : "/akademisyen/profil?devam=ilan");
+        var onboarded = user.Role == UserRole.Student ? user.StudentProfile?.PublishedAt != null : user.MentorProfile?.PublishedAt != null;
+        if (!onboarded) return Redirect(user.Role == UserRole.Student ? "/ogrenci/baslangic" : "/akademisyen/baslangic");
 
         var safe = SafeLocal(returnUrl);
         if (safe is not null) return LocalRedirect(safe);

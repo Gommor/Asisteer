@@ -1,0 +1,319 @@
+@model StudentProfileVm
+@{
+    var step = (int)(ViewBag.Step ?? 1);
+    var saved = (int)(ViewBag.Saved ?? 1);
+    var consent = ViewBag.Consent is true;
+    var titles = (string[])(ViewBag.Titles ?? Array.Empty<string>());
+    var verified = ViewBag.VerifiedEmail as string;
+    ViewData["Title"] = "Profilini oluştur";
+    string DeptName() => Model.DepartmentId is int id
+        ? Catalog.Departments.FirstOrDefault(d => d.Id == id)?.Name ?? Model.DepartmentCustom ?? ""
+        : Model.DepartmentCustom ?? "";
+}
+<div class="container page onboard">
+    <div class="page-head">
+        <div>
+            <span class="section-kicker">İlk giriş</span>
+            <h1 class="h2 mb-0">Profilini kuralım</h1>
+            <p>Adım @step / @titles.Length. Yarım bırakırsan kaldığın yerden devam edersin.</p>
+        </div>
+    </div>
+
+    <nav class="wizard-nav" aria-label="Adımlar">
+        @for (var i = 1; i <= titles.Length; i++)
+        {
+            var target = !consent && i == 2 ? 0 : i;
+            if (target > 0 && i <= saved)
+            {
+                <a href="/ogrenci/baslangic?adim=@target" class="@(i == step ? "on" : "")">@i. @titles[i - 1]</a>
+            }
+            else
+            {
+                <span class="@(i == step ? "on" : "")">@i. @titles[i - 1]</span>
+            }
+        }
+    </nav>
+
+    <div class="onboard-slide" data-step="@step">
+        @if (step == 1)
+        {
+            <form method="post" action="/ogrenci/baslangic" data-once class="panel">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="adim" value="1" />
+                <h2 class="h4 mb-2">CV'ni yapay zekâ okusun mu?</h2>
+                <p class="text-muted">Onay verirsen CV'deki ad, okul, bölüm, seviye, beceriler ve tanıtım kutulara yazılır. Yazdıktan sonra her kutuyu değiştirebilirsin. Onay yoksa aynı kutuları kendin doldurursun. Eşleşme her iki yolda da çalışır.</p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" name="karar" value="evet" class="btn btn-brand">Evet, CV'mi okuyabilir</button>
+                    <button type="submit" name="karar" value="hayir" class="btn btn-line">Hayır, elle dolduracağım</button>
+                </div>
+            </form>
+        }
+        else if (step == 2)
+        {
+            <form id="cv" method="post" action="/ogrenci/profil/cv" enctype="multipart/form-data" data-once class="panel">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="sihirbaz" value="1" />
+                <h2 class="h4 mb-2">CV'den doldur</h2>
+                <p class="text-muted">PDF veya Word yükle. Okunan bilgiler sonraki adımlarda kutuda durur; beğenmediğini değiştirirsin. CV'n yoksa elle devam et.</p>
+                @if (ViewData["CvError"] is string cvError)
+                {
+                    <p class="field-validation-error">@cvError</p>
+                }
+                <div class="cv-progress" data-cv-progress hidden>
+                    <ol>
+                        <li data-cv-step="send"><span class="cv-progress-mark" aria-hidden="true"></span><span>CV gönderiliyor</span></li>
+                        <li data-cv-step="sent"><span class="cv-progress-mark" aria-hidden="true"></span><span>CV gönderildi</span></li>
+                        <li data-cv-step="work"><span class="cv-progress-mark" aria-hidden="true"></span><span>Bilgiler işleniyor</span></li>
+                        <li data-cv-step="fill"><span class="cv-progress-mark" aria-hidden="true"></span><span>Form dolduruluyor</span></li>
+                    </ol>
+                    <p class="cv-progress-note" data-cv-progress-note role="status"></p>
+                </div>
+                <div class="mt-3">
+                    <input class="form-control" type="file" name="cv" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="CV dosyası" />
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-brand" data-loading-text="Bekleniyor...">Oku ve kutulara yaz</button>
+                    <a class="btn btn-quiet" href="/ogrenci/baslangic?adim=1">Geri</a>
+                </div>
+            </form>
+            <form method="post" action="/ogrenci/baslangic" data-once class="mt-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="adim" value="2" />
+                <button type="submit" name="karar" value="elle" class="btn btn-line">CV'm yok, elle doldur</button>
+            </form>
+        }
+        else if (step == 3)
+        {
+            <form method="post" action="/ogrenci/baslangic" data-once class="panel">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="adim" value="3" />
+                <h2 class="h4 mb-2">Sen ve eğitimin</h2>
+                @if (ViewData["CvAi"] is true)
+                {
+                    <div class="flash flash-ok py-2 px-3 mb-3">Yapay zekâ kullanıldı. Kutulardaki yazıyı kontrol et; yanlış olanı değiştir.</div>
+                }
+                else
+                {
+                    <p class="text-muted">CV doldurduysa değerler burada durur. İstediğini değiştir.</p>
+                }
+                <div class="row g-3">
+                    <div class="col-md-6 field">
+                        <label asp-for="FullName" class="form-label">Ad soyad</label>
+                        <input asp-for="FullName" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="FullName" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-6 field">
+                        <label class="form-label" for="uni-search">Üniversite</label>
+                        <div class="combo" data-combo data-combo-mode="text">
+                            <input type="search" id="uni-search" class="form-control" placeholder="Üniversite ara" autocomplete="off" data-combo-search />
+                            <input type="hidden" asp-for="University" data-combo-value />
+                            <div class="combo-menu" data-combo-menu hidden>
+                                <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
+                                <div class="combo-rule" aria-hidden="true">----</div>
+                                <div data-combo-list></div>
+                            </div>
+                            <input type="text" class="form-control combo-custom" data-combo-custom hidden maxlength="160" placeholder="Üniversitenin adını yaz" />
+                            <script type="application/json" data-combo-items>@Html.Raw(Catalog.UniversitiesJson)</script>
+                        </div>
+                        <span asp-validation-for="University" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-4 field">
+                        <label asp-for="Stage" class="form-label">Seviye</label>
+                        <select asp-for="Stage" class="form-select">
+                            @foreach (var s in Enum.GetValues<Stage>())
+                            {
+                                <option value="@s">@s.Label()</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 field">
+                        <label asp-for="Status" class="form-label">Durum</label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="Student">Öğrenciyim</option>
+                            <option value="Graduate">Mezunum</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 field">
+                        <label class="form-label" for="dept-search">Bölüm</label>
+                        <div class="combo" data-combo data-combo-mode="id" data-combo-target="#DepartmentId">
+                            <input type="search" id="dept-search" class="form-control" placeholder="Bölüm ara" autocomplete="off" data-combo-search />
+                            <select asp-for="DepartmentId" class="combo-native" tabindex="-1" aria-hidden="true">
+                                <option value="">Seç…</option>
+                                @foreach (var d in Catalog.DepartmentsSorted)
+                                {
+                                    <option value="@d.Id">@d.Name</option>
+                                }
+                            </select>
+                            <div class="combo-menu" data-combo-menu hidden>
+                                <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
+                                <div class="combo-rule" aria-hidden="true">----</div>
+                                <div data-combo-list></div>
+                            </div>
+                            <input asp-for="DepartmentCustom" class="form-control combo-custom" data-combo-custom hidden maxlength="120" placeholder="Bölümünün adını yaz" />
+                        </div>
+                        <span asp-validation-for="DepartmentId" class="field-validation-error"></span>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-brand">Devam</button>
+                    <a class="btn btn-quiet" href="/ogrenci/baslangic?adim=@(consent ? 2 : 1)">Geri</a>
+                </div>
+            </form>
+        }
+        else if (step == 4)
+        {
+            <form method="post" action="/ogrenci/baslangic" data-once class="panel">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="adim" value="4" />
+                <h2 class="h4 mb-3">Çalışma</h2>
+                <div class="row g-3">
+                    <div class="col-md-4 field">
+                        <label asp-for="HoursPerWeek" class="form-label">Haftada kaç saat ayırabilirsin?</label>
+                        <input asp-for="HoursPerWeek" class="form-control" type="number" min="1" max="40" />
+                        <span asp-validation-for="HoursPerWeek" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-4 field">
+                        <label asp-for="City" class="form-label">Bulunduğun şehir</label>
+                        <select asp-for="City" class="form-select">
+                            <option value="">Seç…</option>
+                            @foreach (var c in Catalog.Cities)
+                            {
+                                <option value="@c">@c</option>
+                            }
+                        </select>
+                        <span asp-validation-for="City" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-4 field">
+                        <label class="form-label">Çalışma şekli</label>
+                        <div class="checks">
+                            <div class="form-check"><input asp-for="Remote" class="form-check-input" /><label asp-for="Remote" class="form-check-label">Uzaktan</label></div>
+                            <div class="form-check"><input asp-for="Hybrid" class="form-check-input" /><label asp-for="Hybrid" class="form-check-label">Hibrit</label></div>
+                            <div class="form-check"><input asp-for="OnSite" class="form-check-input" /><label asp-for="OnSite" class="form-check-label">Yerinde</label></div>
+                        </div>
+                        <span asp-validation-for="Remote" class="field-validation-error"></span>
+                    </div>
+                </div>
+                <div class="form-check mt-2">
+                    <input asp-for="CanRelocate" class="form-check-input" />
+                    <label asp-for="CanRelocate" class="form-check-label">Gerekirse başka şehre taşınabilirim ya da gidip gelebilirim.</label>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-brand">Devam</button>
+                    <a class="btn btn-quiet" href="/ogrenci/baslangic?adim=3">Geri</a>
+                </div>
+            </form>
+        }
+        else if (step == 5)
+        {
+            <form method="post" action="/ogrenci/baslangic" data-once class="panel">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="adim" value="5" />
+                <h2 class="h4 mb-3">Beceriler ve tanıtım</h2>
+                <div class="field">
+                    <label asp-for="SkillsText" class="form-label">Becerilerin</label>
+                    <input asp-for="SkillsText" class="form-control" placeholder="Virgülle ayır: Python, SPSS, saha görüşmesi" />
+                    <div class="form-text">CV doldurduysa burada durur. İstediğini silip ekleyebilirsin.</div>
+                </div>
+                <div class="field">
+                    <label asp-for="Goal" class="form-label">Ne üzerine çalışmak istiyorsun?</label>
+                    <textarea asp-for="Goal" class="form-control" rows="6"></textarea>
+                    <span asp-validation-for="Goal" class="field-validation-error"></span>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-brand">Devam</button>
+                    <a class="btn btn-quiet" href="/ogrenci/baslangic?adim=4">Geri</a>
+                </div>
+            </form>
+        }
+        else if (step == 6)
+        {
+            <form method="post" action="/ogrenci/baslangic" data-once class="panel">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="adim" value="6" />
+                <h2 class="h4 mb-2">İletişim</h2>
+                <p class="text-muted">İsteğe bağlı. Boş bırakıp tamam diyebilirsin. Tamam, e-posta doğrulamasına geçirir.</p>
+                <div class="row g-3">
+                    <div class="col-md-6 field">
+                        <label asp-for="ContactEmail" class="form-label">E-posta</label>
+                        <input asp-for="ContactEmail" class="form-control" type="email" maxlength="254" />
+                        <span asp-validation-for="ContactEmail" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-6 field">
+                        <label asp-for="GithubUrl" class="form-label">GitHub</label>
+                        <input asp-for="GithubUrl" class="form-control" maxlength="300" placeholder="github.com/kullanici" />
+                        <span asp-validation-for="GithubUrl" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-12 field">
+                        <label asp-for="OtherLinks" class="form-label">Diğer bağlantılar</label>
+                        <textarea asp-for="OtherLinks" class="form-control" rows="3" maxlength="1000"></textarea>
+                        <span asp-validation-for="OtherLinks" class="field-validation-error"></span>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-brand">Tamam</button>
+                    <a class="btn btn-quiet" href="/ogrenci/baslangic?adim=5">Geri</a>
+                </div>
+            </form>
+        }
+        else if (step == 7)
+        {
+            <div class="panel">
+                <h2 class="h4 mb-2">Gerçek bir öğrenci olduğunu göster</h2>
+                <p>Üniversite adresini doğrulayınca adının yanında mavi rozet görünür. Akademisyen, karşısındaki kişinin o kuruma bağlı olduğunu buradan anlar. Adresin kendisi başkasına açılmaz. Gmail, Hotmail gibi kişisel adresler bu rozete kabul edilmez; onlar giriş için durur.</p>
+                <p class="text-muted">Rozet başvuruyu açmaz ve kapatmaz. Kurumsal postan yoksa şimdilik geçebilirsin.</p>
+                @if (!string.IsNullOrWhiteSpace(verified))
+                {
+                    <p class="mb-3">Onaylı adresin: <strong>@verified</strong></p>
+                }
+                else
+                {
+                    <form method="post" action="/profil/eposta-dogrula" data-once class="mb-3">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="donus" value="/ogrenci/baslangic?adim=7" />
+                        <label class="form-label" for="dogrulama-eposta">Kurumsal e-posta</label>
+                        <input class="form-control" id="dogrulama-eposta" name="eposta" type="email" maxlength="254" required placeholder="ad@universite.edu.tr" />
+                        <button type="submit" class="btn btn-line mt-3">Doğrulama e-postası gönder</button>
+                    </form>
+                }
+                <form method="post" action="/ogrenci/baslangic" data-once>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="adim" value="7" />
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-brand">@(string.IsNullOrWhiteSpace(verified) ? "Şimdilik geç" : "Önizlemeye geç")</button>
+                        <a class="btn btn-quiet" href="/ogrenci/baslangic?adim=6">Geri</a>
+                    </div>
+                </form>
+            </div>
+        }
+        else
+        {
+            var modes = new List<string>();
+            if (Model.Remote) modes.Add("Uzaktan");
+            if (Model.Hybrid) modes.Add("Hibrit");
+            if (Model.OnSite) modes.Add("Yerinde");
+            <div class="panel profile-sheet">
+                <h2 class="h4 mb-3">Önizleme</h2>
+                <p class="text-muted">Akademisyenin göreceği özet bu. Yayınla deyince profilin açılır.</p>
+                <h3 class="h3 mb-1">@Model.FullName</h3>
+                <p>@Labels.LevelLabel(Model.Stage, Model.Status) · @(DeptName() ?? "Bölüm seçilmedi") · @Model.University</p>
+                <p class="text-muted">@Model.City · haftada @Model.HoursPerWeek saat · @string.Join(", ", modes)@(Model.CanRelocate ? " · taşınmaya açık" : "")</p>
+                <div class="pre-line mt-3">@Model.Goal</div>
+                @if (!string.IsNullOrWhiteSpace(Model.SkillsText))
+                {
+                    <div class="mt-3">
+                        @foreach (var s in TextUtil.ParseTags(Model.SkillsText))
+                        {
+                            <span class="chip">@s</span>
+                        }
+                    </div>
+                }
+            </div>
+            <form method="post" action="/ogrenci/baslangic" data-once class="mt-3 d-flex flex-wrap gap-2">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="adim" value="8" />
+                <button type="submit" class="btn btn-brand btn-lg">Profilimi yayınla</button>
+                <a class="btn btn-quiet btn-lg" href="/ogrenci/baslangic?adim=7">Geri</a>
+            </form>
+        }
+    </div>
+</div>

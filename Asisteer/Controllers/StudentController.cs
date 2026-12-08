@@ -16,7 +16,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     {
         var uid = CurrentUserId;
         var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).FirstOrDefaultAsync(p => p.UserId == uid);
-        if (profile?.PublishedAt is null) return RedirectToAction(nameof(Profile));
+        if (profile?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
 
         var matchRows = await db.MatchResults.AsNoTracking()
             .Where(m => m.StudentId == uid && m.Listing.Status == ListingStatus.Published
@@ -79,20 +79,32 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     public async Task<IActionResult> Profile()
     {
         var p = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        if (p?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
+        var target = $"/ogrenciler/{CurrentUserId}";
+        if (Request.Query.ContainsKey("dogrula")) target += "?dogrula=1";
+        return Redirect(target);
+    }
+
+    [HttpGet("/ogrenci/profil/duzenle")]
+    public async Task<IActionResult> Edit()
+    {
+        var p = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        if (p?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
         await SetCvViewAsync();
-        return View(ToVm(p));
+        return View("Profile", ToVm(p));
     }
 
     [HttpPost("/ogrenci/profil/cv"), RequestSizeLimit(6 * 1024 * 1024)]
-    public async Task<IActionResult> ReadCv(IFormFile? cv, string? llmonay)
+    public async Task<IActionResult> ReadCv(IFormFile? cv, string? llmonay, string? sihirbaz)
     {
+        var wizard = sihirbaz == "1";
         var existing = await db.StudentProfiles.AsNoTracking().Include(x => x.Department).FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
         var vm = ToVm(existing);
         await SetCvViewAsync();
         if (cv is null || cv.Length == 0)
         {
             ViewData["CvError"] = "Bir CV dosyası seç.";
-            return View(nameof(Profile), vm);
+            return CvPage(vm, wizard);
         }
 
         byte[] bytes;
@@ -104,7 +116,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (!CvFile.TryRead(cv.FileName, bytes, out var pdf, out var text, out var docxLinks, out var error))
         {
             ViewData["CvError"] = error;
-            return View(nameof(Profile), vm);
+            return CvPage(vm, wizard);
         }
 
         string? documentText = text;
@@ -120,6 +132,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (!canAskModel)
         {
             var local = CvExtractor.Extract(documentText, documentLinks, existing?.University, existing?.DepartmentLabel, existing?.Skills);
+            if (wizard) return await WizardAfterLocal(vm, local);
             return CvReadLocal(vm, local, gemini.Enabled
                 ? "Bu CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin."
                 : "CV'den okunabilir bilgi çıkmadı ve Gemini anahtarı ayarlı değil. Alanları kendin doldur.");
@@ -127,7 +140,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
 
         ViewData["LlmConsent"] = true;
         if (!throttle.TryAcquire(CurrentUserId, out var wait))
-            return CvModelMissed(vm, LlmThrottle.Message(wait));
+            return CvModelMissed(vm, LlmThrottle.Message(wait), wizard);
 
         // 12 saniye yalnızca bağlantı kurulumu içindir (HttpClient). CV yollandıktan sonra yanıtın bitmesi beklenir.
         try
@@ -136,10 +149,11 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                 pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing), HttpContext.RequestAborted, documentLinks);
             var suggestion = result.Value;
             if (!ModelFilledProfile(suggestion))
-                return CvModelMissed(vm, "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.");
+                return CvModelMissed(vm, "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.", wizard);
 
             FlashNotice(result.Info.Notice());
             ApplyModelToVm(vm, suggestion);
+            if (wizard) return await WizardAfterModel(vm);
             ViewData["CvFilled"] = true;
             ViewData["CvAi"] = true;
         }
@@ -149,27 +163,53 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
         {
-            return CvModelMissed(vm, "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.");
+            return CvModelMissed(vm, "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.", wizard);
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
         {
-            return CvModelMissed(vm, "Gemini anahtarı geçersiz. Alanları kendin doldur.");
+            return CvModelMissed(vm, "Gemini anahtarı geçersiz. Alanları kendin doldur.", wizard);
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
         {
-            return CvModelMissed(vm, "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.");
+            return CvModelMissed(vm, "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.", wizard);
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {
-            return CvModelMissed(vm, "CV şu an okunamadı. Biraz sonra tekrar dene.");
+            return CvModelMissed(vm, "CV şu an okunamadı. Biraz sonra tekrar dene.", wizard);
         }
         return View(nameof(Profile), vm);
     }
 
-    private IActionResult CvModelMissed(StudentProfileVm vm, string message)
+    private IActionResult CvPage(StudentProfileVm vm, bool wizard)
+    {
+        if (!wizard) return View(nameof(Profile), vm);
+        if (ViewData["CvError"] is string error) TempData["CvError"] = error;
+        return Redirect("/ogrenci/baslangic?adim=2");
+    }
+
+    private async Task<IActionResult> WizardAfterModel(StudentProfileVm vm)
+    {
+        await CopyDraftAsync(vm, 3, onlyFilled: true);
+        TempData["CvAi"] = "1";
+        return Redirect("/ogrenci/baslangic?adim=3");
+    }
+
+    private async Task<IActionResult> WizardAfterLocal(StudentProfileVm vm, CvLocalExtraction local)
+    {
+        if (!local.HasAnyData)
+        {
+            TempData["CvError"] = "CV'den okunabilir bilgi çıkmadı. Alanları kendin doldur.";
+            return Redirect("/ogrenci/baslangic?adim=2");
+        }
+        ApplyLocalToVm(vm, local);
+        await CopyDraftAsync(vm, 3, onlyFilled: true);
+        return Redirect("/ogrenci/baslangic?adim=3");
+    }
+
+    private IActionResult CvModelMissed(StudentProfileVm vm, string message, bool wizard = false)
     {
         ViewData["CvError"] = message;
-        return View(nameof(Profile), vm);
+        return CvPage(vm, wizard);
     }
 
     private IActionResult CvReadLocal(StudentProfileVm vm, CvLocalExtraction local, string emptyMessage)
@@ -424,7 +464,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     public async Task<IActionResult> RefreshMatches()
     {
         var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
-        if (profile?.PublishedAt is null) return RedirectToAction(nameof(Profile));
+        if (profile?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
         var rank = await matches.RecomputeForStudentAsync(CurrentUserId);
         Flash(rank switch
         {
@@ -433,6 +473,228 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             _ => "İlanlar profiline göre dizildi.",
         });
         return RedirectToAction(nameof(Index));
+    }
+
+    private static readonly string[] StudentStepTitles =
+        ["Yapay zekâ", "CV", "Eğitim", "Çalışma", "Tanıtım", "İletişim", "Doğrulama", "Önizleme"];
+
+    [HttpGet("/ogrenci/baslangic")]
+    public async Task<IActionResult> Start(int adim = 0)
+    {
+        var p = await db.StudentProfiles.AsNoTracking().Include(x => x.Department).FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        if (p?.PublishedAt is not null) return Redirect($"/ogrenciler/{CurrentUserId}");
+        var consent = await LlmConsent.HasAsync(db, CurrentUserId);
+        var saved = Math.Clamp(p?.WizardStep is null or < 1 ? 1 : p.WizardStep, 1, StudentStepTitles.Length);
+        var step = adim <= 0 ? saved : Math.Clamp(adim, 1, saved);
+        if (!consent && step == 2) step = saved >= 3 ? 3 : 1;
+        return await ShowStart(step, ToVm(p), saved, consent);
+    }
+
+    [HttpPost("/ogrenci/baslangic")]
+    public async Task<IActionResult> Start(int adim, string? karar, StudentProfileVm vm)
+    {
+        var tracked = await db.StudentProfiles.FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        if (tracked?.PublishedAt is not null) return Redirect($"/ogrenciler/{CurrentUserId}");
+
+        switch (adim)
+        {
+            case 1:
+                tracked = await EnsureStudentDraft(tracked);
+                if (karar == "evet")
+                {
+                    await LlmConsent.GrantAsync(db, CurrentUserId);
+                    tracked.WizardStep = Math.Max(tracked.WizardStep, 2);
+                    tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                    await db.SaveChangesAsync();
+                    return Redirect("/ogrenci/baslangic?adim=2");
+                }
+                tracked.WizardStep = Math.Max(tracked.WizardStep, 3);
+                tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync();
+                return Redirect("/ogrenci/baslangic?adim=3");
+            case 2:
+                tracked = await EnsureStudentDraft(tracked);
+                tracked.WizardStep = Math.Max(tracked.WizardStep, 3);
+                tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync();
+                return Redirect("/ogrenci/baslangic?adim=3");
+            case 3:
+                KeepOnly(nameof(vm.FullName), nameof(vm.University), nameof(vm.DepartmentId), nameof(vm.DepartmentCustom));
+                if (vm.FullName.Trim().Length < 3) ModelState.AddModelError(nameof(vm.FullName), "Adını yaz.");
+                if (string.IsNullOrWhiteSpace(vm.University)) ModelState.AddModelError(nameof(vm.University), "Üniversiteni seç ya da Diğer ile yaz.");
+                if (vm.DepartmentId is not null && !Catalog.Departments.Any(d => d.Id == vm.DepartmentId))
+                    ModelState.AddModelError(nameof(vm.DepartmentId), "Listeden bir bölüm seç.");
+                if (vm.DepartmentId is null && string.IsNullOrWhiteSpace(vm.DepartmentCustom))
+                    ModelState.AddModelError(nameof(vm.DepartmentId), "Bölümünü listeden seç ya da Diğer ile yaz.");
+                if (!ModelState.IsValid) return await ShowStart(3, vm);
+                tracked = await EnsureStudentDraft(tracked);
+                tracked.FullName = vm.FullName.Trim();
+                tracked.University = vm.University.Trim();
+                tracked.Stage = vm.Stage;
+                tracked.Status = vm.Status;
+                if (vm.DepartmentId is not null) { tracked.DepartmentId = vm.DepartmentId; tracked.DepartmentCustom = null; }
+                else { tracked.DepartmentId = null; tracked.DepartmentCustom = vm.DepartmentCustom!.Trim(); }
+                tracked.WizardStep = Math.Max(tracked.WizardStep, 4);
+                tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync();
+                return Redirect("/ogrenci/baslangic?adim=4");
+            case 4:
+                KeepOnly(nameof(vm.HoursPerWeek), nameof(vm.City), nameof(vm.Remote));
+                if (!Catalog.IsCity(vm.City)) ModelState.AddModelError(nameof(vm.City), "Listeden bir şehir seç.");
+                if (!vm.Remote && !vm.Hybrid && !vm.OnSite) ModelState.AddModelError(nameof(vm.Remote), "En az bir çalışma şeklini seç.");
+                if (!ModelState.IsValid) return await ShowStart(4, vm);
+                tracked = await EnsureStudentDraft(tracked);
+                tracked.City = vm.City;
+                tracked.HoursPerWeek = vm.HoursPerWeek;
+                tracked.CanRelocate = vm.CanRelocate;
+                tracked.AcceptedModes = (vm.Remote ? WorkModes.Remote : 0) | (vm.Hybrid ? WorkModes.Hybrid : 0) | (vm.OnSite ? WorkModes.OnSite : 0);
+                tracked.WizardStep = Math.Max(tracked.WizardStep, 5);
+                tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync();
+                return Redirect("/ogrenci/baslangic?adim=5");
+            case 5:
+                KeepOnly(nameof(vm.Goal), nameof(vm.SkillsText));
+                if (vm.Goal.Trim().Length < 20) ModelState.AddModelError(nameof(vm.Goal), "Bunu 20-2000 karakterle anlat.");
+                if (!ModelState.IsValid) return await ShowStart(5, vm);
+                tracked = await EnsureStudentDraft(tracked);
+                tracked.Goal = vm.Goal.Trim();
+                tracked.Skills = TextUtil.ParseTags(vm.SkillsText);
+                tracked.WizardStep = Math.Max(tracked.WizardStep, 6);
+                tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync();
+                return Redirect("/ogrenci/baslangic?adim=6");
+            case 6:
+                KeepOnly(nameof(vm.ContactEmail), nameof(vm.GithubUrl), nameof(vm.OtherLinks));
+                string? contact = null;
+                if (!string.IsNullOrWhiteSpace(vm.ContactEmail))
+                {
+                    if (!AuthService.IsValidEmail(vm.ContactEmail)) ModelState.AddModelError(nameof(vm.ContactEmail), "Geçerli bir e-posta adresi gir.");
+                    else contact = Asisteer.Data.User.NormalizeEmail(vm.ContactEmail);
+                }
+                string? github = null;
+                if (!string.IsNullOrWhiteSpace(vm.GithubUrl) && !TextUtil.TryHttpsUrl(vm.GithubUrl, out github, githubOnly: true))
+                    ModelState.AddModelError(nameof(vm.GithubUrl), "GitHub adresini github.com/kullanici biçiminde yaz.");
+                string? other = null;
+                if (!string.IsNullOrWhiteSpace(vm.OtherLinks) && !TextUtil.TryLinkList(vm.OtherLinks, out other, out var linkError))
+                    ModelState.AddModelError(nameof(vm.OtherLinks), linkError);
+                if (!ModelState.IsValid) return await ShowStart(6, vm);
+                tracked = await EnsureStudentDraft(tracked);
+                tracked.ContactEmail = contact;
+                tracked.GithubUrl = github;
+                tracked.OtherLinks = other;
+                tracked.WizardStep = Math.Max(tracked.WizardStep, 7);
+                tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync();
+                return Redirect("/ogrenci/baslangic?adim=7");
+            case 7:
+                tracked = await EnsureStudentDraft(tracked);
+                tracked.WizardStep = Math.Max(tracked.WizardStep, 8);
+                tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync();
+                return Redirect("/ogrenci/baslangic?adim=8");
+            case 8:
+                tracked = await EnsureStudentDraft(tracked);
+                var ready = ToVm(tracked);
+                if (MissingStudentStep(ready) is int back)
+                {
+                    FlashError("Yayımlamadan önce eksik alanları tamamla.");
+                    return Redirect($"/ogrenci/baslangic?adim={back}");
+                }
+                tracked.PublishedAt ??= DateTimeOffset.UtcNow;
+                tracked.WizardStep = 8;
+                tracked.UpdatedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync();
+                var rank = await matches.RecomputeForStudentAsync(CurrentUserId);
+                var note = rank switch
+                {
+                    RankOutcome.Llm => " Sana uyan ilanlar uyum sırasına göre dizildi.",
+                    RankOutcome.Unavailable => " Sıralama şu an yenilenemedi. Eşleşmeler kurala göre duruyor.",
+                    _ => "",
+                };
+                Flash("Profilin yayında. Sana uyan ilanlar aşağıda." + note);
+                return Redirect("/ogrenci");
+            default:
+                return Redirect("/ogrenci/baslangic");
+        }
+    }
+
+    private async Task<IActionResult> ShowStart(int step, StudentProfileVm vm, int? saved = null, bool? consent = null)
+    {
+        var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        consent ??= await LlmConsent.HasAsync(db, CurrentUserId);
+        saved ??= Math.Clamp(profile?.WizardStep is null or < 1 ? 1 : profile.WizardStep, 1, StudentStepTitles.Length);
+        ViewBag.Step = step;
+        ViewBag.Saved = saved;
+        ViewBag.Consent = consent;
+        ViewBag.Titles = StudentStepTitles;
+        ViewBag.VerifiedEmail = await db.Users.AsNoTracking().Where(u => u.Id == CurrentUserId).Select(u => u.VerifiedEmail).FirstOrDefaultAsync();
+        await SetCvViewAsync();
+        if (TempData["CvError"] is string err) ViewData["CvError"] = err;
+        if (TempData["CvAi"] as string == "1") ViewData["CvAi"] = true;
+        return View("Start", vm);
+    }
+
+    private async Task<StudentProfile> EnsureStudentDraft(StudentProfile? profile)
+    {
+        if (profile is not null) return profile;
+        profile = new StudentProfile
+        {
+            UserId = CurrentUserId,
+            Stage = Stage.Undergraduate,
+            Status = StudyStatus.Student,
+            HoursPerWeek = 8,
+            AcceptedModes = WorkModes.Remote,
+            WizardStep = 1,
+        };
+        db.StudentProfiles.Add(profile);
+        return profile;
+    }
+
+    private async Task CopyDraftAsync(StudentProfileVm vm, int nextStep, bool onlyFilled)
+    {
+        var profile = await EnsureStudentDraft(await db.StudentProfiles.FirstOrDefaultAsync(x => x.UserId == CurrentUserId));
+        if (!onlyFilled || vm.FullName.Trim().Length >= 3) profile.FullName = vm.FullName.Trim();
+        if (!onlyFilled || vm.University.Trim().Length >= 2) profile.University = vm.University.Trim();
+        if (vm.DepartmentId is not null)
+        {
+            profile.DepartmentId = vm.DepartmentId;
+            profile.DepartmentCustom = null;
+        }
+        else if (!string.IsNullOrWhiteSpace(vm.DepartmentCustom))
+        {
+            profile.DepartmentId = null;
+            profile.DepartmentCustom = vm.DepartmentCustom.Trim();
+        }
+        profile.Stage = vm.Stage;
+        profile.Status = vm.Status;
+        var tags = TextUtil.ParseTags(vm.SkillsText);
+        if (!onlyFilled || tags.Count > 0) profile.Skills = tags;
+        if (!onlyFilled || vm.Goal.Trim().Length >= 20) profile.Goal = vm.Goal.Trim();
+        if (!string.IsNullOrWhiteSpace(vm.ContactEmail) && AuthService.IsValidEmail(vm.ContactEmail))
+            profile.ContactEmail = Asisteer.Data.User.NormalizeEmail(vm.ContactEmail);
+        if (!string.IsNullOrWhiteSpace(vm.GithubUrl) && TextUtil.TryHttpsUrl(vm.GithubUrl, out var github, githubOnly: true))
+            profile.GithubUrl = github;
+        if (!string.IsNullOrWhiteSpace(vm.OtherLinks) && TextUtil.TryLinkList(vm.OtherLinks, out var links, out _))
+            profile.OtherLinks = links;
+        if (profile.WizardStep < nextStep) profile.WizardStep = nextStep;
+        profile.UpdatedAt = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync();
+    }
+
+    private static int? MissingStudentStep(StudentProfileVm vm)
+    {
+        if (vm.FullName.Trim().Length < 3 || string.IsNullOrWhiteSpace(vm.University) || (vm.DepartmentId is null && string.IsNullOrWhiteSpace(vm.DepartmentCustom)))
+            return 3;
+        if (!Catalog.IsCity(vm.City) || vm.HoursPerWeek is < 1 or > 40 || (!vm.Remote && !vm.Hybrid && !vm.OnSite))
+            return 4;
+        if (vm.Goal.Trim().Length < 20) return 5;
+        return null;
+    }
+
+    private void KeepOnly(params string[] keys)
+    {
+        foreach (var key in ModelState.Keys.Where(k => !keys.Contains(k)).ToList())
+            ModelState.Remove(key);
     }
 
     private static StudentProfileVm ToVm(StudentProfile? p) => p is null

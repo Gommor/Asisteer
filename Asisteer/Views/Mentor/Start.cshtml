@@ -1,0 +1,219 @@
+@model MentorProfileVm
+@{
+    var step = (int)(ViewBag.Step ?? 1);
+    var saved = (int)(ViewBag.Saved ?? 1);
+    var listing = ViewBag.Listing is true;
+    var titles = (string[])(ViewBag.Titles ?? Array.Empty<string>());
+    var verified = ViewBag.VerifiedEmail as string;
+    ViewData["Title"] = "Akademisyen profilini oluştur";
+    string Href(int n) => "/akademisyen/baslangic?adim=" + n + (listing ? "&devam=ilan" : "");
+}
+<div class="container page onboard">
+    <div class="page-head">
+        <div>
+            <span class="section-kicker">İlk giriş</span>
+            <h1 class="h2 mb-0">Profilini kuralım</h1>
+            <p>Adım @step / @titles.Length. @(listing ? "Bitince ilan sayfası açılır." : "Bitince panelin açılır.")</p>
+        </div>
+    </div>
+    <nav class="wizard-nav" aria-label="Adımlar">
+        @for (var i = 1; i <= titles.Length; i++)
+        {
+            if (i <= saved)
+            {
+                <a href="@Href(i)" class="@(i == step ? "on" : "")">@i. @titles[i - 1]</a>
+            }
+            else
+            {
+                <span class="@(i == step ? "on" : "")">@i. @titles[i - 1]</span>
+            }
+        }
+    </nav>
+    <div class="onboard-slide">
+        <form method="post" action="/akademisyen/baslangic" data-once class="panel">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="adim" value="@step" />
+            @if (listing)
+            {
+                <input type="hidden" name="devam" value="ilan" />
+            }
+            @if (step == 1)
+            {
+                <h2 class="h4 mb-3">Sen</h2>
+                <div class="row g-3">
+                    <div class="col-md-6 field">
+                        <label asp-for="FullName" class="form-label">Ad soyad</label>
+                        <input asp-for="FullName" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="FullName" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-6 field">
+                        <label class="form-label" for="title-search">Unvan</label>
+                        <div class="combo" data-combo data-combo-mode="text">
+                            <input type="search" id="title-search" class="form-control" placeholder="Unvan ara" autocomplete="off" data-combo-search />
+                            <input type="hidden" asp-for="Title" data-combo-value />
+                            <div class="combo-menu" data-combo-menu hidden>
+                                <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
+                                <div class="combo-rule" aria-hidden="true">----</div>
+                                <div data-combo-list></div>
+                            </div>
+                            <input type="text" class="form-control combo-custom" data-combo-custom hidden maxlength="80" placeholder="Unvanını yaz" />
+                            <script type="application/json" data-combo-items>@Html.Raw(Catalog.AcademicTitlesJson)</script>
+                        </div>
+                        <span asp-validation-for="Title" class="field-validation-error"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-brand mt-3">Devam</button>
+            }
+            else if (step == 2)
+            {
+                <h2 class="h4 mb-3">Kurum</h2>
+                <div class="row g-3">
+                    <div class="col-md-6 field">
+                        <label class="form-label" for="type-search">Kurum tipi</label>
+                        <div class="combo" data-combo data-combo-mode="id">
+                            <input type="search" id="type-search" class="form-control" placeholder="Kurum tipi ara" autocomplete="off" data-combo-search />
+                            <select asp-for="InstitutionType" class="combo-native" tabindex="-1" aria-hidden="true">
+                                <option value="">Seç…</option>
+                                @foreach (var t in Enum.GetValues<InstitutionType>())
+                                {
+                                    <option value="@t">@t.Label()</option>
+                                }
+                            </select>
+                            <div class="combo-menu" data-combo-menu hidden><div data-combo-list></div></div>
+                        </div>
+                        <span asp-validation-for="InstitutionType" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-6 field">
+                        <label class="form-label" for="inst-search">Kurum</label>
+                        <div class="combo" data-combo data-combo-mode="text" data-combo-depends="#InstitutionType">
+                            <input type="search" id="inst-search" class="form-control" placeholder="Kurum ara" autocomplete="off" data-combo-search />
+                            <input type="hidden" asp-for="Institution" data-combo-value />
+                            <div class="combo-menu" data-combo-menu hidden>
+                                <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
+                                <div class="combo-rule" aria-hidden="true">----</div>
+                                <div data-combo-list></div>
+                            </div>
+                            <input type="text" class="form-control combo-custom" data-combo-custom hidden maxlength="160" placeholder="Kurumun adını yaz" />
+                            <script type="application/json" data-combo-catalogs>@Html.Raw(Catalog.InstitutionsByTypeJson)</script>
+                        </div>
+                        <span asp-validation-for="Institution" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-6 field">
+                        <label class="form-label" for="mentor-dept-search">Bölüm</label>
+                        <div class="combo" data-combo data-combo-mode="text">
+                            <input type="search" id="mentor-dept-search" class="form-control" placeholder="Bölüm ara" autocomplete="off" data-combo-search />
+                            <input type="hidden" asp-for="Department" data-combo-value />
+                            <div class="combo-menu" data-combo-menu hidden>
+                                <button type="button" class="combo-other" data-combo-other>Diğer <span class="combo-other-hint">(listede yoksa)</span></button>
+                                <div class="combo-rule" aria-hidden="true">----</div>
+                                <div data-combo-list></div>
+                            </div>
+                            <input type="text" class="form-control combo-custom" data-combo-custom hidden maxlength="120" placeholder="Bölümün adını yaz" />
+                            <script type="application/json" data-combo-items>@Html.Raw(Catalog.DepartmentsJson)</script>
+                        </div>
+                        <span asp-validation-for="Department" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-md-6 field">
+                        <label asp-for="City" class="form-label">Şehir</label>
+                        <select asp-for="City" class="form-select">
+                            <option value="">Seç…</option>
+                            @foreach (var c in Catalog.Cities)
+                            {
+                                <option value="@c">@c</option>
+                            }
+                        </select>
+                        <span asp-validation-for="City" class="field-validation-error"></span>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-brand">Devam</button>
+                    <a class="btn btn-quiet" href="@Href(1)">Geri</a>
+                </div>
+            }
+            else if (step == 3)
+            {
+                <h2 class="h4 mb-3">Çalışma alanların</h2>
+                <div class="field">
+                    <label asp-for="FieldsText" class="form-label">Alanlar</label>
+                    <input asp-for="FieldsText" class="form-control" placeholder="göç çalışmaları, nitel yöntemler" />
+                    <div class="form-text">Virgülle ayır.</div>
+                    <span asp-validation-for="FieldsText" class="field-validation-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="About" class="form-label">Kısa tanıtım (isteğe bağlı)</label>
+                    <textarea asp-for="About" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-brand">Devam</button>
+                    <a class="btn btn-quiet" href="@Href(2)">Geri</a>
+                </div>
+            }
+            else if (step == 4)
+            {
+                <h2 class="h4 mb-2">Bağlantı</h2>
+                <p class="text-muted">İsteğe bağlı. Tamam, e-posta doğrulamasına geçirir.</p>
+                <div class="field">
+                    <label asp-for="ProfileUrl" class="form-label">ORCID ya da kurum sayfası</label>
+                    <input asp-for="ProfileUrl" class="form-control" placeholder="https://orcid.org/..." />
+                    <span asp-validation-for="ProfileUrl" class="field-validation-error"></span>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-brand">Tamam</button>
+                    <a class="btn btn-quiet" href="@Href(3)">Geri</a>
+                </div>
+            }
+            else if (step == 5)
+            {
+                <h2 class="h4 mb-2">Kurumuna bağlı olduğunu göster</h2>
+                <p>Üniversite veya kurum adresini doğrulayınca adının yanında mavi rozet görünür. Öğrenci, ilanı açan kişinin o kurumda çalıştığını buradan anlar. Adres başkasına görünmez. Kişisel posta bu rozete kabul edilmez.</p>
+                <p class="text-muted">Rozet ilan vermeyi engellemez. Kurumsal postan yoksa şimdilik geçebilirsin.</p>
+                @if (!string.IsNullOrWhiteSpace(verified))
+                {
+                    <p>Onaylı adresin: <strong>@verified</strong></p>
+                }
+                else
+                {
+                    <p class="text-muted">Mektubu aşağıdaki kutudan isteyebilirsin. İstemeden de önizlemeye geçebilirsin.</p>
+                }
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-brand">@(string.IsNullOrWhiteSpace(verified) ? "Şimdilik geç" : "Önizlemeye geç")</button>
+                    <a class="btn btn-quiet" href="@Href(4)">Geri</a>
+                </div>
+            }
+            else
+            {
+                <h2 class="h4 mb-3">Önizleme</h2>
+                <p class="text-muted">Öğrencilerin göreceği özet bu.</p>
+                <h3 class="h3 mb-1">@Model.Title @Model.FullName</h3>
+                <p>@Model.Institution · @Model.Department · @Model.InstitutionType?.Label() · @Model.City</p>
+                @if (!string.IsNullOrWhiteSpace(Model.About))
+                {
+                    <div class="pre-line mt-3">@Model.About</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.FieldsText))
+                {
+                    <div class="mt-3">
+                        @foreach (var f in TextUtil.ParseTags(Model.FieldsText, 12))
+                        {
+                            <span class="chip">@f</span>
+                        }
+                    </div>
+                }
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-brand btn-lg">Profilimi yayınla</button>
+                    <a class="btn btn-quiet btn-lg" href="@Href(5)">Geri</a>
+                </div>
+            }
+        </form>
+        @if (step == 5 && string.IsNullOrWhiteSpace(verified))
+        {
+            <form method="post" action="/profil/eposta-dogrula" data-once class="panel mt-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="donus" value="@Href(5)" />
+                <label class="form-label" for="kurum-eposta">Kurumsal e-posta</label>
+                <input class="form-control" id="kurum-eposta" name="eposta" type="email" maxlength="254" required placeholder="ad@universite.edu.tr" />
+                <button type="submit" class="btn btn-line mt-3">Doğrulama e-postası gönder</button>
+            </form>
+        }
+    </div>
+</div>

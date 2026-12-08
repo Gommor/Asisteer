@@ -762,6 +762,17 @@ a:hover { color: var(--brand-dark); }
 @keyframes asisteer-spin { to { transform: rotate(360deg); } }
 
 /* Sihirbaz */
+.onboard-slide { animation: onboard-in .45s cubic-bezier(.22, .8, .24, 1); }
+@keyframes onboard-in {
+    from { opacity: 0; transform: translateX(28px); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .onboard-slide { animation: none; }
+}
+.profile-public .profile-kicker { color: var(--muted); font-weight: 600; margin-bottom: .35rem; }
+.profile-public .profile-modes { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+
 .wizard-nav { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .wizard-nav a, .wizard-nav span {
     padding: .42rem .95rem; border-radius: 999px; font-size: .87rem; font-weight: 600;

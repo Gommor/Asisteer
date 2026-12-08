@@ -153,6 +153,10 @@ using (var scope = app.Services.CreateScope())
             """);
         await db.Database.ExecuteSqlRawAsync("""CREATE UNIQUE INDEX IF NOT EXISTS "IX_EmailVerifications_TokenHash" ON "EmailVerifications" ("TokenHash");""");
         await db.Database.ExecuteSqlRawAsync("""CREATE INDEX IF NOT EXISTS "IX_EmailVerifications_UserId" ON "EmailVerifications" ("UserId");""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "WizardStep" integer NOT NULL DEFAULT 0;""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "MentorProfiles" ADD COLUMN IF NOT EXISTS "WizardStep" integer NOT NULL DEFAULT 0;""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "MentorProfiles" ADD COLUMN IF NOT EXISTS "PublishedAt" timestamp with time zone;""");
+        await db.Database.ExecuteSqlRawAsync("""UPDATE "MentorProfiles" SET "PublishedAt" = "UpdatedAt" WHERE "PublishedAt" IS NULL AND "WizardStep" = 0;""");
         if (app.Environment.IsDevelopment())
             await DemoListings.EnsureAsync(db);
     }

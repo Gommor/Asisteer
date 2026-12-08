@@ -130,6 +130,7 @@ public class StudentProfile
             : OtherLinks.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
     public DateTimeOffset? PublishedAt { get; set; }
+    public int WizardStep { get; set; }
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 
     public string LevelKey => $"{Stage}:{Status}";
@@ -149,6 +150,8 @@ public class MentorProfile
     public List<string> Fields { get; set; } = [];
     public string? ProfileUrl { get; set; }
     public string? About { get; set; }
+    public DateTimeOffset? PublishedAt { get; set; }
+    public int WizardStep { get; set; }
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 }
 
