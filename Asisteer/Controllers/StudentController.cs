@@ -110,18 +110,18 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             if (extracted.Success) documentText = extracted.Text;
         }
 
-        var local = CvExtractor.Extract(documentText, documentLinks, existing?.University, existing?.DepartmentLabel, existing?.Skills);
-
         var canAskModel = gemini.Enabled && await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay);
         if (!canAskModel)
         {
+            var local = CvExtractor.Extract(documentText, documentLinks, existing?.University, existing?.DepartmentLabel, existing?.Skills);
             return CvReadLocal(vm, local, gemini.Enabled
                 ? "Bu CV'yi okutmak için verilerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin."
                 : "CV'den okunabilir bilgi çıkmadı ve Gemini anahtarı ayarlı değil. Alanları kendin doldur.");
         }
+
         ViewData["LlmConsent"] = true;
         if (!throttle.TryAcquire(CurrentUserId, out var wait))
-            return CvReadLocal(vm, local, LlmThrottle.Message(wait));
+            return CvModelMissed(vm, LlmThrottle.Message(wait));
 
         using var waitCts = CancellationTokenSource.CreateLinkedTokenSource(HttpContext.RequestAborted);
         waitCts.CancelAfter(CvModelWait);
@@ -131,40 +131,44 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                 pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing), waitCts.Token, documentLinks);
             var suggestion = result.Value;
             if (!ModelFilledProfile(suggestion))
-                return CvReadLocal(vm, local, "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.");
+                return CvModelMissed(vm, "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.");
 
             FlashNotice(result.Info.Notice());
             ApplyModelToVm(vm, suggestion);
-            if (!string.IsNullOrWhiteSpace(local.City)) vm.City = local.City;
-            if (local.Stage is not null) vm.Stage = local.Stage.Value;
-            if (local.Status is not null) vm.Status = local.Status.Value;
             ViewData["CvFilled"] = true;
+            ViewData["CvAi"] = true;
         }
         catch (OperationCanceledException) when (!HttpContext.RequestAborted.IsCancellationRequested)
         {
-            return CvReadLocal(vm, local, "CV şu an okunamadı. Biraz sonra tekrar dene.");
+            return CvModelMissed(vm, "CV şu an okunamadı. Biraz sonra tekrar dene.");
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
         {
-            return CvReadLocal(vm, local, "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.");
+            return CvModelMissed(vm, "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.");
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
         {
-            return CvReadLocal(vm, local, "Gemini anahtarı geçersiz. Alanları kendin doldur.");
+            return CvModelMissed(vm, "Gemini anahtarı geçersiz. Alanları kendin doldur.");
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
         {
-            return CvReadLocal(vm, local, "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.");
+            return CvModelMissed(vm, "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.");
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {
-            return CvReadLocal(vm, local, "CV şu an okunamadı. Biraz sonra tekrar dene.");
+            return CvModelMissed(vm, "CV şu an okunamadı. Biraz sonra tekrar dene.");
         }
         return View(nameof(Profile), vm);
     }
 
-    /// <summary>Model cevap vermezse yerel okuma kullanılır. On iki saniye, kota ve anahtar bu süreye girer.</summary>
+    /// <summary>Onaylı model çağrısının bekleme süresi. Bu yolda yerel okuma kullanılmaz.</summary>
     private static readonly TimeSpan CvModelWait = TimeSpan.FromSeconds(12);
+
+    private IActionResult CvModelMissed(StudentProfileVm vm, string message)
+    {
+        ViewData["CvError"] = message;
+        return View(nameof(Profile), vm);
+    }
 
     private IActionResult CvReadLocal(StudentProfileVm vm, CvLocalExtraction local, string emptyMessage)
     {

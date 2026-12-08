@@ -52,7 +52,13 @@
         }
         @if (ViewData["CvFilled"] is true)
         {
-            <div class="flash flash-ok py-2 px-3 mb-3">CV okundu ve bulunan bilgiler (iletişim, okul, beceriler ve tanıtım) forma dolduruldu. Alanları kontrol edip kaydet.</div>
+            <div class="flash flash-ok py-2 px-3 mb-3">
+                @if (ViewData["CvAi"] is true)
+                {
+                    <text>Yapay zekâ kullanıldı. </text>
+                }
+                CV okundu ve bulunan bilgiler (iletişim, okul, beceriler ve tanıtım) forma dolduruldu. Alanları kontrol edip kaydet.
+            </div>
         }
         @if (ViewData["HasCv"] is true)
         {
