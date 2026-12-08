@@ -70,36 +70,94 @@ document.addEventListener("DOMContentLoaded", function () {
 if (document.readyState !== "loading") initHeroShowcase();
 
 function initHeroShowcase() {
-    var track = document.querySelector("[data-hero-track]");
-    if (!track || track.children.length < 2 || track.getAttribute("data-hero-ready") === "1") return;
-    track.setAttribute("data-hero-ready", "1");
-    var count = track.children.length;
+    var deck = document.querySelector("[data-hero-deck]");
+    if (!deck || deck.children.length < 2 || deck.getAttribute("data-hero-ready") === "1") return;
+    deck.setAttribute("data-hero-ready", "1");
+    var cards = Array.prototype.slice.call(deck.children);
+    var count = cards.length;
     var index = 0;
     var timer = null;
-    var counter = document.querySelector("[data-hero-index]");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function slot(i, active) {
+        var d = (i - active + count) % count;
+        if (d === 0) return 0;
+        if (d === 1) return 1;
+        if (d === count - 1) return -1;
+        return 2;
+    }
+
+    function park(card) {
+        card.classList.add("is-teleport");
+        card.setAttribute("data-pos", "2");
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () { card.classList.remove("is-teleport"); });
+        });
+    }
+
+    function place(active, instant) {
+        cards.forEach(function (card, i) {
+            var next = String(slot(i, active));
+            var prev = card.getAttribute("data-pos");
+            card.setAttribute("aria-hidden", next === "0" ? "false" : "true");
+            if (instant) {
+                card.classList.add("is-teleport");
+                card.setAttribute("data-pos", next);
+                return;
+            }
+            if (prev === "-1" && next === "2") {
+                card.setAttribute("data-pos", "-2");
+                function done(ev) {
+                    if (ev.propertyName !== "transform") return;
+                    card.removeEventListener("transitionend", done);
+                    park(card);
+                }
+                card.addEventListener("transitionend", done);
+                return;
+            }
+            card.setAttribute("data-pos", next);
+        });
+        if (instant) {
+            window.requestAnimationFrame(function () {
+                cards.forEach(function (card) { card.classList.remove("is-teleport"); });
+            });
+        }
+    }
+
+    function fit() {
+        var tallest = 0;
+        cards.forEach(function (card) {
+            var h = card.scrollHeight;
+            if (h > tallest) tallest = h;
+        });
+        if (tallest > 0) deck.style.height = (tallest + 28) + "px";
+    }
+
     function go(next) {
         index = (next + count) % count;
-        track.style.transform = "translateX(" + (-index * 100) + "%)";
-        if (counter) counter.textContent = (index + 1) + " / " + count;
+        place(index, false);
     }
     function start() {
-        if (timer) return;
+        if (timer || reduce) return;
         timer = window.setInterval(function () { go(index + 1); }, 4200);
     }
     function stop() {
         window.clearInterval(timer);
         timer = null;
     }
-    var box = track.closest(".hero-showcase");
-    if (box) {
-        box.addEventListener("mouseenter", stop);
-        box.addEventListener("mouseleave", start);
+
+    place(0, true);
+    fit();
+    window.addEventListener("resize", fit);
+    var stage = deck.closest("[data-hero-stage]");
+    if (stage && !reduce) {
+        stage.addEventListener("mouseenter", stop);
+        stage.addEventListener("mouseleave", start);
     }
     document.addEventListener("visibilitychange", function () {
         if (document.hidden) stop();
         else start();
     });
-    go(0);
     start();
 }
 
