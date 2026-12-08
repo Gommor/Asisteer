@@ -64,7 +64,44 @@ document.addEventListener("DOMContentLoaded", function () {
     initLiveAuthValidation();
     initCharCounters();
     initConfirmDialogs();
+    initHeroShowcase();
 });
+
+if (document.readyState !== "loading") initHeroShowcase();
+
+function initHeroShowcase() {
+    var track = document.querySelector("[data-hero-track]");
+    if (!track || track.children.length < 2 || track.getAttribute("data-hero-ready") === "1") return;
+    track.setAttribute("data-hero-ready", "1");
+    var count = track.children.length;
+    var index = 0;
+    var timer = null;
+    var counter = document.querySelector("[data-hero-index]");
+    function go(next) {
+        index = (next + count) % count;
+        track.style.transform = "translateX(" + (-index * 100) + "%)";
+        if (counter) counter.textContent = (index + 1) + " / " + count;
+    }
+    function start() {
+        if (timer) return;
+        timer = window.setInterval(function () { go(index + 1); }, 4200);
+    }
+    function stop() {
+        window.clearInterval(timer);
+        timer = null;
+    }
+    var box = track.closest(".hero-showcase");
+    if (box) {
+        box.addEventListener("mouseenter", stop);
+        box.addEventListener("mouseleave", start);
+    }
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stop();
+        else start();
+    });
+    go(0);
+    start();
+}
 
 function initPasswordToggles() {
     document.querySelectorAll("[data-pw-toggle]").forEach(function (btn) {

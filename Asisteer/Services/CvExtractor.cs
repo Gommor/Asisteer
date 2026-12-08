@@ -142,32 +142,103 @@ public static partial class CvExtractor
 
     private static (string University, Department? Dept) ExtractEducation(string[] lines)
     {
-        var university = "";
+        string university = "";
+        var universityScore = 0;
         Department? dept = null;
 
-        foreach (var rawLine in lines)
+        for (var i = 0; i < lines.Length; i++)
         {
-            var line = LabelPrefixRegex().Replace(rawLine, "").Trim();
+            var line = LabelPrefixRegex().Replace(lines[i], "").Trim();
             if (line.Length < 4) continue;
+            var joined = i + 1 < lines.Length
+                ? line + " " + LabelPrefixRegex().Replace(lines[i + 1], "").Trim()
+                : line;
 
-            foreach (var segment in SplitEducationSegments(line))
+            foreach (var segment in SplitEducationSegments(line).Concat(SplitEducationSegments(joined)))
             {
-                if (string.IsNullOrEmpty(university))
+                if (MentionsSchool(segment))
                 {
-                    var u = Catalog.MatchUniversity(segment);
-                    if (u is not null) university = u;
+                    var (matched, score) = MatchUniversityWords(segment);
+                    if (matched is not null && score > universityScore)
+                    {
+                        university = matched;
+                        universityScore = score;
+                    }
                 }
                 if (dept is null)
                 {
-                    var d = Catalog.MatchDepartment(segment);
+                    var d = MatchDepartmentWords(segment);
                     if (d is not null) dept = d;
                 }
-                if (!string.IsNullOrEmpty(university) && dept is not null)
-                    return (university, dept);
             }
         }
 
         return (university, dept);
+    }
+
+    /// <summary>Listedeki okulun ayırt edici sözcükleri parçada ayrı sözcük olarak durmalı. En uzun karşılık kalır.</summary>
+    private static (string? Name, int Score) MatchUniversityWords(string segment)
+    {
+        var words = Words(segment);
+        string? best = null;
+        var bestScore = 0;
+        foreach (var uni in Catalog.Universities)
+        {
+            var core = CoreWords(uni);
+            if (core.Count == 0 || !core.All(words.Contains)) continue;
+            var score = core.Sum(w => w.Length) + core.Count;
+            if (score > bestScore)
+            {
+                best = uni;
+                bestScore = score;
+            }
+        }
+        return (best, bestScore);
+    }
+
+    /// <summary>Bölüm adının bütün sözcükleri parçada durmalı. "Bilgisayar" tek başına bölüm olmaz.</summary>
+    private static Department? MatchDepartmentWords(string segment)
+    {
+        var words = Words(segment);
+        Department? best = null;
+        var bestScore = 0;
+        foreach (var department in Catalog.Departments)
+        {
+            var core = CoreWords(department.Name);
+            if (core.Count == 0 || !core.All(words.Contains)) continue;
+            var score = core.Sum(w => w.Length);
+            if (score > bestScore)
+            {
+                best = department;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    private static bool MentionsSchool(string segment)
+    {
+        var folded = FoldAscii(segment);
+        return folded.Contains("universite", StringComparison.Ordinal)
+            || folded.Contains("university", StringComparison.Ordinal);
+    }
+
+    private static HashSet<string> Words(string raw)
+    {
+        var set = new HashSet<string>(StringComparer.Ordinal);
+        var folded = FoldAscii(raw);
+        foreach (var word in WordSplitRegex().Split(folded))
+            if (word.Length > 0) set.Add(word);
+        return set;
+    }
+
+    private static List<string> CoreWords(string name)
+    {
+        var drop = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "universitesi", "universite", "university", "univ", "bolumu", "fakultesi", "fakultesi",
+        };
+        return Words(name).Where(w => w.Length >= 3 && !drop.Contains(w)).ToList();
     }
 
     private static IEnumerable<string> SplitEducationSegments(string line)
@@ -328,7 +399,7 @@ public static partial class CvExtractor
 
     private static string ExtractFullName(string[] lines, string university, string? department)
     {
-        foreach (var raw in lines.Take(8))
+        foreach (var raw in lines.Take(40))
         {
             var line = raw.Trim();
             if (line.Length is < 5 or > 60) continue;
@@ -341,14 +412,57 @@ public static partial class CvExtractor
             if (IsNonNameHeader(folded)) continue;
 
             var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            if (words.Length is < 2 or > 4) continue;
-            if (words.All(w => w.Length >= 2 && char.IsLetter(w[0]) && w.All(ch => char.IsLetter(ch) || ch == '-' || ch == '.')))
-            {
+            if (words.Length is < 2 or > 3) continue;
+            if (words.Any(w => IsSkillOrLabel(w))) continue;
+            if (words.All(IsNameToken))
                 return string.Join(' ', words);
-            }
+        }
+
+        for (var i = 0; i < lines.Length - 1 && i < 50; i++)
+        {
+            var first = lines[i].Trim();
+            var second = lines[i + 1].Trim();
+            if (IsNameToken(first) && IsNameToken(second))
+                return first + " " + second;
         }
         return "";
     }
+
+    private static bool IsNameToken(string word) =>
+        word.Length >= 2
+        && !word.Any(char.IsDigit)
+        && word.All(char.IsLetter)
+        && char.IsUpper(word[0])
+        && !IsSkillOrLabel(word);
+
+    private static bool IsSkillOrLabel(string word)
+    {
+        var folded = FoldAscii(word);
+        if (folded.Length < 2) return true;
+        if (NotAName.Contains(folded)) return true;
+        return SkillWords.Value.Contains(folded);
+    }
+
+    private static readonly HashSet<string> NotAName = new(StringComparer.Ordinal)
+    {
+        "engine", "core", "frontend", "backend", "fullstack", "gelistirme", "gelistirici",
+        "tasarim", "modelleme", "animasyon", "isiklandirma", "oyun", "proje", "deneyim",
+        "staj", "beceri", "beceriler", "diller", "unreal", "unity", "blender", "flutter",
+        "react", "python", "github", "linkedin", "dotnet", "mobile", "web", "sql",
+        "modelleme", "isik", "dil", "dili", "muhendislik", "muhendisligi", "fakultesi", "fakulte",
+    };
+
+    private static readonly Lazy<HashSet<string>> SkillWords = new(() =>
+    {
+        var set = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var skill in AllCatalogSkills.Value)
+            foreach (var word in Words(skill))
+                if (word.Length >= 3) set.Add(word);
+        foreach (var (alias, _) in SkillAliases)
+            foreach (var word in Words(alias))
+                if (word.Length >= 3) set.Add(word);
+        return set;
+    });
 
     private static bool IsNonNameHeader(string folded) =>
         folded is "ozgecmis" or "cv" or "curriculum vitae" or "resume" or "egitim" or "education"
@@ -383,4 +497,7 @@ public static partial class CvExtractor
 
     [GeneratedRegex(@"\b(?:üniversitesi|universitesi|university)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex UniversityEndRegex();
+
+    [GeneratedRegex(@"[^a-z0-9]+", RegexOptions.CultureInvariant)]
+    private static partial Regex WordSplitRegex();
 }

@@ -409,4 +409,28 @@ public class CvFormFillTests
         Assert.DoesNotContain("R", extracted.Skills);
         Assert.True(extracted.Goal.Length >= 20);
     }
+
+    [Fact]
+    public void Local_extractor_does_not_take_a_skill_as_the_name_or_a_city_as_the_university()
+    {
+        const string cv = """
+            Unreal Engine
+            C, C#, C++
+            Modelleme
+            Işıklandırma
+            Animasyon
+            Blender
+            ASP.NET Core - Backend
+            React.js - Frontend
+            İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği
+            Berkay Güney
+            """;
+
+        var extracted = CvExtractor.Extract(cv);
+
+        Assert.Equal("Berkay Güney", extracted.FullName);
+        Assert.Equal("İstanbul Gedik Üniversitesi", extracted.University);
+        Assert.NotEqual("Işık Üniversitesi", extracted.University);
+        Assert.NotEqual("İstanbul Üniversitesi", extracted.University);
+    }
 }
