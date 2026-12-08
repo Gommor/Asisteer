@@ -73,7 +73,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             fullName: belgedeki kişinin ad soyadı. Yoksa boş.
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
-            stage: belgedeki en güncel eğitim düzeyi. Yalnızca Associate, Undergraduate, Masters veya PhD. Ön lisans Associate, lisans Undergraduate, yüksek lisans Masters, doktora PhD. Yüksek lisans ve ön lisans, lisans değildir. Belgede yoksa boş.
+            stage: belgedeki en güncel eğitim düzeyi. Yalnızca Associate, Undergraduate, Masters veya PhD. Ön lisans Associate, lisans Undergraduate, yüksek lisans Masters, doktora PhD. Yüksek lisans ve ön lisans, lisans değildir. Doktora veya yüksek lisans yazıyorsa onu seç. İkisi de yazmıyorsa en güncel üniversite bölümünün bitiş yılından başlangıç yılını çıkar: fark 2 ise Associate, 3 veya daha büyükse Undergraduate. Lise, kurs ve iş yıllarını kullanma. Süren eğitim iki yıldan kısa sürdüyse ve derece adı yoksa boş.
             status: bu düzeydeki durum. Öğrenci, devam ediyor, halen, günümüz ya da bitiş yılı henüz gelmemişse Student. Bu düzey bitmişse veya mezun yazıyorsa Graduate. Lise mezuniyeti, süren bir üniversite eğitimini mezun yapmaz. Belgede yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
             goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Beş ile sekiz cümle yaz. İki veya üç cümlede bırakma.

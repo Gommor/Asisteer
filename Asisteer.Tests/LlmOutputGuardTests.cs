@@ -319,6 +319,57 @@ public class LlmOutputGuardTests
     }
 
     [Fact]
+    public void Cv_four_year_department_without_a_degree_name_is_lisans()
+    {
+        var cv = "Berkay Güney\nGedik Üniversitesi\nBilgisayar Mühendisliği\n2018 - 2022";
+        var raw = Json(new { fullName = "Berkay Güney", university = "Gedik Üniversitesi", department = "Bilgisayar Mühendisliği", stage = "Masters", status = "Graduate", skills = Array.Empty<string>(), goal = "" });
+        var r = LlmOutputGuard.ValidateCv(raw, cv, null);
+        Assert.True(r.Ok);
+        Assert.Equal("Undergraduate", r.Value!.Stage);
+    }
+
+    [Fact]
+    public void Cv_two_year_department_without_a_degree_name_is_on_lisans()
+    {
+        var cv = "Berkay Güney\nGedik Üniversitesi\nTıbbi Laboratuvar Teknikleri\n2020 - 2022";
+        var raw = Json(new { fullName = "Berkay Güney", university = "Gedik Üniversitesi", department = "Tıbbi Laboratuvar Teknikleri", stage = "Undergraduate", status = "Graduate", skills = Array.Empty<string>(), goal = "" });
+        var r = LlmOutputGuard.ValidateCv(raw, cv, null);
+        Assert.True(r.Ok);
+        Assert.Equal("Associate", r.Value!.Stage);
+    }
+
+    [Fact]
+    public void Cv_high_school_years_are_not_a_university_level()
+    {
+        var cv = "Berkay Güney\nAnadolu Lisesi\n2014 - 2018\nGedik Üniversitesi\nBilgisayar Mühendisliği\n2018 - 2022";
+        var raw = Json(new { fullName = "Berkay Güney", university = "Gedik Üniversitesi", department = "Bilgisayar Mühendisliği", stage = "", status = "", skills = Array.Empty<string>(), goal = "" });
+        var r = LlmOutputGuard.ValidateCv(raw, cv, null);
+        Assert.True(r.Ok);
+        Assert.Equal("Undergraduate", r.Value!.Stage);
+    }
+
+    [Fact]
+    public void Cv_third_class_without_a_degree_name_is_lisans()
+    {
+        var cv = "Berkay Güney\nGedik Üniversitesi Bilgisayar Mühendisliği\n4. sınıf öğrencisiyim.";
+        var raw = Json(new { fullName = "Berkay Güney", university = "Gedik Üniversitesi", department = "Bilgisayar Mühendisliği", stage = "", status = "Student", skills = Array.Empty<string>(), goal = "" });
+        var r = LlmOutputGuard.ValidateCv(raw, cv, null);
+        Assert.True(r.Ok);
+        Assert.Equal("Undergraduate", r.Value!.Stage);
+    }
+
+    [Fact]
+    public void Cv_institute_study_without_the_word_yuksek_lisans_is_masters()
+    {
+        var cv = "Berkay Güney\nGedik Üniversitesi\nFen Bilimleri Enstitüsü\n2024 - Devam ediyor";
+        var raw = Json(new { fullName = "Berkay Güney", university = "Gedik Üniversitesi", department = "", stage = "Undergraduate", status = "Student", skills = Array.Empty<string>(), goal = "" });
+        var r = LlmOutputGuard.ValidateCv(raw, cv, null);
+        Assert.True(r.Ok);
+        Assert.Equal("Masters", r.Value!.Stage);
+        Assert.Equal("Student", r.Value.Status);
+    }
+
+    [Fact]
     public void Cv_rejects_wrong_types_and_non_json()
     {
         Assert.False(LlmOutputGuard.ValidateCv("nope", null, null).Ok);
