@@ -801,6 +801,9 @@ a:hover { color: var(--brand-dark); }
 .kv { display: grid; grid-template-columns: 11rem 1fr; gap: .45rem 1rem; margin: 0; }
 .kv dt { color: var(--muted); font-weight: 500; }
 .kv dd { margin: 0; }
+/* Dar sütundaki iletişim: etiket içeriği kadar, uzun adres kartın içinde kırılır. */
+.kv.kv-contact { grid-template-columns: max-content minmax(0, 1fr); gap: .45rem .75rem; min-width: 0; }
+.kv.kv-contact dd, .kv.kv-contact a { min-width: 0; overflow-wrap: break-word; }
 .stat { text-align: left; padding: 1.25rem 1.35rem; }
 .stat .n { font-family: var(--font-display); font-size: 2.15rem; font-weight: 700; color: var(--brand); line-height: 1.05; margin-bottom: .25rem; }
 .timeline { list-style: none; padding: 0; margin: 0; }
@@ -870,7 +873,7 @@ button.verify-badge { cursor: pointer; }
 .verify-dialog .verify-pop-x { position: static; font-size: 1.25rem; }
 
 @media (max-width: 767px) {
-    .kv { grid-template-columns: 1fr; gap: 0; }
+    .kv, .kv.kv-contact { grid-template-columns: 1fr; gap: 0; }
     .kv dt { margin-top: .6rem; }
     .hero { padding: 2.75rem 0 2.25rem; }
     .table-x th:nth-child(n+4), .table-x td:nth-child(n+4) { display: none; }
