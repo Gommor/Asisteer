@@ -30,7 +30,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@(ViewData["Title"] is string t && t.Length > 0 ? t + " · Asisteer" : "Asisteer · Öğrenci ve akademisyen buluşması")</title>
     <meta name="description" content="Asisteer, araştırma projesi arayan öğrencilerle öğrenci arayan akademisyenleri proje üzerinden buluşturur." />
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("asisteer.theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
     <link rel="icon" href="~/brand/asisteer-mark.png" type="image/png" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
@@ -38,10 +53,18 @@
     <header class="site-header">
         <nav class="navbar navbar-expand-md">
             <div class="container">
-                <a class="navbar-brand brand" href="/" aria-label="Asisteer ana sayfa"><img src="~/brand/asisteer-logo.webp" alt="Asisteer" width="136" height="30" /></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                <a class="navbar-brand brand" href="/" aria-label="Asisteer ana sayfa">
+                    <img src="~/brand/asisteer-logo.webp" alt="Asisteer" width="136" height="30" />
+                </a>
+                <div class="d-flex align-items-center gap-2 d-md-none">
+                    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Temayı değiştir" title="Açık / Koyu tema">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav me-auto mb-2 mb-md-0 ms-md-3">
                         <li class="nav-item"><a class="nav-link @(Active("/ilan") ? "active" : "")" href="/ilanlar">İlanlar</a></li>
@@ -60,13 +83,18 @@
                             <li class="nav-item"><a class="nav-link @(Active("/akademisyen/profil") ? "active" : "")" href="/akademisyen/profil">Profilim</a></li>
                         }
                     </ul>
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2 header-actions">
+                        <button type="button" class="theme-toggle d-none d-md-inline-flex" data-theme-toggle aria-label="Temayı değiştir" title="Açık / Koyu tema">
+                            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        </button>
                         @if (signedIn)
                         {
                             <div class="account-menu" data-account-menu>
                                 <a class="account-btn" href="@profileHref" data-account-open aria-haspopup="menu" aria-expanded="false" title="@accountLabel">
                                     <span class="account-mark" aria-hidden="true">@accountMark</span>
                                     <span class="account-name">@accountLabel</span>
+                                    <svg class="account-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" /></svg>
                                 </a>
                                 <div class="account-pop" data-account-pop role="menu" hidden>
                                     <a role="menuitem" href="@profileHref">Profil</a>
@@ -91,27 +119,32 @@
     </header>
 
     <main role="main">
-        <div class="container pt-3">
-            @if (TempData["Ok"] is string ok)
-            {
-                <div class="flash flash-ok" role="status">@ok</div>
-            }
-            @if (TempData["Hata"] is string err)
-            {
-                <div class="flash flash-err" role="alert">@err</div>
-            }
-            @if (TempData["Bilgi"] is string note)
-            {
-                <div class="flash flash-note" role="status">@note</div>
-            }
-        </div>
+        @if (TempData["Ok"] is string ok)
+        {
+            <div class="container pt-3"><div class="flash flash-ok" role="status">@ok</div></div>
+        }
+        @if (TempData["Hata"] is string err)
+        {
+            <div class="container pt-3"><div class="flash flash-err" role="alert">@err</div></div>
+        }
+        @if (TempData["Bilgi"] is string note)
+        {
+            <div class="container pt-3"><div class="flash flash-note" role="status">@note</div></div>
+        }
         @RenderBody()
     </main>
 
     <footer class="site-footer">
-        <div class="container d-flex flex-wrap justify-content-between gap-2">
-            <span>&copy; @DateTime.Now.Year Asisteer. Akademik projelerde öğrenci ve akademisyen buluşması.</span>
-            <span><a href="/ilanlar">İlanlar</a> · <a href="/gizlilik">Gizlilik ve KVKK</a></span>
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+                <img src="~/brand/asisteer-mark.png" alt="" width="20" height="20" class="footer-mark" aria-hidden="true" />
+                <span>&copy; @DateTime.Now.Year Asisteer. Akademik projelerde öğrenci ve akademisyen buluşması.</span>
+            </div>
+            <div class="footer-links">
+                <a href="/ilanlar">İlanlar</a>
+                <span aria-hidden="true">·</span>
+                <a href="/gizlilik">Gizlilik ve KVKK</a>
+            </div>
         </div>
     </footer>
 

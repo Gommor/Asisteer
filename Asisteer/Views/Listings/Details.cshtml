@@ -76,13 +76,14 @@
                     <form method="post" asp-controller="Listings" asp-action="Apply" asp-route-slug="@l.Slug" data-once>
                         <div class="field">
                             <label class="form-label" for="gerekce">Neden bu projede yer almak istiyorsun?</label>
-                            <textarea class="form-control" id="gerekce" name="gerekce" rows="5" minlength="20" maxlength="1000" required placeholder="2-3 cümle yeterli.">@prefill</textarea>
+                            <textarea class="form-control" id="gerekce" name="gerekce" rows="5" minlength="20" maxlength="1000" required placeholder="2-3 cümle yeterli." data-char-counter="20:1000" data-counter-target="#gerekce-sayac">@prefill</textarea>
+                            <div class="char-counter" id="gerekce-sayac"></div>
                         </div>
                         @foreach (var q in l.Questions)
                         {
                             <partial name="_QuestionField" model="q" />
                         }
-                        <button type="submit" class="btn btn-accent w-100">Başvuruyu gönder</button>
+                        <button type="submit" class="btn btn-accent w-100" data-loading-text="Gönderiliyor...">Başvuruyu gönder</button>
                         <p class="small text-muted mt-2 mb-0">Profilin ve cevapların yalnızca bu ilanın akademisyenine gösterilir.</p>
                     </form>
                 }

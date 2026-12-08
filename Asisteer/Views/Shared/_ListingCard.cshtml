@@ -3,6 +3,7 @@
     var reasons = ViewData["Reasons"] as List<string>;
     var fit = ViewData["Fit"] as int?;
     var mentor = Model.Mentor?.MentorProfile;
+    var extraSkills = Math.Max(0, Model.Skills.Count - 5);
 }
 <a class="listing-card" href="/ilan/@Model.Slug">
     <div class="d-flex flex-wrap gap-1 mb-1">
@@ -21,18 +22,26 @@
     <div class="meta">
         @if (mentor is not null)
         {
-            <span>@mentor.Title @mentor.FullName · @mentor.Institution@(!string.IsNullOrWhiteSpace(mentor.Department) ? ", " + mentor.Department : "")</span>
+            <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+                <span>@mentor.Title @mentor.FullName · @mentor.Institution@(!string.IsNullOrWhiteSpace(mentor.Department) ? ", " + mentor.Department : "")</span>
+            </div>
         }
-        <div>
-            @(string.IsNullOrEmpty(Model.City) ? "Uzaktan" : Model.City) · @Model.DurationWeeks hafta · haftada @Model.HoursPerWeek saat
+        <div class="meta-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>@(string.IsNullOrEmpty(Model.City) ? "Uzaktan" : Model.City) · @Model.DurationWeeks hafta · haftada @Model.HoursPerWeek saat</span>
         </div>
     </div>
     @if (Model.Skills.Count > 0)
     {
-        <div class="mt-2">
+        <div class="listing-card-skills">
             @foreach (var s in Model.Skills.Take(5))
             {
                 <span class="chip">@s</span>
+            }
+            @if (extraSkills > 0)
+            {
+                <span class="chip chip-more">+@extraSkills</span>
             }
         </div>
     }

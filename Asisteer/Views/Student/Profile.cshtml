@@ -43,28 +43,39 @@
     </div>
 
     <form id="cv" method="post" asp-controller="Student" asp-action="ReadCv" enctype="multipart/form-data" data-once class="panel">
+        <span class="section-kicker">Hızlı doldur</span>
         <h2 class="h4 mb-2">CV'den doldur</h2>
-        <p class="text-muted">PDF veya Word yükle. Oku, CV'deki okul, beceri, proje ve staj bilgilerinden kısa bir tanıtım yazar. Ad, üniversite, bölüm, beceriler ve bağlantılar da okunursa forma yazılır. Kaydete basmadan profile geçmez. Profiline ekle, PDF'i profilde saklar.</p>
+        <p class="text-muted">PDF veya Word yükle. <strong>Oku</strong>, CV'ndeki ad, okul, bölüm, şehir, beceriler, e-posta, GitHub, diğer bağlantılar ve kısa tanıtımı forma otomatik doldurur. Kaydete basmadan profile geçmez.</p>
         @if (ViewData["CvError"] is string cvError)
         {
             <p class="field-validation-error">@cvError</p>
         }
         @if (ViewData["CvFilled"] is true)
         {
-            <p class="form-text">CV okundu. Kısa tanıtım, CV'deki bilgilerden yazıldı. Alanları kontrol edip kaydet.</p>
+            <div class="flash flash-ok py-2 px-3 mb-3">CV okundu ve bulunan bilgiler (iletişim, okul, beceriler ve tanıtım) forma dolduruldu. Alanları kontrol edip kaydet.</div>
         }
         @if (ViewData["HasCv"] is true)
         {
-            <p class="mb-3">
-                Profilinde bir CV var@(ViewData["CvName"] is string cvName ? $": {cvName}" : "").
-                <a href="/cv/@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" target="_blank" rel="noopener">Görüntüle</a>
-            </p>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 mb-3 rounded-3" style="background: var(--bg-subtle); border: 1px solid var(--line);">
+                <span class="small fw-semibold">
+                    Profilinde kayıtlı CV: @(ViewData["CvName"] is string cvName ? cvName : "cv.pdf")
+                </span>
+                <a class="btn btn-quiet btn-sm" href="/cv/@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" target="_blank" rel="noopener">PDF'i görüntüle</a>
+            </div>
         }
-        <div class="d-flex flex-wrap gap-2 align-items-center">
-            <input class="form-control" style="max-width: 28rem" type="file" name="cv" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-            <button type="submit" class="btn btn-line">Oku</button>
-            <button type="submit" class="btn btn-brand" formaction="/ogrenci/profil/cv/ekle"
-                    onclick="if (!document.getElementById('cv-onay').checked) { alert('CV bilgilerin yalnızca başvurduğun projenin akademisyeni tarafından görülebilir. Eklemek için bu kutuyu işaretle.'); return false; }">Profiline ekle</button>
+        <div class="cv-dropzone" data-cv-dropzone>
+            <input class="cv-dropzone-input" type="file" name="cv" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="CV dosyası seç" />
+            <div class="cv-dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            </div>
+            <div class="cv-dropzone-title">CV dosyanı buraya sürükle ya da seç</div>
+            <div class="cv-dropzone-sub">PDF veya Word (.docx) · En fazla 5 MB</div>
+            <div class="cv-file-pill" data-cv-file-pill hidden></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+            <button type="submit" class="btn btn-line" data-loading-text="CV okunuyor...">Oku ve formu doldur</button>
+            <button type="submit" class="btn btn-brand" formaction="/ogrenci/profil/cv/ekle" data-loading-text="Kaydediliyor..."
+                    onclick="if (!document.getElementById('cv-onay').checked) { alert('CV bilgilerin yalnızca başvurduğun projenin akademisyeni tarafından görülebilir. Eklemek için bu kutuyu işaretle.'); return false; }">Profiline ekle (PDF)</button>
         </div>
         <label class="form-check mt-3">
             <input class="form-check-input" type="checkbox" id="cv-onay" name="onay" value="evet" />

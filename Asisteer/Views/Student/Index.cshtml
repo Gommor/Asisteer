@@ -6,10 +6,11 @@
 <div class="container page">
     <div class="page-head">
         <div>
+            <span class="section-kicker">Öğrenci paneli</span>
             <h1 class="h2 mb-0">Merhaba, @p.FullName.Split(' ')[0]</h1>
             <p>@Labels.LevelLabel(p.Stage, p.Status) · @p.DepartmentLabel · @p.City</p>
         </div>
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2">
             <a class="btn btn-quiet" href="/ogrenci/profil">Profilimi düzenle</a>
             <a class="btn btn-brand" href="/ilanlar">Tüm ilanlar</a>
         </div>
@@ -17,7 +18,7 @@
 
     <div class="row g-4">
         <div class="col-lg-8">
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <h2 class="h4 mb-0">Sana uyan ilanlar</h2>
                 <form method="post" asp-controller="Student" asp-action="RefreshMatches" data-once>
                     <button type="submit" class="btn btn-line btn-sm">Sıralamayı güncelle</button>
@@ -28,8 +29,10 @@
                 <div class="empty">
                     <p class="mb-2"><strong>Şu an profiline uyan açık ilan yok.</strong></p>
                     <p class="mb-3">Yeni ilan yayınlandığında profilinle eşleşenler burada görünür. Çalışma şekli ve şehir tercihlerini genişletmek eşleşmeleri artırır.</p>
-                    <a class="btn btn-line" href="/ogrenci/profil">Tercihlerimi güncelle</a>
-                    <a class="btn btn-quiet" href="/ilanlar">Tüm ilanlara bak</a>
+                    <div class="d-flex justify-content-center flex-wrap gap-2">
+                        <a class="btn btn-line" href="/ogrenci/profil">Tercihlerimi güncelle</a>
+                        <a class="btn btn-quiet" href="/ilanlar">Tüm ilanlara bak</a>
+                    </div>
                 </div>
             }
             else
@@ -49,7 +52,7 @@
             <div class="panel">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <h2 class="h5 mb-0">Başvurularım</h2>
-                    <a href="/ogrenci/basvurular" class="small">Tümü</a>
+                    <a href="/ogrenci/basvurular" class="small fw-semibold">Tümü</a>
                 </div>
                 @if (Model.Applications.Count == 0)
                 {
@@ -60,9 +63,9 @@
                     <ul class="list-unstyled mb-0">
                         @foreach (var a in Model.Applications)
                         {
-                            <li class="py-2 border-top">
-                                <a href="/ilan/@a.Listing.Slug">@a.Listing.Title</a>
-                                <div><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></div>
+                            <li class="py-2 border-top d-flex justify-content-between align-items-start gap-2">
+                                <a href="/ilan/@a.Listing.Slug" class="fw-medium text-decoration-none">@a.Listing.Title</a>
+                                <span class="badge-x @a.Status.BadgeClass() flex-shrink-0">@a.Status.Label()</span>
                             </li>
                         }
                     </ul>
@@ -72,7 +75,7 @@
             <div class="panel">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <h2 class="h5 mb-0">Devam eden projeler</h2>
-                    <a href="/projeler" class="small">Tümü</a>
+                    <a href="/projeler" class="small fw-semibold">Tümü</a>
                 </div>
                 @if (Model.Projects.Count == 0)
                 {
@@ -83,16 +86,16 @@
                     <ul class="list-unstyled mb-0">
                         @foreach (var pr in Model.Projects)
                         {
-                            <li class="py-2 border-top"><a href="/projeler/@pr.Id">@pr.Application.Listing.Title</a></li>
+                            <li class="py-2 border-top"><a href="/projeler/@pr.Id" class="fw-medium text-decoration-none">@pr.Application.Listing.Title</a></li>
                         }
                     </ul>
                 }
             </div>
 
             <div class="panel">
-                <h2 class="h5">Profilini akademisyenler görür</h2>
-                <p class="small text-muted mb-2">Başvurduğun ilanın akademisyeni profilini ve başvuru gerekçeni görür.</p>
-                <a class="small" href="/ogrenciler/@p.UserId">Profilimi akademisyen gözüyle gör</a>
+                <h2 class="h5 mb-2">Profilini akademisyenler görür</h2>
+                <p class="small text-muted mb-3">Başvurduğun ilanın akademisyeni profilini ve başvuru gerekçeni görür.</p>
+                <a class="btn btn-quiet btn-sm w-100" href="/ogrenciler/@p.UserId">Profilimi akademisyen gözüyle gör</a>
             </div>
         </div>
     </div>

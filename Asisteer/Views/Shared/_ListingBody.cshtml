@@ -50,7 +50,7 @@
                         <span class="form-check-label small">Profilimin ve varsa CV'min, tanınan kişisel bilgiler (ad, e-posta, telefon, kimlik numarası, IBAN, bağlantılar) gizlendikten sonra Google Gemini ile işlenmesine izin veriyorum. <a href="/gizlilik#yapay-zeka" target="_blank" rel="noopener">Ayrıntı</a></span>
                     </label>
                 }
-                <button type="submit" class="btn btn-line">@(string.IsNullOrWhiteSpace(Model.Summary) ? "Proje özetini çıkar" : "Özeti yenile")</button>
+                <button type="submit" class="btn btn-line" data-loading-text="Özet çıkarılıyor...">@(string.IsNullOrWhiteSpace(Model.Summary) ? "Proje özetini çıkar" : "Özeti yenile")</button>
             </form>
         </div>
     }
@@ -62,7 +62,19 @@
         <dt>Süre</dt><dd>@l.DurationWeeks hafta, haftada @l.HoursPerWeek saat</dd>
         <dt>Çalışma şekli</dt><dd>@l.WorkMode.Label()@(string.IsNullOrEmpty(l.City) ? "" : " · " + l.City)</dd>
         <dt>Çıktı</dt><dd>@l.OutputType.Label()</dd>
-        <dt>Kontenjan</dt><dd>@l.Capacity kişi@(l.AcceptedCount > 0 ? $" ({l.AcceptedCount} kabul edildi)" : "")</dd>
+        <dt>Kontenjan</dt>
+        <dd>
+            @{
+                var capPct = l.Capacity > 0 ? Math.Clamp((int)Math.Round(100.0 * l.AcceptedCount / l.Capacity), 0, 100) : 0;
+            }
+            <div>@l.Capacity kişi@(l.AcceptedCount > 0 ? $" ({l.AcceptedCount} kabul edildi)" : "")</div>
+            @if (l.Capacity > 0)
+            {
+                <div class="cap-bar" title="@l.AcceptedCount / @l.Capacity dolu">
+                    <div class="cap-bar-fill @(capPct >= 100 ? "is-full" : "")" style="width: @capPct%"></div>
+                </div>
+            }
+        </dd>
         <dt>Ücret</dt>
         <dd>@l.Compensation.Label()@if (!string.IsNullOrWhiteSpace(l.CompensationNote)) { <span> · @l.CompensationNote</span> }</dd>
         <dt>Kurum tipi</dt><dd>@l.InstitutionType.Label()</dd>

@@ -2,26 +2,32 @@
 @{
     ViewData["Title"] = "İlanlar";
     string PageUrl(int p) => $"/ilanlar?q={Uri.EscapeDataString(Model.Q ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&mod={Model.Mode}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&ucret={Model.Pay}&sayfa={p}";
+    var hasFilters = !string.IsNullOrWhiteSpace(Model.Q) || !string.IsNullOrWhiteSpace(Model.City)
+        || Model.Mode is not null || !string.IsNullOrWhiteSpace(Model.Level) || Model.Pay is not null;
 }
 <div class="container page">
     <div class="page-head">
         <div>
+            <span class="section-kicker">Keşfet</span>
             <h1 class="h2 mb-0">Açık ilanlar</h1>
-            <p>@Model.TotalCount ilan</p>
+            <p>@Model.TotalCount ilan listeleniyor</p>
         </div>
         @if (User.IsInRole("Mentor"))
         {
-            <a class="btn btn-accent" href="/akademisyen/ilan-ver">İlan ver</a>
+            <a class="btn btn-accent" href="/akademisyen/ilan-ver">Yeni ilan ver</a>
         }
     </div>
 
-    <form method="get" action="/ilanlar" class="panel mb-4">
+    <form method="get" action="/ilanlar" class="panel filter-panel mb-4">
         <div class="row g-3 align-items-end">
             <div class="col-md-4">
                 <label class="form-label" for="q">Ara</label>
-                <input class="form-control" id="q" name="q" value="@Model.Q" placeholder="Başlık, açıklama ya da beceri" />
+                <div class="search-input-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input class="form-control" id="q" name="q" value="@Model.Q" placeholder="Başlık, açıklama ya da beceri" />
+                </div>
             </div>
-            <div class="col-md-2">
+            <div class="col-6 col-md-2">
                 <label class="form-label" for="sehir">Şehir</label>
                 <select class="form-select" id="sehir" name="sehir">
                     <option value="">Tümü</option>
@@ -31,7 +37,7 @@
                     }
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-6 col-md-2">
                 <label class="form-label" for="mod">Çalışma şekli</label>
                 <select class="form-select" id="mod" name="mod">
                     <option value="">Tümü</option>
@@ -41,7 +47,7 @@
                     }
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-6 col-md-2">
                 <label class="form-label" for="seviye">Seviye</label>
                 <select class="form-select" id="seviye" name="seviye">
                     <option value="">Tümü</option>
@@ -51,7 +57,7 @@
                     }
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-6 col-md-2">
                 <label class="form-label" for="ucret">Ücret</label>
                 <select class="form-select" id="ucret" name="ucret">
                     <option value="">Tümü</option>
@@ -61,9 +67,12 @@
                     }
                 </select>
             </div>
-            <div class="col-12 d-flex gap-2">
+            <div class="col-12 d-flex flex-wrap gap-2 pt-1">
                 <button type="submit" class="btn btn-brand">Filtrele</button>
-                <a class="btn btn-quiet" href="/ilanlar">Temizle</a>
+                @if (hasFilters)
+                {
+                    <a class="btn btn-quiet" href="/ilanlar">Filtreleri temizle</a>
+                }
             </div>
         </div>
     </form>
@@ -85,9 +94,9 @@
         </div>
         @if (Model.TotalPages > 1)
         {
-            <nav class="d-flex justify-content-center gap-2 mt-4" aria-label="Sayfalar">
+            <nav class="d-flex justify-content-center align-items-center gap-2 mt-4" aria-label="Sayfalar">
                 @if (Model.Page > 1) { <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page - 1)">← Önceki</a> }
-                <span class="btn btn-sm disabled">@Model.Page / @Model.TotalPages</span>
+                <span class="badge-x b-mute">@Model.Page / @Model.TotalPages</span>
                 @if (Model.Page < Model.TotalPages) { <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page + 1)">Sonraki →</a> }
             </nav>
         }
