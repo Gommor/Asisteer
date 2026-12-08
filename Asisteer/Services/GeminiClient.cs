@@ -340,6 +340,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
+            if (ct.IsCancellationRequested) throw;
             log.LogWarning("Gemini çağrısı ulaşmadı. işlem={Operation}", operation);
             throw new GeminiException(GeminiFailure.Unavailable);
         }

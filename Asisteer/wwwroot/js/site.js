@@ -65,9 +65,74 @@ document.addEventListener("DOMContentLoaded", function () {
     initCharCounters();
     initConfirmDialogs();
     initHeroShowcase();
+    initCvReadProgress();
 });
 
 if (document.readyState !== "loading") initHeroShowcase();
+
+function initCvReadProgress() {
+    var form = document.getElementById("cv");
+    var box = form && form.querySelector("[data-cv-progress]");
+    if (!form || !box || form.getAttribute("data-cv-progress-ready") === "1") return;
+    form.setAttribute("data-cv-progress-ready", "1");
+    var note = box.querySelector("[data-cv-progress-note]");
+    var order = ["send", "sent", "work", "fill"];
+    var notes = {
+        send: "CV gönderiliyor.",
+        work: "CV gönderildi. Bilgiler işleniyor. Her şey yolunda; model tanıtımı yazarken bekle, sayfayı kapatma.",
+        fill: "Yanıt geldi. Form dolduruluyor."
+    };
+
+    function paint(active) {
+        var before = true;
+        order.forEach(function (name) {
+            var li = box.querySelector('[data-cv-step="' + name + '"]');
+            if (!li) return;
+            li.classList.remove("is-now", "is-done");
+            if (name === active) {
+                li.classList.add("is-now");
+                before = false;
+            } else if (before) {
+                li.classList.add("is-done");
+            }
+        });
+        if (note) note.textContent = notes[active] || "";
+    }
+
+    form.addEventListener("submit", function (ev) {
+        var submitter = ev.submitter;
+        if (!submitter || submitter.hasAttribute("formaction")) return;
+        ev.preventDefault();
+        var label = submitter.innerHTML;
+        box.hidden = false;
+        paint("send");
+
+        function fail(message) {
+            box.querySelectorAll("li").forEach(function (li) { li.classList.remove("is-now"); });
+            if (note) note.textContent = message;
+            form.querySelectorAll("button[type=submit]").forEach(function (b) { b.disabled = false; });
+            submitter.innerHTML = label;
+        }
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", form.action);
+        xhr.timeout = 150000;
+        xhr.upload.addEventListener("load", function () { paint("work"); });
+        xhr.addEventListener("load", function () {
+            if (xhr.status < 200 || xhr.status >= 300 || !xhr.responseText) {
+                fail("CV okunamadı. Tekrar dene.");
+                return;
+            }
+            paint("fill");
+            document.open();
+            document.write(xhr.responseText);
+            document.close();
+        });
+        xhr.addEventListener("error", function () { fail("CV gönderilemedi. Bağlantını kontrol edip tekrar dene."); });
+        xhr.addEventListener("timeout", function () { fail("Yanıt gelmedi. Tekrar dene."); });
+        xhr.send(new FormData(form));
+    }, true);
+}
 
 function initHeroShowcase() {
     var deck = document.querySelector("[data-hero-deck]");

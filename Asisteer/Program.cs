@@ -22,7 +22,9 @@ builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.AddHttpClient<IEmailSender, SendGridEmailSender>();
 builder.Services.Configure<GeminiOptions>(builder.Configuration.GetSection("Gemini"));
-builder.Services.AddHttpClient<GeminiClient>(c => c.Timeout = TimeSpan.FromSeconds(50));
+// Bağlantı 12 saniyede kurulamazsa çağrı düşer. Kurulduktan sonra CV okuma, tanıtım bitene kadar sürebilir.
+builder.Services.AddHttpClient<GeminiClient>(c => c.Timeout = TimeSpan.FromSeconds(120))
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(12) });
 builder.Services.AddSingleton<LlmThrottle>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<MatchService>();

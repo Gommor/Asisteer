@@ -123,12 +123,11 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (!throttle.TryAcquire(CurrentUserId, out var wait))
             return CvModelMissed(vm, LlmThrottle.Message(wait));
 
-        using var waitCts = CancellationTokenSource.CreateLinkedTokenSource(HttpContext.RequestAborted);
-        waitCts.CancelAfter(CvModelWait);
+        // 12 saniye yalnızca bağlantı kurulumu içindir (HttpClient). CV yollandıktan sonra yanıtın bitmesi beklenir.
         try
         {
             var result = await gemini.ReadCvAsync(
-                pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing), waitCts.Token, documentLinks);
+                pdf, text, existing is null ? null : KnownPersonalData.ForStudent(existing), HttpContext.RequestAborted, documentLinks);
             var suggestion = result.Value;
             if (!ModelFilledProfile(suggestion))
                 return CvModelMissed(vm, "CV'den profil bilgisi çıkmadı. Alanları kendin doldur.");
@@ -138,9 +137,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             ViewData["CvFilled"] = true;
             ViewData["CvAi"] = true;
         }
-        catch (OperationCanceledException) when (!HttpContext.RequestAborted.IsCancellationRequested)
+        catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
         {
-            return CvModelMissed(vm, "CV şu an okunamadı. Biraz sonra tekrar dene.");
+            return new EmptyResult();
         }
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
         {
@@ -160,9 +159,6 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         }
         return View(nameof(Profile), vm);
     }
-
-    /// <summary>Onaylı model çağrısının bekleme süresi. Bu yolda yerel okuma kullanılmaz.</summary>
-    private static readonly TimeSpan CvModelWait = TimeSpan.FromSeconds(12);
 
     private IActionResult CvModelMissed(StudentProfileVm vm, string message)
     {

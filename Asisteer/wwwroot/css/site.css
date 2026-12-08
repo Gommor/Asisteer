@@ -727,6 +727,38 @@ a:hover { color: var(--brand-dark); }
     border-radius: 50%; animation: asisteer-spin .7s linear infinite;
     vertical-align: -2px; margin-right: .4rem;
 }
+.cv-progress {
+    border: 1px solid var(--line); background: var(--bg-subtle); border-radius: 14px;
+    padding: .95rem 1.05rem; margin-top: 1rem;
+}
+.cv-progress[hidden] { display: none; }
+.cv-progress ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.cv-progress li {
+    display: flex; align-items: center; gap: .65rem;
+    color: var(--muted); font-weight: 600; font-size: .95rem;
+}
+.cv-progress li.is-done { color: var(--ok); }
+.cv-progress li.is-now { color: var(--ink); }
+.cv-progress-mark {
+    width: 1.15rem; height: 1.15rem; flex: none; border-radius: 50%;
+    border: 2px solid var(--line); box-sizing: border-box;
+}
+.cv-progress li.is-now .cv-progress-mark {
+    border-color: var(--brand); border-right-color: transparent;
+    animation: asisteer-spin .7s linear infinite;
+}
+.cv-progress li.is-done .cv-progress-mark {
+    border-color: var(--ok); background: var(--ok-soft);
+    position: relative;
+}
+.cv-progress li.is-done .cv-progress-mark::after {
+    content: "";
+    position: absolute; left: .28rem; top: .12rem;
+    width: .28rem; height: .5rem;
+    border: solid var(--ok); border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.cv-progress-note { margin: .75rem 0 0; color: var(--muted); font-size: .92rem; line-height: 1.45; }
 @keyframes asisteer-spin { to { transform: rotate(360deg); } }
 
 /* Sihirbaz */

@@ -88,8 +88,17 @@
             <div class="cv-dropzone-sub">PDF veya Word (.docx) · En fazla 5 MB</div>
             <div class="cv-file-pill" data-cv-file-pill hidden></div>
         </div>
+        <div class="cv-progress" data-cv-progress hidden>
+            <ol>
+                <li data-cv-step="send"><span class="cv-progress-mark" aria-hidden="true"></span><span>CV gönderiliyor</span></li>
+                <li data-cv-step="sent"><span class="cv-progress-mark" aria-hidden="true"></span><span>CV gönderildi</span></li>
+                <li data-cv-step="work"><span class="cv-progress-mark" aria-hidden="true"></span><span>Bilgiler işleniyor</span></li>
+                <li data-cv-step="fill"><span class="cv-progress-mark" aria-hidden="true"></span><span>Form dolduruluyor</span></li>
+            </ol>
+            <p class="cv-progress-note" data-cv-progress-note role="status"></p>
+        </div>
         <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
-            <button type="submit" class="btn btn-line" data-loading-text="CV okunuyor...">Oku ve formu doldur</button>
+            <button type="submit" class="btn btn-line" data-loading-text="Bekleniyor...">Oku ve formu doldur</button>
             <button type="submit" class="btn btn-brand" formaction="/ogrenci/profil/cv/ekle" data-loading-text="Kaydediliyor..."
                     onclick="if (!document.getElementById('cv-onay').checked) { alert('CV bilgilerin yalnızca başvurduğun projenin akademisyeni tarafından görülebilir. Eklemek için bu kutuyu işaretle.'); return false; }">Profiline ekle (PDF)</button>
         </div>
