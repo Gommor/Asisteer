@@ -47,6 +47,16 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("form[data-once]").forEach(function (form) {
         form.addEventListener("submit", function (ev) {
             var submitter = ev.submitter;
+            // Düğme bu olayda kapanırsa tarayıcı onun adını ve değerini isteğe koymaz.
+            // "Evet" gibi seçimler gizli alana yazılır; ad düğmeden alınır.
+            if (submitter && submitter.name) {
+                var keep = document.createElement("input");
+                keep.type = "hidden";
+                keep.name = submitter.name;
+                keep.value = submitter.value;
+                form.appendChild(keep);
+                submitter.removeAttribute("name");
+            }
             if (submitter && submitter.hasAttribute("data-loading-text")) {
                 var label = submitter.getAttribute("data-loading-text") || "İşleniyor...";
                 submitter.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span>' + label;
