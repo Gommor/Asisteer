@@ -108,6 +108,9 @@ public static class LlmOutputGuard
     private static readonly Regex SpacesRegex = new(@"[ \t]{2,}", RegexOptions.CultureInvariant, Timeout);
     private static readonly Regex SpaceBeforePunct = new(@"\s+([.,;:!?])", RegexOptions.CultureInvariant, Timeout);
     private static readonly Regex NameLike = new(@"^\p{L}[\p{L} .'\-]{1,98}$", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex ClassYear = new(@"(?<![0-9])[1-6]\s*\.?\s*sinif", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex EducationHint = new(@"lisans|universite|university|yuksek|doktora|master|bachelor|muhendis|fakulte|faculty|bolum|egitim|education", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex EducationYear = new(@"(?<!\d)(?:19|20)\d{2}\s*[-–—/]\s*(?:(?<open>devam|halen|gunumuz|present|current|now)|(?<end>(?:19|20)\d{2}))", RegexOptions.CultureInvariant, Timeout);
 
     // ---------------------------------------------------------------- özet
 
@@ -218,21 +221,50 @@ public static class LlmOutputGuard
         return seen.Value.ToString();
     }
 
-    /// <summary>Öğrenci ve mezun sözcükleri çelişirse modelin desteklenen seçimi kalır.</summary>
+    /// <summary>Durum, süren eğitimde öğrenci, bitmiş eğitimde mezundur. Lise mezuniyeti süren okulu mezun yapmaz.</summary>
     private static string ResolveStatus(string raw, Grounding? grounding, OutputReport report)
     {
         var claimed = Enum.TryParse<StudyStatus>(raw.Trim(), ignoreCase: true, out var parsed) ? parsed : (StudyStatus?)null;
         if (raw.Trim().Length > 0 && claimed is null) report.UngroundedItems++;
         if (grounding is null) return claimed?.ToString() ?? "";
 
-        var graduate = HasWord(grounding.Corpus, "mezun") || HasWord(grounding.Corpus, "mezunu") || HasWord(grounding.Corpus, "mezunuyum") || HasWord(grounding.Corpus, "graduated");
-        var student = HasWord(grounding.Corpus, "ogrenci") || HasWord(grounding.Corpus, "ogrencisi") || HasWord(grounding.Corpus, "ogrencisiyim")
-            || HasWord(grounding.Corpus, "student") || HasWord(grounding.Corpus, "devam ediyor");
-        if (claimed == StudyStatus.Student && student) return nameof(StudyStatus.Student);
-        if (claimed == StudyStatus.Graduate && graduate) return nameof(StudyStatus.Graduate);
-        if (student && !graduate) return nameof(StudyStatus.Student);
-        if (graduate && !student) return nameof(StudyStatus.Graduate);
-        return "";
+        var seen = EducationStatus(grounding.Corpus);
+        if (seen is null) return "";
+        if (claimed is not null && claimed != seen) report.UngroundedItems++;
+        return seen.Value.ToString();
+    }
+
+    private static StudyStatus? EducationStatus(string corpus)
+    {
+        var studentWord = HasWord(corpus, "ogrenci") || HasWord(corpus, "ogrencisi") || HasWord(corpus, "ogrencisiyim")
+            || HasWord(corpus, "student") || ClassYear.IsMatch(corpus);
+        var ongoing = HasWord(corpus, "devam ediyor") || HasWord(corpus, "devam etmektedir") || HasWord(corpus, "devam etmekte")
+            || HasWord(corpus, "halen") || HasWord(corpus, "gunumuz") || HasWord(corpus, "present") || HasWord(corpus, "current");
+        var graduateWord = HasWord(corpus, "mezun") || HasWord(corpus, "mezunu") || HasWord(corpus, "mezunuyum") || HasWord(corpus, "graduated");
+
+        var today = DateTime.Today;
+        var ongoingRange = false;
+        int? latestEnd = null;
+        foreach (Match match in EducationYear.Matches(corpus))
+        {
+            var windowStart = Math.Max(0, match.Index - 80);
+            var window = corpus.Substring(windowStart, match.Index - windowStart);
+            if (!EducationHint.IsMatch(window) && !EducationHint.IsMatch(match.Value)) continue;
+            if (match.Groups["open"].Success) { ongoingRange = true; continue; }
+            if (!int.TryParse(match.Groups["end"].Value, out var end)) continue;
+            if (latestEnd is null || end > latestEnd) latestEnd = end;
+        }
+
+        var stillStudying = ongoing || ongoingRange || ClassYear.IsMatch(corpus)
+            || (latestEnd is int y && (y > today.Year || (y == today.Year && today.Month < 9)));
+        var finished = latestEnd is int endYear && (endYear < today.Year || (endYear == today.Year && today.Month >= 9));
+
+        if (stillStudying) return StudyStatus.Student;
+        if (finished) return StudyStatus.Graduate;
+        if (studentWord && !graduateWord) return StudyStatus.Student;
+        if (graduateWord && !studentWord) return StudyStatus.Graduate;
+        if (studentWord) return StudyStatus.Student;
+        return null;
     }
 
     private static Stage? StageIn(string corpus)
