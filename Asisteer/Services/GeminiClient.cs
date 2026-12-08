@@ -38,6 +38,12 @@ public sealed record CvSuggestion(string FullName, string University, string Dep
 
     /// <summary>CV metnindeki LinkedIn ve diğer adresler. Modelden gelmez.</summary>
     public IReadOnlyList<string> OtherLinks { get; init; } = [];
+
+    /// <summary>Associate, Undergraduate, Masters, PhD. Boşsa forma yazılmaz.</summary>
+    public string Stage { get; init; } = "";
+
+    /// <summary>Student veya Graduate. Boşsa forma yazılmaz.</summary>
+    public string Status { get; init; } = "";
 }
 
 /// <summary>Modele giden öğrenci özeti. Üniversite ve ad bilerek yoktur: ilan uyumu için gerekmez.</summary>
@@ -67,6 +73,8 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             fullName: belgedeki kişinin ad soyadı. Yoksa boş.
             university: belgede yazan üniversite adı. Birden fazla okul varsa en güncel eğitim. Yoksa boş.
             department: belgede yazan bölüm adı. Yoksa boş.
+            stage: belgedeki en güncel eğitim düzeyi. Yalnızca Associate, Undergraduate, Masters veya PhD. Ön lisans Associate, lisans Undergraduate, yüksek lisans Masters, doktora PhD. Yüksek lisans ve ön lisans, lisans değildir. Belgede yoksa boş.
+            status: bu düzeydeki durum. Öğrenci ya da devam ediyor ise Student. Bu düzeyden mezun ise Graduate. Lise mezuniyeti üniversite mezuniyeti değildir. Belgede yoksa boş.
             skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
             goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Beş ile sekiz cümle yaz. İki veya üç cümlede bırakma.
             Okul, bölüm, beceriler, her proje ve her staj için ayrı bir cümle kur. Akıcı yaz. Hakkındaki paragrafı olduğu gibi yapıştırma.
@@ -283,9 +291,11 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["fullName"] = Str("Belgedeki kişinin adı soyadı; yoksa boş."),
         ["university"] = Str("Belgede yazan üniversite; yoksa boş."),
         ["department"] = Str("Belgede yazan bölüm; yoksa boş."),
+        ["stage"] = Str("Associate, Undergraduate, Masters, PhD ya da boş. Yüksek lisans Masters'tır."),
+        ["status"] = Str("Student, Graduate ya da boş."),
         ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
         ["goal"] = Str("CV'deki okul, beceri, proje ve stajdan beş ile sekiz cümle."),
-    }, "fullName", "university", "department", "skills", "goal");
+    }, "fullName", "university", "department", "stage", "status", "skills", "goal");
 
     private static JsonObject SummarySchema => Schema(new JsonObject
     {

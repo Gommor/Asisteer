@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Asisteer.Data;
 
 namespace Asisteer.Services;
 
@@ -160,7 +161,7 @@ public static class LlmOutputGuard
         if (doc is null) return Fail<CvSuggestion>(report, OutputReject.NotJson);
         var root = doc.RootElement;
 
-        foreach (var name in new[] { "fullName", "university", "department", "goal" })
+        foreach (var name in new[] { "fullName", "university", "department", "goal", "stage", "status" })
             if (root.TryGetProperty(name, out var el) && el.ValueKind is not (JsonValueKind.String or JsonValueKind.Null))
                 return Fail<CvSuggestion>(report, OutputReject.Schema);
         if (!root.TryGetProperty("skills", out var skillsEl) || skillsEl.ValueKind != JsonValueKind.Array)
@@ -194,7 +195,66 @@ public static class LlmOutputGuard
         var goal = CleanOutput(Str(root, "goal"), report, known: null, 2000);
         if (HasDecisionLanguage(goal)) goal = "";
 
-        return new Validated<CvSuggestion>(new CvSuggestion(fullName, university, department, skills, goal), report);
+        var stage = ResolveStage(Str(root, "stage"), grounding, report);
+        var status = ResolveStatus(Str(root, "status"), grounding, report);
+
+        return new Validated<CvSuggestion>(new CvSuggestion(fullName, university, department, skills, goal)
+        {
+            Stage = stage,
+            Status = status,
+        }, report);
+    }
+
+    /// <summary>Modelin düzeyini belgedeki eğitim sözcüğüyle karşılaştırır. Yüksek lisans, lisans sayılmaz.</summary>
+    private static string ResolveStage(string raw, Grounding? grounding, OutputReport report)
+    {
+        var claimed = Enum.TryParse<Stage>(raw.Trim(), ignoreCase: true, out var parsed) ? parsed : (Stage?)null;
+        if (raw.Trim().Length > 0 && claimed is null) report.UngroundedItems++;
+        if (grounding is null) return claimed?.ToString() ?? "";
+
+        var seen = StageIn(grounding.Corpus);
+        if (seen is null) return "";
+        if (claimed is not null && claimed != seen) report.UngroundedItems++;
+        return seen.Value.ToString();
+    }
+
+    /// <summary>Öğrenci ve mezun sözcükleri çelişirse modelin desteklenen seçimi kalır.</summary>
+    private static string ResolveStatus(string raw, Grounding? grounding, OutputReport report)
+    {
+        var claimed = Enum.TryParse<StudyStatus>(raw.Trim(), ignoreCase: true, out var parsed) ? parsed : (StudyStatus?)null;
+        if (raw.Trim().Length > 0 && claimed is null) report.UngroundedItems++;
+        if (grounding is null) return claimed?.ToString() ?? "";
+
+        var graduate = HasWord(grounding.Corpus, "mezun") || HasWord(grounding.Corpus, "mezunu") || HasWord(grounding.Corpus, "mezunuyum") || HasWord(grounding.Corpus, "graduated");
+        var student = HasWord(grounding.Corpus, "ogrenci") || HasWord(grounding.Corpus, "ogrencisi") || HasWord(grounding.Corpus, "ogrencisiyim")
+            || HasWord(grounding.Corpus, "student") || HasWord(grounding.Corpus, "devam ediyor");
+        if (claimed == StudyStatus.Student && student) return nameof(StudyStatus.Student);
+        if (claimed == StudyStatus.Graduate && graduate) return nameof(StudyStatus.Graduate);
+        if (student && !graduate) return nameof(StudyStatus.Student);
+        if (graduate && !student) return nameof(StudyStatus.Graduate);
+        return "";
+    }
+
+    private static Stage? StageIn(string corpus)
+    {
+        if (HasWord(corpus, "doktora") || HasWord(corpus, "phd") || HasWord(corpus, "doctorate")) return Stage.PhD;
+        if (HasWord(corpus, "yuksek lisans") || HasWord(corpus, "master") || HasWord(corpus, "msc")) return Stage.Masters;
+        if (HasWord(corpus, "on lisans") || HasWord(corpus, "onlisans") || HasWord(corpus, "associate")) return Stage.Associate;
+        if (HasWord(corpus, "lisans") || HasWord(corpus, "bachelor") || HasWord(corpus, "bsc")) return Stage.Undergraduate;
+        return null;
+    }
+
+    private static bool HasWord(string corpus, string word)
+    {
+        var i = 0;
+        while ((i = corpus.IndexOf(word, i, StringComparison.Ordinal)) >= 0)
+        {
+            var before = i == 0 || !char.IsLetter(corpus[i - 1]);
+            var after = i + word.Length >= corpus.Length || !char.IsLetter(corpus[i + word.Length]);
+            if (before && after) return true;
+            i += word.Length;
+        }
+        return false;
     }
 
     // ---------------------------------------------------------------- sıralama

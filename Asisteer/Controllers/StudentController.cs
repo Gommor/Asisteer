@@ -211,6 +211,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         var tags = TextUtil.ParseTags(string.Join(", ", suggestion.Skills));
         if (tags.Count > 0) vm.SkillsText = TextUtil.JoinTags(tags);
         if (suggestion.Goal.Length >= 20) vm.Goal = suggestion.Goal;
+        if (Enum.TryParse<Stage>(suggestion.Stage, out var stage)) vm.Stage = stage;
+        if (Enum.TryParse<StudyStatus>(suggestion.Status, out var status)) vm.Status = status;
         if (!string.IsNullOrWhiteSpace(suggestion.ContactEmail)) vm.ContactEmail = suggestion.ContactEmail;
         if (!string.IsNullOrWhiteSpace(suggestion.GithubUrl)) vm.GithubUrl = suggestion.GithubUrl;
         if (suggestion.OtherLinks.Count > 0) vm.OtherLinks = string.Join('\n', suggestion.OtherLinks);

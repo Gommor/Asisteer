@@ -268,6 +268,26 @@ public class LlmOutputGuardTests
     }
 
     [Fact]
+    public void Cv_level_follows_the_document_when_the_model_picks_lisans_for_a_masters_cv()
+    {
+        var cv = "Ayşe Yılmaz\nGedik Üniversitesi Yüksek Lisans, Bilgisayar Mühendisliği\nYüksek lisans öğrencisiyim.";
+        var raw = Json(new
+        {
+            fullName = "Ayşe Yılmaz",
+            university = "Gedik Üniversitesi",
+            department = "Bilgisayar Mühendisliği",
+            stage = "Undergraduate",
+            status = "Graduate",
+            skills = Array.Empty<string>(),
+            goal = "",
+        });
+        var r = LlmOutputGuard.ValidateCv(raw, cv, null);
+        Assert.True(r.Ok);
+        Assert.Equal("Masters", r.Value!.Stage);
+        Assert.Equal("Student", r.Value.Status);
+    }
+
+    [Fact]
     public void Cv_rejects_wrong_types_and_non_json()
     {
         Assert.False(LlmOutputGuard.ValidateCv("nope", null, null).Ok);
