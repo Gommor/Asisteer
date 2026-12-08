@@ -96,6 +96,9 @@ public class StudentDashboardVm
 {
     public StudentProfile Profile { get; set; } = null!;
     public List<MatchCardVm> Matches { get; set; } = [];
+    public int Page { get; set; } = 1;
+    public int TotalPages { get; set; } = 1;
+    public int TotalCount { get; set; }
     public List<Application> Applications { get; set; } = [];
     public List<Project> Projects { get; set; } = [];
 }

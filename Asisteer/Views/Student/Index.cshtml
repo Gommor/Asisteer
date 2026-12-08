@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Sana uyan ilanlar";
     var p = Model.Profile;
+    string PageUrl(int n) => $"/ogrenci?sayfa={n}";
 }
 <div class="container page">
     <div class="page-head">
@@ -24,7 +25,7 @@
                     <button type="submit" class="btn btn-line btn-sm">Sıralamayı güncelle</button>
                 </form>
             </div>
-            @if (Model.Matches.Count == 0)
+            @if (Model.TotalCount == 0)
             {
                 <div class="empty">
                     <p class="mb-2"><strong>Şu an profiline uyan açık ilan yok.</strong></p>
@@ -45,6 +46,30 @@
                         </div>
                     }
                 </div>
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="d-flex justify-content-center align-items-center flex-wrap gap-2 mt-4" aria-label="Sayfalar">
+                        @if (Model.Page > 1)
+                        {
+                            <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page - 1)">← Önceki</a>
+                        }
+                        @for (var i = 1; i <= Model.TotalPages; i++)
+                        {
+                            if (i == Model.Page)
+                            {
+                                <span class="btn btn-brand btn-sm" aria-current="page">@i</span>
+                            }
+                            else
+                            {
+                                <a class="btn btn-quiet btn-sm" href="@PageUrl(i)">@i</a>
+                            }
+                        }
+                        @if (Model.Page < Model.TotalPages)
+                        {
+                            <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page + 1)">Sonraki →</a>
+                        }
+                    </nav>
+                }
             }
         </div>
 

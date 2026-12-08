@@ -12,7 +12,7 @@ namespace Asisteer.Controllers;
 public class StudentController(AppDbContext db, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle) : AppController
 {
     [HttpGet("/ogrenci")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int sayfa = 1)
     {
         var uid = CurrentUserId;
         var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).FirstOrDefaultAsync(p => p.UserId == uid);
@@ -24,7 +24,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .Include(m => m.Listing).ThenInclude(l => l.Mentor).ThenInclude(u => u.MentorProfile)
             .ToListAsync();
 
-        var matches = matchRows
+        var ordered = matchRows
             .Select(m =>
             {
                 var coverage = FitScale.Coverage(profile.Skills, m.Listing.Skills);
@@ -48,9 +48,12 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .ThenByDescending(x => x.Matched)
             .ThenByDescending(x => x.Score)
             .ThenByDescending(x => x.PublishedAt)
-            .Take(12)
             .Select(x => x.Card)
             .ToList();
+        const int pageSize = 4;
+        var pages = Math.Max(1, (int)Math.Ceiling(ordered.Count / (double)pageSize));
+        sayfa = Math.Clamp(sayfa, 1, pages);
+        var matches = ordered.Skip((sayfa - 1) * pageSize).Take(pageSize).ToList();
 
         var apps = await db.Applications.AsNoTracking()
             .Where(a => a.StudentId == uid && a.Status != ApplicationStatus.Withdrawn)
@@ -64,6 +67,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         {
             Profile = profile,
             Matches = matches,
+            Page = sayfa,
+            TotalPages = pages,
+            TotalCount = ordered.Count,
             Applications = apps,
             Projects = projects,
         });

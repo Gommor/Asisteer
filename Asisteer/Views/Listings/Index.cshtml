@@ -94,10 +94,26 @@
         </div>
         @if (Model.TotalPages > 1)
         {
-            <nav class="d-flex justify-content-center align-items-center gap-2 mt-4" aria-label="Sayfalar">
-                @if (Model.Page > 1) { <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page - 1)">← Önceki</a> }
-                <span class="badge-x b-mute">@Model.Page / @Model.TotalPages</span>
-                @if (Model.Page < Model.TotalPages) { <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page + 1)">Sonraki →</a> }
+            <nav class="d-flex justify-content-center align-items-center flex-wrap gap-2 mt-4" aria-label="Sayfalar">
+                @if (Model.Page > 1)
+                {
+                    <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page - 1)">← Önceki</a>
+                }
+                @for (var i = 1; i <= Model.TotalPages; i++)
+                {
+                    if (i == Model.Page)
+                    {
+                        <span class="btn btn-brand btn-sm" aria-current="page">@i</span>
+                    }
+                    else
+                    {
+                        <a class="btn btn-quiet btn-sm" href="@PageUrl(i)">@i</a>
+                    }
+                }
+                @if (Model.Page < Model.TotalPages)
+                {
+                    <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page + 1)">Sonraki →</a>
+                }
             </nav>
         }
     }
