@@ -496,6 +496,21 @@ a:hover { color: var(--brand-dark); }
     position: relative;
     min-height: 220px;
     overflow: hidden;
+    /* Kenara dayanan yan kart sert kesilmesin; ortaya gelen kart bu şeridin içinde kalır. */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 .75rem, #000 calc(100% - .75rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 .75rem, #000 calc(100% - .75rem), transparent);
+}
+@media (min-width: 992px) {
+    .hero-stage-deck {
+        -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .2) 1rem, rgba(0, 0, 0, .7) 2rem, #000 2.75rem, #000 calc(100% - 2.75rem), rgba(0, 0, 0, .7) calc(100% - 2rem), rgba(0, 0, 0, .2) calc(100% - 1rem), transparent);
+        mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .2) 1rem, rgba(0, 0, 0, .7) 2rem, #000 2.75rem, #000 calc(100% - 2.75rem), rgba(0, 0, 0, .7) calc(100% - 2rem), rgba(0, 0, 0, .2) calc(100% - 1rem), transparent);
+    }
+}
+@media (min-width: 1200px) {
+    .hero-stage-deck {
+        -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .18) 1.25rem, rgba(0, 0, 0, .55) 2.75rem, #000 4.5rem, #000 calc(100% - 4.5rem), rgba(0, 0, 0, .55) calc(100% - 2.75rem), rgba(0, 0, 0, .18) calc(100% - 1.25rem), transparent);
+        mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .18) 1.25rem, rgba(0, 0, 0, .55) 2.75rem, #000 4.5rem, #000 calc(100% - 4.5rem), rgba(0, 0, 0, .55) calc(100% - 2.75rem), rgba(0, 0, 0, .18) calc(100% - 1.25rem), transparent);
+    }
 }
 .hero-slot {
     position: absolute;
@@ -539,6 +554,7 @@ a:hover { color: var(--brand-dark); }
     .hero-slot { width: calc((1320px - .5rem) / 3 - 1rem); }
 }
 @media (prefers-reduced-motion: reduce) {
+    .hero-stage-deck { -webkit-mask-image: none; mask-image: none; }
     .hero-slot { transition: none; }
     .hero-slot[data-pos="-1"],
     .hero-slot[data-pos="1"],
