@@ -1,4 +1,12 @@
 @model StudentProfile
+@functions {
+    // Uzun adres kartın içinde, nokta ve eğik çizgiden kırılsın. Görünen metin aynı kalır.
+    private static string Soft(string value)
+    {
+        var encoded = System.Net.WebUtility.HtmlEncode(value);
+        return System.Text.RegularExpressions.Regex.Replace(encoded, "([@./?&=_\\-])", "$1<wbr>");
+    }
+}
 @{
     var email = string.IsNullOrWhiteSpace(Model.ContactEmail) ? Model.User?.Email : Model.ContactEmail;
     var links = Model.OtherLinkList;
@@ -10,14 +18,14 @@
 }
 else
 {
-    <dl class="kv">
+    <dl class="kv kv-contact">
         @if (!string.IsNullOrWhiteSpace(email))
         {
-            <dt>E-posta</dt><dd><a href="mailto:@email">@email</a></dd>
+            <dt>E-posta</dt><dd><a href="mailto:@email">@Html.Raw(Soft(email))</a></dd>
         }
         @if (!string.IsNullOrWhiteSpace(Model.GithubUrl))
         {
-            <dt>GitHub</dt><dd><a href="@Model.GithubUrl" target="_blank" rel="noopener noreferrer nofollow">@Model.GithubUrl</a></dd>
+            <dt>GitHub</dt><dd><a href="@Model.GithubUrl" target="_blank" rel="noopener noreferrer nofollow">@Html.Raw(Soft(Model.GithubUrl))</a></dd>
         }
         @if (links.Count > 0)
         {
@@ -25,7 +33,7 @@ else
             <dd>
                 @foreach (var link in links)
                 {
-                    <div><a href="@link" target="_blank" rel="noopener noreferrer nofollow">@link</a></div>
+                    <div><a href="@link" target="_blank" rel="noopener noreferrer nofollow">@Html.Raw(Soft(link))</a></div>
                 }
             </dd>
         }

@@ -3,18 +3,27 @@
     var p = Model.Profile;
     ViewData["Title"] = p.FullName;
 }
-<div class="container page">
+<div class="container page profile-public">
     <div class="page-head">
         <div>
+            <div class="profile-kicker">@p.University</div>
             <div class="name-line">
                 <h1 class="h2 mb-0">@p.FullName</h1>
                 @await Component.InvokeAsync("VerifiedBadge", new { userId = p.UserId })
             </div>
-            <p>@Labels.LevelLabel(p.Stage, p.Status) · @p.DepartmentLabel · @p.University</p>
+            <p class="mb-0">@Labels.LevelLabel(p.Stage, p.Status) · @p.DepartmentLabel · @p.City</p>
+            <div class="profile-modes">
+                <span class="badge-x b-info">@p.AcceptedModes.Label()</span>
+                <span class="badge-x b-mute">Haftada @p.HoursPerWeek saat</span>
+                @if (p.CanRelocate)
+                {
+                    <span class="badge-x b-ok">Taşınmaya açık</span>
+                }
+            </div>
         </div>
         @if (Model.IsSelf)
         {
-            <a class="btn btn-quiet" href="/ogrenci/profil">Profilimi düzenle</a>
+            <a class="btn btn-brand" href="/ogrenci/profil/duzenle">Düzenle</a>
         }
     </div>
 
@@ -68,14 +77,6 @@
                 {
                     <a class="btn btn-line btn-sm mt-3" href="/cv/@p.UserId" target="_blank" rel="noopener">CV'yi görüntüle</a>
                 }
-            </div>
-            <div class="panel">
-                <h2 class="h5">Çalışma tercihleri</h2>
-                <dl class="kv">
-                    <dt>Haftalık saat</dt><dd>@p.HoursPerWeek</dd>
-                    <dt>Şekil</dt><dd>@p.AcceptedModes.Label()</dd>
-                    <dt>Şehir</dt><dd>@p.City@(p.CanRelocate ? " (taşınmaya açık)" : "")</dd>
-                </dl>
             </div>
         </div>
     </div>

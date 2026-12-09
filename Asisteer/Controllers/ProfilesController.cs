@@ -18,6 +18,7 @@ public class ProfilesController(AppDbContext db) : AppController
 
         var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).Include(p => p.User).FirstOrDefaultAsync(p => p.UserId == id);
         if (profile is null) return NotFound();
+        if (profile.PublishedAt is null) return self ? Redirect("/ogrenci/baslangic") : NotFound();
 
         var projects = await db.Projects.AsNoTracking()
             .Where(p => p.Application.StudentId == id && p.Status == ProjectStatus.Completed)
@@ -57,8 +58,10 @@ public class ProfilesController(AppDbContext db) : AppController
     [HttpGet("/akademisyenler/{id:guid}")]
     public async Task<IActionResult> Mentor(Guid id)
     {
+        var self = User.Identity?.IsAuthenticated == true && id == CurrentUserId;
         var profile = await db.MentorProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == id);
-        if (profile is null) return NotFound();
+        if (profile is null || profile.PublishedAt is null)
+            return self ? Redirect("/akademisyen/baslangic") : NotFound();
 
         var listings = await db.Listings.AsNoTracking()
             .Where(l => l.MentorId == id && (l.Status == ListingStatus.Published || l.Status == ListingStatus.Full))
@@ -71,6 +74,7 @@ public class ProfilesController(AppDbContext db) : AppController
         return View(new MentorPublicVm
         {
             Profile = profile,
+            IsSelf = self,
             Listings = listings,
             CompletedProjects = completed,
             Rating = scores.Count >= 3 ? new RatingVm { Average = scores.Average(), Count = scores.Count } : null,

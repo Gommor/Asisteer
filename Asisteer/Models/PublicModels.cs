@@ -65,6 +65,7 @@ public class CompletedProjectVm
 public class MentorPublicVm
 {
     public MentorProfile Profile { get; set; } = null!;
+    public bool IsSelf { get; set; }
     public List<Listing> Listings { get; set; } = [];
     public RatingVm? Rating { get; set; }
     public int CompletedProjects { get; set; }

@@ -62,7 +62,7 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
         // Çalışma şekli ve konum (30).
         if (l.WorkMode == WorkMode.Remote || sameCity) score += 30;
         else score += 12;
-
+  
         // Haftalık saat (10).
         if (l.HoursPerWeek > 0)
             score += s.HoursPerWeek >= l.HoursPerWeek ? 10 : 10.0 * s.HoursPerWeek / l.HoursPerWeek;
@@ -124,7 +124,9 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
                 var ev = Evaluate(student, l);
                 if (ev.PassesFilters) passing.Add((l, ev));
             }
-            passing = passing.OrderByDescending(x => x.Eval.Score).Take(20).ToList();
+            var byScore = passing.OrderByDescending(x => x.Eval.Score).ToList();
+            var forModel = byScore.Take(20).ToList();
+            passing = byScore;
 
             IReadOnlyList<Guid>? ranked = null;
             // Onay yoksa profil metni modele gitmez; eşleşme yalnızca kuralla sıralanır.
@@ -137,7 +139,7 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
                     var result = await gemini.RankAsync(
                         string.Join(", ", student.Skills),
                         student.Goal,
-                        passing.Select(x => (x.Listing.Id, x.Listing.Title, x.Listing.Description, string.Join(", ", x.Listing.Skills))).ToList(),
+                        forModel.Select(x => (x.Listing.Id, x.Listing.Title, x.Listing.Description, string.Join(", ", x.Listing.Skills))).ToList(),
                         KnownPersonalData.ForStudent(student));
                     ranked = result.Value;
                     outcome = RankOutcome.Llm;

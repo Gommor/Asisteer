@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Sana uyan ilanlar";
     var p = Model.Profile;
+    string PageUrl(int n) => $"/ogrenci?sayfa={n}";
 }
 <div class="container page">
     <div class="page-head">
@@ -11,7 +12,7 @@
             <p>@Labels.LevelLabel(p.Stage, p.Status) · @p.DepartmentLabel · @p.City</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-quiet" href="/ogrenci/profil">Profilimi düzenle</a>
+            <a class="btn btn-quiet" href="/ogrenci/profil/duzenle">Profilimi düzenle</a>
             <a class="btn btn-brand" href="/ilanlar">Tüm ilanlar</a>
         </div>
     </div>
@@ -24,13 +25,13 @@
                     <button type="submit" class="btn btn-line btn-sm">Sıralamayı güncelle</button>
                 </form>
             </div>
-            @if (Model.Matches.Count == 0)
+            @if (Model.TotalCount == 0)
             {
                 <div class="empty">
                     <p class="mb-2"><strong>Şu an profiline uyan açık ilan yok.</strong></p>
                     <p class="mb-3">Yeni ilan yayınlandığında profilinle eşleşenler burada görünür. Çalışma şekli ve şehir tercihlerini genişletmek eşleşmeleri artırır.</p>
                     <div class="d-flex justify-content-center flex-wrap gap-2">
-                        <a class="btn btn-line" href="/ogrenci/profil">Tercihlerimi güncelle</a>
+                        <a class="btn btn-line" href="/ogrenci/profil/duzenle">Tercihlerimi güncelle</a>
                         <a class="btn btn-quiet" href="/ilanlar">Tüm ilanlara bak</a>
                     </div>
                 </div>
@@ -45,6 +46,30 @@
                         </div>
                     }
                 </div>
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="d-flex justify-content-center align-items-center flex-wrap gap-2 mt-4" aria-label="Sayfalar">
+                        @if (Model.Page > 1)
+                        {
+                            <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page - 1)">← Önceki</a>
+                        }
+                        @for (var i = 1; i <= Model.TotalPages; i++)
+                        {
+                            if (i == Model.Page)
+                            {
+                                <span class="btn btn-brand btn-sm" aria-current="page">@i</span>
+                            }
+                            else
+                            {
+                                <a class="btn btn-quiet btn-sm" href="@PageUrl(i)">@i</a>
+                            }
+                        }
+                        @if (Model.Page < Model.TotalPages)
+                        {
+                            <a class="btn btn-quiet btn-sm" href="@PageUrl(Model.Page + 1)">Sonraki →</a>
+                        }
+                    </nav>
+                }
             }
         </div>
 

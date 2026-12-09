@@ -7,7 +7,9 @@
     var isMentor = User.IsInRole("Mentor");
     var accountLabel = User.FindFirstValue(ClaimTypes.Email);
     if (string.IsNullOrWhiteSpace(accountLabel)) accountLabel = User.Identity?.Name;
-    var profileHref = isMentor ? "/akademisyen/profil" : "/ogrenci/profil";
+    var selfId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var profileHref = isMentor ? $"/akademisyenler/{selfId}" : $"/ogrenciler/{selfId}";
+    var editHref = isMentor ? "/akademisyen/profil/duzenle" : "/ogrenci/profil/duzenle";
     var accountMark = AccountMark(accountLabel);
 }
 @functions {
@@ -73,14 +75,14 @@
                             <li class="nav-item"><a class="nav-link @(path == "/ogrenci" ? "active" : "")" href="/ogrenci">Önerilenler</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/ogrenci/basvurular") ? "active" : "")" href="/ogrenci/basvurular">Başvurularım</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/projeler") ? "active" : "")" href="/projeler">Projelerim</a></li>
-                            <li class="nav-item"><a class="nav-link @(Active("/ogrenci/profil") ? "active" : "")" href="/ogrenci/profil">Profilim</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/ogrenciler") || Active("/ogrenci/profil") ? "active" : "")" href="@profileHref">Profilim</a></li>
                         }
                         @if (isMentor)
                         {
                             <li class="nav-item"><a class="nav-link @(path == "/akademisyen" ? "active" : "")" href="/akademisyen">Panelim</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/akademisyen/ilan") ? "active" : "")" href="/akademisyen/ilan-ver">İlan ver</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/projeler") ? "active" : "")" href="/projeler">Projelerim</a></li>
-                            <li class="nav-item"><a class="nav-link @(Active("/akademisyen/profil") ? "active" : "")" href="/akademisyen/profil">Profilim</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/akademisyenler") || Active("/akademisyen/profil") ? "active" : "")" href="@profileHref">Profilim</a></li>
                         }
                     </ul>
                     <div class="d-flex align-items-center gap-2 header-actions">
@@ -98,10 +100,11 @@
                                 </a>
                                 <div class="account-pop" data-account-pop role="menu" hidden>
                                     <a role="menuitem" href="@profileHref">Profil</a>
+                                    <a role="menuitem" href="@editHref">Profili düzenle</a>
                                     <a role="menuitem" href="@(profileHref + "?dogrula=1")" data-verify-go>Hesabını doğrula</a>
                                     @if (isStudent)
                                     {
-                                        <a role="menuitem" href="/ogrenci/profil#cv">CV entegre et</a>
+                                        <a role="menuitem" href="@(editHref + "#cv")">CV entegre et</a>
                                     }
                                     <button type="button" class="account-logout" role="menuitem" data-logout-open>Çıkış</button>
                                 </div>

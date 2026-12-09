@@ -10,7 +10,7 @@ namespace Asisteer.Controllers;
 
 public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle) : AppController
 {
-    private const int PageSize = 12;
+    private const int PageSize = 6;
 
     [HttpGet("/ilanlar")]
     public async Task<IActionResult> Index(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, int sayfa = 1)

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Asisteer.Data;
 
 namespace Asisteer.Services;
 
@@ -107,6 +108,10 @@ public static class LlmOutputGuard
     private static readonly Regex SpacesRegex = new(@"[ \t]{2,}", RegexOptions.CultureInvariant, Timeout);
     private static readonly Regex SpaceBeforePunct = new(@"\s+([.,;:!?])", RegexOptions.CultureInvariant, Timeout);
     private static readonly Regex NameLike = new(@"^\p{L}[\p{L} .'\-]{1,98}$", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex ClassYear = new(@"(?<![0-9])[1-6]\s*\.?\s*sinif", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex ClassYearUpper = new(@"(?<![0-9])[3-6]\s*\.?\s*sinif", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex EducationHint = new(@"lisans|universite|university|yuksek|doktora|master|bachelor|muhendis|fakulte|faculty|bolum|egitim|education", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex EducationYear = new(@"(?<!\d)(?<start>(?:19|20)\d{2})\s*[-–—/]\s*(?:(?<open>devam|halen|gunumuz|present|current|now)|(?<end>(?:19|20)\d{2}))", RegexOptions.CultureInvariant, Timeout);
 
     // ---------------------------------------------------------------- özet
 
@@ -160,7 +165,7 @@ public static class LlmOutputGuard
         if (doc is null) return Fail<CvSuggestion>(report, OutputReject.NotJson);
         var root = doc.RootElement;
 
-        foreach (var name in new[] { "fullName", "university", "department", "goal" })
+        foreach (var name in new[] { "fullName", "university", "department", "goal", "stage", "status" })
             if (root.TryGetProperty(name, out var el) && el.ValueKind is not (JsonValueKind.String or JsonValueKind.Null))
                 return Fail<CvSuggestion>(report, OutputReject.Schema);
         if (!root.TryGetProperty("skills", out var skillsEl) || skillsEl.ValueKind != JsonValueKind.Array)
@@ -194,7 +199,193 @@ public static class LlmOutputGuard
         var goal = CleanOutput(Str(root, "goal"), report, known: null, 2000);
         if (HasDecisionLanguage(goal)) goal = "";
 
-        return new Validated<CvSuggestion>(new CvSuggestion(fullName, university, department, skills, goal), report);
+        var stage = ResolveStage(Str(root, "stage"), grounding, report);
+        var status = ResolveStatus(Str(root, "status"), grounding, report);
+
+        return new Validated<CvSuggestion>(new CvSuggestion(fullName, university, department, skills, goal)
+        {
+            Stage = stage,
+            Status = status,
+        }, report);
+    }
+
+    /// <summary>Modelin düzeyini belgedeki eğitimle karşılaştırır. Adı yazan derece kazanır; yazmıyorsa bölümün yılına bakılır.</summary>
+    private static string ResolveStage(string raw, Grounding? grounding, OutputReport report)
+    {
+        var claimed = Enum.TryParse<Stage>(raw.Trim(), ignoreCase: true, out var parsed) ? parsed : (Stage?)null;
+        if (raw.Trim().Length > 0 && claimed is null) report.UngroundedItems++;
+        if (grounding is null) return claimed?.ToString() ?? "";
+
+        var seen = StageIn(grounding.Corpus);
+        if (seen is null) return "";
+        if (claimed is not null && claimed != seen) report.UngroundedItems++;
+        return seen.Value.ToString();
+    }
+
+    /// <summary>Durum, süren eğitimde öğrenci, bitmiş eğitimde mezundur. Lise mezuniyeti süren okulu mezun yapmaz.</summary>
+    private static string ResolveStatus(string raw, Grounding? grounding, OutputReport report)
+    {
+        var claimed = Enum.TryParse<StudyStatus>(raw.Trim(), ignoreCase: true, out var parsed) ? parsed : (StudyStatus?)null;
+        if (raw.Trim().Length > 0 && claimed is null) report.UngroundedItems++;
+        if (grounding is null) return claimed?.ToString() ?? "";
+
+        var seen = EducationStatus(grounding.Corpus);
+        if (seen is null) return "";
+        if (claimed is not null && claimed != seen) report.UngroundedItems++;
+        return seen.Value.ToString();
+    }
+
+    private static StudyStatus? EducationStatus(string corpus)
+    {
+        var studentWord = HasWord(corpus, "ogrenci") || HasWord(corpus, "ogrencisi") || HasWord(corpus, "ogrencisiyim")
+            || HasWord(corpus, "student") || ClassYear.IsMatch(corpus);
+        var ongoing = HasWord(corpus, "devam ediyor") || HasWord(corpus, "devam etmektedir") || HasWord(corpus, "devam etmekte")
+            || HasWord(corpus, "halen") || HasWord(corpus, "gunumuz") || HasWord(corpus, "present") || HasWord(corpus, "current");
+        var graduateWord = HasWord(corpus, "mezun") || HasWord(corpus, "mezunu") || HasWord(corpus, "mezunuyum") || HasWord(corpus, "graduated");
+
+        var today = DateTime.Today;
+        var ongoingRange = false;
+        int? latestEnd = null;
+        foreach (Match match in EducationYear.Matches(corpus))
+        {
+            var windowStart = Math.Max(0, match.Index - 80);
+            var window = corpus.Substring(windowStart, match.Index - windowStart);
+            if (!EducationHint.IsMatch(window) && !EducationHint.IsMatch(match.Value)) continue;
+            if (match.Groups["open"].Success) { ongoingRange = true; continue; }
+            if (!int.TryParse(match.Groups["end"].Value, out var end)) continue;
+            if (latestEnd is null || end > latestEnd) latestEnd = end;
+        }
+
+        var stillStudying = ongoing || ongoingRange || ClassYear.IsMatch(corpus)
+            || (latestEnd is int y && (y > today.Year || (y == today.Year && today.Month < 9)));
+        var finished = latestEnd is int endYear && (endYear < today.Year || (endYear == today.Year && today.Month >= 9));
+
+        if (stillStudying) return StudyStatus.Student;
+        if (finished) return StudyStatus.Graduate;
+        if (studentWord && !graduateWord) return StudyStatus.Student;
+        if (graduateWord && !studentWord) return StudyStatus.Graduate;
+        if (studentWord) return StudyStatus.Student;
+        return null;
+    }
+
+    /// <summary>
+    /// Önce belgede yazan derece. Yüksek lisans ve doktora yazmıyorsa, lise ve iş tarihleri elenir;
+    /// kalan en güncel bölüm aralığının yıl farkı 2 ise ön lisans, 3 ve üzeriyse lisanstır.
+    /// </summary>
+    private static Stage? StageIn(string corpus)
+    {
+        if (HasWord(corpus, "doktora") || HasWord(corpus, "phd") || HasWord(corpus, "doctorate")) return Stage.PhD;
+        if (HasWord(corpus, "yuksek lisans") || HasWord(corpus, "master") || HasWord(corpus, "masters") || HasWord(corpus, "msc") || HasWord(corpus, "mba"))
+            return Stage.Masters;
+        if (HasWord(corpus, "on lisans") || HasWord(corpus, "onlisans") || HasWord(corpus, "associate")
+            || HasWord(corpus, "meslek yuksekokulu") || HasWord(corpus, "yuksekokulu") || HasWord(corpus, "myo") || HasWord(corpus, "2 yillik"))
+            return Stage.Associate;
+        if (HasWord(corpus, "lisans") || HasWord(corpus, "bachelor") || HasWord(corpus, "bsc")
+            || HasWord(corpus, "4 yillik") || HasWord(corpus, "5 yillik") || HasWord(corpus, "6 yillik"))
+            return Stage.Undergraduate;
+
+        var fromYears = StageFromDegreeYears(corpus);
+        if (fromYears is not null) return fromYears;
+        if (UniversityClassYear(corpus)) return Stage.Undergraduate;
+        return null;
+    }
+
+    /// <summary>En güncel üniversite bölümünün bitiş yılı eksi başlangıç yılı. Süren ve iki yıldan kısa aralık, ön lisansı lisanstan ayırmaz.</summary>
+    private static Stage? StageFromDegreeYears(string corpus)
+    {
+        var today = DateTime.Today;
+        var bestEnd = int.MinValue;
+        Stage? best = null;
+        var previous = 0;
+        foreach (Match match in EducationYear.Matches(corpus))
+        {
+            var window = corpus.Substring(previous, match.Index - previous);
+            previous = match.Index + match.Length;
+            if (!IsDegreeWindow(window)) continue;
+            if (!int.TryParse(match.Groups["start"].Value, out var start)) continue;
+            var open = match.Groups["open"].Success;
+            if (!open && !int.TryParse(match.Groups["end"].Value, out _)) continue;
+            var end = open ? today.Year : int.Parse(match.Groups["end"].Value, System.Globalization.CultureInfo.InvariantCulture);
+            if (end < start || end < bestEnd) continue;
+            var span = end - start;
+            Stage? level = null;
+            if (HasWord(window, "enstitu") || HasWord(window, "enstitusu") || HasWord(window, "lisansustu"))
+                level = span >= 4 ? Stage.PhD : Stage.Masters;
+            else if (!open && span == 2)
+                level = Stage.Associate;
+            else if (span >= 3)
+                level = Stage.Undergraduate;
+            if (level is null) continue;
+            bestEnd = end;
+            best = level;
+        }
+        return best;
+    }
+
+    private static bool UniversityClassYear(string corpus)
+    {
+        foreach (Match match in ClassYearUpper.Matches(corpus))
+        {
+            var start = Math.Max(0, match.Index - 40);
+            if (!IsHighSchool(corpus.Substring(start, match.Index - start))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Yıl aralığının kendi bloğu okuldur. Lise veya iş, okul satırından sonraysa o aralık sayılmaz.</summary>
+    private static bool IsDegreeWindow(string window)
+    {
+        var schoolAt = LastSchoolIndex(window);
+        if (schoolAt < 0) return false;
+        var highAt = LastWordIndex(window, "lise", "lisesi", "high school", "ilkokul", "ortaokul");
+        var jobAt = LastWordIndex(window, "deneyim", "staj", "sirket", "pozisyon", "kurs", "sertifika", "certificate");
+        return highAt < schoolAt && jobAt < schoolAt;
+    }
+
+    private static bool IsHighSchool(string window) =>
+        LastWordIndex(window, "lise", "lisesi", "high school", "ilkokul", "ortaokul") >= 0;
+
+    private static int LastSchoolIndex(string window)
+    {
+        var best = LastWordIndex(window,
+            "universite", "universitesi", "university", "fakulte", "fakultesi", "faculty",
+            "bolum", "bolumu", "enstitu", "enstitusu", "yuksekokul", "yuksekokulu", "myo");
+        foreach (var stem in new[] { "muhendisligi", "muhendislik", "programciligi", "teknikleri", "ogretmenligi" })
+        {
+            var at = window.LastIndexOf(stem, StringComparison.Ordinal);
+            if (at > best) best = at;
+        }
+        return best;
+    }
+
+    private static int LastWordIndex(string corpus, params string[] words)
+    {
+        var best = -1;
+        foreach (var word in words)
+        {
+            var i = 0;
+            while ((i = corpus.IndexOf(word, i, StringComparison.Ordinal)) >= 0)
+            {
+                var before = i == 0 || !char.IsLetter(corpus[i - 1]);
+                var after = i + word.Length >= corpus.Length || !char.IsLetter(corpus[i + word.Length]);
+                if (before && after && i > best) best = i;
+                i += word.Length;
+            }
+        }
+        return best;
+    }
+
+    private static bool HasWord(string corpus, string word)
+    {
+        var i = 0;
+        while ((i = corpus.IndexOf(word, i, StringComparison.Ordinal)) >= 0)
+        {
+            var before = i == 0 || !char.IsLetter(corpus[i - 1]);
+            var after = i + word.Length >= corpus.Length || !char.IsLetter(corpus[i + word.Length]);
+            if (before && after) return true;
+            i += word.Length;
+        }
+        return false;
     }
 
     // ---------------------------------------------------------------- sıralama

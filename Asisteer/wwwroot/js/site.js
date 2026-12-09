@@ -47,6 +47,16 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("form[data-once]").forEach(function (form) {
         form.addEventListener("submit", function (ev) {
             var submitter = ev.submitter;
+            // Düğme bu olayda kapanırsa tarayıcı onun adını ve değerini isteğe koymaz.
+            // "Evet" gibi seçimler gizli alana yazılır; ad düğmeden alınır.
+            if (submitter && submitter.name) {
+                var keep = document.createElement("input");
+                keep.type = "hidden";
+                keep.name = submitter.name;
+                keep.value = submitter.value;
+                form.appendChild(keep);
+                submitter.removeAttribute("name");
+            }
             if (submitter && submitter.hasAttribute("data-loading-text")) {
                 var label = submitter.getAttribute("data-loading-text") || "İşleniyor...";
                 submitter.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span>' + label;
@@ -65,41 +75,168 @@ document.addEventListener("DOMContentLoaded", function () {
     initCharCounters();
     initConfirmDialogs();
     initHeroShowcase();
+    initCvReadProgress();
 });
 
 if (document.readyState !== "loading") initHeroShowcase();
 
+function initCvReadProgress() {
+    var form = document.getElementById("cv");
+    var box = form && form.querySelector("[data-cv-progress]");
+    if (!form || !box || form.getAttribute("data-cv-progress-ready") === "1") return;
+    form.setAttribute("data-cv-progress-ready", "1");
+    var note = box.querySelector("[data-cv-progress-note]");
+    var order = ["send", "sent", "work", "fill"];
+    var notes = {
+        send: "CV gönderiliyor.",
+        work: "CV gönderildi. Bilgiler işleniyor. Her şey yolunda; model tanıtımı yazarken bekle, sayfayı kapatma.",
+        fill: "Yanıt geldi. Form dolduruluyor."
+    };
+
+    function paint(active) {
+        var before = true;
+        order.forEach(function (name) {
+            var li = box.querySelector('[data-cv-step="' + name + '"]');
+            if (!li) return;
+            li.classList.remove("is-now", "is-done");
+            if (name === active) {
+                li.classList.add("is-now");
+                before = false;
+            } else if (before) {
+                li.classList.add("is-done");
+            }
+        });
+        if (note) note.textContent = notes[active] || "";
+    }
+
+    form.addEventListener("submit", function (ev) {
+        var submitter = ev.submitter;
+        if (!submitter || submitter.hasAttribute("formaction")) return;
+        ev.preventDefault();
+        var label = submitter.innerHTML;
+        box.hidden = false;
+        paint("send");
+
+        function fail(message) {
+            box.querySelectorAll("li").forEach(function (li) { li.classList.remove("is-now"); });
+            if (note) note.textContent = message;
+            form.querySelectorAll("button[type=submit]").forEach(function (b) { b.disabled = false; });
+            submitter.innerHTML = label;
+        }
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", form.action);
+        xhr.timeout = 150000;
+        xhr.upload.addEventListener("load", function () { paint("work"); });
+        xhr.addEventListener("load", function () {
+            if (xhr.status < 200 || xhr.status >= 300 || !xhr.responseText) {
+                fail("CV okunamadı. Tekrar dene.");
+                return;
+            }
+            paint("fill");
+            document.open();
+            document.write(xhr.responseText);
+            document.close();
+        });
+        xhr.addEventListener("error", function () { fail("CV gönderilemedi. Bağlantını kontrol edip tekrar dene."); });
+        xhr.addEventListener("timeout", function () { fail("Yanıt gelmedi. Tekrar dene."); });
+        xhr.send(new FormData(form));
+    }, true);
+}
+
 function initHeroShowcase() {
-    var track = document.querySelector("[data-hero-track]");
-    if (!track || track.children.length < 2 || track.getAttribute("data-hero-ready") === "1") return;
-    track.setAttribute("data-hero-ready", "1");
-    var count = track.children.length;
+    var deck = document.querySelector("[data-hero-deck]");
+    if (!deck || deck.children.length < 2 || deck.getAttribute("data-hero-ready") === "1") return;
+    deck.setAttribute("data-hero-ready", "1");
+    var cards = Array.prototype.slice.call(deck.children);
+    var count = cards.length;
     var index = 0;
     var timer = null;
-    var counter = document.querySelector("[data-hero-index]");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function slot(i, active) {
+        var d = (i - active + count) % count;
+        if (d === 0) return 0;
+        if (d === 1) return 1;
+        if (d === count - 1) return -1;
+        return 2;
+    }
+
+    function park(card) {
+        card.classList.add("is-teleport");
+        card.setAttribute("data-pos", "2");
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () { card.classList.remove("is-teleport"); });
+        });
+    }
+
+    function place(active, instant) {
+        cards.forEach(function (card, i) {
+            var next = String(slot(i, active));
+            var prev = card.getAttribute("data-pos");
+            card.setAttribute("aria-hidden", next === "0" ? "false" : "true");
+            if (instant) {
+                card.classList.add("is-teleport");
+                card.setAttribute("data-pos", next);
+                return;
+            }
+            if (prev === "-1" && next === "2") {
+                card.setAttribute("data-pos", "-2");
+                function done(ev) {
+                    if (ev.propertyName !== "transform") return;
+                    card.removeEventListener("transitionend", done);
+                    park(card);
+                }
+                card.addEventListener("transitionend", done);
+                return;
+            }
+            card.setAttribute("data-pos", next);
+        });
+        if (instant) {
+            window.requestAnimationFrame(function () {
+                cards.forEach(function (card) { card.classList.remove("is-teleport"); });
+            });
+        }
+    }
+
+    function fit() {
+        var tallest = 0;
+        cards.forEach(function (slot) {
+            var inner = slot.querySelector(".listing-card") || slot;
+            var prev = inner.style.height;
+            inner.style.height = "auto";
+            var h = inner.offsetHeight;
+            inner.style.height = prev;
+            if (h > tallest) tallest = h;
+        });
+        if (tallest > 0) deck.style.height = tallest + "px";
+    }
+
     function go(next) {
         index = (next + count) % count;
-        track.style.transform = "translateX(" + (-index * 100) + "%)";
-        if (counter) counter.textContent = (index + 1) + " / " + count;
+        place(index, false);
     }
     function start() {
-        if (timer) return;
+        if (timer || reduce) return;
         timer = window.setInterval(function () { go(index + 1); }, 4200);
     }
     function stop() {
         window.clearInterval(timer);
         timer = null;
     }
-    var box = track.closest(".hero-showcase");
-    if (box) {
-        box.addEventListener("mouseenter", stop);
-        box.addEventListener("mouseleave", start);
+
+    place(0, true);
+    fit();
+    window.addEventListener("resize", fit);
+    var stage = deck.closest("[data-hero-stage]");
+    if (stage && !reduce) {
+        stage.addEventListener("mouseenter", stop);
+        stage.addEventListener("mouseleave", start);
     }
     document.addEventListener("visibilitychange", function () {
         if (document.hidden) stop();
         else start();
     });
-    go(0);
     start();
 }
 

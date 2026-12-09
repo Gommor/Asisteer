@@ -195,7 +195,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
     private async Task<IActionResult> OpenListingAsync()
     {
         var profile = await db.MentorProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
-        if (profile is null) return Redirect("/akademisyen/profil?devam=ilan");
+        if (profile?.PublishedAt is null) return Redirect("/akademisyen/baslangic?devam=ilan");
 
         var draft = await db.Listings
             .Where(l => l.MentorId == CurrentUserId && l.Status == ListingStatus.Draft && l.Title == "")
