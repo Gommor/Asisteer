@@ -50,6 +50,162 @@ public static class DemoListings
         Süre on haftadır, haftada yaklaşık altı saat. Çıktı bant tablosu, spektrum grafiği ve kısa nottur. İş makine tarafındadır: titreşim, sinyal ve makine elemanı.
         """;
 
+
+    // ---- Mühendislik dalları: her biri tek bir akademisyene düşer (sırayla dağıtılır), ilan sayısı şişmesin. ----
+
+    private const string Beton =
+        """
+        Bir laboratuvarın son iki yılda kırdığı beton küp numunelerinin tablosu vardır. Sütunlar döküm tarihi, karışım kodu, numune yaşı (7 ve 28 gün) ve basınç dayanımıdır. Amaç, karışım kodlarına göre 7 günlük dayanımın 28 günlük dayanımı ne kadar öngördüğünü göstermektir. Yeni numune dökülmez, pres kullanılmaz.
+
+        Tablo Excel veya Python ile temizlenir. Eşi olmayan numuneler (yalnızca 7 ya da yalnızca 28 günlük sonucu olanlar) ayrılır. Her karışım kodu için 7 ve 28 günlük ortalamalar ve oranları çıkarılır. Oranın karışımlar arasında nasıl değiştiği bir tablo ve dağılım grafiğiyle gösterilir.
+
+        Karşılaştırma yalnızca bu tablonun içindedir. Yönetmelik yorumu veya yapı güvenliği kararı yazılmaz. Süre sekiz haftadır, haftada yaklaşık beş saat. Çıktı temiz tablo, grafik ve iki sayfalık nottur. İş inşaat tarafındadır: yapı malzemesi ve deney verisi.
+        """;
+
+    private const string Kuyruk =
+        """
+        Bir atölyede üç tezgâhtan geçen işlerin bir aylık kayıtları vardır: iş numarası, tezgâha geliş anı, işlemin başlangıcı ve bitişi. Amaç, işlerin hangi tezgâhın önünde en çok beklediğini bulmak ve basit bir sıralama kuralı değişikliğinin (önce gelen önce yerine en kısa iş önce) bekleme süresini nasıl etkileyeceğini bir benzetimle göstermektir.
+
+        Önce kayıtlardan tezgâh başına bekleme ve işlem süreleri çıkarılır. Sonra bu sürelerle Python'da (SimPy veya düz döngü) küçük bir benzetim kurulur. İki sıralama kuralı aynı iş listesiyle çalıştırılır; ortalama bekleme, en uzun bekleme ve tezgâh doluluk oranı yan yana yazılır.
+
+        Atölyeye gidilmez, yeni ölçüm yapılmaz. Süre on haftadır, haftada yaklaşık altı saat. Çıktı benzetim kodu, sonuç tablosu ve kısa öneri notudur. İş endüstri tarafındadır: üretim planlama, kuyruk ve benzetim.
+        """;
+
+    private const string Hava =
+        """
+        Bir şehirdeki dört ölçüm istasyonunun bir yıllık saatlik PM10 ve PM2.5 verisi açık veri olarak indirilmiştir. Amaç, hangi istasyonda hangi aylarda sınır değerin aşıldığını saymak ve aşımın gün içinde hangi saatlerde yoğunlaştığını göstermektir.
+
+        Eksik saatler işaretlenir ve sayılır; doldurma yapılmaz. Her istasyon için aylık aşım günü sayısı ve saat bazında ortalama derişim çıkarılır. Sonuç bir ısı haritası ve bir tabloyla verilir.
+
+        Kaynak tahmini veya sağlık etkisi yorumu yapılmaz; yalnızca ölçülen değerler sayılır. Süre sekiz haftadır, haftada yaklaşık beş saat, tamamen uzaktan. Çıktı tablo, ısı haritası ve kısa nottur. İş çevre tarafındadır: hava kalitesi ve zaman serisi.
+        """;
+
+    private const string Ekg =
+        """
+        Açık bir veri tabanından alınmış, her biri beş dakikalık on EKG kaydı vardır. Amaç, her kayıtta R tepelerini bulup kalp atım hızını ve atımlar arası süreyi (RR) çıkaran küçük bir program yazmaktır. Hasta ile çalışılmaz, yeni kayıt alınmaz.
+
+        Kayıtlar Python ile okunur, basit bir bant geçiren süzgeç uygulanır ve tepe bulma yapılır. Bulunan tepeler, veri tabanının kendi işaretleriyle karşılaştırılır; kaçan ve fazladan bulunan tepe sayısı her kayıt için yazılır.
+
+        Tanı koyulmaz, ritim bozukluğu sınıflandırılmaz. Süre on iki haftadır, haftada yaklaşık altı saat. Çıktı kod, kayıt başına doğruluk tablosu ve örnek grafiklerdir. İş biyomedikal tarafındadır: biyosinyal ve sinyal işleme.
+        """;
+
+    private const string Gunes =
+        """
+        Kampüsteki bir çatı tipi güneş santralinin bir yıllık 15 dakikalık üretim verisi ve aynı dönemin meteoroloji ışınım verisi vardır. Amaç, panellerin beklenen üretime göre hangi günlerde belirgin biçimde düşük ürettiğini işaretlemektir.
+
+        Işınım ve panel gücünden basit bir beklenen üretim hesabı yapılır. Gerçek üretimin beklenenin belirli bir oranın altında kaldığı günler listelenir; bu günlerin mevsime ve saate göre dağılımı çıkarılır. Çalışmanın bir kısmı santral alanında, panel etiketlerinin ve inverter kayıtlarının kontrolüyle yapılır.
+
+        Yeni panel veya ölçüm cihazı takılmaz. Süre on haftadır, haftada yaklaşık sekiz saat; hibrit çalışılır. Çıktı işaretli gün listesi, grafikler ve kısa rapordur. İş elektrik ve enerji tarafındadır.
+        """;
+
+    private const string Motor =
+        """
+        Laboratuvarda enkoderli küçük bir DC motor ve sürücü kartı hazırdır. Amaç, motorun hızını bir PID denetleyiciyle istenen değerde tutmak ve üç farklı katsayı takımının basamak cevabını karşılaştırmaktır.
+
+        Denetleyici mikrodenetleyicide (Arduino veya STM32) yazılır. Her katsayı takımı için hız seri hattan kaydedilir; yükselme süresi, aşım ve oturma süresi kayıttan hesaplanır. Sonuçlar tek grafikte üst üste çizilir.
+
+        Mekanik tasarım veya yeni kart çizimi yoktur. Süre sekiz haftadır, haftada yaklaşık sekiz saat, yerinde laboratuvarda. Çıktı kod, ölçüm kayıtları ve karşılaştırma tablosudur. İş mekatronik ve kontrol tarafındadır.
+        """;
+
+    private const string Cekme =
+        """
+        Üç farklı ısıl işlem görmüş alüminyum numunelerin çekme deneyi çıktıları (kuvvet ve uzama) CSV olarak vardır. Amaç, her numune için akma dayanımı, çekme dayanımı ve kopma uzamasını aynı yöntemle hesaplayıp ısıl işlemleri karşılaştırmaktır.
+
+        Kuvvet-uzama verisi gerilme-şekil değiştirme eğrisine çevrilir. Akma dayanımı yüzde 0,2 kaydırma yöntemiyle bulunur. Her ısıl işlem için ortalama ve yayılım bir tabloda verilir, eğriler aynı grafikte gösterilir.
+
+        Yeni deney yapılmaz, mikroyapı incelenmez. Süre altı haftadır, haftada yaklaşık beş saat. Çıktı hesap dosyası, grafik ve kısa nottur. İş malzeme tarafındadır: mekanik deney verisi.
+        """;
+
+    private const string Reaktor =
+        """
+        Pilot ölçekli bir kesikli reaktörde yapılmış on iki deneyin sıcaklık, süre ve dönüşüm değerleri bir tabloda vardır. Amaç, bu verilerden basit bir hız ifadesinin katsayılarını (Arrhenius sabitleri) bulmak ve modelin her deneyi ne kadar iyi tuttuğunu göstermektir.
+
+        Veri Python veya MATLAB ile okunur. Birinci mertebe kabulüyle hız sabitleri bulunur, sonra ln k - 1/T doğrusundan aktivasyon enerjisi çıkarılır. Model eğrisi ile ölçülen dönüşüm her deney için yan yana çizilir.
+
+        Laboratuvarda yeni deney yapılmaz. Süre on haftadır, haftada yaklaşık beş saat. Çıktı hesap dosyası, katsayı tablosu ve uyum grafikleridir. Proje bütçesinden aylık burs verilir. İş kimya tarafındadır: reaksiyon kinetiği.
+        """;
+
+    private const string Gps =
+        """
+        Bir öğrenci servis aracının bir haftalık GPS izleri (enlem, boylam, zaman) vardır. Amaç, izleri yol ağı üzerine oturtup durakta bekleme sürelerini ve iki durak arası ortalama süreyi çıkarmaktır.
+
+        İzler QGIS veya Python (geopandas) ile okunur. Sıçrayan noktalar ayıklanır, durak çevresine tampon bölge çizilir ve aracın bu bölgede kaldığı süre hesaplanır. Sonuç bir harita ve durak çifti başına süre tablosuyla verilir.
+
+        Sahada ölçüm yapılmaz. Süre sekiz haftadır, haftada yaklaşık beş saat. Çıktı harita, tablo ve işlem adımlarını anlatan kısa nottur. İş harita ve geomatik tarafındadır.
+        """;
+
+    private const string Kanat =
+        """
+        Rüzgâr tünelinde ölçülmüş bir NACA kanat profilinin hücum açısına göre taşıma ve sürükleme katsayıları bir tabloda vardır. Amaç, aynı profili XFOIL ile hesaplayıp ölçümle karşılaştırmak ve farkın hangi açılarda büyüdüğünü göstermektir.
+
+        XFOIL'de aynı Reynolds sayısında açı taraması yapılır. Ölçülen ve hesaplanan katsayılar aynı grafiğe konur; tutunma kaybı açısı her ikisinde ayrı ayrı işaretlenir.
+
+        Tünelde yeni deney yapılmaz, üç boyutlu akış analizi yoktur. Süre on haftadır, haftada yaklaşık altı saat. Çıktı karşılaştırma grafikleri, tablo ve kısa nottur. İş havacılık tarafındadır: aerodinamik.
+        """;
+
+    private static readonly (string Key, string Title, string Description, string[] Skills, string[] Departments,
+        int Weeks, int Hours, WorkMode Mode, int Capacity, string? PaidNote, int ApplyInDays)[] Engineering =
+    [
+        ("beton", "Deneme: Beton numunelerinde 7 ve 28 günlük dayanım", Beton,
+            ["Excel", "Python", "yapı malzemesi", "veri analizi"], ["İnşaat Mühendisliği"], 8, 5, WorkMode.Remote, 2, null, 30),
+        ("kuyruk", "Deneme: Atölye kuyruğunda sıralama kuralı benzetimi", Kuyruk,
+            ["Python", "benzetim", "üretim planlama", "SimPy"], ["Endüstri Mühendisliği"], 10, 6, WorkMode.Remote, 2, null, 40),
+        ("hava", "Deneme: İstasyon verisiyle PM2.5 aşım sayımı", Hava,
+            ["Python", "zaman serisi", "hava kalitesi", "pandas"], ["Çevre Mühendisliği"], 8, 5, WorkMode.Remote, 3, null, 25),
+        ("ekg", "Deneme: EKG kaydında R tepesi bulma", Ekg,
+            ["Python", "sinyal işleme", "biyosinyal", "NumPy"], ["Biyomedikal Mühendisliği", "Elektrik-Elektronik Mühendisliği"], 12, 6, WorkMode.Remote, 1, null, 45),
+        ("gunes", "Deneme: Çatı güneş santralinde düşük üretim günleri", Gunes,
+            ["Python", "enerji sistemleri", "veri analizi", "fotovoltaik"], ["Elektrik-Elektronik Mühendisliği"], 10, 8, WorkMode.Hybrid, 2, null, 35),
+        ("motor", "Deneme: DC motorda PID ile hız denetimi", Motor,
+            ["Arduino", "C", "PID", "kontrol sistemleri"], ["Mekatronik Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Makine Mühendisliği"], 8, 8, WorkMode.OnSite, 2, null, 20),
+        ("cekme", "Deneme: Isıl işlem görmüş alüminyumda çekme verisi", Cekme,
+            ["malzeme testleri", "Python", "Excel", "mekanik"], ["Malzeme Bilimi ve Mühendisliği", "Makine Mühendisliği"], 6, 5, WorkMode.Remote, 2, null, 30),
+        ("reaktor", "Deneme: Kesikli reaktör verisinden hız sabitleri", Reaktor,
+            ["MATLAB", "Python", "reaksiyon kinetiği", "eğri uydurma"], ["Kimya Mühendisliği"], 10, 5, WorkMode.Remote, 1, "Proje bütçesinden aylık burs", 40),
+        ("gps", "Deneme: Servis aracı GPS izlerinden durak süreleri", Gps,
+            ["QGIS", "Python", "geopandas", "CBS"], ["Harita Mühendisliği", "İnşaat Mühendisliği"], 8, 5, WorkMode.Remote, 2, null, 30),
+        ("kanat", "Deneme: Kanat profilinde XFOIL ile tünel verisi karşılaştırması", Kanat,
+            ["XFOIL", "aerodinamik", "Python", "MATLAB"], ["Havacılık ve Uzay Mühendisliği", "Makine Mühendisliği"], 10, 6, WorkMode.Remote, 2, null, 50),
+    ];
+
+    private static async Task EnsureEngineeringAsync(AppDbContext db, IReadOnlyList<(Guid UserId, string City, InstitutionType Type)> mentors, List<string> levels)
+    {
+        var today = Clock.Today();
+        for (var i = 0; i < Engineering.Length; i++)
+        {
+            var sample = Engineering[i];
+            var mentor = mentors[i % mentors.Count];
+            var slug = $"deneme-{sample.Key}-{mentor.UserId.ToString("N")[..8]}";
+            if (await db.Listings.AnyAsync(l => l.Slug.StartsWith($"deneme-{sample.Key}-"))) continue;
+            // Hibrit ve yerinde ilan şehir ister; akademisyenin şehri geçerli değilse uzaktan yazılır.
+            var mode = sample.Mode != WorkMode.Remote && !Catalog.IsCity(mentor.City) ? WorkMode.Remote : sample.Mode;
+            db.Listings.Add(new Listing
+            {
+                MentorId = mentor.UserId,
+                Slug = slug,
+                Title = sample.Title,
+                Description = sample.Description.Trim(),
+                CandidateLevels = levels.ToList(),
+                Skills = sample.Skills.ToList(),
+                DepartmentIds = Departments(sample.Departments),
+                DurationWeeks = sample.Weeks,
+                HoursPerWeek = sample.Hours,
+                OutputType = OutputType.Data,
+                WorkMode = mode,
+                City = mentor.City,
+                Capacity = sample.Capacity,
+                Compensation = sample.PaidNote is null ? Compensation.Volunteer : Compensation.Paid,
+                CompensationNote = sample.PaidNote,
+                InstitutionType = mentor.Type,
+                ApplyBy = today.AddDays(sample.ApplyInDays),
+                StartsAround = today.AddDays(sample.ApplyInDays + 14),
+                Status = ListingStatus.Published,
+                WizardStep = 6,
+                PublishedAt = DateTimeOffset.UtcNow.AddDays(-i),
+            });
+        }
+    }
+
     public static async Task EnsureAsync(AppDbContext db)
     {
         await RemoveAsync(db, "metin");
@@ -122,6 +278,7 @@ public static class DemoListings
                 row.UpdatedAt = DateTimeOffset.UtcNow;
             }
         }
+        await EnsureEngineeringAsync(db, mentors.Select(m => (m.UserId, m.City, m.InstitutionType)).ToList(), levels);
         await db.SaveChangesAsync();
     }
 
