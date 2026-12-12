@@ -10,6 +10,16 @@ public static partial class CvFile
 {
     public const int MaxBytes = 5 * 1024 * 1024;
 
+    /// <summary>
+    /// Metni okunamayan (taranmış ya da görsel olarak kaydedilmiş) PDF için kullanıcıya gösterilen ileti. Böyle bir dosya
+    /// maskelenemeyeceği için yapay zekâya gönderilmez ve profile eklenmez.
+    /// </summary>
+    public static string UnreadablePdfMessage(string document = "CV") =>
+        $"{document} PDF'inin metni okunamadı; dosya taranmış ya da görsel olarak kaydedilmiş olabilir. Dosya yapay zekâya gönderilmedi. Metni okunabilen (metni seçilebilen) bir PDF ya da Word (.docx) dosyası yükle.";
+
+    /// <summary>PDF'ten metin çıkıyor mu? Word dosyaları ve PDF olmayanlar için true.</summary>
+    public static bool PdfHasText(byte[]? pdf) => pdf is not { Length: > 0 } || PdfText.TryExtract(pdf).Success;
+
     public static bool TryRead(string fileName, byte[] bytes, out byte[]? pdf, out string? text, out string error) =>
         TryRead(fileName, bytes, out pdf, out text, out _, out error);
 

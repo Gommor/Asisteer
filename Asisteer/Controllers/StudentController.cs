@@ -119,6 +119,21 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             return CvPage(vm, wizard);
         }
 
+        string? documentText = text;
+        IReadOnlyList<string> documentLinks = docxLinks;
+        if (string.IsNullOrWhiteSpace(documentText) && pdf is { Length: > 0 })
+        {
+            var extracted = PdfText.TryExtract(pdf);
+            documentLinks = extracted.Links;
+            if (!extracted.Success)
+            {
+                // Metni okunamayan PDF maskelenemez: ne yapay zekâya gider ne profile eklenir.
+                ViewData["CvError"] = CvFile.UnreadablePdfMessage("CV");
+                return CvPage(vm, wizard);
+            }
+            documentText = extracted.Text;
+        }
+
         if (wizard && onay == "evet" && pdf is { Length: > 0 })
         {
             await StoreStudentCvAsync(cv.FileName, pdf);
@@ -127,15 +142,6 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         else if (wizard && onay == "evet")
         {
             TempData["CvStored"] = "word";
-        }
-
-        string? documentText = text;
-        IReadOnlyList<string> documentLinks = docxLinks;
-        if (string.IsNullOrWhiteSpace(documentText) && pdf is { Length: > 0 })
-        {
-            var extracted = PdfText.TryExtract(pdf);
-            documentLinks = extracted.Links;
-            if (extracted.Success) documentText = extracted.Text;
         }
 
         var canAskModel = gemini.Enabled && await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay);
@@ -182,6 +188,10 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
         {
             return CvModelMissed(vm, "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.", wizard);
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.UnreadablePdf)
+        {
+            return CvModelMissed(vm, CvFile.UnreadablePdfMessage("CV"), wizard);
         }
         catch (Exception ex) when (ex is GeminiException or JsonException)
         {
@@ -319,6 +329,11 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             ViewData["CvError"] = string.IsNullOrEmpty(error)
                 ? "Profile yalnızca PDF eklenebilir. Word dosyasını Oku ile forma doldurabilirsin."
                 : error;
+            return View(nameof(Profile), vm);
+        }
+        if (!CvFile.PdfHasText(pdf))
+        {
+            ViewData["CvError"] = CvFile.UnreadablePdfMessage("CV").Replace("Dosya yapay zekâya gönderilmedi.", "Dosya profile eklenmedi.");
             return View(nameof(Profile), vm);
         }
 

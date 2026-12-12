@@ -238,7 +238,7 @@ public class GeminiClientTests
         Assert.Contains("Isil Ornek", user);   // ad forma yazılacağı için CV okumada maskelenmez
         foreach (var secret in new[] { "isil.ornek@example.com", "0532", "01.01.2000", "Ornek Mah" })
             Assert.DoesNotContain(secret, user, StringComparison.Ordinal);
-        Assert.False(result.Info.RawPdfSent);
+        Assert.False(result.Info.CvSkipped);
         Assert.Equal("Isil Ornek", result.Value.FullName);
         Assert.Equal(["Python", "SQL"], result.Value.Skills);
     }
@@ -255,14 +255,38 @@ public class GeminiClientTests
     }
 
     [Fact]
-    public async Task Pdf_without_text_falls_back_to_raw_file_and_tells_the_user()
+    public async Task Pdf_without_text_is_never_sent_to_the_model()
     {
         var (client, handler, _) = Create((_, _) => Ok(new { fullName = "", university = "", department = "", skills = new[] { "Python" }, goal = "" }));
-        var result = await client.ReadCvAsync(TestPdf.Blank(), null, null);
+        var ex = await Assert.ThrowsAsync<GeminiException>(() => client.ReadCvAsync(TestPdf.Blank(), null, null));
+        Assert.Equal(GeminiFailure.UnreadablePdf, ex.Failure);
+        var mentor = await Assert.ThrowsAsync<GeminiException>(() => client.ReadMentorCvAsync(TestPdf.Blank(), null, null));
+        Assert.Equal(GeminiFailure.UnreadablePdf, mentor.Failure);
+        var listing = await Assert.ThrowsAsync<GeminiException>(() => client.ReadListingDocumentAsync(TestPdf.Blank(), null, null));
+        Assert.Equal(GeminiFailure.UnreadablePdf, listing.Failure);
+        Assert.Empty(handler.Calls);
+    }
 
-        Assert.Equal(1, Parse(handler.Calls.Single().Body).InlineDataParts);
-        Assert.True(result.Info.RawPdfSent);
-        Assert.Contains("olduğu gibi gönderildi", result.Info.Notice());
+    [Fact]
+    public async Task Summary_skips_an_unreadable_stored_cv_and_says_so()
+    {
+        var (client, handler, _) = Create((_, _) => Ok(new { summary = GoodSummary, mentionedSkills = new[] { "Python", "SQL" } }));
+        var result = await Summarize(client, TestPdf.Blank());
+        Assert.Equal(0, Parse(handler.Calls.Single().Body).InlineDataParts);
+        Assert.True(result.Info.CvSkipped);
+        Assert.Contains("gönderilmedi", result.Info.Notice());
+    }
+
+    [Fact]
+    public void Unreadable_pdf_message_asks_for_a_readable_pdf()
+    {
+        Assert.False(CvFile.PdfHasText(TestPdf.Blank()));
+        Assert.True(CvFile.PdfHasText(TestPdf.Make(CvBody)));
+        Assert.True(CvFile.PdfHasText(null));
+        var message = CvFile.UnreadablePdfMessage("Belge");
+        Assert.Contains("metni okunamadı", message);
+        Assert.Contains("gönderilmedi", message);
+        Assert.Contains("Metni okunabilen", message);
     }
 
     [Fact]

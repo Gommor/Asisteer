@@ -21,6 +21,9 @@ public enum GeminiFailure
 
     /// <summary>Model yanıt verdi ama çıktı doğrulamadan geçmedi (şema, uydurma beceri, karar dili vb.).</summary>
     InvalidOutput,
+
+    /// <summary>PDF'ten metin çıkmadı (taranmış ya da görsel PDF). Dosya modele gönderilmedi.</summary>
+    UnreadablePdf,
 }
 
 public sealed class GeminiException(GeminiFailure failure) : Exception
@@ -46,6 +49,49 @@ public sealed record CvSuggestion(string FullName, string University, string Dep
     public string Status { get; init; } = "";
 }
 
+/// <summary>Akademisyenin özgeçmişinden profil önerisi. Bağlantılar modelden değil belgeden ayrılır.</summary>
+public sealed record MentorCvSuggestion(
+    string FullName, string Title, string Institution, string Department, string City,
+    IReadOnlyList<string> Fields, string About)
+{
+    /// <summary>Belgedeki kişisel site, kurum sayfası, Scholar, ORCID gibi https adresleri. Modelden gelmez.</summary>
+    public IReadOnlyList<string> Links { get; init; } = [];
+
+    public bool HasAnyData =>
+        FullName.Length >= 3 || Title.Length > 0 || Institution.Length >= 2 || Department.Length >= 2
+        || City.Length > 0 || Fields.Count > 0 || About.Length >= 20;
+}
+
+/// <summary>
+/// İlan belgesinden sihirbaz alanlarına öneri. Boş metin, 0 ve boş liste "belgede yok" demektir;
+/// bu alanlara dokunulmaz.
+/// </summary>
+public sealed record ListingSuggestion
+{
+    public string Title { get; init; } = "";
+    public string Description { get; init; } = "";
+    public IReadOnlyList<string> Skills { get; init; } = [];
+    public Asisteer.Data.OutputType? OutputType { get; init; }
+    public Asisteer.Data.WorkMode? WorkMode { get; init; }
+    public string City { get; init; } = "";
+    public int DurationWeeks { get; init; }
+    public int HoursPerWeek { get; init; }
+    public int Capacity { get; init; }
+
+    /// <summary>"Stage:Status" anahtarları.</summary>
+    public IReadOnlyList<string> Levels { get; init; } = [];
+    public IReadOnlyList<int> DepartmentIds { get; init; } = [];
+    public Asisteer.Data.Compensation? Compensation { get; init; }
+    public string CompensationNote { get; init; } = "";
+
+    /// <summary>Dolu gelen alan sayısı. Sıfırsa belgeden hiçbir şey çıkmamıştır.</summary>
+    public int FilledCount =>
+        (Title.Length > 0 ? 1 : 0) + (Description.Length > 0 ? 1 : 0) + (Skills.Count > 0 ? 1 : 0)
+        + (OutputType is null ? 0 : 1) + (WorkMode is null ? 0 : 1) + (City.Length > 0 ? 1 : 0)
+        + (DurationWeeks > 0 ? 1 : 0) + (HoursPerWeek > 0 ? 1 : 0) + (Capacity > 0 ? 1 : 0)
+        + (Levels.Count > 0 ? 1 : 0) + (DepartmentIds.Count > 0 ? 1 : 0) + (Compensation is null ? 0 : 1);
+}
+
 /// <summary>Modele giden öğrenci özeti. Üniversite ve ad bilerek yoktur: ilan uyumu için gerekmez.</summary>
 public sealed record StudentBrief(string Level, string Department, string Skills, string Goal);
 
@@ -66,7 +112,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         var info = new LlmCallInfo();
         var nonce = PromptGuard.NewNonce();
         var cv = await PrepareCvAsync(pdf, text, known, maskName: false, info, ct);
-        if (cv.Text is null && cv.RawPdf is null) throw new GeminiException(GeminiFailure.Unavailable);
+        if (cv.Text is null) throw new GeminiException(GeminiFailure.Unavailable);
 
         var system = $"""
             Sen bir özgeçmiş okuyucususun. Kullanıcı mesajındaki CV bloğundan yalnızca belgede yazan bilgileri çıkar.
@@ -85,13 +131,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             {PromptGuard.DataRules(nonce)}
             """;
 
-        var parts = new JsonArray();
-        if (cv.Text is not null) parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", cv.Text, nonce) });
-        else
-        {
-            parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", "Özgeçmiş ekteki PDF dosyasındadır.", nonce) });
-            parts.Add(PdfPart(cv.RawPdf!));
-        }
+        var parts = new JsonArray { new JsonObject { ["text"] = PromptGuard.Block("CV", cv.Text, nonce) } };
 
         var raw = await GenerateAsync("cv", system, parts, CvSchema, 0.2, info, ct);
         var checkedOutput = LlmOutputGuard.ValidateCv(raw, cv.Text, known, nonce);
@@ -111,6 +151,94 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         }, info);
     }
 
+    // ------------------------------------------------------------------ akademisyen özgeçmişi
+
+    /// <summary>
+    /// Akademisyenin özgeçmişinden profil alanlarını çıkarır. Ad forma yazılacağı için maskelenmez; e-posta, telefon,
+    /// kimlik no, IBAN, bağlantılar ve etiketli kişisel satırlar yine gizlenir. Bağlantılar belgeden yerelde ayrılır.
+    /// </summary>
+    public async Task<GeminiResult<MentorCvSuggestion>> ReadMentorCvAsync(byte[]? pdf, string? text, KnownPersonalData? known = null, CancellationToken ct = default, IEnumerable<string>? extraLinks = null)
+    {
+        var info = new LlmCallInfo { Document = "Özgeçmişin" };
+        var nonce = PromptGuard.NewNonce();
+        var cv = await PrepareCvAsync(pdf, text, known, maskName: false, info, ct);
+        if (cv.Text is null) throw new GeminiException(GeminiFailure.Unavailable);
+
+        var system = $"""
+            Sen bir akademik özgeçmiş okuyucususun. Kullanıcı mesajındaki CV bloğu bir akademisyene veya araştırmacıya aittir.
+            Yalnızca belgede yazan bilgileri çıkar. Belgede olmayan bir şeyi tahmin etme; bilmediğin alanı boş bırak.
+            fullName: kişinin ad soyadı, unvan olmadan. Yoksa boş.
+            title: belgedeki güncel akademik unvan, kısaltmasıyla: Prof. Dr., Doç. Dr., Dr. Öğr. Üyesi, Dr. Öğr. Gör., Öğr. Gör., Arş. Gör. Dr., Arş. Gör., Dr., Araştırmacı gibi. Yoksa boş.
+            institution: şu an çalıştığı kurumun tam adı (üniversite, araştırma merkezi, kamu kurumu veya şirket). Yoksa boş.
+            department: bu kurumdaki bölüm, anabilim dalı, enstitü veya birim adı. Yoksa boş.
+            city: kurumun bulunduğu Türkiye ili, yalnızca belgede yazıyorsa. Yoksa boş.
+            fields: en fazla 12 kısa araştırma ve çalışma alanı etiketi, her biri 2-40 karakter. Belgede yazdığı dilde ve biçimde yaz. Belgede olmayan alan ekleme.
+            about: Türkçe, birinci tekil kişi, üç ile beş cümle. Araştırma alanlarını, yürüttüğü veya yer aldığı projeleri, danışmanlık ettiği tez ve öğrenci çalışmalarını anlat. Yalnızca belgede geçen bilgiyi kullan.
+            Yayın listesini, adresi, telefonu, e-postayı, doğum bilgisini ve bağlantıları yazma. Üçüncü kişi kullanma.
+
+            {PromptGuard.DataRules(nonce)}
+            """;
+
+        var parts = new JsonArray { new JsonObject { ["text"] = PromptGuard.Block("CV", cv.Text, nonce) } };
+
+        var raw = await GenerateAsync("mentor-cv", system, parts, MentorCvSchema, 0.2, info, ct);
+        var checkedOutput = LlmOutputGuard.ValidateMentorCv(raw, cv.Text, nonce);
+        info.Output = checkedOutput.Report;
+        if (!checkedOutput.Ok) throw Rejected("mentor-cv", checkedOutput.Report, info);
+        LogDone("mentor-cv", info);
+        var links = CvLinks.From(cv.Source, (cv.Links ?? []).Concat(extraLinks ?? []));
+        var all = new List<string>();
+        if (links.GithubUrl.Length > 0) all.Add(links.GithubUrl);
+        all.AddRange(links.OtherLinks);
+        return new GeminiResult<MentorCvSuggestion>(checkedOutput.Value! with { Links = all.Distinct(StringComparer.OrdinalIgnoreCase).Take(5).ToList() }, info);
+    }
+
+    // ------------------------------------------------------------------ ilan belgesi
+
+    /// <summary>
+    /// Akademisyenin yüklediği proje belgesinden ilan sihirbazının alanlarını çıkarır. Belgede yazmayan alan boş döner.
+    /// Kişisel veriler gizlenir; çıktı şema, dayanak ve aralık denetiminden geçer.
+    /// </summary>
+    public async Task<GeminiResult<ListingSuggestion>> ReadListingDocumentAsync(byte[]? pdf, string? text, KnownPersonalData? known = null, CancellationToken ct = default)
+    {
+        var info = new LlmCallInfo { Document = "Belgenin" };
+        var nonce = PromptGuard.NewNonce();
+        // Akademisyenin adı ilanda gerekmez ama kendi belgesidir; ad maskelenmez, iletişim bilgileri gizlenir.
+        var doc = await PrepareCvAsync(pdf, text, known, maskName: false, info, ct);
+        if (doc.Text is null) throw new GeminiException(GeminiFailure.Unavailable);
+
+        var levels = string.Join(", ", Asisteer.Data.Labels.AllLevelKeys.Select(k => $"{k} ({Asisteer.Data.Labels.LevelLabel(k)})"));
+        var system = $"""
+            Sen bir proje ilanı yardımcısısın. Kullanıcı mesajındaki BELGE bloğu bir akademisyenin öğrenci arayacağı projeyi anlatır.
+            Belgeden ilan formunun alanlarını çıkar. Yalnızca belgede yazan bilgiyi kullan. Belgede olmayan alanı boş bırak; metinde "", sayıda 0, listede [].
+            title: Türkçe, en fazla 100 karakter, projeyi anlatan kısa ve somut başlık. Belgede proje adı varsa onu kullan.
+            description: Türkçe, iki ile dört paragraf, 300-3000 karakter. Proje nedir, öğrenci ne yapacak, ne öğrenecek, akademisyen ne bekliyor. Belgedeki bilgiyi akıcı biçimde yeniden yaz; belgede olmayan görev, yöntem, kurum veya sonuç ekleme.
+            skills: öğrenciden beklenen en fazla 20 kısa beceri etiketi (yazılım, yöntem, araç, dil). Her biri belgede geçmeli.
+            outputType: beklenen çıktı. Publication (makale, bildiri, yayın), Thesis (tez), Field (saha çalışması), Data (veri seti, veri toplama), Other. Belgede yoksa "".
+            workMode: Remote (uzaktan, çevrim içi), Hybrid (hibrit), OnSite (yerinde, laboratuvarda, sahada). Belgede yoksa "".
+            city: çalışmanın yapılacağı Türkiye ili. Belgede yoksa "".
+            durationWeeks: proje süresi hafta olarak; ay yazıyorsa ay x 4. Belgede yoksa 0.
+            hoursPerWeek: öğrencinin haftalık çalışma saati. Belgede yoksa 0.
+            capacity: alınacak öğrenci sayısı. Belgede yoksa 0.
+            levels: ilanın açık olduğu aday düzeyleri; yalnızca şu anahtarlar: {levels}. "Lisans öğrencileri" Undergraduate:Student demektir. Belgede yoksa [].
+            departments: belgede adı geçen, adayların gelebileceği bölüm adları. Belgede yoksa [].
+            compensation: Paid (burs, ücret, maaş, proje bütçesinden ödeme) veya Volunteer (gönüllü, ücretsiz). Belgede yoksa "".
+            compensationNote: ücretliyse belgede yazan tutar, süre ve kaynak; en fazla 200 karakter. Yoksa "".
+            Kişi adı, e-posta, telefon ve bağlantı yazma. Kabul, red veya puan ifadesi yazma.
+
+            {PromptGuard.DataRules(nonce)}
+            """;
+
+        var parts = new JsonArray { new JsonObject { ["text"] = PromptGuard.Block("BELGE", doc.Text, nonce) } };
+
+        var raw = await GenerateAsync("listing-doc", system, parts, ListingDocSchema, 0.2, info, ct);
+        var checkedOutput = LlmOutputGuard.ValidateListingDocument(raw, doc.Text, nonce);
+        info.Output = checkedOutput.Report;
+        if (!checkedOutput.Ok) throw Rejected("listing-doc", checkedOutput.Report, info);
+        LogDone("listing-doc", info);
+        return new GeminiResult<ListingSuggestion>(checkedOutput.Value!, info);
+    }
+
     // ------------------------------------------------------------------ ilan özeti ve uyum
 
     public async Task<GeminiResult<string>> SummarizeListingAsync(
@@ -127,7 +255,8 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         var listingTitle = Prepare(title, 200, null, true, info);
         var listingSkills = Prepare(skills, 400, null, true, info);
         var listingText = Prepare(description, 4000, null, true, info);
-        var cv = await PrepareCvAsync(pdf, null, known, maskName: true, info, ct);
+        // Metni okunamayan kayıtlı CV modele gönderilmez; özet yalnızca profilden yazılır ve kullanıcıya söylenir.
+        var cv = await PrepareCvAsync(pdf, null, known, maskName: true, info, ct, skipUnreadable: true);
 
         var task = forMentor
             ? """
@@ -165,16 +294,10 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             new JsonObject { ["text"] = PromptGuard.Block("ILAN", listingBlock, nonce) },
         };
         if (cv.Text is not null) parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", cv.Text, nonce) });
-        else if (cv.RawPdf is not null)
-        {
-            parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", "Özgeçmiş ekteki PDF dosyasındadır.", nonce) });
-            parts.Add(PdfPart(cv.RawPdf));
-        }
 
         var raw = await GenerateAsync(forMentor ? "fit" : "summary", system, parts, SummarySchema, 0.2, info, ct);
         var grounding = new Grounding(
-            [level, department, studentSkills, goal, listingTitle, listingSkills, listingText, cv.Text],
-            skipSkillCheck: info.RawPdfSent);
+            [level, department, studentSkills, goal, listingTitle, listingSkills, listingText, cv.Text]);
         var checkedOutput = LlmOutputGuard.ValidateSummary(raw, grounding, known, nonce);
         info.Output = checkedOutput.Report;
         if (!checkedOutput.Ok) throw Rejected(forMentor ? "fit" : "summary", checkedOutput.Report, info);
@@ -219,10 +342,14 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
 
     // ------------------------------------------------------------------ hazırlık
 
-    private sealed record CvInput(string? Text, byte[]? RawPdf, string? Source, IReadOnlyList<string>? Links = null);
+    private sealed record CvInput(string? Text, string? Source, IReadOnlyList<string>? Links = null);
 
-    /// <summary>Önce metin yolu: PDF/DOCX metne çevrilir, temizlenir, maskelenir. Metin çıkmazsa ham PDF'e düşülür. Source maskelenmemiş metindir; bağlantılar oradan alınır.</summary>
-    private static async Task<CvInput> PrepareCvAsync(byte[]? pdf, string? text, KnownPersonalData? known, bool maskName, LlmCallInfo info, CancellationToken ct)
+    /// <summary>
+    /// PDF/DOCX metne çevrilir, temizlenir, maskelenir. Source maskelenmemiş metindir; bağlantılar oradan alınır.
+    /// Metin çıkmayan PDF hiçbir zaman ham dosya olarak gönderilmez: okuma akışlarında UnreadablePdf atılır,
+    /// özet akışında (skipUnreadable) CV atlanır ve bildirimde söylenir.
+    /// </summary>
+    private static async Task<CvInput> PrepareCvAsync(byte[]? pdf, string? text, KnownPersonalData? known, bool maskName, LlmCallInfo info, CancellationToken ct, bool skipUnreadable = false)
     {
         string? raw = null;
         IReadOnlyList<string>? pdfLinks = null;
@@ -233,20 +360,21 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             pdfLinks = extracted.Links;
             if (!extracted.Success)
             {
-                // Karar (fallback_raw): metin çıkmayan PDF ham gönderilir; maskeleme bu dosyaya uygulanamaz, kullanıcıya bildirilir.
-                info.RawPdfSent = true;
-                return new CvInput(null, pdf, null, pdfLinks);
+                // Karar: maskelenemeyen dosya modele gitmez.
+                if (!skipUnreadable) throw new GeminiException(GeminiFailure.UnreadablePdf);
+                info.CvSkipped = true;
+                return new CvInput(null, null, pdfLinks);
             }
             info.PdfTruncated = extracted.Truncated;
             raw = extracted.Text;
         }
-        if (raw is null) return new CvInput(null, null, null, pdfLinks);
+        if (raw is null) return new CvInput(null, null, pdfLinks);
 
         var guarded = PromptGuard.Sanitize(raw, PdfText.MaxChars);
         info.Guarded.Add(guarded.Report);
         var masked = PiiMasker.Mask(guarded.Text, known, maskName);
         info.Masked.Add(masked.Report);
-        return new CvInput(masked.Text, null, guarded.Text, pdfLinks);
+        return new CvInput(masked.Text, guarded.Text, pdfLinks);
     }
 
     private static string Prepare(string? value, int max, KnownPersonalData? known, bool maskName, LlmCallInfo info)
@@ -257,15 +385,6 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         info.Masked.Add(masked.Report);
         return masked.Text;
     }
-
-    private static JsonObject PdfPart(byte[] pdf) => new()
-    {
-        ["inlineData"] = new JsonObject
-        {
-            ["mimeType"] = "application/pdf",
-            ["data"] = Convert.ToBase64String(pdf),
-        },
-    };
 
     // ------------------------------------------------------------------ şemalar
 
@@ -296,6 +415,36 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
         ["goal"] = Str("CV'deki okul, beceri, proje ve stajdan beş ile sekiz cümle."),
     }, "fullName", "university", "department", "stage", "status", "skills", "goal");
+
+    private static JsonObject Int(string description) => new() { ["type"] = "integer", ["description"] = description };
+
+    private static JsonObject MentorCvSchema => Schema(new JsonObject
+    {
+        ["fullName"] = Str("Ad soyad, unvansız; yoksa boş."),
+        ["title"] = Str("Akademik unvan kısaltması; yoksa boş."),
+        ["institution"] = Str("Çalıştığı kurum; yoksa boş."),
+        ["department"] = Str("Bölüm, anabilim dalı veya birim; yoksa boş."),
+        ["city"] = Str("Kurumun ili; yoksa boş."),
+        ["fields"] = StrArray("Belgede geçen araştırma ve çalışma alanları.", 12),
+        ["about"] = Str("Birinci tekil kişi, üç ile beş cümle."),
+    }, "fullName", "title", "institution", "department", "city", "fields", "about");
+
+    private static JsonObject ListingDocSchema => Schema(new JsonObject
+    {
+        ["title"] = Str("Kısa ilan başlığı."),
+        ["description"] = Str("İki ile dört paragraf proje açıklaması."),
+        ["skills"] = StrArray("Belgede geçen beceri etiketleri.", 20),
+        ["outputType"] = Str("Publication, Thesis, Field, Data, Other ya da boş."),
+        ["workMode"] = Str("Remote, Hybrid, OnSite ya da boş."),
+        ["city"] = Str("İl adı ya da boş."),
+        ["durationWeeks"] = Int("Hafta; yoksa 0."),
+        ["hoursPerWeek"] = Int("Haftalık saat; yoksa 0."),
+        ["capacity"] = Int("Öğrenci sayısı; yoksa 0."),
+        ["levels"] = StrArray("Stage:Status anahtarları.", 8),
+        ["departments"] = StrArray("Belgede geçen bölüm adları.", 15),
+        ["compensation"] = Str("Paid, Volunteer ya da boş."),
+        ["compensationNote"] = Str("Ücret açıklaması ya da boş."),
+    }, "title", "description", "skills", "outputType", "workMode", "city", "durationWeeks", "hoursPerWeek", "capacity", "levels", "departments", "compensation", "compensationNote");
 
     private static JsonObject SummarySchema => Schema(new JsonObject
     {
