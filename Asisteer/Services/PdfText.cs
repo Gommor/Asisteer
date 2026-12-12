@@ -15,8 +15,8 @@ public sealed record PdfTextResult(bool Success, string Text, int TotalPages, in
 
 /// <summary>
 /// PDF'ten metin ve tıklanabilir bağlantıları çıkarır; böylece kişisel veri maskelemesi ve talimat süzgeci PDF içeriğine de uygulanabilir.
-/// Sınırlar: ilk 6 sayfa, 12.000 karakter, 5 sn. Başarısız veya metinsiz (taranmış) PDF'lerde çağıran taraf
-/// ham PDF'e düşebilir; bu durumda maskeleme uygulanamaz ve kullanıcıya bildirilir.
+/// Sınırlar: ilk 6 sayfa, 12.000 karakter, 5 sn. Başarısız veya metinsiz (taranmış) PDF'ler
+/// maskelenemeyeceği için yapay zekâya gönderilmez; kullanıcıdan metni okunabilen bir PDF istenir.
 /// </summary>
 public static class PdfText
 {

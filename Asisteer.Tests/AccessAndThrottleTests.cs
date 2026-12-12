@@ -12,6 +12,16 @@ public class AccessAndThrottleTests
 
     // ---------------------------------------------------------------- rol tabanlı erişim kuralı
 
+    [Theory]
+    [InlineData(Asisteer.Data.ApplicationStatus.Pending, true)]
+    [InlineData(Asisteer.Data.ApplicationStatus.Waitlisted, true)]
+    [InlineData(Asisteer.Data.ApplicationStatus.Accepted, true)]
+    [InlineData(Asisteer.Data.ApplicationStatus.Rejected, false)]
+    [InlineData(Asisteer.Data.ApplicationStatus.Withdrawn, false)]
+    [InlineData(Asisteer.Data.ApplicationStatus.Closed, false)]
+    public void Mentor_sees_cv_only_while_application_is_open_or_accepted(Asisteer.Data.ApplicationStatus status, bool open)
+        => Assert.Equal(open, StudentDataAccess.IsCvOpen(status));
+
     [Fact]
     public void Student_can_view_own_data()
         => Assert.True(StudentDataAccess.Decide(Student, viewerIsMentor: false, Student, mentorHasApplication: false));

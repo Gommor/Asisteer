@@ -47,7 +47,8 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             var ev = MatchService.Evaluate(student, app.Listing);
             vm.Reasons = ev.Reasons;
             vm.Mismatch = ev.BlockReason;
-            vm.HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == student.UserId);
+            vm.HasCv = StudentDataAccess.IsCvOpen(app.Status)
+                && await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == student.UserId);
             vm.StudentLlmConsent = await LlmConsent.HasAsync(db, student.UserId);
             var summary = await db.ListingSummaries.AsNoTracking()
                 .Where(s => s.StudentId == student.UserId && s.ListingId == app.ListingId)
@@ -90,7 +91,8 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             return RedirectToAction(nameof(Review), new { id });
         }
 
-        var pdf = await db.StudentCvs.AsNoTracking()
+        // Kapanmış veya reddedilmiş başvuruda CV modele de gönderilmez; uyum yalnızca profilden yazılır.
+        var pdf = !StudentDataAccess.IsCvOpen(app.Status) ? null : await db.StudentCvs.AsNoTracking()
             .Where(c => c.UserId == student.UserId)
             .Select(c => c.Content)
             .FirstOrDefaultAsync();
@@ -328,6 +330,154 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
         return RedirectToAction(nameof(Manage), new { id });
     }
 
+    // ---- Belgeden doldurma ----
+
+    /// <summary>
+    /// Akademisyenin yüklediği proje belgesinden (PDF veya Word) taslak ilanın alanlarını doldurur. Yalnızca taslakta
+    /// çalışır: yayındaki ilan, kontrol edilmeden değişmesin. Belgede bulunmayan alanlara dokunulmaz; ilan
+    /// akademisyen yayınlayana kadar taslak kalır. Onay yoksa ya da model kapalıysa yalnızca belgenin metni,
+    /// ilk satırı ve içinde geçen beceriler kullanılır.
+    /// </summary>
+    [HttpPost("/akademisyen/ilanlar/{id:guid}/belge"), RequestSizeLimit(6 * 1024 * 1024)]
+    public async Task<IActionResult> ReadDocument(Guid id, IFormFile? belge, string? llmonay)
+    {
+        var l = await db.Listings.FirstOrDefaultAsync(x => x.Id == id && x.MentorId == CurrentUserId);
+        if (l is null) return NotFound();
+        IActionResult Back() => RedirectToAction(nameof(Wizard), new { id, step = 1 });
+        if (l.Status != ListingStatus.Draft)
+        {
+            FlashError("Belgeden doldurma yalnızca taslak ilanlarda kullanılabilir.");
+            return Back();
+        }
+        if (belge is null || belge.Length == 0)
+        {
+            FlashError("Bir PDF veya Word (.docx) belgesi seç.");
+            return Back();
+        }
+
+        byte[] bytes;
+        await using (var buffer = new MemoryStream())
+        {
+            await belge.CopyToAsync(buffer);
+            bytes = buffer.ToArray();
+        }
+        if (!CvFile.TryRead(belge.FileName, bytes, out var pdf, out var text, out var error))
+        {
+            FlashError(error.Replace("CV", "Belge"));
+            return Back();
+        }
+        string? documentText = text;
+        if (string.IsNullOrWhiteSpace(documentText) && pdf is { Length: > 0 })
+        {
+            var extracted = PdfText.TryExtract(pdf);
+            if (!extracted.Success)
+            {
+                FlashError(CvFile.UnreadablePdfMessage("Belge"));
+                return Back();
+            }
+            documentText = extracted.Text;
+        }
+
+        var canAskModel = gemini.Enabled && await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay);
+        if (!canAskModel)
+        {
+            var local = LocalListingSuggestion(documentText);
+            if (local.FilledCount == 0)
+            {
+                FlashError(gemini.Enabled
+                    ? "Belgeyi yapay zekâ ile okutmak için onay kutusunu işaretle. İstersen alanları kendin doldurabilirsin."
+                    : "Belgeden okunabilir metin çıkmadı ve Gemini anahtarı ayarlı değil. Alanları kendin doldur.");
+                return Back();
+            }
+            var localCount = ApplySuggestion(l, local);
+            await db.SaveChangesAsync();
+            Flash($"Yapay zekâ kullanılmadı; belge bu sunucuda okundu ve {localCount} alan dolduruldu. Açıklama belgenin metnidir, düzenlemen gerekebilir. Her adımı kontrol et; ilan sen yayınlayana kadar taslak kalır.");
+            return Back();
+        }
+
+        if (!throttle.TryAcquire(CurrentUserId, out var wait))
+        {
+            FlashError(LlmThrottle.Message(wait));
+            return Back();
+        }
+
+        try
+        {
+            var mentor = await db.MentorProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
+            var account = await db.Users.AsNoTracking().Where(u => u.Id == CurrentUserId).Select(u => u.Email).FirstOrDefaultAsync();
+            var result = await gemini.ReadListingDocumentAsync(pdf, text, KnownPersonalData.ForMentor(mentor, account), HttpContext.RequestAborted);
+            if (result.Value.FilledCount == 0)
+            {
+                FlashError("Belgeden ilan bilgisi çıkmadı. Alanları kendin doldur.");
+                return Back();
+            }
+            var count = ApplySuggestion(l, result.Value);
+            await db.SaveChangesAsync();
+            FlashNotice(result.Info.Notice());
+            Flash($"Yapay zekâ kullanıldı. Belgeden {count} alan dolduruldu. Her adımı kontrol et; ilan sen yayınlayana kadar taslak kalır.");
+        }
+        catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
+        {
+            return new EmptyResult();
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
+        {
+            FlashError("Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.");
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
+        {
+            FlashError("Gemini anahtarı geçersiz. Alanları kendin doldur.");
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
+        {
+            FlashError("Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.");
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.UnreadablePdf)
+        {
+            FlashError(CvFile.UnreadablePdfMessage("Belge"));
+        }
+        catch (Exception ex) when (ex is GeminiException or JsonException)
+        {
+            FlashError("Belge şu an okunamadı. Biraz sonra tekrar dene.");
+        }
+        return Back();
+    }
+
+    /// <summary>Öneriyi taslağa yazar; boş gelen alanlara dokunmaz. Değişen alan sayısını döner.</summary>
+    internal static int ApplySuggestion(Listing l, ListingSuggestion s)
+    {
+        var n = 0;
+        if (s.Title.Length > 0) { l.Title = s.Title.Length <= 120 ? s.Title : s.Title[..120].Trim(); n++; }
+        if (s.Description.Length > 0) { l.Description = s.Description.Length <= 4000 ? s.Description : s.Description[..4000]; n++; }
+        var skills = TextUtil.ParseTags(string.Join(", ", s.Skills));
+        if (skills.Count > 0) { l.Skills = skills; n++; }
+        if (s.OutputType is OutputType output) { l.OutputType = output; n++; }
+        if (s.WorkMode is WorkMode mode) { l.WorkMode = mode; n++; }
+        if (Catalog.IsCity(s.City)) { l.City = s.City; n++; }
+        if (s.DurationWeeks is >= 1 and <= 104) { l.DurationWeeks = s.DurationWeeks; n++; }
+        if (s.HoursPerWeek is >= 1 and <= 60) { l.HoursPerWeek = s.HoursPerWeek; n++; }
+        if (s.Capacity is >= 1 and <= 100) { l.Capacity = Math.Max(s.Capacity, l.AcceptedCount); n++; }
+        var validLevels = Labels.AllLevelKeys.ToHashSet();
+        var levels = s.Levels.Where(validLevels.Contains).Distinct().ToList();
+        if (levels.Count > 0) { l.CandidateLevels = levels; n++; }
+        var validDepts = Catalog.Departments.Select(d => d.Id).ToHashSet();
+        var depts = s.DepartmentIds.Where(validDepts.Contains).Distinct().ToList();
+        if (depts.Count > 0) { l.DepartmentIds = depts; n++; }
+        if (s.Compensation is Compensation comp)
+        {
+            l.Compensation = comp;
+            l.CompensationNote = comp == Compensation.Paid && s.CompensationNote.Length > 0
+                ? (s.CompensationNote.Length <= 300 ? s.CompensationNote : s.CompensationNote[..300])
+                : null;
+            n++;
+        }
+        if (n > 0) l.UpdatedAt = DateTimeOffset.UtcNow;
+        return n;
+    }
+
+    /// <summary>Model kullanılmadığında belge yerelde okunur; ayrıntı <see cref="ListingDocExtractor"/>'dadır.</summary>
+    internal static ListingSuggestion LocalListingSuggestion(string? text) => ListingDocExtractor.Extract(text);
+
     private async Task<WizardVm> BuildVmAsync(Listing l, int step)
     {
         var vm = WizardVm.From(l);
@@ -342,6 +492,11 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
         vm.ListingId = l.Id;
         vm.Status = l.Status;
         vm.AcceptedCount = l.AcceptedCount;
+        if (step == 1 && l.Status == ListingStatus.Draft)
+        {
+            ViewData["LlmConsent"] = await LlmConsent.HasAsync(db, CurrentUserId);
+            ViewData["LlmEnabled"] = gemini.Enabled;
+        }
         if (step == 6)
         {
             vm.Preview = l;

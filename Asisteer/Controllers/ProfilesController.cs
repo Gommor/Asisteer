@@ -43,11 +43,11 @@ public class ProfilesController(AppDbContext db) : AppController
         });
     }
 
-    /// <summary>CV'yi öğrenci kendisi, başvurduğu ilanın akademisyeni de açar.</summary>
+    /// <summary>CV'yi öğrenci kendisi açar; akademisyen yalnızca açık veya kabul edilmiş bir başvuruda açar.</summary>
     [Authorize, HttpGet("/cv/{id:guid}")]
     public async Task<IActionResult> Cv(Guid id)
     {
-        if (!await StudentDataAccess.CanViewAsync(db, CurrentUserId, IsMentor, id)) return NotFound();
+        if (!await StudentDataAccess.CanViewCvAsync(db, CurrentUserId, IsMentor, id)) return NotFound();
 
         var cv = await db.StudentCvs.AsNoTracking().FirstOrDefaultAsync(c => c.UserId == id);
         if (cv is null) return NotFound();

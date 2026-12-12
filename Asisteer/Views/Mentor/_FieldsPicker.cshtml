@@ -1,0 +1,47 @@
+@model MentorProfileVm
+@* Çalışma alanları: öğrenci becerileri gibi etiket seçici. Listeden seçilir ya da yazıp Enter'a basılır. *@
+<div class="field" data-skill-picker data-skill-pop data-skill-noun="alan" data-dept-select="#mentor-field-dept" data-max="12">
+    <label class="form-label" for="mentor-field-search">Çalışma alanların</label>
+    <input type="hidden" asp-for="FieldsText" data-skill-value />
+    <div class="skill-pop-anchor">
+        <div class="skill-launch" data-skill-pop-open tabindex="0" role="button" aria-expanded="false" aria-controls="mentor-field-pop">
+            <div data-skill-selected></div>
+            <span class="skill-count" data-skill-count></span>
+        </div>
+        <div class="skill-pop" id="mentor-field-pop" data-skill-pop-panel hidden>
+            <div class="skill-search">
+                <input type="search" id="mentor-field-search" class="form-control" placeholder="Alan ara veya yazıp Enter'a bas: ör. makine öğrenmesi, göç çalışmaları" autocomplete="off" data-skill-search />
+                <div class="skill-results" data-skill-results hidden></div>
+            </div>
+            <label class="form-label" for="mentor-field-dept-search">Bölüme göre öneriler</label>
+            <div class="combo" data-combo data-combo-mode="id">
+                <input type="search" id="mentor-field-dept-search" class="form-control" placeholder="Bölüm ara" autocomplete="off" data-combo-search />
+                <select id="mentor-field-dept" class="combo-native" tabindex="-1" aria-hidden="true">
+                    <option value="">Bölüm seç…</option>
+                    @{ var ownDept = string.IsNullOrWhiteSpace(Model.Department) ? null : Catalog.MatchDepartment(Model.Department); }
+                    @foreach (var d in Catalog.DepartmentsSorted)
+                    {
+                        <option value="@d.Id" selected="@(ownDept?.Id == d.Id)">@d.Name</option>
+                    }
+                </select>
+                <div class="combo-menu" data-combo-menu hidden>
+                    <div data-combo-list></div>
+                </div>
+            </div>
+            <div class="skill-dept" data-skill-dept hidden>
+                <button type="button" class="skill-dept-toggle on" data-dept-toggle aria-pressed="true">
+                    <span class="skill-dept-check" aria-hidden="true"></span>
+                    <span class="skill-dept-label">
+                        <span data-dept-name></span>
+                        <span class="skill-dept-note">(İşareti kaldırınca gruplar kapanır.)</span>
+                    </span>
+                </button>
+            </div>
+            <p class="skill-hint" data-skill-nodept>Bölüm seçince ona uygun gruplar çıkar. Listede olmayan alanı yazıp Enter'a bas.</p>
+            <div class="skill-pop-groups" data-skill-groups></div>
+        </div>
+    </div>
+    <div class="form-text">Araştırma ve çalışma alanların. Listeden seç ya da yazıp Enter'a bas. En fazla 12.</div>
+    <span asp-validation-for="FieldsText" class="field-validation-error"></span>
+    <script type="application/json" data-skill-catalog>@Html.Raw(SkillCatalog.Json)</script>
+</div>

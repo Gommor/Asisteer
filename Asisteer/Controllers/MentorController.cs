@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Asisteer.Data;
 using Asisteer.Models;
 using Asisteer.Services;
@@ -8,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Mentor))]
-public class MentorController(AppDbContext db) : AppController
+public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle throttle) : AppController
 {
     [HttpGet("/akademisyen")]
     public async Task<IActionResult> Index()
@@ -54,6 +55,7 @@ public class MentorController(AppDbContext db) : AppController
         var p = await db.MentorProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
         if (p?.PublishedAt is null)
             return Redirect("/akademisyen/baslangic" + (devam == "ilan" ? "?devam=ilan" : ""));
+        await SetDocViewAsync();
         return View("Profile", ToMentorVm(p, devam == "ilan"));
     }
 
@@ -65,10 +67,14 @@ public class MentorController(AppDbContext db) : AppController
         if (!Catalog.IsCity(vm.City)) ModelState.AddModelError(nameof(vm.City), "Listeden bir şehir seç.");
         var fields = TextUtil.ParseTags(vm.FieldsText, 12);
         if (fields.Count == 0) ModelState.AddModelError(nameof(vm.FieldsText), "En az bir çalışma alanı yaz.");
-        if (!string.IsNullOrWhiteSpace(vm.ProfileUrl)
-            && !(Uri.TryCreate(vm.ProfileUrl, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https"))
-            ModelState.AddModelError(nameof(vm.ProfileUrl), "Adres http:// ya da https:// ile başlamalı.");
-        if (!ModelState.IsValid) return View(vm);
+        string? links = null;
+        if (!string.IsNullOrWhiteSpace(vm.Links) && !TextUtil.TryLinkList(vm.Links, out links, out var linkError))
+            ModelState.AddModelError(nameof(vm.Links), linkError);
+        if (!ModelState.IsValid)
+        {
+            await SetDocViewAsync();
+            return View(vm);
+        }
 
         var uid = CurrentUserId;
         var p = await db.MentorProfiles.FirstOrDefaultAsync(x => x.UserId == uid);
@@ -86,7 +92,8 @@ public class MentorController(AppDbContext db) : AppController
         p.InstitutionType = vm.InstitutionType!.Value;
         p.City = vm.City;
         p.Fields = fields;
-        p.ProfileUrl = string.IsNullOrWhiteSpace(vm.ProfileUrl) ? null : vm.ProfileUrl.Trim();
+        p.Links = string.IsNullOrEmpty(links) ? null : links;
+        p.ProfileUrl = null;
         p.About = string.IsNullOrWhiteSpace(vm.About) ? null : vm.About.Trim();
         p.PublishedAt ??= DateTimeOffset.UtcNow;
         p.UpdatedAt = DateTimeOffset.UtcNow;
@@ -102,7 +109,7 @@ public class MentorController(AppDbContext db) : AppController
         return RedirectToAction(nameof(Index));
     }
 
-    private static readonly string[] MentorStepTitles = ["Sen", "Kurum", "Çalışma", "Bağlantı", "Doğrulama", "Önizleme"];
+    private static readonly string[] MentorStepTitles = ["Sen", "Kurum", "Çalışma", "Bağlantılar", "Doğrulama", "Önizleme"];
 
     [HttpGet("/akademisyen/baslangic")]
     public async Task<IActionResult> Start(int adim = 0, string? devam = null)
@@ -166,13 +173,14 @@ public class MentorController(AppDbContext db) : AppController
                 await db.SaveChangesAsync();
                 return Redirect(Go(4));
             case 4:
-                KeepOnly(nameof(vm.ProfileUrl));
-                if (!string.IsNullOrWhiteSpace(vm.ProfileUrl)
-                    && !(Uri.TryCreate(vm.ProfileUrl, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https"))
-                    ModelState.AddModelError(nameof(vm.ProfileUrl), "Adres http:// ya da https:// ile başlamalı.");
+                KeepOnly(nameof(vm.Links));
+                string? links = null;
+                if (!string.IsNullOrWhiteSpace(vm.Links) && !TextUtil.TryLinkList(vm.Links, out links, out var linkError))
+                    ModelState.AddModelError(nameof(vm.Links), linkError);
                 if (!ModelState.IsValid) return await ShowMentorStart(4, vm, listing: listing);
                 tracked = await EnsureMentorDraft(tracked);
-                tracked.ProfileUrl = string.IsNullOrWhiteSpace(vm.ProfileUrl) ? null : vm.ProfileUrl.Trim();
+                tracked.Links = string.IsNullOrEmpty(links) ? null : links;
+                tracked.ProfileUrl = null;
                 tracked.WizardStep = Math.Max(tracked.WizardStep, 5);
                 tracked.UpdatedAt = DateTimeOffset.UtcNow;
                 await db.SaveChangesAsync();
@@ -212,6 +220,7 @@ public class MentorController(AppDbContext db) : AppController
         ViewBag.Titles = MentorStepTitles;
         ViewBag.Listing = listing;
         ViewBag.VerifiedEmail = await db.Users.AsNoTracking().Where(u => u.Id == CurrentUserId).Select(u => u.VerifiedEmail).FirstOrDefaultAsync();
+        if (step == 1) await SetDocViewAsync();
         return View("Start", vm);
     }
 
@@ -251,7 +260,232 @@ public class MentorController(AppDbContext db) : AppController
             InstitutionType = p.InstitutionType,
             City = p.City,
             FieldsText = TextUtil.JoinTags(p.Fields),
-            ProfileUrl = p.ProfileUrl,
+            Links = string.Join('\n', p.LinkList),
             About = p.About,
         };
+
+    // ------------------------------------------------------------------ yapay zekâ onayı ve özgeçmişten doldurma
+
+    /// <summary>Onay ve dönüş adresi: yalnızca akademisyen sayfalarına dönülür.</summary>
+    private static string Back(string? donus) =>
+        donus is not null && donus.StartsWith("/akademisyen/", StringComparison.Ordinal) && !donus.StartsWith("//", StringComparison.Ordinal)
+            ? donus
+            : "/akademisyen/profil/duzenle";
+
+    [HttpPost("/akademisyen/yapay-zeka/onay")]
+    public async Task<IActionResult> GiveLlmConsent(string? llmonay, string? donus)
+    {
+        if (llmonay != LlmConsent.FormValue)
+        {
+            FlashError("Onay vermek için kutuyu işaretle.");
+            return Redirect(Back(donus));
+        }
+        await LlmConsent.GrantAsync(db, CurrentUserId);
+        Flash("Onayın kaydedildi. Özgeçmişinden profilini, belgenden ilanını doldurabilirsin. İstediğin zaman geri alabilirsin.");
+        return Redirect(Back(donus));
+    }
+
+    [HttpPost("/akademisyen/yapay-zeka/onay-geri-al")]
+    public async Task<IActionResult> WithdrawLlmConsent(string? donus)
+    {
+        await LlmConsent.WithdrawAsync(db, CurrentUserId);
+        Flash("Onayın geri alındı. Belgelerin artık yapay zekâya gönderilmez; alanları kendin doldurabilirsin.");
+        return Redirect(Back(donus));
+    }
+
+    /// <summary>
+    /// Özgeçmişi (PDF veya Word) okur ve profil formunu doldurur. Kaydetmez: düzenleme sayfasında form dolu döner,
+    /// ilk girişte ise yalnızca taslak profil güncellenir ve kullanıcı adımları kontrol eder.
+    /// Onay yoksa ya da model kapalıysa belgeden yerel olarak çıkarılabilenler (ad, kurum, bölüm, şehir, bağlantılar) kullanılır.
+    /// </summary>
+    [HttpPost("/akademisyen/profil/cv"), RequestSizeLimit(6 * 1024 * 1024)]
+    public async Task<IActionResult> ReadCv(IFormFile? cv, string? llmonay, string? sihirbaz, string? devam)
+    {
+        var wizard = sihirbaz == "1";
+        var listing = devam == "ilan";
+        var existing = await db.MentorProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
+        if (wizard && existing?.PublishedAt is not null) wizard = false;
+        if (!wizard && existing?.PublishedAt is null) return Redirect("/akademisyen/baslangic" + (listing ? "?devam=ilan" : ""));
+        var vm = ToMentorVm(existing, listing);
+        await SetDocViewAsync();
+
+        if (cv is null || cv.Length == 0) return DocMissed(vm, "Bir özgeçmiş dosyası seç.", wizard, listing);
+
+        byte[] bytes;
+        await using (var buffer = new MemoryStream())
+        {
+            await cv.CopyToAsync(buffer);
+            bytes = buffer.ToArray();
+        }
+        if (!CvFile.TryRead(cv.FileName, bytes, out var pdf, out var text, out var docxLinks, out var error))
+            return DocMissed(vm, error, wizard, listing);
+
+        string? documentText = text;
+        IReadOnlyList<string> documentLinks = docxLinks;
+        if (string.IsNullOrWhiteSpace(documentText) && pdf is { Length: > 0 })
+        {
+            var extracted = PdfText.TryExtract(pdf);
+            documentLinks = extracted.Links;
+            if (!extracted.Success) return DocMissed(vm, CvFile.UnreadablePdfMessage("Özgeçmiş"), wizard, listing);
+            documentText = extracted.Text;
+        }
+
+        var canAskModel = gemini.Enabled && await LlmConsent.EnsureAsync(db, CurrentUserId, llmonay);
+        if (!canAskModel)
+        {
+            var local = MentorCvExtractor.Extract(documentText, documentLinks);
+            var filledLocal = ApplyLocal(vm, local);
+            if (filledLocal == 0)
+                return DocMissed(vm, gemini.Enabled
+                    ? "Özgeçmişi okutmak için belgelerinin yapay zekâ ile işlenmesine onay ver. İstersen alanları kendin doldurabilirsin."
+                    : "Özgeçmişten okunabilir bilgi çıkmadı ve Gemini anahtarı ayarlı değil. Alanları kendin doldur.", wizard, listing);
+            return await DocFilled(vm, ai: false, wizard, listing);
+        }
+
+        await SetDocViewAsync();
+        if (!throttle.TryAcquire(CurrentUserId, out var wait))
+            return DocMissed(vm, LlmThrottle.Message(wait), wizard, listing);
+
+        try
+        {
+            var account = await db.Users.AsNoTracking().Where(u => u.Id == CurrentUserId).Select(u => u.Email).FirstOrDefaultAsync();
+            var result = await gemini.ReadMentorCvAsync(
+                pdf, text, KnownPersonalData.ForMentor(existing, account), HttpContext.RequestAborted, documentLinks);
+            if (!result.Value.HasAnyData)
+                return DocMissed(vm, "Özgeçmişten profil bilgisi çıkmadı. Alanları kendin doldur.", wizard, listing);
+            FlashNotice(result.Info.Notice());
+            ApplyModel(vm, result.Value);
+            return await DocFilled(vm, ai: true, wizard, listing);
+        }
+        catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
+        {
+            return new EmptyResult();
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.RateLimit)
+        {
+            return DocMissed(vm, "Ücretsiz kota doldu. Yarın tekrar dene ya da alanları kendin doldur.", wizard, listing);
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.BadKey)
+        {
+            return DocMissed(vm, "Gemini anahtarı geçersiz. Alanları kendin doldur.", wizard, listing);
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.InvalidOutput)
+        {
+            return DocMissed(vm, "Yapay zekâ çıktısı doğrulamadan geçmedi, kullanılmadı. Tekrar dene ya da alanları kendin doldur.", wizard, listing);
+        }
+        catch (GeminiException ex) when (ex.Failure == GeminiFailure.UnreadablePdf)
+        {
+            return DocMissed(vm, CvFile.UnreadablePdfMessage("Özgeçmiş"), wizard, listing);
+        }
+        catch (Exception ex) when (ex is GeminiException or JsonException)
+        {
+            return DocMissed(vm, "Özgeçmiş şu an okunamadı. Biraz sonra tekrar dene.", wizard, listing);
+        }
+    }
+
+    private IActionResult DocMissed(MentorProfileVm vm, string message, bool wizard, bool listing)
+    {
+        if (wizard)
+        {
+            FlashError(message);
+            return Redirect("/akademisyen/baslangic?adim=1" + (listing ? "&devam=ilan" : ""));
+        }
+        ViewData["CvError"] = message;
+        return View("Profile", vm);
+    }
+
+    private async Task<IActionResult> DocFilled(MentorProfileVm vm, bool ai, bool wizard, bool listing)
+    {
+        if (!wizard)
+        {
+            ViewData["CvFilled"] = true;
+            ViewData["CvAi"] = ai;
+            return View("Profile", vm);
+        }
+
+        // İlk giriş: bulunan değerler taslağa yazılır; yayınlamadan önce her adım kontrol edilir.
+        var tracked = await EnsureMentorDraft(await db.MentorProfiles.FirstOrDefaultAsync(x => x.UserId == CurrentUserId));
+        if (vm.FullName.Trim().Length >= 3) tracked.FullName = vm.FullName.Trim();
+        if (!string.IsNullOrWhiteSpace(vm.Title)) tracked.Title = vm.Title.Trim();
+        if (vm.InstitutionType is InstitutionType type) tracked.InstitutionType = type;
+        if (!string.IsNullOrWhiteSpace(vm.Institution)) tracked.Institution = vm.Institution.Trim();
+        if (!string.IsNullOrWhiteSpace(vm.Department)) tracked.Department = vm.Department.Trim();
+        if (Catalog.IsCity(vm.City)) tracked.City = vm.City;
+        var fields = TextUtil.ParseTags(vm.FieldsText, 12);
+        if (fields.Count > 0) tracked.Fields = fields;
+        if (!string.IsNullOrWhiteSpace(vm.About)) tracked.About = vm.About.Trim();
+        if (!string.IsNullOrWhiteSpace(vm.Links) && TextUtil.TryLinkList(vm.Links, out var links, out _))
+        {
+            tracked.Links = links;
+            tracked.ProfileUrl = null;
+        }
+        tracked.WizardStep = Math.Max(tracked.WizardStep, 1);
+        tracked.UpdatedAt = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync();
+        Flash((ai ? "Yapay zekâ kullanıldı. " : "") + "Özgeçmişinden bulunan bilgiler profiline dolduruldu. Her adımı kontrol edip Devam'a bas.");
+        return Redirect("/akademisyen/baslangic?adim=1" + (listing ? "&devam=ilan" : ""));
+    }
+
+    /// <summary>Modelin önerisini forma yazar. Boş gelen alanlara dokunmaz.</summary>
+    internal static void ApplyModel(MentorProfileVm vm, MentorCvSuggestion s)
+    {
+        if (s.FullName.Length >= 3) vm.FullName = s.FullName;
+        if (s.Title.Length > 0) vm.Title = s.Title;
+        ApplyInstitution(vm, s.Institution);
+        if (s.Department.Length >= 2) vm.Department = Catalog.MatchDepartment(s.Department)?.Name ?? s.Department;
+        if (Catalog.IsCity(s.City)) vm.City = s.City;
+        var fields = TextUtil.ParseTags(string.Join(", ", s.Fields), 12);
+        if (fields.Count > 0) vm.FieldsText = TextUtil.JoinTags(fields);
+        if (s.About.Length >= 20) vm.About = s.About.Length <= 1500 ? s.About : s.About[..1500];
+        if (s.Links.Count > 0) vm.Links = string.Join('\n', s.Links);
+    }
+
+    /// <summary>
+    /// Yapay zekâ kullanılmadığında özgeçmişten yerelde okunanları forma yazar: ad, unvan, kurum ve tipi, bölüm, il,
+    /// çalışma alanları, kısa tanıtım ve bağlantılar. Boş gelen alana dokunmaz; kaç alanın dolduğunu döner.
+    /// </summary>
+    internal static int ApplyLocal(MentorProfileVm vm, MentorLocalExtraction local)
+    {
+        var filled = 0;
+        if (local.FullName.Length >= 3) { vm.FullName = local.FullName; filled++; }
+        if (local.Title.Length > 0) { vm.Title = local.Title; filled++; }
+        if (local.Institution.Length >= 2)
+        {
+            vm.Institution = local.Institution;
+            if (local.InstitutionType is InstitutionType type) vm.InstitutionType = type;
+            filled++;
+        }
+        if (local.Department.Length >= 2) { vm.Department = local.Department; filled++; }
+        if (Catalog.IsCity(local.City)) { vm.City = local.City; filled++; }
+        var fields = TextUtil.ParseTags(string.Join(", ", local.Fields), 12);
+        if (fields.Count > 0) { vm.FieldsText = TextUtil.JoinTags(fields); filled++; }
+        if (local.About.Length >= 20) { vm.About = local.About; filled++; }
+        if (local.Links.Count > 0) { vm.Links = string.Join('\n', local.Links); filled++; }
+        return filled;
+    }
+
+    private static void ApplyInstitution(MentorProfileVm vm, string institution)
+    {
+        if (institution.Length < 2) return;
+        if (Catalog.MatchInstitution(institution) is { } match)
+        {
+            vm.InstitutionType = match.Type;
+            vm.Institution = match.Name;
+            return;
+        }
+        vm.Institution = institution;
+        var folded = institution.ToLower(Catalog.Tr);
+        if (folded.Contains("üniversite") || folded.Contains("university")) vm.InstitutionType = InstitutionType.University;
+    }
+
+    private async Task SetDocViewAsync()
+    {
+        var consentAt = await db.Users.AsNoTracking()
+            .Where(u => u.Id == CurrentUserId)
+            .Select(u => u.LlmConsentAt)
+            .FirstOrDefaultAsync();
+        ViewData["LlmConsent"] = consentAt is not null;
+        ViewData["LlmConsentAt"] = consentAt;
+        ViewData["LlmEnabled"] = gemini.Enabled;
+    }
 }

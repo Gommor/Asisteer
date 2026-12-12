@@ -112,6 +112,9 @@ using (var scope = app.Services.CreateScope())
         await db.Database.ExecuteSqlRawAsync("""CREATE UNIQUE INDEX IF NOT EXISTS "IX_Users_Username" ON "Users" ("Username");""");
         await db.Database.ExecuteSqlRawAsync("""CREATE UNIQUE INDEX IF NOT EXISTS "IX_Users_GoogleSubject" ON "Users" ("GoogleSubject") WHERE "GoogleSubject" IS NOT NULL;""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "MentorProfiles" ADD COLUMN IF NOT EXISTS "Department" character varying(120) NOT NULL DEFAULT '';""");
+        // Akademisyenin tek bağlantı alanı (ORCID/kurum sayfası) satır başına bir adres tutan bağlantı listesine taşındı.
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "MentorProfiles" ADD COLUMN IF NOT EXISTS "Links" character varying(1000);""");
+        await db.Database.ExecuteSqlRawAsync("""UPDATE "MentorProfiles" SET "Links" = "ProfileUrl" WHERE "Links" IS NULL AND "ProfileUrl" IS NOT NULL AND "ProfileUrl" <> '';""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "ContactEmail" character varying(254);""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "GithubUrl" character varying(300);""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "StudentProfiles" ADD COLUMN IF NOT EXISTS "OtherLinks" character varying(1000);""");

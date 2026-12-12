@@ -1,0 +1,37 @@
+@{
+    var llmConsent = ViewData["LlmConsent"] is true;
+    var llmConsentAt = ViewData["LlmConsentAt"] as DateTimeOffset?;
+    var back = ViewData["ConsentBack"] as string ?? "/akademisyen/profil/duzenle";
+}
+<div class="panel" id="yapay-zeka-onay">
+    <h2 class="h4 mb-2">Yapay zekâ ile işleme</h2>
+    <p class="text-muted">Özgeçmişinden profil doldurma ve proje belgesinden ilan doldurma Google Gemini ile yapılır. Modele gitmeden önce belgedeki e-posta, telefon, kimlik numarası, IBAN ve bağlantılar gizlenir; ad, formu doldurabilmek için gider. İstemezsen kullanma: alanları kendin doldurursun. <a href="/gizlilik#yapay-zeka">Ayrıntılar</a></p>
+    @if (llmConsent)
+    {
+        <p class="mb-2">Onay verdin@(llmConsentAt is DateTimeOffset at ? $" ({at.ToLocalTime():dd.MM.yyyy})" : "").</p>
+        <button type="button" class="btn btn-quiet btn-sm" data-confirm-open="#onay-geri-al">Onayı geri al</button>
+        <dialog id="onay-geri-al" class="logout-dialog" aria-labelledby="onay-geri-baslik">
+            <div class="logout-mark" aria-hidden="true">!</div>
+            <h2 class="h5 mb-2" id="onay-geri-baslik">Onayı geri al</h2>
+            <p class="mb-3">Onayı geri almaya emin misiniz? Belgelerin artık yapay zekâya gönderilmez.</p>
+            <form method="post" action="/akademisyen/yapay-zeka/onay-geri-al" class="logout-actions" data-once>
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="donus" value="@back" />
+                <button type="button" class="btn btn-quiet" data-confirm-cancel>Vazgeç</button>
+                <button type="submit" class="btn btn-danger-line">Onayı geri al</button>
+            </form>
+        </dialog>
+    }
+    else
+    {
+        <form method="post" action="/akademisyen/yapay-zeka/onay" data-once>
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="donus" value="@back" />
+            <label class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="llmonay" value="evet" required />
+                <span class="form-check-label">Yüklediğim özgeçmişin ve proje belgelerinin, tanınan kişisel bilgiler gizlendikten sonra Google Gemini ile işlenmesine izin veriyorum. İstediğim zaman geri alabilirim.</span>
+            </label>
+            <button type="submit" class="btn btn-line btn-sm">Onay ver</button>
+        </form>
+    }
+</div>

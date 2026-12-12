@@ -2,6 +2,8 @@
 @{
     ViewData["Title"] = Model.IsNew ? "Akademisyen profilini oluştur" : "Profili düzenle";
     Guid.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var selfId);
+    ViewData["ConsentBack"] = "/akademisyen/profil/duzenle" + (Model.ContinueToListing ? "?devam=ilan" : "");
+    ViewData["CvListing"] = Model.ContinueToListing;
 }
 <div class="container page">
     <div class="page-head">
@@ -14,15 +16,20 @@
         </div>
         @if (!Model.IsNew)
         {
-            <a class="btn btn-quiet" href="/akademisyenler/@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">Önizleme</a>
+            <a class="btn btn-quiet" href="/akademisyenler/@selfId">Önizleme</a>
         }
     </div>
+
+    <partial name="_LlmConsent" />
+    <partial name="_CvPanel" />
 
     <form method="post" asp-controller="Mentor" asp-action="Profile" data-once>
         <input type="hidden" asp-for="IsNew" />
         <input type="hidden" asp-for="ContinueToListing" />
         <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
         <div class="panel">
+            <h2 class="h4 mb-3">Sen</h2>
             <div class="row g-3">
                 <div class="col-md-6 field">
                     <label asp-for="FullName" class="form-label">Ad soyad</label>
@@ -44,6 +51,12 @@
                     </div>
                     <span asp-validation-for="Title" class="field-validation-error"></span>
                 </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 class="h4 mb-3">Kurum</h2>
+            <div class="row g-3">
                 <div class="col-md-6 field">
                     <label class="form-label" for="type-search">Kurum tipi</label>
                     <div class="combo" data-combo data-combo-mode="id">
@@ -104,23 +117,29 @@
                     <span asp-validation-for="City" class="field-validation-error"></span>
                 </div>
             </div>
-            <div class="field">
-                <label asp-for="FieldsText" class="form-label">Çalışma alanların</label>
-                <input asp-for="FieldsText" class="form-control" placeholder="göç çalışmaları, kentsel sosyoloji, nitel yöntemler" />
-                <div class="form-text">Virgülle ayır.</div>
-                <span asp-validation-for="FieldsText" class="field-validation-error"></span>
-            </div>
-            <div class="field">
-                <label asp-for="ProfileUrl" class="form-label">ORCID ya da kurum sayfası bağlantısı (isteğe bağlı)</label>
-                <input asp-for="ProfileUrl" class="form-control" placeholder="https://orcid.org/0000-0000-0000-0000" />
-                <span asp-validation-for="ProfileUrl" class="field-validation-error"></span>
-            </div>
+        </div>
+
+        <div class="panel">
+            <h2 class="h4 mb-3">Ne üzerine çalışıyorsun</h2>
+            <partial name="_FieldsPicker" model="Model" />
             <div class="field mb-0">
                 <label asp-for="About" class="form-label">Kısa tanıtım (isteğe bağlı)</label>
-                <textarea asp-for="About" class="form-control" rows="4" placeholder="Araştırma grubun, öğrencilerle nasıl çalıştığın."></textarea>
+                <textarea asp-for="About" class="form-control" rows="5" maxlength="1500" placeholder="Araştırma grubun, yürüttüğün projeler, öğrencilerle nasıl çalıştığın."></textarea>
                 <span asp-validation-for="About" class="field-validation-error"></span>
             </div>
         </div>
+
+        <div class="panel">
+            <h2 class="h4 mb-3">Bağlantılar</h2>
+            <p class="text-muted">İsteğe bağlı. Öğrenciler profilinde bu adreslere tıklayarak çalışmalarını görür.</p>
+            <div class="field mb-0">
+                <label asp-for="Links" class="form-label">Bağlantılar</label>
+                <textarea asp-for="Links" class="form-control" rows="4" maxlength="1000" placeholder="Her satıra bir adres: kişisel site, kurum sayfası, Google Scholar, ORCID, LinkedIn"></textarea>
+                <div class="form-text">Her satıra bir https adresi. En fazla 5.</div>
+                <span asp-validation-for="Links" class="field-validation-error"></span>
+            </div>
+        </div>
+
         <div class="mt-4 d-flex gap-2">
             <button type="submit" class="btn btn-brand btn-lg">@(Model.IsNew ? "Profilimi oluştur" : "Kaydet")</button>
             @if (!Model.IsNew)
