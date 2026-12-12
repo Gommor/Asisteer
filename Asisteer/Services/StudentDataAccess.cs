@@ -26,6 +26,24 @@ public static class StudentDataAccess
     }
 
     /// <summary>
+    /// CV için daha dar kural: akademisyen CV'yi yalnızca başvuru hâlâ açıkken (bekliyor, yedek listede) ya da
+    /// kabul edildiyse görür. Reddedilen, geri çekilen veya kapanan başvuruda CV 404 döner.
+    /// </summary>
+    public static bool IsCvOpen(ApplicationStatus status)
+        => status is ApplicationStatus.Pending or ApplicationStatus.Waitlisted or ApplicationStatus.Accepted;
+
+    public static async Task<bool> CanViewCvAsync(AppDbContext db, Guid viewerId, bool viewerIsMentor, Guid studentId, CancellationToken ct = default)
+    {
+        if (viewerId == Guid.Empty) return false;
+        if (viewerId == studentId) return true;
+        if (!viewerIsMentor) return false;
+        var hasOpenApplication = await db.Applications.AsNoTracking()
+            .AnyAsync(a => a.StudentId == studentId && a.Listing.MentorId == viewerId
+                && (a.Status == ApplicationStatus.Pending || a.Status == ApplicationStatus.Waitlisted || a.Status == ApplicationStatus.Accepted), ct);
+        return Decide(viewerId, viewerIsMentor, studentId, hasOpenApplication);
+    }
+
+    /// <summary>
     /// CV yanıtına güvenlik başlıkları: ara belleğe ve paylaşımlı önbelleğe yazılmaz, tarayıcı türü tahmin etmez,
     /// başka sayfaya gömülemez, adres bilgisi sızmaz.
     /// </summary>

@@ -148,7 +148,19 @@ public class MentorProfile
     public InstitutionType InstitutionType { get; set; }
     public string City { get; set; } = "";
     public List<string> Fields { get; set; } = [];
+    /// <summary>Eski tek bağlantı alanı (ORCID ya da kurum sayfası). Yeni kayıtlar <see cref="Links"/> kullanır.</summary>
     public string? ProfileUrl { get; set; }
+
+    /// <summary>Satır başına bir https adresi: kişisel site, kurum sayfası, Google Scholar, ORCID.</summary>
+    public string? Links { get; set; }
+
+    /// <summary>Gösterilecek bağlantılar. Eski kayıtlarda yalnızca tek bağlantı alanı doluysa o kullanılır.</summary>
+    [NotMapped]
+    public IReadOnlyList<string> LinkList =>
+        !string.IsNullOrWhiteSpace(Links)
+            ? Links.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            : string.IsNullOrWhiteSpace(ProfileUrl) ? [] : [ProfileUrl.Trim()];
+
     public string? About { get; set; }
     public DateTimeOffset? PublishedAt { get; set; }
     public int WizardStep { get; set; }

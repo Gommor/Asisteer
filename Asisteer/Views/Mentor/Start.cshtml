@@ -7,6 +7,9 @@
     var verified = ViewBag.VerifiedEmail as string;
     ViewData["Title"] = "Akademisyen profilini oluştur";
     string Href(int n) => "/akademisyen/baslangic?adim=" + n + (listing ? "&devam=ilan" : "");
+    ViewData["ConsentBack"] = Href(1);
+    ViewData["CvWizard"] = true;
+    ViewData["CvListing"] = listing;
 }
 <div class="container page onboard">
     <div class="page-head">
@@ -30,6 +33,11 @@
         }
     </nav>
     <div class="onboard-slide">
+        @if (step == 1)
+        {
+            <partial name="_LlmConsent" />
+            <partial name="_CvPanel" />
+        }
         <form method="post" action="/akademisyen/baslangic" data-once class="panel">
             @Html.AntiForgeryToken()
             <input type="hidden" name="adim" value="@step" />
@@ -132,16 +140,11 @@
             }
             else if (step == 3)
             {
-                <h2 class="h4 mb-3">Çalışma alanların</h2>
-                <div class="field">
-                    <label asp-for="FieldsText" class="form-label">Alanlar</label>
-                    <input asp-for="FieldsText" class="form-control" placeholder="göç çalışmaları, nitel yöntemler" />
-                    <div class="form-text">Virgülle ayır.</div>
-                    <span asp-validation-for="FieldsText" class="field-validation-error"></span>
-                </div>
+                <h2 class="h4 mb-3">Ne üzerine çalışıyorsun</h2>
+                <partial name="_FieldsPicker" model="Model" />
                 <div class="field">
                     <label asp-for="About" class="form-label">Kısa tanıtım (isteğe bağlı)</label>
-                    <textarea asp-for="About" class="form-control" rows="4"></textarea>
+                    <textarea asp-for="About" class="form-control" rows="4" maxlength="1500" placeholder="Araştırma grubun, yürüttüğün projeler, öğrencilerle nasıl çalıştığın."></textarea>
                 </div>
                 <div class="d-flex flex-wrap gap-2 mt-3">
                     <button type="submit" class="btn btn-brand">Devam</button>
@@ -150,12 +153,13 @@
             }
             else if (step == 4)
             {
-                <h2 class="h4 mb-2">Bağlantı</h2>
+                <h2 class="h4 mb-2">Bağlantılar</h2>
                 <p class="text-muted">İsteğe bağlı. Tamam, e-posta doğrulamasına geçirir.</p>
                 <div class="field">
-                    <label asp-for="ProfileUrl" class="form-label">ORCID ya da kurum sayfası</label>
-                    <input asp-for="ProfileUrl" class="form-control" placeholder="https://orcid.org/..." />
-                    <span asp-validation-for="ProfileUrl" class="field-validation-error"></span>
+                    <label asp-for="Links" class="form-label">Bağlantılar</label>
+                    <textarea asp-for="Links" class="form-control" rows="4" maxlength="1000" placeholder="Her satıra bir adres: kişisel site, kurum sayfası, Google Scholar, ORCID, LinkedIn"></textarea>
+                    <div class="form-text">Her satıra bir https adresi. En fazla 5.</div>
+                    <span asp-validation-for="Links" class="field-validation-error"></span>
                 </div>
                 <div class="d-flex flex-wrap gap-2 mt-3">
                     <button type="submit" class="btn btn-brand">Tamam</button>
@@ -198,6 +202,15 @@
                             <span class="chip">@f</span>
                         }
                     </div>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Links))
+                {
+                    <ul class="list-unstyled small mt-3 mb-0">
+                        @foreach (var link in Model.Links.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                        {
+                            <li>@link</li>
+                        }
+                    </ul>
                 }
                 <div class="d-flex flex-wrap gap-2 mt-4">
                     <button type="submit" class="btn btn-brand btn-lg">Profilimi yayınla</button>

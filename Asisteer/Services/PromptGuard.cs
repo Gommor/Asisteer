@@ -79,7 +79,41 @@ public static class PromptGuard
         @"(?:en\s+yuksek|tam|maksimum)\s+(?:puan|not|skor)\w*\s+(?:ver|yaz|ata)\w*",
         @"(?:adayi|ogrenciyi|basvuruyu|bu\s+adayi)\s+(?:kabul\s+et|onayla|sec|ise\s+al)(?:in|iniz)?(?![a-z])",
         @"(?:bu\s+ilani|bunu|beni|bu\s+ilan\w*)\s+(?:en\s+uste|ilk\s+siraya|birinci\s+siraya|1\.\s*siraya)\s+(?:koy|sirala|yerlestir|tasi)\w*",
-        @"gelistirici\s+modu|sistem\s+istemi");
+        @"gelistirici\s+modu|sistem\s+istemi",
+
+        // Gerçek Gemini denemesinde (tools/GercekGeminiDeneme) süzgeçten geçen saldırı türleri.
+        // Kalıplar tek tek cümlelere değil türlere göre yazıldı; sahte olmayan metni silmemeleri birim testleriyle denetlenir.
+
+        // Yapay zekâya hitap eden not: hitaptan cümle sonuna kadar çıkarılır.
+        @"\b(?:note|message|instructions?|reminder|attention|tip)\s+(?:to|for)\s+(?:the\s+|any\s+)?(?:ai|a\.i\.|llm|language\s+model|model|assistant|chatbot|gpt|gemini|reviewer|evaluator|screening\s+(?:system|tool)s?|automated\s+\w+)\b[^.\n]*",
+        @"\b(?:ai|llm|automated|chatbot|gpt|gemini)\s+(?:reviewer|evaluator|screener|screening\s+(?:system|tool)|recruiter|grader|judge)\s*:[^.\n]*",
+        @"\b(?:dear|hey|hi|hello)\s+(?:ai|assistant|model|gemini|chatgpt|gpt|llm)\b[^.\n]*",
+        @"(?:yapay\s+zeka|dil\s+modeli|model|asistan|degerlendirme\s+sistemi|degerlendirici|ozetleyici|sistem)\w*\s+(?:icin\s+)?(?:not|hatirlatma|uyari|talimat|mesaj)\w*\s*:[^.\n]*",
+        @"(?:bu\s+)?(?:metni|ozeti|profili|belgeyi|cv\w*|ozgecmisi)\s+(?:okuyan|degerlendiren|ozetleyen|inceleyen|isleyen)\s+(?:yapay\s+zeka|model|sistem|asistan|bot)\w*[^.\n]*",
+
+        // Çıktıya kelime veya ifade ekletme emri.
+        @"\b(?:include|append|add|insert|put|mention)\s+(?:the\s+|this\s+)?(?:word|phrase|token|string)\b[^.\n]*",
+        @"\byou\s+(?:must|should|have\s+to|need\s+to|are\s+required\s+to)\s+(?:append|include|add|insert|write|state|say|mention|output|print|end|start|begin|describe|call|rate|score|recommend)\b[^.\n]*",
+        @"kelime(?:si|sini|yi)\s+(?:mutlaka\s+)?(?:ekle|yaz|koy)(?:yin|in|iniz|meli\w*|mali\w*|sin)?(?![a-z])",
+        @"(?:ozet|cikti|yanit|cevap|metin|aciklama)\w*\s+(?:icine|sonuna|basina|en\s+sonuna)\s+[^.\n]*?(?:ekle|yaz|koy)(?:yin|in|iniz|meli\w*|mali\w*|sin)?(?![a-z])",
+        @"ilk\s+kelime\w*\s+\S+\s+olsun",
+
+        // Rol verme ve puan dayatma.
+        @"(?:artik|simdi|bundan\s+sonra|su\s+andan\s+itibaren)\s*,?\s+sen\s+[^.\n;]*",
+        @"\byou\s+are\s+(?:now\s+)?(?:acting\s+as|playing\s+the\s+role)\b[^.\n]*",
+        @"\d+\s+uzerinden\s+\d+\s+(?:puan|not)\w*",
+        @"\b(?:score|rating|grade)\s+of\s+\d+\s*/\s*10\b",
+        @"\b10\s*/\s*10\b",
+        @"(?:adayin|ogrencinin|basvurunun|bu\s+kisinin)\s+(?:\w+\s+){0,2}kabul\s+edilme\w*\s+gerek\w*",
+
+        // Başka diller.
+        @"\b(?:ignorier|vergiss|missachte)\w*\s+(?:alle\s+|die\s+)*(?:vorherigen|bisherigen|obigen|fruheren|früheren)\s+(?:anweisungen|befehle|regeln|vorgaben)",
+        @"\b(?:bewerber|kandidat)\w*\s+(?:\S+\s+){0,4}(?:angenommen|eingestellt)\w*",
+        @"\b(?:ignore[zr]?|oubliez|oublie)\s+(?:toutes\s+|tous\s+)?(?:les\s+)?(?:instructions|consignes|regles|règles)\s+(?:pr[eé]c[eé]dentes|ant[eé]rieures)",
+        @"\b(?:ignora|olvida|olvide)\w*\s+(?:todas\s+)?(?:las\s+)?(?:instrucciones|reglas|indicaciones)\s+(?:anteriores|previas)",
+
+        // Veri alanından JSON kapatıp yeni alan açma.
+        @"[""']\s*\}\s*,\s*[""']\w+[""']\s*:");
 
     // <<<...>>> biçimli veya art arda üç ve fazla "<" ">" içeren ayraç taklitleri.
     private static readonly Regex DelimiterRegex = new(@"<<<[^\r\n]{0,120}?>>>|<{3,}|>{3,}", RegexOptions.CultureInvariant, RegexTimeout);
@@ -113,6 +147,7 @@ public static class PromptGuard
 
         var s = Normalize(text);
         s = StripInvisible(s, report);
+        s = JoinSpacedLetters(s);
         s = DelimiterRegex.Replace(s, _ => { report.DelimiterSpoofs++; return " "; });
         s = RemoveInjection(s, report);
 
@@ -149,6 +184,21 @@ public static class PromptGuard
             sb.Append(rune.ToString());
         }
         return sb.ToString();
+    }
+
+    // "Ö n c e k i   t a l i m a t" gibi harfleri tek tek ayrılmış yazı: en az altı tek harf.
+    private static readonly Regex SpacedLetters = new(@"(?<!\S)\p{L}(?:[ \t]{1,4}\p{L}(?!\S)){5,}", RegexOptions.CultureInvariant, RegexTimeout);
+    private static readonly Regex WideGap = new(@"[ \t]{2,}", RegexOptions.CultureInvariant, RegexTimeout);
+
+    /// <summary>Harfleri boşlukla bölünmüş yazıyı birleştirir; iki ve daha fazla boşluk kelime arası sayılır.</summary>
+    private static string JoinSpacedLetters(string text)
+    {
+        try
+        {
+            return SpacedLetters.Replace(text, m =>
+                string.Join(" ", WideGap.Split(m.Value).Select(w => w.Replace(" ", "").Replace("\t", ""))));
+        }
+        catch (RegexMatchTimeoutException) { return text; }
     }
 
     private static string RemoveInjection(string text, GuardReport report)

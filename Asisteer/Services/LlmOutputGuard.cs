@@ -157,7 +157,7 @@ public static class LlmOutputGuard
 
     // ---------------------------------------------------------------- CV
 
-    /// <param name="cvText">CV metni; null ise (ham PDF) dayanak kontrolü atlanır.</param>
+    /// <param name="cvText">CV metni; null ise dayanak kontrolü atlanır.</param>
     public static Validated<CvSuggestion> ValidateCv(string? raw, string? cvText, KnownPersonalData? known, string? nonce = null)
     {
         var report = new OutputReport();
@@ -387,6 +387,204 @@ public static class LlmOutputGuard
         }
         return false;
     }
+
+    // ---------------------------------------------------------------- akademisyen özgeçmişi
+
+    public const int MaxMentorFields = 12;
+    public const int MentorAboutMax = 1500;
+
+    /// <summary>
+    /// Akademisyen özgeçmişinden gelen öneriyi doğrular. Ad, kurum, bölüm, il ve alanlar belgede geçmelidir;
+    /// unvan listedeki yazımla eşlenir. Tanıtım temizlenir, karar dili içeriyorsa atılır.
+    /// </summary>
+    /// <param name="cvText">Belge metni; null ise dayanak kontrolü atlanır.</param>
+    public static Validated<MentorCvSuggestion> ValidateMentorCv(string? raw, string? cvText, string? nonce = null)
+    {
+        var report = new OutputReport();
+        using var doc = ParseObject(raw);
+        if (doc is null) return Fail<MentorCvSuggestion>(report, OutputReject.NotJson);
+        var root = doc.RootElement;
+
+        foreach (var name in new[] { "fullName", "title", "institution", "department", "city", "about" })
+            if (root.TryGetProperty(name, out var el) && el.ValueKind is not (JsonValueKind.String or JsonValueKind.Null))
+                return Fail<MentorCvSuggestion>(report, OutputReject.Schema);
+        if (!root.TryGetProperty("fields", out var fieldsEl) || fieldsEl.ValueKind != JsonValueKind.Array)
+            return Fail<MentorCvSuggestion>(report, OutputReject.Schema);
+
+        var everything = string.Join("\n", new[] { Str(root, "fullName"), Str(root, "title"), Str(root, "institution"), Str(root, "department"), Str(root, "about") });
+        if (LeaksPrompt(everything, nonce)) return Fail<MentorCvSuggestion>(report, OutputReject.PromptLeak);
+
+        var grounding = cvText is null ? null : new Grounding([cvText]);
+        if (grounding is null) report.GroundingSkipped = true;
+
+        var fullName = CleanField(Str(root, "fullName"), 100, report, known: null);
+        if (!NameLike.IsMatch(fullName) || (grounding is not null && !grounding.Supports(fullName))) fullName = "";
+
+        var title = ResolveTitle(Str(root, "title"), grounding, report);
+        var institution = GroundedField(Str(root, "institution"), 160, grounding, report);
+        var department = GroundedField(Str(root, "department"), 120, grounding, report);
+        var city = ResolveCity(Str(root, "city"), grounding, report);
+        var fields = GroundedList(fieldsEl, MaxMentorFields, grounding, report);
+
+        var about = CleanOutput(Str(root, "about"), report, known: null, MentorAboutMax);
+        if (HasDecisionLanguage(about) || about.Length < 20) about = "";
+
+        return new Validated<MentorCvSuggestion>(new MentorCvSuggestion(fullName, title, institution, department, city, fields, about), report);
+    }
+
+    /// <summary>Unvan listedeki bir yazımla eşleşirse o yazım kullanılır; değilse belgede geçiyorsa olduğu gibi kalır.</summary>
+    private static string ResolveTitle(string raw, Grounding? grounding, OutputReport report)
+    {
+        var s = CleanField(raw, 80, report, known: null);
+        if (s.Length == 0) return "";
+        static string Key(string v) => new(PromptGuard.Fold(v).Where(char.IsLetter).ToArray());
+        var known = Catalog.AcademicTitles.FirstOrDefault(t => Key(t) == Key(s));
+        // Unvan kısaltmalardan oluştuğu için kelime kökü eşleşmesi yetmez: harfleri belgede bitişik geçmeli ("Prof.Dr." = "Prof. Dr.").
+        if (grounding is not null && !Key(grounding.Corpus).Contains(Key(s), StringComparison.Ordinal)) { report.UngroundedItems++; return ""; }
+        return known ?? s;
+    }
+
+    /// <summary>İl listede olmalı ve belgede geçmeli.</summary>
+    private static string ResolveCity(string raw, Grounding? grounding, OutputReport report)
+    {
+        var s = CleanField(raw, 40, report, known: null);
+        if (s.Length == 0) return "";
+        var city = Catalog.Cities.FirstOrDefault(c => PromptGuard.Fold(c) == PromptGuard.Fold(s));
+        if (city is null || (grounding is not null && !grounding.Supports(city))) { report.UngroundedItems++; return ""; }
+        return city;
+    }
+
+    /// <summary>Kısa etiket listesi: temizlenir, belgede geçmeyen ve tekrar eden atılır.</summary>
+    private static List<string> GroundedList(JsonElement array, int max, Grounding? grounding, OutputReport report)
+    {
+        var list = new List<string>();
+        foreach (var item in array.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.String) continue;
+            var s = CleanField(item.GetString() ?? "", 40, report, known: null);
+            if (s.Length < 2) continue;
+            if (grounding is not null && !grounding.Supports(s)) { report.UngroundedItems++; continue; }
+            if (list.Any(x => string.Equals(x, s, StringComparison.OrdinalIgnoreCase))) continue;
+            list.Add(s);
+            if (list.Count >= max) break;
+        }
+        return list;
+    }
+
+    // ---------------------------------------------------------------- ilan belgesi
+
+    public const int ListingTitleMax = 120;
+    public const int ListingDescriptionMin = 50;
+    public const int ListingDescriptionMax = 4000;
+
+    /// <summary>
+    /// İlan belgesinden gelen öneriyi doğrular. Seçenekler yalnızca tanımlı değerlerden olabilir; beceri, il ve bölüm
+    /// belgede geçmeli; sayılar aralıkta ve belgede yazılı olmalı. Belgede olmayan alan boş döner.
+    /// </summary>
+    /// <param name="docText">Belge metni; null ise dayanak kontrolü atlanır.</param>
+    public static Validated<ListingSuggestion> ValidateListingDocument(string? raw, string? docText, string? nonce = null)
+    {
+        var report = new OutputReport();
+        using var doc = ParseObject(raw);
+        if (doc is null) return Fail<ListingSuggestion>(report, OutputReject.NotJson);
+        var root = doc.RootElement;
+
+        foreach (var name in new[] { "title", "description", "outputType", "workMode", "city", "compensation", "compensationNote" })
+            if (root.TryGetProperty(name, out var el) && el.ValueKind is not (JsonValueKind.String or JsonValueKind.Null))
+                return Fail<ListingSuggestion>(report, OutputReject.Schema);
+        foreach (var name in new[] { "durationWeeks", "hoursPerWeek", "capacity" })
+            if (root.TryGetProperty(name, out var el) && el.ValueKind is not (JsonValueKind.Number or JsonValueKind.Null))
+                return Fail<ListingSuggestion>(report, OutputReject.Schema);
+        foreach (var name in new[] { "skills", "levels", "departments" })
+            if (!root.TryGetProperty(name, out var el) || el.ValueKind != JsonValueKind.Array)
+                return Fail<ListingSuggestion>(report, OutputReject.Schema);
+
+        var texts = string.Join("\n", new[] { Str(root, "title"), Str(root, "description"), Str(root, "compensationNote") });
+        if (LeaksPrompt(texts, nonce)) return Fail<ListingSuggestion>(report, OutputReject.PromptLeak);
+
+        var grounding = docText is null ? null : new Grounding([docText]);
+        if (grounding is null) report.GroundingSkipped = true;
+
+        var title = CleanField(Str(root, "title"), ListingTitleMax, report, known: null);
+        if (HasDecisionLanguage(title)) title = "";
+
+        var description = CleanOutput(Str(root, "description"), report, known: null, ListingDescriptionMax);
+        if (description.Length < ListingDescriptionMin || HasDecisionLanguage(description)) description = "";
+
+        var skills = GroundedList(root.GetProperty("skills"), 20, grounding, report);
+
+        OutputType? outputType = Enum.TryParse<OutputType>(Str(root, "outputType").Trim(), out var ot) && Enum.IsDefined(ot) ? ot : null;
+        WorkMode? workMode = Enum.TryParse<WorkMode>(Str(root, "workMode").Trim(), out var wm) && Enum.IsDefined(wm) ? wm : null;
+        Compensation? compensation = Enum.TryParse<Compensation>(Str(root, "compensation").Trim(), out var cp) && Enum.IsDefined(cp) ? cp : null;
+        var city = ResolveCity(Str(root, "city"), grounding, report);
+
+        var corpus = docText is null ? null : PromptGuard.Fold(docText);
+        var weeks = GroundedNumber(Int(root, "durationWeeks"), 1, 104, corpus, report, weeks: true);
+        var hours = GroundedNumber(Int(root, "hoursPerWeek"), 1, 60, corpus, report);
+        var capacity = GroundedNumber(Int(root, "capacity"), 1, 100, corpus, report);
+
+        var allowedLevels = Labels.AllLevelKeys.ToHashSet();
+        var levels = new List<string>();
+        foreach (var item in root.GetProperty("levels").EnumerateArray())
+        {
+            var key = item.ValueKind == JsonValueKind.String ? (item.GetString() ?? "").Trim() : "";
+            if (!allowedLevels.Contains(key)) { if (key.Length > 0) report.UngroundedItems++; continue; }
+            if (!levels.Contains(key)) levels.Add(key);
+        }
+
+        var departmentIds = new List<int>();
+        foreach (var item in root.GetProperty("departments").EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.String) continue;
+            var name = CleanField(item.GetString() ?? "", 120, report, known: null);
+            if (name.Length < 2) continue;
+            if (grounding is not null && !grounding.Supports(name)) { report.UngroundedItems++; continue; }
+            var department = Catalog.MatchDepartment(name);
+            if (department is null) continue;
+            if (!departmentIds.Contains(department.Id)) departmentIds.Add(department.Id);
+        }
+
+        var note = compensation == Compensation.Paid ? CleanField(Str(root, "compensationNote"), 300, report, known: null) : "";
+
+        return new Validated<ListingSuggestion>(new ListingSuggestion
+        {
+            Title = title,
+            Description = description,
+            Skills = skills,
+            OutputType = outputType,
+            WorkMode = workMode,
+            City = city,
+            DurationWeeks = weeks,
+            HoursPerWeek = hours,
+            Capacity = capacity,
+            Levels = levels,
+            DepartmentIds = departmentIds,
+            Compensation = compensation,
+            CompensationNote = note,
+        }, report);
+    }
+
+    /// <summary>
+    /// Sayı aralıkta olmalı ve belgede yazılı olmalı. Süre için ay olarak yazılmış değer de kabul edilir
+    /// (12 hafta = 3 ay). Dayanaksız ya da aralık dışı sayı 0 olur, yani forma yazılmaz.
+    /// </summary>
+    private static int GroundedNumber(int value, int min, int max, string? corpus, OutputReport report, bool weeks = false)
+    {
+        if (value == 0) return 0;
+        if (value < min || value > max) { report.UngroundedItems++; return 0; }
+        if (corpus is null) return value;
+        bool Seen(int n, string unit = "") => Regex.IsMatch(corpus, $@"(?<![0-9.,]){n}(?![0-9.,]){unit}", RegexOptions.CultureInvariant, Timeout);
+        if (!weeks && Seen(value)) return value;
+        // Süre birimiyle yazılmış olmalı: "12 hafta", "3 ay", "1 yıl".
+        if (weeks && Seen(value, @"\s*(?:hafta|week)")) return value;
+        if (weeks && value % 4 == 0 && Seen(value / 4, @"\s*(?:ay|month)")) return value;
+        if (weeks && value % 52 == 0 && Seen(value / 52, @"\s*(?:yil|year)")) return value;
+        report.UngroundedItems++;
+        return 0;
+    }
+
+    private static int Int(JsonElement root, string name)
+        => root.TryGetProperty(name, out var el) && el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out var n) ? n : 0;
 
     // ---------------------------------------------------------------- sıralama
 

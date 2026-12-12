@@ -71,8 +71,9 @@ public class MentorProfileVm
     [Required(ErrorMessage = "En az bir çalışma alanı yaz.")]
     public string? FieldsText { get; set; }
 
-    [Url(ErrorMessage = "Geçerli bir adres gir (https://...)."), StringLength(300)]
-    public string? ProfileUrl { get; set; }
+    /// <summary>Satır başına bir adres: kişisel site, kurum sayfası, Google Scholar, ORCID. En fazla 5.</summary>
+    [StringLength(1000)]
+    public string? Links { get; set; }
 
     [StringLength(1500)]
     public string? About { get; set; }

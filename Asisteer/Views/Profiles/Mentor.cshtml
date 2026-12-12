@@ -55,9 +55,19 @@
             <div class="panel">
                 <h2 class="h5">Çalışma alanları</h2>
                 <div>@foreach (var f in p.Fields) { <span class="chip">@f</span> }</div>
-                @if (!string.IsNullOrWhiteSpace(p.ProfileUrl))
+                @if (p.LinkList.Count > 0)
                 {
-                    <p class="mt-3 mb-0"><a href="@p.ProfileUrl" target="_blank" rel="noopener nofollow">Profil bağlantısı</a></p>
+                    <h2 class="h6 mt-3 mb-2">Bağlantılar</h2>
+                    <ul class="list-unstyled mb-0 small">
+                        @foreach (var link in p.LinkList)
+                        {
+                            var label = Uri.TryCreate(link, UriKind.Absolute, out var u)
+                                ? (u.Host.StartsWith("www.") ? u.Host[4..] : u.Host) + u.AbsolutePath.TrimEnd('/')
+                                : link;
+                            if (label.Length > 48) label = label[..47] + "…";
+                            <li class="mb-1 text-break"><a href="@link" target="_blank" rel="noopener noreferrer nofollow">@label</a></li>
+                        }
+                    </ul>
                 }
                 <hr />
                 <div class="stat"><div class="n">@Model.CompletedProjects</div><div class="small text-muted">Tamamlanan proje</div></div>

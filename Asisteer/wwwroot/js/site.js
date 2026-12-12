@@ -81,15 +81,17 @@ document.addEventListener("DOMContentLoaded", function () {
 if (document.readyState !== "loading") initHeroShowcase();
 
 function initCvReadProgress() {
-    var form = document.getElementById("cv");
+    // Öğrenci ve akademisyen CV'si için id="cv"; ilan belgesi gibi diğer okuma formları için data-doc-progress.
+    var form = document.querySelector("form[data-doc-progress]") || document.getElementById("cv");
     var box = form && form.querySelector("[data-cv-progress]");
     if (!form || !box || form.getAttribute("data-cv-progress-ready") === "1") return;
     form.setAttribute("data-cv-progress-ready", "1");
     var note = box.querySelector("[data-cv-progress-note]");
     var order = ["send", "sent", "work", "fill"];
+    var doc = form.getAttribute("data-doc-label") || "CV";
     var notes = {
-        send: "CV gönderiliyor.",
-        work: "CV gönderildi. Bilgiler işleniyor. Her şey yolunda; model tanıtımı yazarken bekle, sayfayı kapatma.",
+        send: doc + " gönderiliyor.",
+        work: doc + " gönderildi. Bilgiler işleniyor. Her şey yolunda; model yanıtı yazarken bekle, sayfayı kapatma.",
         fill: "Yanıt geldi. Form dolduruluyor."
     };
 
@@ -130,7 +132,7 @@ function initCvReadProgress() {
         xhr.upload.addEventListener("load", function () { paint("work"); });
         xhr.addEventListener("load", function () {
             if (xhr.status < 200 || xhr.status >= 300 || !xhr.responseText) {
-                fail("CV okunamadı. Tekrar dene.");
+                fail(doc + " okunamadı. Tekrar dene.");
                 return;
             }
             paint("fill");
@@ -138,7 +140,7 @@ function initCvReadProgress() {
             document.write(xhr.responseText);
             document.close();
         });
-        xhr.addEventListener("error", function () { fail("CV gönderilemedi. Bağlantını kontrol edip tekrar dene."); });
+        xhr.addEventListener("error", function () { fail(doc + " gönderilemedi. Bağlantını kontrol edip tekrar dene."); });
         xhr.addEventListener("timeout", function () { fail("Yanıt gelmedi. Tekrar dene."); });
         xhr.send(new FormData(form));
     }, true);
@@ -518,6 +520,8 @@ function initSkillPicker(root) {
 
     var data = JSON.parse(catalogEl.textContent);
     var max = parseInt(root.getAttribute("data-max"), 10) || 20;
+    // Akademisyenin çalışma alanları gibi başka listeler için sözcük: "beceri" yerine "alan".
+    var noun = root.getAttribute("data-skill-noun") || "beceri";
     var lower = function (s) { return s.toLocaleLowerCase("tr-TR").trim(); };
     var el = function (sel) { return root.querySelector(sel); };
 
@@ -551,7 +555,7 @@ function initSkillPicker(root) {
             selected = selected.filter(function (s) { return lower(s) !== k; });
             warn = "";
         } else if (selected.length >= max) {
-            warn = "En fazla " + max + " beceri seçebilirsin.";
+            warn = "En fazla " + max + " " + noun + " seçebilirsin.";
         } else {
             selected.push(label);
             warn = "";
@@ -578,7 +582,7 @@ function initSkillPicker(root) {
             empty.className = "skill-empty";
             empty.textContent = root.hasAttribute("data-skill-pop")
                 ? "Tıkla: ara, listeden seç veya yazıp Enter'a bas"
-                : "Henüz beceri seçmedin.";
+                : "Henüz " + noun + " seçmedin.";
             box.appendChild(empty);
         }
         selected.forEach(function (s) {
@@ -587,7 +591,7 @@ function initSkillPicker(root) {
             b.className = "skill-chip on removable";
             b.textContent = s;
             b.title = "Kaldır";
-            b.setAttribute("aria-label", s + " becerisini kaldır");
+            b.setAttribute("aria-label", s + " " + noun + " etiketini kaldır");
             b.addEventListener("click", function () { toggle(s); });
             box.appendChild(b);
         });
