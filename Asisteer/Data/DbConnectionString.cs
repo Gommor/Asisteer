@@ -14,7 +14,12 @@ public static class DbConnectionString
         var v = value.Trim();
         if (!v.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase)
             && !v.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase))
-            return v;
+        {
+            var kv = new NpgsqlConnectionStringBuilder(v);
+            // Kerberos (GSS) şifrelemesi denenmez: kapsayıcıda kütüphanesi yok, SSL zaten var. Elle yazıldıysa dokunulmaz.
+            if (!v.Contains("GSS", StringComparison.OrdinalIgnoreCase)) kv.GssEncryptionMode = GssEncryptionMode.Disable;
+            return kv.ConnectionString;
+        }
 
         var uri = new Uri(v);
         var b = new NpgsqlConnectionStringBuilder
@@ -29,6 +34,9 @@ public static class DbConnectionString
 
         // Uzak sunucu: şifreli bağlantı varsayılan. Adresteki sslmode varsa o geçerli.
         b.SslMode = SslMode.Require;
+        b.GssEncryptionMode = GssEncryptionMode.Disable;
+        // Neon boşta kalınca uyur; uyanması birkaç saniye sürebilir.
+        b.Timeout = 30;
         foreach (var part in uri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
         {
             var kv = part.Split('=', 2);

@@ -7,6 +7,8 @@ COPY Asisteer/ Asisteer/
 RUN dotnet publish Asisteer/Asisteer.csproj -c Release -o /app --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
+# Npgsql'in yüklemeye çalıştığı Kerberos kütüphanesi; yoksa bağlantı sırasında süreç çökebiliyor.
+RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /app .
 # Render gibi servisler önde HTTPS'i kendisi karşılar ve isteği X-Forwarded-* başlıklarıyla iletir.

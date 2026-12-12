@@ -278,8 +278,13 @@ public class DocumentVerificationRulesTests
 public class DbConnectionStringTests
 {
     [Fact]
-    public void KeyValue_StaysAsIs() =>
-        Assert.Equal("Host=localhost;Database=x", Asisteer.Data.DbConnectionString.Normalize("Host=localhost;Database=x"));
+    public void KeyValue_KeepsValues_AndDisablesGss()
+    {
+        var b = new Npgsql.NpgsqlConnectionStringBuilder(Asisteer.Data.DbConnectionString.Normalize("Host=localhost;Database=x"));
+        Assert.Equal("localhost", b.Host);
+        Assert.Equal("x", b.Database);
+        Assert.Equal(Npgsql.GssEncryptionMode.Disable, b.GssEncryptionMode);
+    }
 
     [Fact]
     public void Url_IsConverted_WithSsl()
@@ -292,6 +297,7 @@ public class DbConnectionStringTests
         Assert.Equal("kullanici", b.Username);
         Assert.Equal("p@rola", b.Password);
         Assert.Equal(Npgsql.SslMode.Require, b.SslMode);
+        Assert.Equal(Npgsql.GssEncryptionMode.Disable, b.GssEncryptionMode);
     }
 
     [Fact]
