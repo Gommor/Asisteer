@@ -261,7 +261,7 @@ public static class LoginLockout
 public static class GoogleLink
 {
     public const string UnconfirmedMessage =
-        "Bu e-posta kullanıcı adı ve şifreyle açılmış bir hesapta kayıtlı ama doğrulanmamış. Kullanıcı adınla giriş yap ve profilindeki Doğrula düğmesiyle adresini onayla; sonra Google ile de girebilirsin.";
+        "Bu e-posta kullanıcı adı ve şifreyle açılmış bir hesapta kayıtlı ama doğrulanmamış. Kullanıcı adınla giriş yap ve Bildirimler ve hesap sayfasındaki Doğrula düğmesiyle adresini onayla; sonra Google ile de girebilirsin.";
 
     /// <summary>Yalnızca sahibi kanıtlanmış adres bağlanır; yazılmış ama doğrulanmamış adres bağlanmaz.</summary>
     public static bool CanLinkByEmail(DateTimeOffset? accountEmailConfirmedAt) => accountEmailConfirmedAt is not null;

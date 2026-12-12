@@ -112,5 +112,5 @@ public class SettingsController(AccountEmailService accountEmail, AccountDataSer
     }
 
     private IActionResult BackToProfile() =>
-        Redirect((IsMentor ? "/akademisyen/profil/duzenle" : "/ogrenci/profil/duzenle") + "#hesap");
+        Redirect("/bildirimler#hesap");
 }

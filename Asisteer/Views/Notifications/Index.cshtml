@@ -1,12 +1,12 @@
 @model List<Notification>
 @{
-    ViewData["Title"] = "Bildirimler";
+    ViewData["Title"] = "Bildirimler ve hesap";
 }
 <div class="container page" style="max-width: 820px;">
     <div class="page-head">
         <div>
-            <h1 class="h2 mb-0">Bildirimler</h1>
-            <p>Başvurular, mesajlar, sorular, davetler ve son tarihler. E-posta bildirimlerini profilindeki Hesap bölümünden açıp kapatabilirsin.</p>
+            <h1 class="h2 mb-0">Bildirimler ve hesap</h1>
+            <p>Başvurular, mesajlar, sorular, davetler ve son tarihler. Hesap e-postan ve e-posta bildirim tercihin sayfanın altında.</p>
         </div>
         @if (Model.Any(n => n.ReadAt is null))
         {
@@ -40,4 +40,8 @@
             }
         </ul>
     }
+
+    <div class="mt-4">
+        @await Component.InvokeAsync("AccountPanel")
+    </div>
 </div>

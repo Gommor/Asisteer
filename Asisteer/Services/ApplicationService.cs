@@ -95,7 +95,7 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
 
     /// <summary>Bilgilendirme e-postalarının altındaki kapatma notu. Hesap güvenliği e-postalarında yoktur.</summary>
     public const string NotificationFooter =
-        "<p style=\"color:#5e6a75;font-size:12px\">Bu e-postaları almak istemiyorsan profilindeki Hesap bölümünden kapatabilirsin.</p>";
+        "<p style=\"color:#5e6a75;font-size:12px\">Bu e-postaları almak istemiyorsan Asisteer'de Bildirimler ve hesap sayfasından kapatabilirsin.</p>";
 
     private static string? ValidateAnswer(ListingQuestion q, string[] values)
     {

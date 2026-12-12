@@ -22,7 +22,7 @@ public static class ProfileStrength
             new("Hedefini en az 100 karakterle anlat", "/ogrenci/profil/duzenle", (p.Goal?.Trim().Length ?? 0) >= 100),
             new("CV ekle", "/ogrenci/profil/duzenle#cv", hasCv),
             new("GitHub ya da başka bir bağlantı ekle", "/ogrenci/profil/duzenle", !string.IsNullOrWhiteSpace(p.GithubUrl) || p.OtherLinkList.Count > 0),
-            new("Hesap e-postanı doğrula", "/ogrenci/profil/duzenle#hesap", accountEmailConfirmed),
+            new("Hesap e-postanı doğrula", "/bildirimler#hesap", accountEmailConfirmed),
             new("Okul e-postanı doğrula (mavi rozet)", "/ogrenci/profil?dogrula=1", institutionalVerified),
         };
         var done = steps.Count(s => s.Done);

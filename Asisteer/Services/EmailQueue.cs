@@ -28,7 +28,7 @@ public sealed class EmailQueue(AppDbContext db)
     public static TimeSpan Backoff(int attempts) => TimeSpan.FromMinutes(Math.Max(1, attempts * attempts));
 
     public const string Footer =
-        "<p style=\"color:#5e6a75;font-size:12px\">Bu e-postaları almak istemiyorsan profilindeki Hesap bölümünden kapatabilirsin.</p>";
+        "<p style=\"color:#5e6a75;font-size:12px\">Bu e-postaları almak istemiyorsan Asisteer'de Bildirimler ve hesap sayfasından kapatabilirsin.</p>";
 
     public static string Wrap(string inner) =>
         "<div style=\"font-family:Segoe UI,Arial,sans-serif;color:#10324a;line-height:1.5\">" + inner + "</div>";

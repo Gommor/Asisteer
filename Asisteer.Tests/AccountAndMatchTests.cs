@@ -193,6 +193,6 @@ public class AccountAndMatchTests
     [Fact]
     public void ApplicationEmails_HaveUnsubscribeNote()
     {
-        Assert.Contains("profilindeki Hesap bölümünden kapatabilirsin", ApplicationService.NotificationFooter);
+        Assert.Contains("Bildirimler ve hesap sayfasından kapatabilirsin", ApplicationService.NotificationFooter);
     }
 }
