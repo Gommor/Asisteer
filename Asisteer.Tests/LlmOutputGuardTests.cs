@@ -308,6 +308,28 @@ public class LlmOutputGuardTests
         Assert.Equal("Graduate", r.Value!.Status);
     }
 
+    [Theory]
+    [InlineData("Berkay Güney\nGedik Üniversitesi Bilgisayar Mühendisliği Lisans\n2018 - 2022\nDeneyim\nYazılım Geliştirici, ABC Teknoloji\n2023 - Günümüz")]
+    [InlineData("Berkay Güney\nGedik Üniversitesi Bilgisayar Mühendisliği Lisans 2018 - 2022\nİş deneyimi: Halen ABC Teknoloji'de yazılım geliştirici olarak çalışıyorum.")]
+    [InlineData("Berkay Güney\nGedik Üniversitesi Bilgisayar Mühendisliği Lisans, 2018 - 2022\nÖğrenci asistanı olarak veri yapıları dersinde görev aldım.\nDeneyim: Veri Analisti, 2022 - Present")]
+    public void Cv_graduate_with_a_current_job_is_still_graduate(string cv)
+    {
+        var raw = Json(new { fullName = "Berkay Güney", university = "Gedik Üniversitesi", department = "Bilgisayar Mühendisliği", stage = "Undergraduate", status = "Student", skills = Array.Empty<string>(), goal = "" });
+        var r = LlmOutputGuard.ValidateCv(raw, cv, null);
+        Assert.True(r.Ok);
+        Assert.Equal("Graduate", r.Value!.Status);
+    }
+
+    [Fact]
+    public void Cv_ongoing_word_inside_education_keeps_student()
+    {
+        var cv = "Berkay Güney\nEğitim\nGedik Üniversitesi Bilgisayar Mühendisliği Lisans, halen devam ediyor\nDeneyim\nStajyer, ABC, 2023 - 2023";
+        var raw = Json(new { fullName = "Berkay Güney", university = "Gedik Üniversitesi", department = "Bilgisayar Mühendisliği", stage = "Undergraduate", status = "Graduate", skills = Array.Empty<string>(), goal = "" });
+        var r = LlmOutputGuard.ValidateCv(raw, cv, null);
+        Assert.True(r.Ok);
+        Assert.Equal("Student", r.Value!.Status);
+    }
+
     [Fact]
     public void Cv_high_school_graduation_does_not_override_a_current_student()
     {

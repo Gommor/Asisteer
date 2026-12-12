@@ -111,6 +111,8 @@ public static class LlmOutputGuard
     private static readonly Regex ClassYear = new(@"(?<![0-9])[1-6]\s*\.?\s*sinif", RegexOptions.CultureInvariant, Timeout);
     private static readonly Regex ClassYearUpper = new(@"(?<![0-9])[3-6]\s*\.?\s*sinif", RegexOptions.CultureInvariant, Timeout);
     private static readonly Regex EducationHint = new(@"lisans|universite|university|yuksek|doktora|master|bachelor|muhendis|fakulte|faculty|bolum|egitim|education", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex WorkHint = new(@"deneyim|experience|calis|gelistirici|developer|analist|analyst|stajyer|staj\b|intern|sirket|company|teknoloji|technology|ltd|a\.s\.|uzman|specialist|danisman|consultant|is ilan|yonetici|manager", RegexOptions.CultureInvariant, Timeout);
+    private static readonly Regex OngoingWord = new(@"devam ediyor|devam etmektedir|devam etmekte|halen|gunumuz|present|current", RegexOptions.CultureInvariant, Timeout);
     private static readonly Regex EducationYear = new(@"(?<!\d)(?<start>(?:19|20)\d{2})\s*[-–—/]\s*(?:(?<open>devam|halen|gunumuz|present|current|now)|(?<end>(?:19|20)\d{2}))", RegexOptions.CultureInvariant, Timeout);
 
     // ---------------------------------------------------------------- özet
@@ -239,8 +241,9 @@ public static class LlmOutputGuard
     {
         var studentWord = HasWord(corpus, "ogrenci") || HasWord(corpus, "ogrencisi") || HasWord(corpus, "ogrencisiyim")
             || HasWord(corpus, "student") || ClassYear.IsMatch(corpus);
-        var ongoing = HasWord(corpus, "devam ediyor") || HasWord(corpus, "devam etmektedir") || HasWord(corpus, "devam etmekte")
-            || HasWord(corpus, "halen") || HasWord(corpus, "gunumuz") || HasWord(corpus, "present") || HasWord(corpus, "current");
+        // "Halen", "günümüz", "present" yalnızca eğitim satırındaysa eğitimin sürdüğünü gösterir; iş deneyimindeki
+        // "2023 - Günümüz" mezunu öğrenci yapmaz.
+        var ongoing = OngoingWord.Matches(corpus).Any(m => InEducationContext(corpus, m.Index));
         var graduateWord = HasWord(corpus, "mezun") || HasWord(corpus, "mezunu") || HasWord(corpus, "mezunuyum") || HasWord(corpus, "graduated");
 
         var today = DateTime.Today;
@@ -248,9 +251,7 @@ public static class LlmOutputGuard
         int? latestEnd = null;
         foreach (Match match in EducationYear.Matches(corpus))
         {
-            var windowStart = Math.Max(0, match.Index - 80);
-            var window = corpus.Substring(windowStart, match.Index - windowStart);
-            if (!EducationHint.IsMatch(window) && !EducationHint.IsMatch(match.Value)) continue;
+            if (!InEducationContext(corpus, match.Index)) continue;
             if (match.Groups["open"].Success) { ongoingRange = true; continue; }
             if (!int.TryParse(match.Groups["end"].Value, out var end)) continue;
             if (latestEnd is null || end > latestEnd) latestEnd = end;
@@ -373,6 +374,20 @@ public static class LlmOutputGuard
             }
         }
         return best;
+    }
+
+    /// <summary>
+    /// Konumdan önceki 80 karakterde bir eğitim ipucu (lisans, üniversite, bölüm…) var ve o ipucundan sonra bir iş
+    /// ipucu (deneyim, şirket, geliştirici…) yoksa, konum eğitim bilgisinin içindedir.
+    /// </summary>
+    private static bool InEducationContext(string corpus, int index)
+    {
+        var start = Math.Max(0, index - 80);
+        var window = corpus.Substring(start, index - start);
+        var edu = EducationHint.Matches(window);
+        if (edu.Count == 0) return false;
+        var lastEdu = edu[^1].Index + edu[^1].Length;
+        return !WorkHint.IsMatch(window[lastEdu..]);
     }
 
     private static bool HasWord(string corpus, string word)

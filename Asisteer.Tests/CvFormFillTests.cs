@@ -458,3 +458,20 @@ public class StudentVoiceGroundingTests
         Assert.False(StudentVoice.Grounded("Makine öğrenmesi üzerine 5 yıl çalışmak istiyorum.", Cv));
     }
 }
+
+public class LocalStatusTests
+{
+    [Fact]
+    public void High_school_graduate_who_studies_now_is_student()
+    {
+        var x = CvExtractor.Extract("Ayşe Yılmaz\nAnadolu Lisesi mezunu\nEge Üniversitesi Bilgisayar Mühendisliği lisans öğrencisiyim.");
+        Assert.Equal(Asisteer.Data.StudyStatus.Student, x.Status);
+    }
+
+    [Fact]
+    public void University_graduate_is_graduate()
+    {
+        var x = CvExtractor.Extract("Ayşe Yılmaz\nEge Üniversitesi Bilgisayar Mühendisliği mezunuyum.");
+        Assert.Equal(Asisteer.Data.StudyStatus.Graduate, x.Status);
+    }
+}

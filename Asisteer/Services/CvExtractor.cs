@@ -381,11 +381,15 @@ public static partial class CvExtractor
         else if (FindBounded(folded, "lisans", StringComparison.Ordinal) || FindBounded(folded, "bachelor", StringComparison.Ordinal) || FindBounded(folded, "bsc", StringComparison.Ordinal))
             stage = Data.Stage.Undergraduate;
 
+        // "Lise mezunu" süren üniversite eğitimini mezun yapmaz; o satırlar mezuniyet aramasından çıkarılır.
+        var withoutHighSchool = string.Join('\n', folded.Split('\n').Where(line => !line.Contains("lise", StringComparison.Ordinal)));
+        var stillStudying = FindBounded(folded, "devam ediyor", StringComparison.Ordinal)
+            || FindBounded(folded, "ogrencisiyim", StringComparison.Ordinal);
         StudyStatus? status = null;
-        if (FindBounded(folded, "mezun", StringComparison.Ordinal)
-            || FindBounded(folded, "mezunu", StringComparison.Ordinal)
-            || FindBounded(folded, "mezunuyum", StringComparison.Ordinal)
-            || FindBounded(folded, "graduated", StringComparison.Ordinal))
+        if (!stillStudying && (FindBounded(withoutHighSchool, "mezun", StringComparison.Ordinal)
+            || FindBounded(withoutHighSchool, "mezunu", StringComparison.Ordinal)
+            || FindBounded(withoutHighSchool, "mezunuyum", StringComparison.Ordinal)
+            || FindBounded(withoutHighSchool, "graduated", StringComparison.Ordinal)))
             status = StudyStatus.Graduate;
         else if (FindBounded(folded, "ogrenci", StringComparison.Ordinal)
             || FindBounded(folded, "ogrencisi", StringComparison.Ordinal)
