@@ -15,8 +15,32 @@ public class User
     /// <summary>Giriş adı. Küçük harf, rakam ve alt çizgi. Tekil.</summary>
     public string Username { get; set; } = "";
 
-    /// <summary>Google ile açılan hesapta Google'ın verdiği e-posta. Şifreli hesapta boş kalabilir.</summary>
+    /// <summary>
+    /// Hesap e-postası: şifre sıfırlama ve bildirimler buraya gider. Google hesabında Google'ın verdiği adres,
+    /// şifreli hesapta kayıtta yazılan adres. Eski şifreli hesaplarda boş olabilir.
+    /// </summary>
     public string? Email { get; set; }
+
+    /// <summary>
+    /// Hesap e-postasının sahibinin kanıtlandığı an: Google'dan gelen adres, doğrulama bağlantısı ya da şifre sıfırlama.
+    /// Boşsa adres yalnızca yazılmıştır; Google girişi bu hesaba e-postadan bağlanmaz.
+    /// </summary>
+    public DateTimeOffset? AccountEmailConfirmedAt { get; set; }
+
+    /// <summary>Başvuru gelişmeleri e-postayla bildirilsin mi. Hesap güvenliği e-postaları bundan bağımsız her zaman gider.</summary>
+    public bool NotifyByEmail { get; set; } = true;
+
+    /// <summary>Şifre değişince yenilenir; eski oturum çerezleri geçersiz olur.</summary>
+    public string SecurityStamp { get; set; } = "";
+
+    /// <summary>Art arda hatalı şifre denemesi. Doğru girişte sıfırlanır.</summary>
+    public int FailedLogins { get; set; }
+
+    /// <summary>Çok sayıda hatalı denemeden sonra şifreyle girişin kapalı olduğu son an.</summary>
+    public DateTimeOffset? LockedUntil { get; set; }
+
+    /// <summary>Kullanıcı hesabını sildiyse an. Kişisel veriler silinmiş, hesap girişe kapalıdır.</summary>
+    public DateTimeOffset? DeletedAt { get; set; }
 
     public string? PasswordHash { get; set; }
 
@@ -58,7 +82,8 @@ public class User
 }
 
 /// <summary>
-/// Kurumsal e-posta doğrulamasının tek kullanımlık bağlantısı. Ham jeton saklanmaz, yalnızca özeti durur.
+/// Tek kullanımlık e-posta bağlantısı: kurumsal rozet, hesap e-postası doğrulama veya şifre sıfırlama.
+/// Ham jeton saklanmaz, yalnızca özeti durur.
 /// </summary>
 public class EmailVerification
 {
@@ -66,6 +91,7 @@ public class EmailVerification
     public Guid UserId { get; set; }
     public User User { get; set; } = null!;
 
+    public EmailPurpose Purpose { get; set; } = EmailPurpose.Institutional;
     public string Email { get; set; } = "";
     public string TokenHash { get; set; } = "";
     public DateTimeOffset ExpiresAt { get; set; }
@@ -349,4 +375,12 @@ public class ReferenceLetter
     public LetterStatus Status { get; set; } = LetterStatus.Draft;
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
     public DateTimeOffset? ApprovedAt { get; set; }
+}
+
+/// <summary>ASP.NET Core Data Protection anahtarları. Oturum çerezleri ve CV şifrelemesi bu anahtarlarla yapılır.</summary>
+public class DataProtectionKeyRow
+{
+    public int Id { get; set; }
+    public string FriendlyName { get; set; } = "";
+    public string Xml { get; set; } = "";
 }

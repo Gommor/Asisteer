@@ -1,4 +1,4 @@
-﻿// Asisteer: küçük arayüz yardımcıları.
+// Asisteer: küçük arayüz yardımcıları.
 document.addEventListener("DOMContentLoaded", function () {
     // Liste süzme: <input data-filter-list="#id"> yazdıkça hedef listedeki etiketleri süzer.
     document.querySelectorAll("[data-filter-list]").forEach(function (input) {
@@ -74,6 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initLiveAuthValidation();
     initCharCounters();
     initConfirmDialogs();
+    initAccountPanel();
     initHeroShowcase();
     initCvReadProgress();
 });
@@ -314,6 +315,31 @@ function initCharCounters() {
         }
         ta.addEventListener("input", update);
         update();
+    });
+}
+
+function initAccountPanel() {
+    var form = document.getElementById("hesap-degistir");
+    document.querySelectorAll("[data-account-change]").forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+            if (!form) return;
+            ev.preventDefault();
+            form.hidden = false;
+            var first = form.querySelector("input[type='email']");
+            if (first) first.focus();
+        });
+    });
+    document.querySelectorAll("[data-account-change-cancel]").forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+            if (!form) return;
+            ev.preventDefault();
+            form.hidden = true;
+        });
+    });
+    document.querySelectorAll("[data-autosubmit]").forEach(function (input) {
+        input.addEventListener("change", function () {
+            if (input.form) input.form.requestSubmit();
+        });
     });
 }
 

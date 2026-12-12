@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Student))]
-public class StudentController(AppDbContext db, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle) : AppController
+public class StudentController(AppDbContext db, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs) : AppController
 {
     [HttpGet("/ogrenci")]
     public async Task<IActionResult> Index(int sayfa = 1)
@@ -91,7 +91,18 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         var p = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == CurrentUserId);
         if (p?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
         await SetCvViewAsync();
-        return View("Profile", ToVm(p));
+        return View("Profile", await WithAccountEmailAsync(ToVm(p)));
+    }
+
+    /// <summary>İletişim e-postası boşsa kayıtta yazılan hesap e-postası önerilir; kaydedince profile geçer.</summary>
+    private async Task<StudentProfileVm> WithAccountEmailAsync(StudentProfileVm vm)
+    {
+        if (string.IsNullOrWhiteSpace(vm.ContactEmail))
+        {
+            var uid = CurrentUserId;
+            vm.ContactEmail = await db.Users.AsNoTracking().Where(u => u.Id == uid).Select(u => u.Email).FirstOrDefaultAsync();
+        }
+        return vm;
     }
 
     [HttpPost("/ogrenci/profil/cv"), RequestSizeLimit(6 * 1024 * 1024)]
@@ -369,7 +380,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             db.StudentCvs.Add(row);
         }
         row.FileName = name;
-        row.Content = pdf;
+        row.Content = cvs.Protect(pdf);
         row.UploadedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
     }
@@ -517,7 +528,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         var saved = Math.Clamp(p?.WizardStep is null or < 1 ? 1 : p.WizardStep, 1, StudentStepTitles.Length);
         var step = adim <= 0 ? saved : Math.Clamp(adim, 1, saved);
         if (!consent && step == 2) step = saved >= 3 ? 3 : 1;
-        return await ShowStart(step, ToVm(p), saved, consent);
+        return await ShowStart(step, await WithAccountEmailAsync(ToVm(p)), saved, consent);
     }
 
     [HttpPost("/ogrenci/baslangic")]

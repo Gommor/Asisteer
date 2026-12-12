@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle) : AppController
+public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs) : AppController
 {
     private const int PageSize = 6;
 
@@ -120,10 +120,10 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             return RedirectToAction(nameof(Details), new { slug });
         }
 
-        var pdf = await db.StudentCvs.AsNoTracking()
+        var pdf = cvs.Unprotect(await db.StudentCvs.AsNoTracking()
             .Where(c => c.UserId == profile.UserId)
             .Select(c => c.Content)
-            .FirstOrDefaultAsync();
+            .FirstOrDefaultAsync());
         try
         {
             var result = await gemini.SummarizeListingAsync(

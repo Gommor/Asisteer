@@ -18,6 +18,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Evaluation> Evaluations => Set<Evaluation>();
     public DbSet<ReferenceLetter> ReferenceLetters => Set<ReferenceLetter>();
     public DbSet<EmailVerification> EmailVerifications => Set<EmailVerification>();
+    public DbSet<DataProtectionKeyRow> DataProtectionKeys => Set<DataProtectionKeyRow>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -32,6 +33,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => x.GoogleSubject).IsUnique().HasFilter("\"GoogleSubject\" IS NOT NULL");
             e.Property(x => x.VerifiedEmail).HasMaxLength(254);
             e.HasIndex(x => x.VerifiedEmail).IsUnique().HasFilter("\"VerifiedEmail\" IS NOT NULL");
+            e.Property(x => x.SecurityStamp).HasMaxLength(64);
             e.HasOne(x => x.StudentProfile).WithOne(x => x.User).HasForeignKey<StudentProfile>(x => x.UserId);
             e.HasOne(x => x.MentorProfile).WithOne(x => x.User).HasForeignKey<MentorProfile>(x => x.UserId);
         });
@@ -50,6 +52,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => x.TokenHash).IsUnique();
             e.HasIndex(x => x.UserId);
             e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<DataProtectionKeyRow>(e =>
+        {
+            e.ToTable("DataProtectionKeys");
+            e.Property(x => x.FriendlyName).HasMaxLength(200);
         });
 
         b.Entity<StudentCv>(e =>

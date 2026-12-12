@@ -59,6 +59,12 @@
                         <span asp-validation-for="Username" class="field-validation-error"></span>
                     </div>
                     <div class="field">
+                        <label asp-for="Email" class="form-label">E-posta</label>
+                        <input asp-for="Email" class="form-control" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" />
+                        <div class="live-hint">Şifreni unutursan sıfırlama bağlantısı ve başvuru bildirimleri buraya gelir. Profilinden doğrulayabilirsin.</div>
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                    </div>
+                    <div class="field">
                         <label asp-for="Password" class="form-label">Şifre</label>
                         <div class="pw-wrap">
                             <input asp-for="Password" class="form-control" type="password" autocomplete="new-password" />

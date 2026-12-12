@@ -148,4 +148,9 @@
             }
         </div>
     </form>
+
+    @if (!Model.IsNew)
+    {
+        @await Component.InvokeAsync("AccountPanel")
+    }
 </div>

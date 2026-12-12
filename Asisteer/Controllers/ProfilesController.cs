@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class ProfilesController(AppDbContext db) : AppController
+public class ProfilesController(AppDbContext db, CvProtector cvs) : AppController
 {
     /// <summary>Öğrenci profilini yalnızca kendisi ve ona gelen başvuruyu alan akademisyenler görür.</summary>
     [Authorize, HttpGet("/ogrenciler/{id:guid}")]
@@ -52,7 +52,9 @@ public class ProfilesController(AppDbContext db) : AppController
         var cv = await db.StudentCvs.AsNoTracking().FirstOrDefaultAsync(c => c.UserId == id);
         if (cv is null) return NotFound();
         StudentDataAccess.ApplyCvHeaders(Response.Headers);
-        return File(cv.Content, "application/pdf");
+        var pdf = cvs.Unprotect(cv.Content);
+        if (pdf is null) return NotFound();
+        return File(pdf, "application/pdf");
     }
 
     [HttpGet("/akademisyenler/{id:guid}")]

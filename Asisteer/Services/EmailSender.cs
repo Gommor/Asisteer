@@ -9,7 +9,14 @@ public class EmailOptions
     public string FromAddress { get; set; } = "bildirim@asisteer.com";
     public string FromName { get; set; } = "Asisteer";
 
-    public bool IsConfigured => !string.IsNullOrWhiteSpace(SendGridApiKey);
+    /// <summary>
+    /// Yalnızca geliştirme ortamında ve SendGrid anahtarı yokken: e-posta gönderilmez, konusu ve içindeki bağlantılar
+    /// konsola yazılır. Böylece şifre sıfırlama ve doğrulama yerelde denenebilir.
+    /// </summary>
+    public bool DevLog { get; set; }
+
+    public bool HasKey => !string.IsNullOrWhiteSpace(SendGridApiKey);
+    public bool IsConfigured => HasKey || DevLog;
 }
 
 public interface IEmailSender
@@ -29,6 +36,14 @@ public class SendGridEmailSender(HttpClient http, Microsoft.Extensions.Options.I
         {
             log.LogWarning("Alıcı adresi yok; e-posta gönderilmedi. Konu: {Subject}", subject);
             return false;
+        }
+        if (!_o.HasKey && _o.DevLog)
+        {
+            var links = System.Text.RegularExpressions.Regex.Matches(htmlBody, "href=\"([^\"]+)\"")
+                .Select(m => System.Net.WebUtility.HtmlDecode(m.Groups[1].Value)).Distinct();
+            log.LogWarning("GELİŞTİRME: e-posta gönderilmedi (SendGrid anahtarı yok). Alıcı {To}, konu {Subject}, bağlantılar: {Links}",
+                to, subject, string.Join(" ", links));
+            return true;
         }
         if (!_o.IsConfigured)
         {

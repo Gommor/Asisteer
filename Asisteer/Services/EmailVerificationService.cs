@@ -47,7 +47,7 @@ public sealed class EmailVerificationService(
         var now = time.GetUtcNow();
         var since = now - TimeSpan.FromHours(24);
         var recent = await db.EmailVerifications.AsNoTracking()
-            .Where(x => x.UserId == userId && x.CreatedAt >= since)
+            .Where(x => x.UserId == userId && x.Purpose == EmailPurpose.Institutional && x.CreatedAt >= since)
             .Select(x => x.CreatedAt)
             .ToListAsync(ct);
         var block = EmailVerificationRules.SendBlockReason(now, recent);
@@ -63,12 +63,14 @@ public sealed class EmailVerificationService(
         if (!EmailVerificationTokens.TryHash(token, out var hash))
             return new VerificationMessage(false, "Doğrulama e-postası şu an gönderilemedi. Biraz sonra tekrar dene.");
 
-        var pending = await db.EmailVerifications.Where(x => x.UserId == userId && x.ConsumedAt == null).ToListAsync(ct);
+        var pending = await db.EmailVerifications
+            .Where(x => x.UserId == userId && x.Purpose == EmailPurpose.Institutional && x.ConsumedAt == null).ToListAsync(ct);
         foreach (var old in pending) old.ConsumedAt = now;
 
         var row = new EmailVerification
         {
             UserId = userId,
+            Purpose = EmailPurpose.Institutional,
             Email = email,
             TokenHash = hash,
             CreatedAt = now,
@@ -124,7 +126,8 @@ public sealed class EmailVerificationService(
         if (taken) return Fail("Bu adres başka bir hesapta doğrulanmış.");
 
         var now = time.GetUtcNow();
-        var others = await db.EmailVerifications.Where(x => x.UserId == user.Id && x.ConsumedAt == null && x.Id != row.Id).ToListAsync(ct);
+        var others = await db.EmailVerifications
+            .Where(x => x.UserId == user.Id && x.Purpose == EmailPurpose.Institutional && x.ConsumedAt == null && x.Id != row.Id).ToListAsync(ct);
         foreach (var other in others) other.ConsumedAt = now;
         row.ConsumedAt = now;
         user.VerifiedEmail = email;
@@ -146,7 +149,7 @@ public sealed class EmailVerificationService(
     private async Task<EmailVerification?> FindAsync(string? token, CancellationToken ct)
     {
         if (!EmailVerificationTokens.TryHash(token, out var hash)) return null;
-        return await db.EmailVerifications.FirstOrDefaultAsync(x => x.TokenHash == hash, ct);
+        return await db.EmailVerifications.FirstOrDefaultAsync(x => x.TokenHash == hash && x.Purpose == EmailPurpose.Institutional, ct);
     }
 
     private static EmailConfirmResult Fail(string text) => new(false, text, Guid.Empty, UserRole.Student);

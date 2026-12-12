@@ -1,0 +1,36 @@
+@model ForgotPasswordVm
+@{
+    ViewData["Title"] = "Şifremi unuttum";
+}
+<div class="container page">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="auth-card">
+                <span class="section-kicker">Hesap kurtarma</span>
+                <h1 class="h2 mb-1">Şifremi unuttum</h1>
+                @if (Model.Sent)
+                {
+                    <p class="mb-3">@AccountEmailService.ForgotReply</p>
+                    <p class="text-muted small">Google ile açılan hesaplarda şifre yoktur; bu durumda adrese "Google ile giriş yap" hatırlatması gider.</p>
+                    <a class="btn btn-line w-100" href="/giris">Girişe dön</a>
+                }
+                else
+                {
+                    <p class="text-muted mb-4">Hesabına kayıtlı e-posta adresini yaz. Şifreni yeniden belirlemen için bir bağlantı gönderelim.</p>
+                    <form method="post" action="/sifremi-unuttum" data-once>
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+                        <div class="field">
+                            <label asp-for="Email" class="form-label">E-posta</label>
+                            <input asp-for="Email" class="form-control" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" autofocus />
+                            <span asp-validation-for="Email" class="field-validation-error"></span>
+                        </div>
+                        <button type="submit" class="btn btn-brand w-100 btn-lg">Bağlantı gönder</button>
+                    </form>
+                    <p class="text-muted small mt-4 mb-0">Kayıtta e-posta yazmadıysan ya da adresine artık ulaşamıyorsan şifren buradan sıfırlanamaz.</p>
+                    <p class="text-muted small mt-2 mb-0 text-center"><a href="/giris" class="fw-semibold">Girişe dön</a></p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

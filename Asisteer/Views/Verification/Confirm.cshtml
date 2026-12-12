@@ -1,14 +1,16 @@
 @model Asisteer.Services.EmailConfirmVm
 @{
     ViewData["Title"] = "E-posta doğrulama";
+    var action = ViewData["Action"] as string ?? "/dogrula/eposta";
+    var heading = ViewData["Heading"] as string ?? "E-posta doğrulama";
 }
 <div class="container page">
     <div class="panel" style="max-width: 34rem;">
-        <h1 class="h3">E-posta doğrulama</h1>
+        <h1 class="h3">@heading</h1>
         @if (Model.CanConfirm)
         {
             <p>E-postadaki düğme seni buraya getirdi. <strong>@Model.Email</strong> adresini, isteği gönderen Asisteer hesabına onay olarak yazmak için aşağıdaki düğmeye bas.</p>
-            <form method="post" action="/dogrula/eposta" data-once>
+            <form method="post" action="@action" data-once>
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="t" value="@Model.Token" />
                 <button type="submit" class="btn btn-brand">E-postamı onayla</button>

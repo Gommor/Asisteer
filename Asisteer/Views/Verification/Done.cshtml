@@ -4,7 +4,7 @@
 <div class="container page">
     <div class="panel" style="max-width: 34rem;">
         <h1 class="h3">E-posta doğrulandı</h1>
-        <p>Kurumsal adres, isteği gönderen hesaba onay olarak yazıldı. O hesapla giriş yaptığında profilinde mavi rozet görünür.</p>
+        <p>@(ViewData["DoneText"] as string ?? "Kurumsal adres, isteği gönderen hesaba onay olarak yazıldı. O hesapla giriş yaptığında profilinde mavi rozet görünür.")</p>
         <a class="btn btn-line" href="/giris">Girişe git</a>
     </div>
 </div>

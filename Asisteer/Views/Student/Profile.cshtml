@@ -277,10 +277,10 @@
 
         <div class="panel">
             <h2 class="h4 mb-3">İletişim</h2>
-            <p class="text-muted">İsteğe bağlı. Başvurunu gören akademisyen buradan sana ulaşır.</p>
+            <p class="text-muted">İsteğe bağlı. Başvurunu gören akademisyen buradan sana ulaşır. Hesap e-postan ve doğrulaması sayfanın altındaki Hesap bölümünde.</p>
             <div class="row g-3">
                 <div class="col-md-6 field">
-                    <label asp-for="ContactEmail" class="form-label">E-posta</label>
+                    <label asp-for="ContactEmail" class="form-label">İletişim e-postası</label>
                     <input asp-for="ContactEmail" class="form-control" type="email" autocomplete="email" placeholder="ornek@eposta.com" maxlength="254" />
                     <span asp-validation-for="ContactEmail" class="field-validation-error"></span>
                 </div>
@@ -305,4 +305,9 @@
             }
         </div>
     </form>
+
+    @if (!Model.IsNew)
+    {
+        @await Component.InvokeAsync("AccountPanel")
+    }
 </div>

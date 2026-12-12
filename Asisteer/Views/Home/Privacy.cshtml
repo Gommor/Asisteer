@@ -8,7 +8,7 @@
 
         <h2 class="h4 mt-4">Hangi verileri işliyoruz</h2>
         <ul>
-            <li><strong>Hesap:</strong> kullanıcı adın, rolün (öğrenci ya da akademisyen) ve şifrenin özeti. Google ile kayıttaysan Google hesap kimliğin ve e-posta adresin. Şifre düz metin olarak saklanmaz.</li>
+            <li><strong>Hesap:</strong> kullanıcı adın, rolün (öğrenci ya da akademisyen), hesap e-postan ve doğrulanıp doğrulanmadığı, şifrenin özeti ve e-posta bildirim tercihin. Google ile kayıttaysan Google hesap kimliğin. Şifre düz metin olarak saklanmaz. Hesap e-postan şifre sıfırlama ve bildirimler içindir; profilinde görünmez.</li>
             <li><strong>E-posta doğrulama:</strong> profilindeki rozet için yazdığın kurumsal adres ve onay zamanı. Adres profilde görünmez. Doğrulama iletisi e-posta hizmeti (SendGrid) üzerinden o adrese gider. Giriş e-postandan ayrıdır.</li>
             <li><strong>Öğrenci profili:</strong> adın, seviyen, bölümün, üniversiten, becerilerin, haftalık süren, çalışma şekli tercihin, şehrin, niyet metnin ve yazarsan iletişim bilgilerin (e-posta, GitHub, diğer bağlantılar).</li>
             <li><strong>Akademisyen profili:</strong> adın, unvanın, kurumun, bölümün, kurum tipin, şehrin, çalışma alanların, varsa profil bağlantın.</li>
@@ -21,7 +21,7 @@
         <h2 class="h4 mt-4">Kimler görür</h2>
         <ul>
             <li>Akademisyenler ve herkes, yayındaki ilanı ve ilanı açan akademisyenin profilini görür. Kurumsal e-posta onaylandıysa adın yanında mavi bir rozet görürler; adresin kendisini görmezler. Onaylamadıysan gri rozet yalnızca sana, kendi profilinde görünür.</li>
-            <li>Öğrenci profilini ve profiline eklediğin CV dosyasını yalnızca kendin ve başvurduğun ilanın akademisyeni görür. Başka kullanıcılar için bu sayfalar yokmuş gibi davranılır.</li>
+            <li>Öğrenci profilini ve profiline eklediğin CV dosyasını yalnızca kendin ve başvurduğun ilanın akademisyeni görür. Başka kullanıcılar için bu sayfalar yokmuş gibi davranılır. CV dosyası veritabanında şifreli saklanır.</li>
             <li>Öğrencinin akademisyene verdiği puan anonimdir; en az üç değerlendirme birikince yalnızca ortalaması gösterilir.</li>
             <li>Onaylanmayan referans mektubu öğrenciye gösterilmez.</li>
         </ul>
@@ -43,6 +43,12 @@
         <p>Başvuru kabul edilince taraflar birbirinin e-posta adresini proje sayfasında görür; iletişim platform dışında sürer.</p>
 
         <h2 class="h4 mt-4">Hakların</h2>
-        <p>KVKK madde 11 uyarınca verilerine erişme, düzeltme ve silinmesini isteme hakkın vardır. Talebini profilindeki e-posta adresinden iletebilirsin.</p>
+        <p>KVKK madde 11 uyarınca verilerine erişme, düzeltme ve silinmesini isteme hakkın vardır. Profil düzenleme sayfanın altındaki <strong>Hesap</strong> bölümünden:</p>
+        <ul>
+            <li><strong>Verilerimi indir:</strong> hesabında tutulan bilgilerin (profil, başvurular, projeler, yapay zekâ özetleri) JSON dosyası olarak iner.</li>
+            <li><strong>Hesabımı sil:</strong> profilin, CV'n, başvuru gerekçelerin ve cevapların, yorumların ve iletişim bilgilerin silinir; bekleyen başvuruların geri çekilir, ilanların kapanır. Proje ve başvuru kayıtları karşı tarafın geçmişi için adsız olarak kalır (anonimleştirme). İşlem geri alınamaz.</li>
+            <li><strong>E-posta bildirimleri:</strong> başvuru bildirimlerini kapatabilirsin; doğrulama ve şifre sıfırlama gibi hesap güvenliği e-postaları her zaman gider.</li>
+        </ul>
+        <p>Diğer talepler için hesap e-postandan bize yazabilirsin.</p>
     </div>
 </div>

@@ -1,0 +1,127 @@
+@model AccountPanelVm
+@{
+    var silHata = ViewData["SilHata"] as string;
+    var username = ViewData["Username"] as string;
+}
+<section class="panel" id="hesap" aria-labelledby="hesap-baslik">
+    <h2 class="h4 mb-1" id="hesap-baslik">Hesap</h2>
+    <p class="text-muted">Bu bilgiler profilinde görünmez. Şifre sıfırlama ve bildirimler hesap e-postana gider.</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Error))
+    {
+        <p class="field-validation-error">@Model.Error</p>
+    }
+
+    <div class="field">
+        <label class="form-label" for="hesap-eposta">Hesap e-postası</label>
+        @if (Model.IsGoogle)
+        {
+            <div class="account-email is-locked">
+                <input class="form-control" id="hesap-eposta" type="email" value="@Model.Email" readonly aria-describedby="hesap-eposta-not" />
+                <span class="account-email-mark" title="Doğrulandı" aria-label="Doğrulandı">✓</span>
+            </div>
+            <div class="live-hint" id="hesap-eposta-not">Google hesabından geliyor. Değiştirmek için Google hesabını kullan.</div>
+        }
+        else if (Model.Confirmed && !Model.ChangeOpen)
+        {
+            <div class="account-email is-locked">
+                <input class="form-control" id="hesap-eposta" type="email" value="@Model.Email" readonly aria-describedby="hesap-eposta-not" />
+                <span class="account-email-mark" title="Doğrulandı" aria-label="Doğrulandı">✓</span>
+                <a class="btn btn-quiet btn-sm" href="#hesap-degistir" data-account-change>Değiştir</a>
+            </div>
+            <div class="live-hint is-ok" id="hesap-eposta-not">Doğrulandı.</div>
+        }
+        else if (Model.Confirmed)
+        {
+            <div class="account-email is-locked">
+                <input class="form-control" id="hesap-eposta" type="email" value="@Model.Email" readonly />
+                <span class="account-email-mark" title="Doğrulandı" aria-label="Doğrulandı">✓</span>
+            </div>
+        }
+        else
+        {
+            <form method="post" action="/hesap/eposta" class="account-email" data-once>
+                @Html.AntiForgeryToken()
+                <input class="form-control" id="hesap-eposta" name="eposta" type="email" maxlength="254" autocomplete="email" required value="@(Model.Draft ?? Model.Email)" />
+                <button type="submit" class="btn btn-quiet btn-sm">Kaydet</button>
+            </form>
+            @if (!string.IsNullOrWhiteSpace(Model.Email))
+            {
+                <form method="post" action="/hesap/eposta/dogrula" class="mt-2" data-once>
+                    @Html.AntiForgeryToken()
+                    <span class="live-hint is-bad me-2">Doğrulanmadı.</span>
+                    <button type="submit" class="btn btn-line btn-sm">Doğrula</button>
+                </form>
+            }
+            else
+            {
+                <div class="live-hint">Bir e-posta adresi yazmazsan şifreni unuttuğunda hesabını kurtaramazsın.</div>
+            }
+        }
+    </div>
+
+    @if (Model.Confirmed && !Model.IsGoogle)
+    {
+        <form method="post" action="/hesap/eposta/degistir" id="hesap-degistir" class="account-change" data-once hidden="@(!Model.ChangeOpen)">
+            @Html.AntiForgeryToken()
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <label class="form-label" for="yeni-eposta">Yeni e-posta</label>
+                    <input class="form-control" id="yeni-eposta" name="eposta" type="email" maxlength="254" autocomplete="email" required value="@Model.Draft" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="mevcut-sifre">Mevcut şifren</label>
+                    <input class="form-control" id="mevcut-sifre" name="sifre" type="password" autocomplete="current-password" required />
+                </div>
+            </div>
+            <p class="live-hint mt-2">Yeni adrese doğrulama bağlantısı gider; bağlantıya basana kadar şu anki adresin geçerli kalır.</p>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-line btn-sm">Doğrulama e-postası gönder</button>
+                <a class="btn btn-quiet btn-sm" href="#hesap" data-account-change-cancel>Vazgeç</a>
+            </div>
+        </form>
+    }
+
+    <form method="post" action="/hesap/bildirim" class="mt-3" data-once>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="bildirim" value="false" />
+        <label class="form-check">
+            <input class="form-check-input" type="checkbox" name="bildirim" value="true" checked="@Model.NotifyByEmail" data-autosubmit />
+            <span class="form-check-label">Başvurularımla ilgili gelişmeleri e-postayla bildir</span>
+        </label>
+        <noscript><button type="submit" class="btn btn-quiet btn-sm mt-1">Kaydet</button></noscript>
+        <div class="live-hint">Yeni başvuru, kabul ve ret bildirimleri. Doğrulama, şifre sıfırlama gibi hesap güvenliği e-postaları her zaman gider.</div>
+    </form>
+
+    <hr class="my-4" />
+
+    <h3 class="h6 mb-2">Verilerin</h3>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-quiet btn-sm" href="/hesap/verilerim">Verilerimi indir (JSON)</a>
+        <button type="button" class="btn btn-danger-line btn-sm" data-confirm-open="#hesap-sil">Hesabımı sil</button>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(silHata))
+    {
+        <p class="field-validation-error mt-2">@silHata</p>
+    }
+    <dialog id="hesap-sil" class="logout-dialog" aria-labelledby="hesap-sil-baslik">
+        <div class="logout-mark" aria-hidden="true">!</div>
+        <h2 class="h5 mb-2" id="hesap-sil-baslik">Hesabını sil</h2>
+        <p class="mb-2">Profilin, CV'n, başvuru gerekçelerin, yorumların ve iletişim bilgilerin silinir; bekleyen başvuruların geri çekilir, ilanların kapanır. Bu işlem geri alınamaz.</p>
+        <p class="small text-muted mb-3">Proje ve başvuru kayıtları karşı tarafın geçmişi için adsız olarak kalır.</p>
+        <form method="post" action="/hesap/sil" data-once>
+            @Html.AntiForgeryToken()
+            <label class="form-label" for="sil-ad">Onay için kullanıcı adını yaz: <strong>@username</strong></label>
+            <input class="form-control mb-2" id="sil-ad" name="onayAdi" autocomplete="off" autocapitalize="none" spellcheck="false" required />
+            @if (Model.HasPassword)
+            {
+                <label class="form-label" for="sil-sifre">Şifren</label>
+                <input class="form-control mb-3" id="sil-sifre" name="sifre" type="password" autocomplete="current-password" required />
+            }
+            <div class="logout-actions">
+                <button type="button" class="btn btn-quiet" data-confirm-cancel>Vazgeç</button>
+                <button type="submit" class="btn btn-danger-line">Hesabımı kalıcı olarak sil</button>
+            </div>
+        </form>
+    </dialog>
+</section>

@@ -7,11 +7,12 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class AccountController(AuthService auth, AppDbContext db, AuthSettings settings) : AppController
+public class AccountController(AuthService auth, AccountEmailService accountEmail, AppDbContext db, AuthSettings settings) : AppController
 {
     [HttpGet("/giris")]
     public async Task<IActionResult> Login(string? returnUrl)
@@ -20,7 +21,7 @@ public class AccountController(AuthService auth, AppDbContext db, AuthSettings s
         return View(LoginVm(returnUrl));
     }
 
-    [HttpPost("/giris")]
+    [HttpPost("/giris"), EnableRateLimiting(RateLimits.Auth)]
     public async Task<IActionResult> Login(PasswordLoginVm vm)
     {
         vm.GoogleEnabled = settings.GoogleEnabled;
@@ -51,7 +52,7 @@ public class AccountController(AuthService auth, AppDbContext db, AuthSettings s
         });
     }
 
-    [HttpPost("/kayit")]
+    [HttpPost("/kayit"), EnableRateLimiting(RateLimits.Auth)]
     public async Task<IActionResult> Register(RegisterVm vm)
     {
         Prepare(vm);
@@ -64,10 +65,10 @@ public class AccountController(AuthService auth, AppDbContext db, AuthSettings s
             return View(vm);
         }
 
-        var result = await auth.RegisterPasswordAsync(vm.Username, vm.Password, vm.Role);
+        var result = await auth.RegisterPasswordAsync(vm.Username, vm.Email, vm.Password, vm.Role);
         if (!result.Ok)
         {
-            ModelState.AddModelError(nameof(vm.Username), result.Error!);
+            ModelState.AddModelError(result.Error!.Contains("e-posta", StringComparison.OrdinalIgnoreCase) ? nameof(vm.Email) : nameof(vm.Username), result.Error!);
             vm.Password = "";
             vm.PasswordAgain = "";
             return View(vm);
@@ -134,6 +135,55 @@ public class AccountController(AuthService auth, AppDbContext db, AuthSettings s
         return await RedirectAfterLoginAsync(result.User!.Id, returnUrl);
     }
 
+    [HttpGet("/sifremi-unuttum")]
+    public IActionResult Forgot()
+    {
+        if (User.Identity?.IsAuthenticated == true) return Redirect("/");
+        return View(new ForgotPasswordVm());
+    }
+
+    /// <summary>Kayıt olsun olmasın aynı cevap; e-posta varsa bağlantı gider.</summary>
+    [HttpPost("/sifremi-unuttum"), EnableRateLimiting(RateLimits.Auth)]
+    public async Task<IActionResult> Forgot(ForgotPasswordVm vm, CancellationToken ct)
+    {
+        if (!ModelState.IsValid) return View(vm);
+        await accountEmail.ForgotAsync(vm.Email, Origin, ct);
+        return View(new ForgotPasswordVm { Email = vm.Email, Sent = true });
+    }
+
+    [HttpGet("/sifre-sifirla")]
+    public async Task<IActionResult> Reset(string? t, CancellationToken ct)
+    {
+        Response.Headers.CacheControl = "no-store";
+        Response.Headers["Referrer-Policy"] = "no-referrer";
+        var (error, username) = await accountEmail.InspectResetAsync(t, ct);
+        return View(new ResetPasswordVm { Token = error is null ? t : null, Error = error, Username = username });
+    }
+
+    [HttpPost("/sifre-sifirla"), EnableRateLimiting(RateLimits.Auth)]
+    public async Task<IActionResult> Reset(ResetPasswordVm vm, CancellationToken ct)
+    {
+        Response.Headers.CacheControl = "no-store";
+        if (!ModelState.IsValid)
+        {
+            var (inspectError, username) = await accountEmail.InspectResetAsync(vm.Token, ct);
+            return View(new ResetPasswordVm { Token = inspectError is null ? vm.Token : null, Error = inspectError, Username = username });
+        }
+
+        var result = await accountEmail.ResetPasswordAsync(vm.Token, vm.Password, ct);
+        if (!result.Ok)
+        {
+            var (inspectError, username) = await accountEmail.InspectResetAsync(vm.Token, ct);
+            var again = new ResetPasswordVm { Token = inspectError is null ? vm.Token : null, Error = inspectError, Username = username };
+            if (inspectError is null) ModelState.AddModelError(nameof(vm.Password), result.Text);
+            return View(again);
+        }
+
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        Flash(result.Text);
+        return Redirect("/giris");
+    }
+
     [Authorize, HttpPost("/cikis")]
     public async Task<IActionResult> Logout()
     {
@@ -187,6 +237,7 @@ public class AccountController(AuthService auth, AppDbContext db, AuthSettings s
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new(ClaimTypes.Name, user.Username),
             new(ClaimTypes.Role, user.Role.ToString()),
+            new(AuthSettings.StampClaim, user.SecurityStamp),
         };
         if (!string.IsNullOrWhiteSpace(user.Email))
             claims.Add(new Claim(ClaimTypes.Email, user.Email));

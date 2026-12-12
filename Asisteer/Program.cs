@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.DataProtection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +22,8 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
 builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
 
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
+if (builder.Environment.IsDevelopment())
+    builder.Services.PostConfigure<EmailOptions>(o => o.DevLog = !o.HasKey);
 builder.Services.AddHttpClient<IEmailSender, SendGridEmailSender>();
 builder.Services.Configure<GeminiOptions>(builder.Configuration.GetSection("Gemini"));
 // Bağlantı 12 saniyede kurulamazsa çağrı düşer. Kurulduktan sonra CV okuma, tanıtım bitene kadar sürebilir.
@@ -31,7 +35,32 @@ builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<ListingService>();
 builder.Services.AddScoped<ApplicationService>();
 builder.Services.AddScoped<EmailVerificationService>();
+builder.Services.AddScoped<AccountEmailService>();
+builder.Services.AddScoped<AccountDataService>();
 builder.Services.AddSingleton(TimeProvider.System);
+
+// Oturum çerezlerini ve CV şifrelemesini koruyan anahtarlar veritabanında durur: yeniden başlatmada kaybolmaz.
+builder.Services.AddSingleton<DbXmlRepository>();
+builder.Services.AddDataProtection().SetApplicationName("Asisteer");
+builder.Services.AddOptions<Microsoft.AspNetCore.DataProtection.KeyManagement.KeyManagementOptions>()
+    .Configure<DbXmlRepository>((o, repo) => o.XmlRepository = repo);
+builder.Services.AddSingleton<CvProtector>();
+
+// Giriş, kayıt, şifre sıfırlama ve e-posta gönderen istekler: aynı IP'den dakikada 30 (okul ağlarında birçok kişi aynı IP'yi paylaşır; hesap başına kilit ayrıca var).
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy(RateLimits.Auth, ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "bilinmiyor",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    o.OnRejected = async (ctx, ct) =>
+    {
+        ctx.HttpContext.Response.ContentType = "text/plain; charset=utf-8";
+        await ctx.HttpContext.Response.WriteAsync("Çok fazla istek gönderildi. Bir dakika sonra tekrar dene.", ct);
+    };
+});
+
+var cookieSecure = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
 
 var authBuilder = builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(o =>
@@ -43,14 +72,15 @@ var authBuilder = builder.Services.AddAuthentication(CookieAuthenticationDefault
         o.Cookie.Name = "asisteer.auth";
         o.Cookie.HttpOnly = true;
         o.Cookie.SameSite = SameSiteMode.Lax;
-        o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
-        // Veritabanında olmayan ya da askıya alınmış kullanıcının çerezi geçersiz sayılır.
+        o.Cookie.SecurePolicy = cookieSecure;
+        // Veritabanında olmayan, askıya alınmış ya da silinmiş kullanıcının ve şifresi sonradan değişmiş hesabın çerezi geçersiz sayılır.
         o.Events.OnValidatePrincipal = async ctx =>
         {
             var id = ctx.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
+            var stamp = ctx.Principal?.FindFirstValue(AuthSettings.StampClaim) ?? "";
             var db = ctx.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
             var ok = Guid.TryParse(id, out var userId)
-                && await db.Users.AsNoTracking().AnyAsync(u => u.Id == userId && u.SuspendedAt == null);
+                && await db.Users.AsNoTracking().AnyAsync(u => u.Id == userId && u.SuspendedAt == null && u.DeletedAt == null && u.SecurityStamp == stamp);
             if (!ok)
             {
                 ctx.RejectPrincipal();
@@ -64,7 +94,7 @@ var authBuilder = builder.Services.AddAuthentication(CookieAuthenticationDefault
         o.ExpireTimeSpan = TimeSpan.FromMinutes(10);
         o.Cookie.HttpOnly = true;
         o.Cookie.SameSite = SameSiteMode.Lax;
-        o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        o.Cookie.SecurePolicy = cookieSecure;
     });
 
 var googleClientId = builder.Configuration["Auth:Google:ClientId"];
@@ -79,7 +109,7 @@ if (googleEnabled)
         o.SignInScheme = AuthSettings.ExternalScheme;
         o.CallbackPath = "/giris/google/yanit";
         o.CorrelationCookie.SameSite = SameSiteMode.Lax;
-        o.CorrelationCookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        o.CorrelationCookie.SecurePolicy = cookieSecure;
     });
 }
 builder.Services.AddSingleton(new AuthSettings { GoogleEnabled = googleEnabled });
@@ -160,6 +190,25 @@ using (var scope = app.Services.CreateScope())
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "MentorProfiles" ADD COLUMN IF NOT EXISTS "WizardStep" integer NOT NULL DEFAULT 0;""");
         await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "MentorProfiles" ADD COLUMN IF NOT EXISTS "PublishedAt" timestamp with time zone;""");
         await db.Database.ExecuteSqlRawAsync("""UPDATE "MentorProfiles" SET "PublishedAt" = "UpdatedAt" WHERE "PublishedAt" IS NULL AND "WizardStep" = 0;""");
+        // Hesap e-postası, bildirim tercihi, oturum damgası, giriş kilidi ve hesap silme.
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "AccountEmailConfirmedAt" timestamp with time zone;""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "NotifyByEmail" boolean NOT NULL DEFAULT TRUE;""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "SecurityStamp" character varying(64) NOT NULL DEFAULT '';""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "FailedLogins" integer NOT NULL DEFAULT 0;""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "LockedUntil" timestamp with time zone;""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "Users" ADD COLUMN IF NOT EXISTS "DeletedAt" timestamp with time zone;""");
+        // Google'dan gelen adres Google tarafından doğrulanmıştır.
+        await db.Database.ExecuteSqlRawAsync("""UPDATE "Users" SET "AccountEmailConfirmedAt" = "CreatedAt" WHERE "AccountEmailConfirmedAt" IS NULL AND "GoogleSubject" IS NOT NULL AND "Email" IS NOT NULL;""");
+        await db.Database.ExecuteSqlRawAsync("""ALTER TABLE "EmailVerifications" ADD COLUMN IF NOT EXISTS "Purpose" integer NOT NULL DEFAULT 0;""");
+        await db.Database.ExecuteSqlRawAsync("""
+            CREATE TABLE IF NOT EXISTS "DataProtectionKeys" (
+                "Id" integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+                "FriendlyName" character varying(200) NOT NULL,
+                "Xml" text NOT NULL
+            );
+            """);
+        var encrypted = await scope.ServiceProvider.GetRequiredService<CvProtector>().EncryptLegacyAsync(db);
+        if (encrypted > 0) app.Logger.LogInformation("{Count} eski CV şifrelendi.", encrypted);
         if (app.Environment.IsDevelopment())
             await DemoListings.EnsureAsync(db);
     }
@@ -179,7 +228,20 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Bütün yanıtlarda temel güvenlik başlıkları: tarayıcı içerik türünü tahmin etmez, site başka sitede çerçevelenmez.
+app.Use(async (ctx, next) =>
+{
+    var h = ctx.Response.Headers;
+    h["X-Content-Type-Options"] = "nosniff";
+    h["X-Frame-Options"] = "DENY";
+    if (!h.ContainsKey("Referrer-Policy")) h["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+    await next();
+});
+
 app.UseRouting();
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();

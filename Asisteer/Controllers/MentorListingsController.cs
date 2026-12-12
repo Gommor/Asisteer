@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Mentor))]
-public class MentorListingsController(AppDbContext db, ListingService listings, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle)
+public class MentorListingsController(AppDbContext db, ListingService listings, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs)
     : AppController
 {
     // ---- Panel: ilanın başvuruları ----
@@ -92,10 +92,10 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
         }
 
         // Kapanmış veya reddedilmiş başvuruda CV modele de gönderilmez; uyum yalnızca profilden yazılır.
-        var pdf = !StudentDataAccess.IsCvOpen(app.Status) ? null : await db.StudentCvs.AsNoTracking()
+        var pdf = !StudentDataAccess.IsCvOpen(app.Status) ? null : cvs.Unprotect(await db.StudentCvs.AsNoTracking()
             .Where(c => c.UserId == student.UserId)
             .Select(c => c.Content)
-            .FirstOrDefaultAsync();
+            .FirstOrDefaultAsync());
         try
         {
             var result = await gemini.SummarizeListingAsync(

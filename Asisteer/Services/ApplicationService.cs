@@ -75,12 +75,17 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         }
         await db.SaveChangesAsync();
 
-        await mail.SendAsync(listing.Mentor.ReachableEmail(), "Yeni başvuru: " + listing.Title,
-            $"<p>“{WebEncoder(listing.Title)}” ilanına {WebEncoder(profile.FullName)} başvurdu. Başvuruyu Asisteer akademisyen panelinden görebilirsin.</p>");
+        if (listing.Mentor.NotifyByEmail)
+            await mail.SendAsync(listing.Mentor.ReachableEmail(), "Yeni başvuru: " + listing.Title,
+                $"<p>“{WebEncoder(listing.Title)}” ilanına {WebEncoder(profile.FullName)} başvurdu. Başvuruyu Asisteer akademisyen panelinden görebilirsin.</p>" + NotificationFooter);
         return new(true);
     }
 
     private static string WebEncoder(string s) => WebUtility.HtmlEncode(s);
+
+    /// <summary>Bilgilendirme e-postalarının altındaki kapatma notu. Hesap güvenliği e-postalarında yoktur.</summary>
+    public const string NotificationFooter =
+        "<p style=\"color:#5e6a75;font-size:12px\">Bu e-postaları almak istemiyorsan profilindeki Hesap bölümünden kapatabilirsin.</p>";
 
     private static string? ValidateAnswer(ListingQuestion q, string[] values)
     {
@@ -155,7 +160,8 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         var body = accept
             ? $"<p>“{WebEncoder(listing.Title)}” ilanına başvurun kabul edildi. Akademisyenle iletişim bilgilerini Asisteer'deki proje sayfandan görebilirsin.</p>"
             : $"<p>“{WebEncoder(listing.Title)}” ilanı için başvurun bu kez olumlu sonuçlanmadı. Asisteer'de sana uyan başka ilanlara göz atabilirsin.</p>";
-        await mail.SendAsync(app.Student.ReachableEmail(app.Student.StudentProfile), subject, body);
+        if (app.Student.NotifyByEmail)
+            await mail.SendAsync(app.Student.ReachableEmail(app.Student.StudentProfile), subject, body + NotificationFooter);
         return new(true);
     }
 

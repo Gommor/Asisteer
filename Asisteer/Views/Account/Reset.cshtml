@@ -1,0 +1,39 @@
+@model ResetPasswordVm
+@{
+    ViewData["Title"] = "Yeni şifre";
+}
+<div class="container page">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="auth-card">
+                <span class="section-kicker">Hesap kurtarma</span>
+                <h1 class="h2 mb-1">Yeni şifre belirle</h1>
+                @if (Model.Error is not null || Model.Token is null)
+                {
+                    <p class="mb-3">@(Model.Error ?? "Bağlantı geçersiz.")</p>
+                    <a class="btn btn-line w-100" href="/sifremi-unuttum">Yeni bağlantı iste</a>
+                }
+                else
+                {
+                    <p class="text-muted mb-4">Hesap: <strong>@Model.Username</strong>. Yeni şifreni iki kez yaz. Kaydedince açık olan bütün oturumların kapanır.</p>
+                    <form method="post" action="/sifre-sifirla" data-once>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Token" />
+                        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+                        <div class="field">
+                            <label asp-for="Password" class="form-label">Yeni şifre</label>
+                            <input asp-for="Password" class="form-control" type="password" autocomplete="new-password" autofocus />
+                            <span asp-validation-for="Password" class="field-validation-error"></span>
+                        </div>
+                        <div class="field">
+                            <label asp-for="PasswordAgain" class="form-label">Yeni şifre tekrar</label>
+                            <input asp-for="PasswordAgain" class="form-control" type="password" autocomplete="new-password" />
+                            <span asp-validation-for="PasswordAgain" class="field-validation-error"></span>
+                        </div>
+                        <button type="submit" class="btn btn-brand w-100 btn-lg">Şifreyi kaydet</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
