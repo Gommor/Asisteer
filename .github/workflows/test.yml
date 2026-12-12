@@ -1,0 +1,21 @@
+name: Derleme ve test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Paketleri indir
+        run: dotnet restore Asisteer.slnx
+      - name: Derle
+        run: dotnet build Asisteer.slnx --no-restore -c Release
+      # Gerçek Gemini deneme aracı derlenir ama çalıştırılmaz: anahtar gerektirir.
+      - name: Testler
+        run: dotnet test Asisteer.Tests --no-build -c Release

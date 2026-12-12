@@ -1,13 +1,15 @@
 # Asisteer
 
-Öğrencilerle akademisyenleri proje ilanları üzerinden buluşturan site. Akademisyen ilan verir, öğrenci profilini kurar, platform uygun ilanları sıralar. Öğrenci başvurur, kararı akademisyen verir.
+Öğrencilerle akademisyenleri proje ilanları üzerinden buluşturan site. Akademisyen ilan verir, öğrenci profilini kurar, platform uygun ilanları sıralar. Öğrenci başvurur, kararı akademisyen verir; kabul edilen başvuru proje takibine (ara görüşme, değerlendirme, referans mektubu) dönüşür.
+
+ASP.NET Core MVC (.NET 10), EF Core ve PostgreSQL, Google ile giriş, SendGrid ile e-posta ve Google Gemini ile yapay zekâ destekli CV okuma, ilan özeti ve uyum yazısı.
 
 ## Kurulum
 
 1. [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-2. [PostgreSQL](https://www.postgresql.org/download/windows/). Kurulumda `postgres` kullanıcısına verdiğin şifreyi sakla. Sunucu **5432** portunda çalışır.
+2. [PostgreSQL](https://www.postgresql.org/download/). Kurulumda `postgres` kullanıcısına verdiğin şifreyi sakla. Sunucu **5432** portunda çalışır.
 
-Depoyu indir, klasöründe PowerShell aç ve veritabanı şifresini bir kez yaz. `SIFRE` yerine kendi şifreni koy:
+Depoyu indir, depo klasöründe bir terminal aç ve veritabanı şifresini bir kez yaz. `SIFRE` yerine kendi şifreni koy:
 
 ```powershell
 dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=asisteer_mvc;Username=postgres;Password=SIFRE" --project Asisteer
@@ -15,27 +17,80 @@ dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Da
 
 Veritabanı ve tablolar ilk açılışta kendiliğinden oluşur.
 
+Gizli değerlerin hepsi `dotnet user-secrets` ile bilgisayarında saklanır ve GitHub'a gitmez. `appsettings.json` içindeki anahtar alanları boş kalmalı; doldurulursa uygulama açılmaz.
+
 ## Çalıştırma
 
-PowerShell aç ve proje klasörüne geç. Repo başka bir yerdeyse `cd` satırındaki yolu kendi klasörünle değiştir:
+Depo klasöründe:
 
 ```powershell
-cd C:\Users\b\source\repos\new_Asisteer\Asisteer
 dotnet run --launch-profile http --project Asisteer
 ```
 
 Tarayıcıda **http://localhost:5019** adresini aç.
 
-Visual Studio kullanıyorsan `Asisteer.slnx` dosyasını aç, profil olarak **http** seç ve çalıştır.
+Visual Studio kullanıyorsan `Asisteer.slnx` dosyasını aç, başlangıç projesi olarak **Asisteer**, profil olarak **http** seç ve çalıştır.
 
-## Google OAuth
+## İsteğe bağlı servisler
 
-Google ile kayıt için Cloud Console'da bir web istemcisi aç. Yönlendirme adresine `http://localhost:5019/giris/google/yanit` yaz. Client ID ve Client secret değerlerini PowerShell'de proje klasöründen gir. `BURAYA_CLIENT_ID` ve `BURAYA_CLIENT_SECRET` yerine Google'ın verdiği değerleri koy:
+Aşağıdaki anahtarlar olmadan da site çalışır; yalnızca ilgili özellik kapalı kalır.
+
+### Google ile giriş
+
+Google Cloud Console'da bir web istemcisi aç. Yönlendirme adresine `http://localhost:5019/giris/google/yanit` yaz. `BURAYA_CLIENT_ID` ve `BURAYA_CLIENT_SECRET` yerine Google'ın verdiği değerleri koy:
 
 ```powershell
-cd C:\Users\b\source\repos\new_Asisteer\Asisteer
 dotnet user-secrets set "Auth:Google:ClientId" "BURAYA_CLIENT_ID" --project Asisteer
 dotnet user-secrets set "Auth:Google:ClientSecret" "BURAYA_CLIENT_SECRET" --project Asisteer
 ```
 
-Bu değerler GitHub'a gitmez. Repoyu kopyalayan herkes aynı iki satırı kendi bilgisayarında çalıştırır. Anahtarlar yazıldıktan sonra site yeniden başlatılır. Anahtar yokken kullanıcı adı ve şifreyle kayıt çalışır.
+Anahtar yokken Google düğmesi görünmez; kullanıcı adı ve şifreyle kayıt çalışır.
+
+### Yapay zekâ (Google Gemini)
+
+[Google AI Studio](https://aistudio.google.com/apikey)'dan bir API anahtarı al:
+
+```powershell
+dotnet user-secrets set "Gemini:ApiKey" "BURAYA_ANAHTAR" --project Asisteer
+```
+
+Anahtar yokken CV ve belgeler yerelde, kurallarla okunur; ilan özeti, uyum yazısı ve yapay zekâ sıralaması kapalıdır. Kullanıcı açık rıza vermeden hiçbir veri modele gönderilmez. Gönderilen metinde kişisel bilgiler maskelenir, talimat benzeri ifadeler süzülür ve modelin cevabı ekrana gelmeden denetlenir; ayrıntılar sitedeki Gizlilik sayfasında.
+
+### E-posta (SendGrid)
+
+Başvuru bildirimleri, e-posta doğrulama ve şifre sıfırlama e-postaları SendGrid ile gider:
+
+```powershell
+dotnet user-secrets set "Email:SendGridApiKey" "BURAYA_ANAHTAR" --project Asisteer
+dotnet user-secrets set "Email:FromAddress" "gonderen@alanadin.com" --project Asisteer
+```
+
+Gönderen adresin SendGrid'de doğrulanmış olması gerekir. E-postaların okul sunucularında karantinaya düşmemesi için kendi alan adını SendGrid'de doğrulat (Settings → Sender Authentication) ve DNS'e SPF, DKIM ve DMARC kayıtlarını ekle. Anahtar yokken e-posta gönderilmez, site çalışmaya devam eder. Geliştirme ortamında (`dotnet run` ile) anahtar yoksa e-postaların konusu ve içindeki bağlantılar konsola yazılır; şifre sıfırlama ve e-posta doğrulama böylece yerelde denenebilir.
+
+## Testler
+
+```powershell
+dotnet test
+```
+
+Testler sınıf ve servis düzeyindedir: erişim kuralları, kişisel veri maskeleme, talimat süzgeci, model çıktısı denetimi, eşleşme ve hesap işlemleri. Gerçek Gemini'ye ya da SendGrid'e bağlanmazlar.
+
+## Gerçek Gemini denemesi
+
+`tools/GercekGeminiDeneme` güvenlik katmanını gerçek modele karşı dener: talimat saldırıları, normal istekler ve anahtarın yalnızca istek başlığında gittiği. Anahtarı yukarıdaki `Gemini:ApiKey` ayarından okur; tüm kişi verileri uydurmadır.
+
+```powershell
+dotnet run --project tools/GercekGeminiDeneme
+```
+
+Sonuç `tools/GercekGeminiDeneme/sonuc/sonuc.md` dosyasına yazılır. `--sahte` seçeneği modele bağlanmadan dener, `--bolum=A` yalnızca bir bölümü çalıştırır.
+
+## Proje yapısı
+
+| Klasör | İçerik |
+|---|---|
+| `Asisteer/Controllers` | Sayfalar: giriş, öğrenci ve akademisyen profili, ilanlar, başvurular, projeler |
+| `Asisteer/Services` | İş kuralları: eşleşme, başvuru, e-posta, Gemini istemcisi ve güvenlik katmanı (`PiiMasker`, `PromptGuard`, `LlmOutputGuard`, `StudentDataAccess`) |
+| `Asisteer/Data` | Veri modeli ve veritabanı bağlamı |
+| `Asisteer.Tests` | xUnit testleri |
+| `tools/GercekGeminiDeneme` | Gerçek modelle güvenlik denemesi |
