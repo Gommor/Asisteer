@@ -51,8 +51,8 @@
         (function () {
             try {
                 var saved = localStorage.getItem("asisteer.theme");
-                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-                var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+                // İlk açılış her zaman açık tema; koyu tema yalnızca kullanıcı düğmeyle seçerse (seçim saklanır).
+                var theme = saved === "dark" ? "dark" : "light";
                 document.documentElement.setAttribute("data-theme", theme);
             } catch (e) {
                 document.documentElement.setAttribute("data-theme", "light");
