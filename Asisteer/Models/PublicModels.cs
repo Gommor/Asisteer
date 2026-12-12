@@ -90,6 +90,8 @@ public class MentorPublicVm
     public RatingVm? Rating { get; set; }
     public int CompletedProjects { get; set; }
 
+    public IReadOnlyList<Asisteer.Services.OrcidService.Work> Works { get; set; } = [];
+
     /// <summary>Öğrencisinin izin verdiği tamamlanan projelerin başlıkları.</summary>
     public List<string> ProjectTitles { get; set; } = [];
 }

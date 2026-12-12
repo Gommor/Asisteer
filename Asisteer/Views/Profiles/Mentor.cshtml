@@ -30,6 +30,18 @@
             {
                 <div class="panel"><h2 class="h5">Hakkında</h2><div class="pre-line">@p.About</div></div>
             }
+            @if (Model.Works.Count > 0)
+            {
+                <div class="panel">
+                    <h2 class="h5">Son yayınları <span class="small text-muted fw-normal">(ORCID)</span></h2>
+                    <ul class="mb-0 ps-3">
+                        @foreach (var w in Model.Works)
+                        {
+                            <li>@if (w.Url is not null) { <a href="@w.Url" target="_blank" rel="noopener noreferrer nofollow">@w.Title</a> } else { @w.Title }@(w.Year is int y ? $" ({y})" : "")</li>
+                        }
+                    </ul>
+                </div>
+            }
             <h2 class="h4 mt-4 mb-3">Açık ilanları</h2>
             @if (Model.Listings.Count == 0)
             {

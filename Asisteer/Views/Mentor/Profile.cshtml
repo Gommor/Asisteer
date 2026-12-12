@@ -23,6 +23,36 @@
     <partial name="_LlmConsent" />
     <partial name="_CvPanel" />
 
+    @if (!Model.IsNew)
+    {
+        var orcid = ViewData["OrcidId"] as string;
+        var orcidEnabled = ViewData["OrcidEnabled"] is true;
+        <div class="panel" id="orcid">
+            <h2 class="h5 mb-2">ORCID</h2>
+            @if (!string.IsNullOrWhiteSpace(orcid))
+            {
+                <p class="mb-2"><span class="badge-x b-ok">Doğrulandı</span> <a href="https://orcid.org/@orcid" target="_blank" rel="noopener noreferrer">orcid.org/@orcid</a></p>
+                <p class="small text-muted">Profilinde ORCID rozetin ve ORCID'deki son yayınların görünür.</p>
+                <form method="post" action="/akademisyen/orcid/kaldir" data-confirm="ORCID bağlantısı kaldırılsın mı?">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-quiet btn-sm">Bağlantıyı kaldır</button>
+                </form>
+            }
+            else if (orcidEnabled)
+            {
+                <p class="small text-muted">ORCID hesabınla giriş yapınca ORCID iD'n doğrulanmış olarak profiline eklenir ve yayın listen profilinde görünür.</p>
+                <form method="post" action="/akademisyen/orcid/baglan">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-line btn-sm">ORCID ile bağlan</button>
+                </form>
+            }
+            else
+            {
+                <p class="small text-muted mb-0">ORCID bağlantısı bu sitede henüz açılmadı.</p>
+            }
+        </div>
+    }
+
     <form method="post" asp-controller="Mentor" asp-action="Profile" data-once>
         <input type="hidden" asp-for="IsNew" />
         <input type="hidden" asp-for="ContinueToListing" />

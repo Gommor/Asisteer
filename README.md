@@ -74,6 +74,18 @@ dotnet user-secrets set "Email:FromAddress" "gonderen@alanadin.com" --project As
 
 Gönderen adresin SendGrid'de doğrulanmış olması gerekir. E-postaların okul sunucularında karantinaya düşmemesi için kendi alan adını SendGrid'de doğrulat (Settings → Sender Authentication) ve DNS'e SPF, DKIM ve DMARC kayıtlarını ekle. Anahtar yokken e-posta gönderilmez, site çalışmaya devam eder. Geliştirme ortamında (`dotnet run` ile) anahtar yoksa e-postaların konusu ve içindeki bağlantılar konsola yazılır; şifre sıfırlama ve e-posta doğrulama böylece yerelde denenebilir.
 
+### ORCID ile bağlanma (akademisyenler)
+
+[ORCID Developer Tools](https://orcid.org/developer-tools)'tan ücretsiz bir Public API istemcisi aç; yönlendirme adresi `http://localhost:5019/akademisyen/orcid/yanit`. Deneme için ORCID'in sandbox ortamını kullanabilirsin:
+
+```powershell
+dotnet user-secrets set "Auth:Orcid:ClientId" "APP-XXXXXXXX" --project Asisteer
+dotnet user-secrets set "Auth:Orcid:ClientSecret" "BURAYA_SECRET" --project Asisteer
+dotnet user-secrets set "Auth:Orcid:Sandbox" "true" --project Asisteer
+```
+
+Bağlanan akademisyenin profilinde doğrulanmış ORCID iD ve ORCID'deki son yayınları görünür. Anahtar yokken düğme görünmez.
+
 ### Site adresi ve yöneticiler
 
 E-postalardaki bağlantılar için sitenin adresi ve yönetim paneline (`/yonetim`) girebilecek kullanıcı adları:

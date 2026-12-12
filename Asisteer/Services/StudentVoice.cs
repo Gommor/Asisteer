@@ -365,10 +365,48 @@ public static partial class StudentVoice
         return fresh.All(token => hay.Contains(token, StringComparison.Ordinal) || hay.Contains(Stem(token), StringComparison.Ordinal));
     }
 
-    private static bool Grounded(string sentence, string cvText)
+    /// <summary>
+    /// Cümle CV'ye dayanıyor mu? Deneyim ve beceri iddiası (geçmiş zaman, sayı, özel ad) kelimesi kelimesine
+    /// CV'de geçmeli. İlgi ve hedef cümlesi ("... ilgi duyuyorum", "... çalışmak istiyorum") daha gevşek okunur:
+    /// içerik kelimelerinin en az %70'i CV'de geçmeli ve CV'de olmayan kelimelerin hiçbiri özel ad ya da sayı olmamalı.
+    /// Böylece modelin iyi kurduğu hedef cümleleri, CV'deki kelimelerle birebir aynı olmadığı için atılmaz.
+    /// </summary>
+    internal static bool Grounded(string sentence, string cvText)
     {
         var hay = PromptGuard.Fold(cvText);
-        return ContentTokens(sentence).All(token => hay.Contains(token, StringComparison.Ordinal) || hay.Contains(Stem(token), StringComparison.Ordinal));
+        bool InCv(string token) => hay.Contains(token, StringComparison.Ordinal) || hay.Contains(Stem(token), StringComparison.Ordinal);
+        // CV'de geçmeyen bir sayı ("5 yıl", "2019") uydurma iddiadır.
+        foreach (Match number in NumberRegex().Matches(sentence))
+            if (!cvText.Contains(number.Value, StringComparison.Ordinal)) return false;
+        var tokens = ContentTokens(sentence).ToList();
+        var missing = tokens.Where(t => !InCv(t)).ToList();
+        if (missing.Count == 0) return true;
+        if (!IsAspiration(sentence)) return false;
+        if ((tokens.Count - missing.Count) < Math.Ceiling(tokens.Count * 0.7)) return false;
+        var properNames = ProperNames(sentence).Select(PromptGuard.Fold).ToHashSet();
+        return !missing.Any(m => properNames.Any(p => p.Contains(m, StringComparison.Ordinal)));
+    }
+
+    [GeneratedRegex(@"\d+")]
+    private static partial Regex NumberRegex();
+
+    private static readonly string[] AspirationMarks = ["istiyor", "ilgi duy", "ilgileniyor", "hedefliyor", "merak ediyor", "ogrenmek ist", "gelistirmek ist"];
+
+    private static bool IsAspiration(string sentence)
+    {
+        var folded = PromptGuard.Fold(sentence);
+        return AspirationMarks.Any(m => folded.Contains(m, StringComparison.Ordinal));
+    }
+
+    /// <summary>Cümle başı dışında büyük harfle başlayan kelimeler (kurum, ürün, kişi adları).</summary>
+    private static IEnumerable<string> ProperNames(string sentence)
+    {
+        var words = sentence.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        for (var i = 1; i < words.Length; i++)
+        {
+            var w = words[i].Trim('.', ',', ';', ':', '!', '?', '"', '\'', '(', ')');
+            if (w.Length > 1 && char.IsUpper(w[0])) yield return w;
+        }
     }
 
     private static IEnumerable<string> ContentTokens(string text)

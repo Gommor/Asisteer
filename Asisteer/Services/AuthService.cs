@@ -14,6 +14,7 @@ public sealed class AuthSettings
     /// <summary>Oturum çerezindeki güvenlik damgası. Şifre değişince veritabanındaki damga yenilenir, eski çerez reddedilir.</summary>
     public const string StampClaim = "asisteer:stamp";
     public bool GoogleEnabled { get; init; }
+    public bool OrcidEnabled { get; init; }
 }
 
 public record AuthResult(User? User, string? Error, bool NeedsSignup = false)

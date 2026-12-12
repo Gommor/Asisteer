@@ -171,3 +171,34 @@ public class DiscoveryAndCommunityTests
         Assert.True(restarted.TryAcquire(Guid.NewGuid(), out _));
     }
 }
+
+public class OrcidTests
+{
+    [Theory]
+    [InlineData("0000-0002-1825-0097", true)]
+    [InlineData("0000-0001-5109-3700", true)]
+    [InlineData("0000-0002-1694-233X", true)]
+    [InlineData("0000-0002-1825-0098", false)]
+    [InlineData("0000-0002-1825-009", false)]
+    [InlineData("https://orcid.org/0000-0002-1825-0097", false)]
+    [InlineData(null, false)]
+    public void OrcidId_ChecksumAndFormat(string? id, bool ok) => Assert.Equal(ok, Asisteer.Services.OrcidService.IsValidId(id));
+
+    [Fact]
+    public void OrcidWorks_ParsedNewestFirst_HttpsOnly()
+    {
+        var json = """
+        {"group":[
+          {"work-summary":[{"title":{"title":{"value":"Eski makale"}},"publication-date":{"year":{"value":"2019"}},"url":{"value":"http://kotu"}}]},
+          {"work-summary":[{"title":{"title":{"value":"Yeni makale"}},"publication-date":{"year":{"value":"2024"}},"url":{"value":"https://doi.org/10.1/x"}}]},
+          {"work-summary":[{"title":null}]}
+        ]}
+        """;
+        using var doc = System.Text.Json.JsonDocument.Parse(json);
+        var works = Asisteer.Services.OrcidService.ParseWorks(doc.RootElement);
+        Assert.Equal(2, works.Count);
+        Assert.Equal("Yeni makale", works[0].Title);
+        Assert.Equal("https://doi.org/10.1/x", works[0].Url);
+        Assert.Null(works[1].Url);
+    }
+}

@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class ProfilesController(AppDbContext db, CvProtector cvs) : AppController
+public class ProfilesController(AppDbContext db, CvProtector cvs, OrcidService orcid) : AppController
 {
     /// <summary>Öğrenci profilini yalnızca kendisi ve ona gelen başvuruyu alan akademisyenler görür.</summary>
     [Authorize, HttpGet("/ogrenciler/{id:guid}")]
@@ -79,6 +79,7 @@ public class ProfilesController(AppDbContext db, CvProtector cvs) : AppControlle
             IsSelf = self,
             Listings = listings,
             CompletedProjects = completed,
+            Works = string.IsNullOrWhiteSpace(profile.OrcidId) ? [] : await orcid.WorksAsync(profile.OrcidId, HttpContext.RequestAborted),
             ProjectTitles = await db.Projects.AsNoTracking()
                 .Where(p => p.Status == ProjectStatus.Completed && p.Application.Listing.MentorId == id
                     && p.Application.Student.StudentProfile != null && p.Application.Student.StudentProfile.ShowCompletedProjects)

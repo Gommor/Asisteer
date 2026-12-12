@@ -119,7 +119,38 @@ if (googleEnabled)
         o.CorrelationCookie.SecurePolicy = cookieSecure;
     });
 }
-builder.Services.AddSingleton(new AuthSettings { GoogleEnabled = googleEnabled });
+// ORCID ile bağlanma (akademisyen profili): anahtar yoksa düğme görünmez.
+var orcidId = builder.Configuration["Auth:Orcid:ClientId"];
+var orcidSecret = builder.Configuration["Auth:Orcid:ClientSecret"];
+var orcidEnabled = !string.IsNullOrWhiteSpace(orcidId) && !string.IsNullOrWhiteSpace(orcidSecret);
+if (orcidEnabled)
+{
+    var orcidBase = builder.Configuration.GetValue<bool>("Auth:Orcid:Sandbox") ? "https://sandbox.orcid.org" : "https://orcid.org";
+    authBuilder.AddOAuth(OrcidService.Scheme, o =>
+    {
+        o.ClientId = orcidId!;
+        o.ClientSecret = orcidSecret!;
+        o.AuthorizationEndpoint = orcidBase + "/oauth/authorize";
+        o.TokenEndpoint = orcidBase + "/oauth/token";
+        o.CallbackPath = "/akademisyen/orcid/yanit";
+        o.SignInScheme = AuthSettings.ExternalScheme;
+        o.Scope.Clear();
+        o.Scope.Add("/authenticate");
+        o.CorrelationCookie.SameSite = SameSiteMode.Lax;
+        o.CorrelationCookie.SecurePolicy = cookieSecure;
+        // ORCID kimliği belirteç cevabında gelir; ayrı bir kullanıcı bilgisi uç noktası yoktur.
+        o.Events.OnCreatingTicket = ctx =>
+        {
+            var root = ctx.TokenResponse.Response?.RootElement;
+            if (root is { } r && r.TryGetProperty("orcid", out var id) && id.GetString() is string orcid)
+                ctx.Identity?.AddClaim(new Claim(OrcidService.Claim, orcid));
+            return Task.CompletedTask;
+        };
+    });
+}
+builder.Services.AddSingleton(new AuthSettings { GoogleEnabled = googleEnabled, OrcidEnabled = orcidEnabled });
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient<OrcidService>(c => c.Timeout = TimeSpan.FromSeconds(5));
 builder.Services.AddAuthorization();
 
 var app = builder.Build();

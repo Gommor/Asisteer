@@ -434,3 +434,27 @@ public class CvFormFillTests
         Assert.NotEqual("İstanbul Üniversitesi", extracted.University);
     }
 }
+
+public class StudentVoiceGroundingTests
+{
+    private const string Cv = "Gedik Üniversitesi Bilgisayar Mühendisliği. Python, SQL. Rulman titreşim verisi üzerinde bitirme projesi. Makine öğrenmesi dersleri.";
+
+    [Fact]
+    public void Aspiration_with_mostly_cv_words_is_kept()
+    {
+        Assert.True(StudentVoice.Grounded("Makine öğrenmesi ve titreşim verisi analizi üzerine çalışmak istiyorum.", Cv));
+    }
+
+    [Fact]
+    public void Experience_claim_with_new_word_is_still_rejected()
+    {
+        Assert.False(StudentVoice.Grounded("Titreşim verisi analizi üzerine staj yaptım.", Cv));
+    }
+
+    [Fact]
+    public void Aspiration_with_invented_company_or_number_is_rejected()
+    {
+        Assert.False(StudentVoice.Grounded("Makine öğrenmesi üzerine Google ekibinde çalışmak istiyorum.", Cv));
+        Assert.False(StudentVoice.Grounded("Makine öğrenmesi üzerine 5 yıl çalışmak istiyorum.", Cv));
+    }
+}

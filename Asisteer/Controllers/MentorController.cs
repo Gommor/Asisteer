@@ -480,6 +480,8 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
 
     private async Task SetDocViewAsync()
     {
+        ViewData["OrcidId"] = await db.MentorProfiles.AsNoTracking().Where(m => m.UserId == CurrentUserId).Select(m => m.OrcidId).FirstOrDefaultAsync();
+        ViewData["OrcidEnabled"] = HttpContext.RequestServices.GetRequiredService<AuthSettings>().OrcidEnabled;
         var consentAt = await db.Users.AsNoTracking()
             .Where(u => u.Id == CurrentUserId)
             .Select(u => u.LlmConsentAt)
