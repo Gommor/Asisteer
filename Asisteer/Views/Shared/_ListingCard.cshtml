@@ -35,7 +35,7 @@
         {
             <div class="meta-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
-                <span>@mentor.Title @mentor.FullName · @mentor.Institution@(!string.IsNullOrWhiteSpace(mentor.Department) ? ", " + mentor.Department : "")</span>
+                <span>@mentor.Title @mentor.FullName@(Model.Mentor!.EmailVerifiedAt is not null && Model.Mentor.VerifiedEmail is not null ? " ✓" : "") · @mentor.Institution@(!string.IsNullOrWhiteSpace(mentor.Department) ? ", " + mentor.Department : "")</span>
             </div>
         }
         <div class="meta-row">

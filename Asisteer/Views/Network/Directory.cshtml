@@ -15,6 +15,10 @@
             <input class="form-control" id="q" name="q" value="@Model.Q" placeholder="makine öğrenmesi, Ege Üniversitesi" />
         </div>
         <button type="submit" class="btn btn-brand">Ara</button>
+        <label class="form-check mb-0 w-100">
+            <input class="form-check-input" type="checkbox" name="dogrulanmis" value="true" checked="@Model.VerifiedOnly" />
+            <span class="form-check-label"><span class="verified-tick">✓</span> Yalnızca kurum e-postasıyla doğrulanmış akademisyenler</span>
+        </label>
     </form>
     @if (Model.Mentors.Count == 0)
     {
@@ -32,7 +36,7 @@
                         {
                             <span class="badge-x b-ok">@open açık ilan</span>
                         }
-                        <h3>@m.Title @m.FullName</h3>
+                        <h3>@m.Title @m.FullName@if (m.User.EmailVerifiedAt is not null && m.User.VerifiedEmail is not null) { <span class="verified-tick" title="Kurum e-postasıyla doğrulandı"> ✓</span> }</h3>
                         <div class="meta">@m.Institution@(!string.IsNullOrWhiteSpace(m.Department) ? " · " + m.Department : "") · @m.City</div>
                         <div class="listing-card-skills">@foreach (var f in m.Fields.Take(6)) { <span class="chip">@f</span> }</div>
                     </a>

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize]
-public class NotificationsController(AppDbContext db) : AppController
+public class NotificationsController(AppDbContext db, Services.VerificationState verify) : AppController
 {
     [HttpGet("/bildirimler")]
     public async Task<IActionResult> Index()
@@ -14,6 +14,8 @@ public class NotificationsController(AppDbContext db) : AppController
         var me = CurrentUserId;
         var items = await db.Notifications.AsNoTracking().Where(n => n.UserId == me)
             .OrderByDescending(n => n.CreatedAt).Take(100).ToListAsync();
+        ViewData["NeedsVerify"] = !await verify.IsVerifiedAsync();
+        ViewData["VerifyLink"] = Services.VerificationState.VerifyLink(User);
         return View(items);
     }
 

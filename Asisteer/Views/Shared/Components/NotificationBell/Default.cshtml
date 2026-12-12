@@ -12,7 +12,14 @@
         }
     </button>
     <div class="bell-pop" data-bell-pop role="menu" hidden>
-        @if (Model.Count == 0)
+        @if (ViewData["NeedsVerify"] is true)
+        {
+            <a class="bell-item unread bell-verify" role="menuitem" href="@ViewData["VerifyLink"]">
+                <span>Hesabını doğrula</span>
+                <small>Okul ya da kurum e-postanla doğrula, profilinde mavi rozet görünsün.</small>
+            </a>
+        }
+        @if (Model.Count == 0 && ViewData["NeedsVerify"] is not true)
         {
             <p class="small text-muted m-2">Henüz bildirim yok.</p>
         }

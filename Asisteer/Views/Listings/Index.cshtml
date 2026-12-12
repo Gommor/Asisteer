@@ -1,8 +1,8 @@
 @model ListingIndexVm
 @{
     ViewData["Title"] = "İlanlar";
-    string PageUrl(int p) => $"/ilanlar?q={Uri.EscapeDataString(Model.Q ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&mod={Model.Mode}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&ucret={Model.Pay}&sayfa={p}";
-    var hasFilters = !string.IsNullOrWhiteSpace(Model.Q) || !string.IsNullOrWhiteSpace(Model.City)
+    string PageUrl(int p) => $"/ilanlar?q={Uri.EscapeDataString(Model.Q ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&mod={Model.Mode}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&ucret={Model.Pay}{(Model.VerifiedOnly ? "&dogrulanmis=true" : "")}&sayfa={p}";
+    var hasFilters = Model.VerifiedOnly || !string.IsNullOrWhiteSpace(Model.Q) || !string.IsNullOrWhiteSpace(Model.City)
         || Model.Mode is not null || !string.IsNullOrWhiteSpace(Model.Level) || Model.Pay is not null;
 }
 <div class="container page">
@@ -66,6 +66,12 @@
                         <option value="@c" selected="@(Model.Pay == c)">@c.Label()</option>
                     }
                 </select>
+            </div>
+            <div class="col-12">
+                <label class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" name="dogrulanmis" value="true" checked="@Model.VerifiedOnly" />
+                    <span class="form-check-label"><span class="verified-tick">✓</span> Yalnızca kurum e-postasıyla doğrulanmış akademisyenlerin ilanları</span>
+                </label>
             </div>
             <div class="col-12 d-flex flex-wrap gap-2 pt-1">
                 <button type="submit" class="btn btn-brand">Filtrele</button>

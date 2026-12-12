@@ -41,6 +41,8 @@ builder.Services.AddScoped<AccountEmailService>();
 builder.Services.AddScoped<AccountDataService>();
 builder.Services.AddScoped<EmailQueue>();
 builder.Services.AddScoped<NotificationService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<VerificationState>();
 builder.Services.AddSingleton(builder.Configuration.GetSection("Site").Get<SiteOptions>() ?? new SiteOptions());
 builder.Services.AddHostedService<BackgroundJobs>();
 builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("veritabani");

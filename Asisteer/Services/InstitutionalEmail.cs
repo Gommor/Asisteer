@@ -40,7 +40,7 @@ public static class InstitutionalEmail
             return false;
         }
 
-        email = Data.User.NormalizeEmail(raw!);
+        email = Canonical(Data.User.NormalizeEmail(raw!));
         var host = email[(email.LastIndexOf('@') + 1)..];
         if (!IsInstitutionalHost(host))
         {
@@ -50,6 +50,19 @@ public static class InstitutionalEmail
 
         error = null;
         return true;
+    }
+
+    /// <summary>
+    /// Bir kurum adresi yalnızca bir profili doğrular. "ali+2@uni.edu.tr" ile "ali@uni.edu.tr" aynı posta kutusudur;
+    /// artı etiketi atılır, böylece aynı kutu ikinci bir hesabı doğrulayamaz.
+    /// </summary>
+    public static string Canonical(string email)
+    {
+        var at = email.LastIndexOf('@');
+        if (at <= 0) return email;
+        var local = email[..at];
+        var plus = local.IndexOf('+');
+        return plus > 0 ? local[..plus] + email[at..] : email;
     }
 
     public static bool IsInstitutionalHost(string host)

@@ -26,6 +26,7 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
         public List<string> Skills { get; init; } = [];
         public string Goal { get; init; } = "";
         public bool Invited { get; init; }
+        public bool Verified { get; init; }
     }
 
     public sealed class PoolVm
@@ -33,6 +34,7 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
         public string? Skill { get; set; }
         public string? Level { get; set; }
         public string? City { get; set; }
+        public bool VerifiedOnly { get; set; }
         public List<PoolCard> Cards { get; set; } = [];
         public List<Listing> MyListings { get; set; } = [];
         public int Page { get; set; } = 1;
@@ -40,18 +42,19 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
     }
 
     [Authorize(Roles = nameof(UserRole.Mentor)), HttpGet("/akademisyen/aday-havuzu")]
-    public async Task<IActionResult> Pool(string? beceri, string? seviye, string? sehir, int sayfa = 1)
+    public async Task<IActionResult> Pool(string? beceri, string? seviye, string? sehir, bool dogrulanmis = false, int sayfa = 1)
     {
         var me = CurrentUserId;
         var q = db.StudentProfiles.AsNoTracking()
             .Where(p => p.OpenToProjects && p.PublishedAt != null && p.User.DeletedAt == null && p.User.SuspendedAt == null);
+        if (dogrulanmis) q = q.Where(p => p.User.EmailVerifiedAt != null && p.User.VerifiedEmail != null);
         if (!string.IsNullOrWhiteSpace(beceri))
         {
             var pattern = ListingSearch.LikePattern(beceri.Trim());
             q = q.Where(p => EF.Functions.ILike(string.Join(" ", p.Skills), pattern) || EF.Functions.ILike(p.Goal, pattern));
         }
         if (!string.IsNullOrWhiteSpace(sehir)) q = q.Where(p => p.City == sehir);
-        var rows = await q.Include(p => p.Department).OrderByDescending(p => p.UpdatedAt).ToListAsync();
+        var rows = await q.Include(p => p.Department).Include(p => p.User).OrderByDescending(p => p.UpdatedAt).ToListAsync();
         if (!string.IsNullOrWhiteSpace(seviye) && Labels.AllLevelKeys.Contains(seviye)) rows = rows.Where(p => p.LevelKey == seviye).ToList();
 
         var pages = Math.Max(1, (int)Math.Ceiling(rows.Count / (double)PoolPageSize));
@@ -63,7 +66,7 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
 
         return View(new PoolVm
         {
-            Skill = beceri, Level = seviye, City = sehir, Page = sayfa, TotalPages = pages,
+            Skill = beceri, Level = seviye, City = sehir, VerifiedOnly = dogrulanmis, Page = sayfa, TotalPages = pages,
             MyListings = await db.Listings.AsNoTracking()
                 .Where(l => l.MentorId == me && (l.Status == ListingStatus.Published || l.Status == ListingStatus.Full))
                 .OrderByDescending(l => l.PublishedAt).ToListAsync(),
@@ -78,6 +81,7 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
                 Skills = p.Skills,
                 Goal = PoolGoal(p),
                 Invited = invited.Contains(p.UserId),
+                Verified = p.User.EmailVerifiedAt != null && p.User.VerifiedEmail != null,
             }).ToList(),
         });
     }
@@ -128,16 +132,18 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
     public sealed class DirectoryVm
     {
         public string? Q { get; set; }
+        public bool VerifiedOnly { get; set; }
         public List<MentorProfile> Mentors { get; set; } = [];
         public Dictionary<Guid, int> OpenListings { get; set; } = [];
     }
 
     /// <summary>Akademisyen dizini: ilan olmasa da ilgi alanı uyan hocayı bulmak için.</summary>
     [HttpGet("/akademisyenler")]
-    public async Task<IActionResult> Directory(string? q)
+    public async Task<IActionResult> Directory(string? q, bool dogrulanmis = false)
     {
         var mentors = db.MentorProfiles.AsNoTracking()
             .Where(m => m.PublishedAt != null && m.User.DeletedAt == null && m.User.SuspendedAt == null);
+        if (dogrulanmis) mentors = mentors.Where(m => m.User.EmailVerifiedAt != null && m.User.VerifiedEmail != null);
         foreach (var term in ListingSearch.Terms(q))
         {
             var pattern = ListingSearch.LikePattern(term);
@@ -145,12 +151,12 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
                 || EF.Functions.ILike(m.Department, pattern) || EF.Functions.ILike(string.Join(" ", m.Fields), pattern)
                 || (m.About != null && EF.Functions.ILike(m.About, pattern)));
         }
-        var list = await mentors.OrderBy(m => m.FullName).Take(200).ToListAsync();
+        var list = await mentors.Include(m => m.User).OrderBy(m => m.FullName).Take(200).ToListAsync();
         var ids = list.Select(m => m.UserId).ToList();
         var open = await db.Listings.AsNoTracking()
             .Where(l => ids.Contains(l.MentorId) && (l.Status == ListingStatus.Published || l.Status == ListingStatus.Full))
             .GroupBy(l => l.MentorId).Select(g => new { g.Key, Count = g.Count() })
             .ToDictionaryAsync(x => x.Key, x => x.Count);
-        return View(new DirectoryVm { Q = q, Mentors = list, OpenListings = open });
+        return View(new DirectoryVm { Q = q, VerifiedOnly = dogrulanmis, Mentors = list, OpenListings = open });
     }
 }

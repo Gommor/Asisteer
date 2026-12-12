@@ -982,3 +982,21 @@ button.verify-badge { cursor: pointer; }
 [data-theme="dark"] .section-kicker { color: var(--brand-dark); }
 [data-theme="dark"] .account-mark { color: #08131f; }
 .steps-line li.current { color: var(--warn); }
+
+/* Doğrulanmamış hesap: menüde parlayan "Hesabını doğrula", profil simgesinde nokta, bildirimlerde kart. */
+.account-mark.has-dot { position: relative; }
+.account-mark.has-dot::after { content: ""; position: absolute; top: -2px; right: -2px; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
+.account-pop .verify-glow { position: relative; font-weight: 700; color: var(--brand-dark); background: var(--brand-soft); border: 1px solid var(--brand); border-radius: 10px; margin: .15rem 0; animation: verify-glow 2.4s ease-in-out infinite; }
+.account-pop .verify-glow .verify-hint { display: block; font-size: .72rem; font-weight: 500; color: var(--muted); }
+.account-pop .verify-done { display: block; padding: .5rem .75rem; font-size: .86rem; color: var(--ok); font-weight: 600; }
+@keyframes verify-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56, 152, 200, 0); }
+    50% { box-shadow: 0 0 0 4px rgba(56, 152, 200, .28), 0 0 14px 2px rgba(56, 152, 200, .35); }
+}
+@media (prefers-reduced-motion: reduce) { .account-pop .verify-glow { animation: none; box-shadow: 0 0 0 3px rgba(56, 152, 200, .28); } }
+.bell-verify { text-decoration: none; border-left: 3px solid var(--accent); }
+.verify-card { display: flex; align-items: center; gap: .9rem; padding: .9rem 1rem; margin-bottom: 1rem; border: 1px solid var(--brand); border-radius: var(--radius); background: var(--brand-soft); color: inherit; text-decoration: none; animation: verify-glow 2.4s ease-in-out infinite; }
+.verify-card:hover { color: inherit; }
+.verify-card-mark { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #1a1106; font-weight: 800; display: grid; place-items: center; }
+@media (prefers-reduced-motion: reduce) { .verify-card { animation: none; } }
+.verified-tick { color: var(--brand); font-weight: 700; }

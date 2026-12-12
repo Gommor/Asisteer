@@ -13,11 +13,12 @@ public class ListingsController(AppDbContext db, ApplicationService applications
     private const int PageSize = 6;
 
     [HttpGet("/ilanlar")]
-    public async Task<IActionResult> Index(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, int sayfa = 1)
+    public async Task<IActionResult> Index(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, bool dogrulanmis = false, int sayfa = 1)
     {
         var query = ListingSearch.Apply(
             db.Listings.AsNoTracking().Where(l => l.Status == ListingStatus.Published || l.Status == ListingStatus.Full),
             q, sehir, mod, seviye, ucret);
+        if (dogrulanmis) query = query.Where(l => l.Mentor.EmailVerifiedAt != null && l.Mentor.VerifiedEmail != null);
 
         var total = await query.CountAsync();
         var pages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));
@@ -39,7 +40,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
 
         return View(new ListingIndexVm
         {
-            Q = q, City = sehir, Mode = mod, Level = seviye, Pay = ucret,
+            Q = q, City = sehir, Mode = mod, Level = seviye, Pay = ucret, VerifiedOnly = dogrulanmis,
             Page = sayfa, TotalPages = pages, TotalCount = total, Items = items,
             SavedIds = saved,
             CanSaveSearch = IsStudent && ListingSearch.HasAnyFilter(q, sehir, mod, seviye, ucret),

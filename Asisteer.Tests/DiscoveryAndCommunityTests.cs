@@ -202,3 +202,20 @@ public class OrcidTests
         Assert.Null(works[1].Url);
     }
 }
+
+public class InstitutionalCanonicalTests
+{
+    [Theory]
+    [InlineData("ali+2@uni.edu.tr", "ali@uni.edu.tr")]
+    [InlineData("ali@uni.edu.tr", "ali@uni.edu.tr")]
+    [InlineData("+x@uni.edu.tr", "+x@uni.edu.tr")]
+    public void PlusTag_IsDropped_SoOneMailboxVerifiesOneProfile(string input, string expected) =>
+        Assert.Equal(expected, Asisteer.Services.InstitutionalEmail.Canonical(input));
+
+    [Fact]
+    public void TryAccept_ReturnsCanonical()
+    {
+        Assert.True(Asisteer.Services.InstitutionalEmail.TryAccept("Ali+Proje@Ogr.Ege.Edu.Tr", out var email, out _));
+        Assert.Equal("ali@ogr.ege.edu.tr", email);
+    }
+}

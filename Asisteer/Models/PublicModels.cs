@@ -17,6 +17,7 @@ public class ListingIndexVm
 
     /// <summary>Öğrencinin kaydettiği ilanlar; kartta dolu yer imi.</summary>
     public HashSet<Guid> SavedIds { get; set; } = [];
+    public bool VerifiedOnly { get; set; }
     public bool CanSaveSearch { get; set; }
 }
 

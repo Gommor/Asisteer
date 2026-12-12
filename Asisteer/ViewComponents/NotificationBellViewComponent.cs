@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.ViewComponents;
 
 /// <summary>Üst menüdeki zil: okunmamış bildirim sayısı ve son beş bildirim.</summary>
-public class NotificationBellViewComponent(AppDbContext db) : ViewComponent
+public class NotificationBellViewComponent(AppDbContext db, Asisteer.Services.VerificationState verify) : ViewComponent
 {
     public async Task<IViewComponentResult> InvokeAsync()
     {
@@ -14,7 +14,10 @@ public class NotificationBellViewComponent(AppDbContext db) : ViewComponent
         var unread = await db.Notifications.AsNoTracking().CountAsync(n => n.UserId == me && n.ReadAt == null, HttpContext.RequestAborted);
         var latest = await db.Notifications.AsNoTracking().Where(n => n.UserId == me)
             .OrderByDescending(n => n.CreatedAt).Take(5).ToListAsync(HttpContext.RequestAborted);
-        ViewData["Unread"] = unread;
+        var needsVerify = !await verify.IsVerifiedAsync();
+        ViewData["NeedsVerify"] = needsVerify;
+        ViewData["VerifyLink"] = Asisteer.Services.VerificationState.VerifyLink(UserClaimsPrincipal);
+        ViewData["Unread"] = unread + (needsVerify ? 1 : 0);
         return View(latest);
     }
 }

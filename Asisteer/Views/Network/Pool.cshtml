@@ -36,6 +36,12 @@
             </select>
         </div>
         <div class="col-md-2"><button type="submit" class="btn btn-brand w-100">Ara</button></div>
+        <div class="col-12">
+            <label class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" name="dogrulanmis" value="true" checked="@Model.VerifiedOnly" />
+                <span class="form-check-label"><span class="verified-tick">✓</span> Yalnızca okul e-postasıyla doğrulanmış öğrenciler</span>
+            </label>
+        </div>
     </form>
 
     @if (Model.MyListings.Count == 0)
@@ -57,7 +63,7 @@
             {
                 <div class="col-md-6 col-lg-4">
                     <article class="panel h-100 mb-0">
-                        <p class="small-label mb-1">@c.Level</p>
+                        <p class="small-label mb-1">@c.Level@if (c.Verified) { <span class="verified-tick ms-1" title="Okul e-postasıyla doğrulandı">✓ Doğrulanmış</span> }</p>
                         <h2 class="h6 mb-1">@c.Department</h2>
                         <p class="small text-muted mb-2">@c.University · @c.City · haftada @c.HoursPerWeek saat</p>
                         <div class="mb-2">@foreach (var s in c.Skills.Take(8)) { <span class="chip">@s</span> }</div>
@@ -96,7 +102,7 @@
             <nav class="d-flex justify-content-center gap-2 mt-4" aria-label="Sayfalar">
                 @for (var i = 1; i <= Model.TotalPages; i++)
                 {
-                    var url = $"/akademisyen/aday-havuzu?beceri={Uri.EscapeDataString(Model.Skill ?? "")}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&sayfa={i}";
+                    var url = $"/akademisyen/aday-havuzu?beceri={Uri.EscapeDataString(Model.Skill ?? "")}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}{(Model.VerifiedOnly ? "&dogrulanmis=true" : "")}&sayfa={i}";
                     <a class="btn btn-sm @(i == Model.Page ? "btn-brand" : "btn-quiet")" href="@url" aria-current="@(i == Model.Page ? "page" : null)">@i</a>
                 }
             </nav>
