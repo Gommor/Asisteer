@@ -28,8 +28,42 @@ public class ListingService(AppDbContext db)
         if (l.CandidateLevels.Count == 0) p.Add("En az bir aday seviyesi seç.");
         if (l.Compensation == Compensation.Paid && string.IsNullOrWhiteSpace(l.CompensationNote))
             p.Add("Ücretli ilanlarda ücret açıklaması gerekli.");
+        if (l.Status == ListingStatus.Draft && DateProblem(l.ApplyBy, l.StartsAround, Clock.Today(), true) is string dateError) p.Add(dateError);
         p.AddRange(ValidateQuestions(l.Questions));
         return p;
+    }
+
+    /// <summary>
+    /// Düşük ilgide akademisyene gösterilen ipucu: çok görüntülenip az başvuru alan ilan için beceri listesini
+    /// daraltma önerisi. Veri azken (30 görüntülenmeden önce) ipucu verilmez.
+    /// </summary>
+    public static string? InterestTip(int views, int applications, int skillCount)
+    {
+        if (views < 30) return null;
+        var rate = (double)applications / views;
+        if (rate >= 0.03) return null;
+        return skillCount > 5
+            ? $"İlan {views} kez görüntülendi ama {applications} başvuru aldı. {skillCount} beceri istiyorsun; olmazsa olmaz 3-5 beceriye indirmek başvuruyu artırabilir."
+            : $"İlan {views} kez görüntülendi ama {applications} başvuru aldı. Açıklamada öğrencinin ne öğreneceğini ve haftalık beklentiyi netleştirmek yardımcı olabilir.";
+    }
+
+    /// <summary>
+    /// Tarih kuralı: son başvuru günü bugünden önce olamaz (taslakta), en fazla bir yıl sonrası olabilir;
+    /// başlangıç günü son başvurudan önce olamaz. Uygunsa null.
+    /// </summary>
+    public static string? DateProblem(DateOnly? applyBy, DateOnly? startsAround, DateOnly today, bool isDraft)
+    {
+        if (applyBy is DateOnly a)
+        {
+            if (isDraft && a < today) return "Son başvuru tarihi bugünden önce olamaz.";
+            if (a > today.AddYears(1)) return "Son başvuru tarihi en fazla bir yıl sonrası olabilir.";
+        }
+        if (startsAround is DateOnly s)
+        {
+            if (applyBy is DateOnly b && s < b) return "Başlangıç tarihi son başvuru tarihinden önce olamaz.";
+            if (s > today.AddYears(2)) return "Başlangıç tarihi en fazla iki yıl sonrası olabilir.";
+        }
+        return null;
     }
 
     public static List<string> ValidateQuestions(IReadOnlyList<ListingQuestion> questions)

@@ -34,6 +34,8 @@ public class WizardVm
     public int DurationWeeks { get; set; }
     public int HoursPerWeek { get; set; }
     public int Capacity { get; set; }
+    public DateOnly? ApplyBy { get; set; }
+    public DateOnly? StartsAround { get; set; }
 
     // Adım 3: aday kriterleri
     public List<string> Levels { get; set; } = [];
@@ -66,6 +68,8 @@ public class WizardVm
         DurationWeeks = l.DurationWeeks,
         HoursPerWeek = l.HoursPerWeek,
         Capacity = l.Capacity,
+        ApplyBy = l.ApplyBy,
+        StartsAround = l.StartsAround,
         Levels = [.. l.CandidateLevels],
         DepartmentIds = [.. l.DepartmentIds],
         Compensation = l.Compensation,
@@ -82,11 +86,26 @@ public class WizardVm
     };
 }
 
+public class CompareVm
+{
+    public Listing Listing { get; set; } = null!;
+    public List<Application> Applications { get; set; } = [];
+}
+
 public class ManageListingVm
 {
     public Listing Listing { get; set; } = null!;
     public List<Application> Applications { get; set; } = [];
     public List<string> DepartmentNames { get; set; } = [];
+
+    /// <summary>Başvuranlar arasında istenen becerilerin en az üçte ikisini taşıyanların sayısı.</summary>
+    public int StrongFits { get; set; }
+
+    /// <summary>Düşük ilgide gösterilen ipucu. Yoksa null.</summary>
+    public string? Tip { get; set; }
+
+    public List<ListingEnquiry> Enquiries { get; set; } = [];
+    public Dictionary<Guid, int> UnreadMessages { get; set; } = [];
 }
 
 public class ApplicationReviewVm

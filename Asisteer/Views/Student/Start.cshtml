@@ -40,12 +40,11 @@
             <form method="post" action="/ogrenci/baslangic" data-once class="panel">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="adim" value="1" />
-                <input type="hidden" name="karar" value="hayir" />
                 <h2 class="h4 mb-2">CV'ni yapay zekâ okusun mu?</h2>
                 <p class="text-muted">Evet dersen CV ekleme sayfasına geçersin. Dosyayı orada eklersin; okunan ad, okul, bölüm, seviye, beceriler ve tanıtım sonraki kutulara yazılır. İstediğin kutuyu sonra değiştirebilirsin. Hayır dersen aynı kutuları kendin doldurursun.</p>
                 <div class="d-flex flex-wrap gap-2 mt-3">
-                    <button type="submit" class="btn btn-brand" onclick="this.form.karar.value='evet'">Evet, CV'mi okuyabilir</button>
-                    <button type="submit" class="btn btn-line">Hayır, elle dolduracağım</button>
+                    <button type="submit" class="btn btn-brand" name="karar" value="evet">Evet, CV'mi okuyabilir</button>
+                    <button type="submit" class="btn btn-line" name="karar" value="hayir">Hayır, elle dolduracağım</button>
                 </div>
             </form>
         }
@@ -91,7 +90,7 @@
                 </label>
                 <div class="d-flex flex-wrap gap-2 mt-3">
                     <button type="submit" class="btn btn-brand" data-loading-text="Bekleniyor..."
-                            onclick="if (!document.getElementById('cv-onay').checked) { alert('CV bilgilerin yalnızca başvurduğun projenin akademisyeni tarafından görülebilir. Eklemek için bu kutuyu işaretle.'); return false; }">CV'yi ekle ve oku</button>
+                            data-require-check="#cv-onay" data-require-msg="CV bilgilerin yalnızca başvurduğun projenin akademisyeni tarafından görülebilir. Eklemek için bu kutuyu işaretle.">CV'yi ekle ve oku</button>
                     <a class="btn btn-quiet" href="/ogrenci/baslangic?adim=1">Geri</a>
                 </div>
             </form>

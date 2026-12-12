@@ -20,7 +20,7 @@
             @if (Model.IsMentor && active)
             {
                 <form method="post" asp-controller="Projects" asp-action="Complete" asp-route-id="@p.Id"
-                      onsubmit="return confirm('Proje tamamlandı olarak işaretlensin mi?');">
+                      data-confirm="Proje tamamlandı olarak işaretlensin mi?">
                     <button type="submit" class="btn btn-brand">Projeyi tamamla</button>
                 </form>
             }
@@ -29,6 +29,63 @@
 
     <div class="row g-4">
         <div class="col-lg-8">
+            <section class="panel" id="hedefler" aria-labelledby="hedefler-baslik">
+                @{
+                    var doneCount = Model.Milestones.Count(m => m.DoneAt is not null);
+                    var today = Asisteer.Services.Clock.Today();
+                }
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <h2 class="h5 mb-0" id="hedefler-baslik">Hedefler ve teslimler</h2>
+                    @if (Model.Milestones.Count > 0)
+                    {
+                        <span class="small text-muted">@doneCount / @Model.Milestones.Count tamamlandı</span>
+                    }
+                </div>
+                <p class="text-muted small">Projenin kilometre taşları: ne, ne zamana kadar. İki taraf da ekleyip işaretleyebilir.</p>
+                @if (Model.Milestones.Count > 0)
+                {
+                    <ul class="milestones">
+                        @foreach (var m in Model.Milestones)
+                        {
+                            var late = m.DoneAt is null && m.DueOn is DateOnly due && due < today;
+                            <li class="@(m.DoneAt is not null ? "done" : "") @(late ? "late" : "")">
+                                <form method="post" action="/projeler/@p.Id/hedef/@m.Id/durum" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="ms-check" aria-pressed="@(m.DoneAt is not null ? "true" : "false")" aria-label="@(m.DoneAt is not null ? "Tamamlanmadı yap" : "Tamamlandı yap")">@(m.DoneAt is not null ? "✓" : "")</button>
+                                </form>
+                                <span class="ms-title">@m.Title</span>
+                                @if (m.DueOn is DateOnly d)
+                                {
+                                    <span class="small @(late ? "text-danger" : "text-muted")">· @d.ToString("dd.MM.yyyy")@(late ? " (gecikti)" : "")</span>
+                                }
+                                @if (active)
+                                {
+                                    <form method="post" action="/projeler/@p.Id/hedef/@m.Id/sil" class="d-inline ms-auto" data-confirm="Bu hedef silinsin mi?">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-quiet btn-sm">Sil</button>
+                                    </form>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+                @if (active)
+                {
+                    <form method="post" action="/projeler/@p.Id/hedef" class="row g-2 align-items-end mt-2" data-once>
+                        @Html.AntiForgeryToken()
+                        <div class="col-md-7">
+                            <label class="form-label small" for="hedef-baslik">Yeni hedef</label>
+                            <input class="form-control" id="hedef-baslik" name="baslik" maxlength="200" required placeholder="Literatür taraması, veri toplama, ilk taslak…" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small" for="hedef-tarih">Tarih (isteğe bağlı)</label>
+                            <input class="form-control" id="hedef-tarih" name="tarih" type="date" />
+                        </div>
+                        <div class="col-md-2"><button type="submit" class="btn btn-line w-100">Ekle</button></div>
+                    </form>
+                }
+            </section>
+
             @if (active)
             {
                 <div class="panel">

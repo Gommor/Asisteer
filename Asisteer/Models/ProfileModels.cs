@@ -97,6 +97,13 @@ public class MatchCardVm
     public int Fit { get; set; }
 }
 
+public class StudentApplicationsVm
+{
+    public List<Application> Applications { get; set; } = [];
+    public Dictionary<Guid, int> Unread { get; set; } = [];
+    public Dictionary<Guid, DateTimeOffset> LastMessage { get; set; } = [];
+}
+
 public class StudentDashboardVm
 {
     public StudentProfile Profile { get; set; } = null!;
@@ -106,6 +113,9 @@ public class StudentDashboardVm
     public int TotalCount { get; set; }
     public List<Application> Applications { get; set; } = [];
     public List<Project> Projects { get; set; } = [];
+    public ProfileStrength.Result Strength { get; set; } = null!;
+    public List<Invitation> Invitations { get; set; } = [];
+    public Dictionary<Guid, string> InvitationMentors { get; set; } = [];
 }
 
 public class MentorDashboardVm

@@ -5,6 +5,8 @@
     var fit = ViewData["Fit"] as int?;
     var mentor = Model.Mentor?.MentorProfile;
     var extraSkills = Math.Max(0, Model.Skills.Count - 5);
+    var deadline = Deadline.Badge(Model.ApplyBy, Clock.Today());
+    var isNew = Deadline.IsNew(Model.PublishedAt, DateTimeOffset.UtcNow);
 }
 <a class="listing-card" href="/ilan/@Model.Slug">
     <div class="d-flex flex-wrap gap-1 mb-1">
@@ -17,6 +19,14 @@
         @if (Model.Status == ListingStatus.Full)
         {
             <span class="badge-x b-warn">Bekleme listesi</span>
+        }
+        @if (deadline is not null)
+        {
+            <span class="badge-x b-bad">@deadline</span>
+        }
+        @if (isNew)
+        {
+            <span class="badge-x b-ok">Yeni</span>
         }
     </div>
     <h3>@Model.Title</h3>
@@ -31,6 +41,10 @@
         <div class="meta-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <span>@(string.IsNullOrEmpty(Model.City) ? "Uzaktan" : Model.City) · @Model.DurationWeeks hafta · haftada @Model.HoursPerWeek saat</span>
+        </div>
+        <div class="meta-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11h5M18.5 8.5v5"/></svg>
+            <span>@Model.Capacity kişilik, @Model.AcceptedCount dolu@(Model.ApplyBy is DateOnly ab ? $" · son başvuru {ab:dd.MM.yyyy}" : "")</span>
         </div>
     </div>
     @if (Model.Skills.Count > 0)

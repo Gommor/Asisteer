@@ -1,0 +1,109 @@
+@model Asisteer.Controllers.ModerationController.PanelVm
+@{
+    ViewData["Title"] = "Yönetim";
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Yönetim</h1>
+            <p>Şikâyet kuyruğu, kullanıcı askıya alma ve ilan kaldırma.</p>
+        </div>
+    </div>
+    <div class="kpi-row">
+        <div class="kpi"><span class="kpi-num">@Model.UserCount</span><span class="kpi-label">kullanıcı</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.ListingCount</span><span class="kpi-label">yayındaki ilan</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.ApplicationCount</span><span class="kpi-label">başvuru</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.Open.Count</span><span class="kpi-label">açık şikâyet</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.PendingEmails</span><span class="kpi-label">gönderilmeyi bekleyen e-posta</span></div>
+    </div>
+
+    <section class="panel">
+        <h2 class="h5 mb-3">Açık şikâyetler</h2>
+        @if (Model.Open.Count == 0)
+        {
+            <p class="text-muted mb-0">Açık şikâyet yok.</p>
+        }
+        @foreach (var r in Model.Open)
+        {
+            <div class="qa">
+                <p class="qa-q">
+                    @if (r.TargetLink is not null) { <a href="@r.TargetLink">@r.TargetLabel</a> } else { @r.TargetLabel }
+                    <span class="small text-muted fw-normal">· @r.Reporter · @r.Report.CreatedAt.DateTime()</span>
+                </p>
+                <p class="pre-line small">@r.Report.Reason</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <form method="post" action="/yonetim/sikayet/@r.Report.Id/kapat" class="d-flex gap-2" data-once>
+                        @Html.AntiForgeryToken()
+                        <input class="form-control form-control-sm" name="sonuc" maxlength="300" placeholder="Sonuç notu (isteğe bağlı)" />
+                        <button type="submit" class="btn btn-quiet btn-sm">Kapat</button>
+                    </form>
+                    @if (r.Report.Target == ReportTarget.Listing)
+                    {
+                        <form method="post" action="/yonetim/ilan/@r.Report.TargetId/kaldir" class="d-flex gap-2" data-confirm="İlan yayından kaldırılsın mı? Bekleyen başvurular kapanır.">
+                            @Html.AntiForgeryToken()
+                            <input class="form-control form-control-sm" name="neden" maxlength="200" placeholder="Akademisyene gidecek neden" />
+                            <button type="submit" class="btn btn-danger-line btn-sm">İlanı kaldır</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form method="post" action="/yonetim/kullanici/@r.Report.TargetId/askiya" data-confirm="Kullanıcı askıya alınsın mı? Oturumları kapanır.">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="ac" value="false" />
+                            <button type="submit" class="btn btn-danger-line btn-sm">Askıya al</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+
+    <section class="panel">
+        <h2 class="h5 mb-3">Kullanıcı ara</h2>
+        <form method="get" action="/yonetim" class="d-flex gap-2 mb-3">
+            <input class="form-control" name="q" value="@Model.Q" placeholder="Kullanıcı adı ya da e-posta" />
+            <button type="submit" class="btn btn-brand">Ara</button>
+        </form>
+        @if (Model.Users.Count > 0)
+        {
+            <table class="table-x">
+                <thead><tr><th>Kullanıcı</th><th>Rol</th><th>E-posta</th><th>Durum</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var u in Model.Users)
+                    {
+                        <tr>
+                            <td>@u.Username</td>
+                            <td>@u.Role.Label()</td>
+                            <td>@u.Email</td>
+                            <td>@(u.SuspendedAt is null ? "Etkin" : "Askıda")</td>
+                            <td class="text-end">
+                                <form method="post" action="/yonetim/kullanici/@u.Id/askiya" data-confirm="@(u.SuspendedAt is null ? "Kullanıcı askıya alınsın mı?" : "Hesap yeniden açılsın mı?")">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="ac" value="@(u.SuspendedAt is null ? "false" : "true")" />
+                                    <button type="submit" class="btn btn-sm @(u.SuspendedAt is null ? "btn-danger-line" : "btn-line")">@(u.SuspendedAt is null ? "Askıya al" : "Yeniden aç")</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else if (!string.IsNullOrWhiteSpace(Model.Q))
+        {
+            <p class="text-muted mb-0">Eşleşen kullanıcı yok.</p>
+        }
+    </section>
+
+    @if (Model.Resolved.Count > 0)
+    {
+        <section class="panel">
+            <h2 class="h5 mb-3">Son kapatılan şikâyetler</h2>
+            <ul class="list-unstyled small mb-0">
+                @foreach (var r in Model.Resolved)
+                {
+                    <li class="py-1 border-top">@r.TargetLabel · @r.Report.Resolution · @r.Report.ResolvedAt?.DateTime()</li>
+                }
+            </ul>
+        </section>
+    }
+</div>

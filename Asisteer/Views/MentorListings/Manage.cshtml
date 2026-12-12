@@ -9,7 +9,7 @@
         <div>
             <span class="badge-x @l.Status.BadgeClass()">@l.Status.Label()</span>
             <h1 class="h2 mt-2 mb-0">@l.Title</h1>
-            <p>@l.AcceptedCount / @l.Capacity kabul edildi · @pendingCount karar bekliyor</p>
+            <p>@l.AcceptedCount / @l.Capacity kabul edildi · @pendingCount karar bekliyor@(l.ApplyBy is DateOnly ab ? $" · son başvuru {ab:dd.MM.yyyy}" : "")</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
             <a class="btn btn-quiet" href="/ilan/@l.Slug">İlanı gör</a>
@@ -17,15 +17,35 @@
             {
                 <a class="btn btn-line" href="/akademisyen/ilanlar/@l.Id/adim/1">Düzenle</a>
                 <form method="post" asp-controller="MentorListings" asp-action="Close" asp-route-id="@l.Id"
-                      onsubmit="return confirm('İlan kapatılsın mı? Bekleyen başvurular kapatılır; kabul ettiğin projeler devam eder.');">
+                      data-confirm="İlan kapatılsın mı? Bekleyen başvurular kapatılır; kabul ettiğin projeler devam eder.">
                     <button type="submit" class="btn btn-danger-line">İlanı kapat</button>
                 </form>
             }
         </div>
     </div>
 
+    @{
+        var counted = Model.Applications.Count(a => a.Status != ApplicationStatus.Withdrawn);
+    }
+    <div class="kpi-row">
+        <div class="kpi"><span class="kpi-num">@l.ViewCount</span><span class="kpi-label">görüntülenme</span></div>
+        <div class="kpi"><span class="kpi-num">@counted</span><span class="kpi-label">başvuru</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.StrongFits</span><span class="kpi-label">becerilerin çoğunu taşıyan aday</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.Enquiries.Count(e => e.Answer is null)</span><span class="kpi-label">cevap bekleyen soru</span></div>
+    </div>
+    @if (Model.Tip is not null)
+    {
+        <div class="flash flash-note">@Model.Tip</div>
+    }
+
     <div class="panel">
-        <h2 class="h5 mb-3">Başvurular</h2>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 mb-0">Başvurular</h2>
+            @if (counted > 1)
+            {
+                <a class="btn btn-quiet btn-sm" href="/akademisyen/ilanlar/@l.Id/karsilastir">Adayları karşılaştır</a>
+            }
+        </div>
         @if (Model.Applications.Count == 0)
         {
             <div class="empty">
@@ -47,6 +67,7 @@
                             <td><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></td>
                             <td>@a.CreatedAt.Date()</td>
                             <td class="text-end">
+                                <a class="btn btn-quiet btn-sm" href="/basvurular/@a.Id/mesajlar">Mesaj@(Model.UnreadMessages.TryGetValue(a.Id, out var un) ? $" ({un})" : "")</a>
                                 @if (a.Project is not null)
                                 {
                                     <a class="btn btn-line btn-sm" href="/projeler/@a.Project.Id">Proje</a>
@@ -62,4 +83,30 @@
             </table>
         }
     </div>
+
+    <section class="panel" id="sorular">
+        <h2 class="h5 mb-3">Başvuru öncesi sorular</h2>
+        @if (Model.Enquiries.Count == 0)
+        {
+            <p class="text-muted small mb-0">Henüz soru yok. Öğrenciler ilan sayfasından başvurmadan önce soru sorabilir.</p>
+        }
+        @foreach (var e in Model.Enquiries)
+        {
+            <div class="qa">
+                <p class="qa-q">@e.Question <span class="small text-muted fw-normal">· @e.CreatedAt.DateTime()</span></p>
+                <form method="post" action="/akademisyen/sorular/@e.Id/cevapla" data-once>
+                    @Html.AntiForgeryToken()
+                    <label class="form-label small" for="cevap-@e.Id">Cevap</label>
+                    <textarea class="form-control" id="cevap-@e.Id" name="cevap" rows="2" maxlength="@EnquiryRules.MaxAnswer" required>@e.Answer</textarea>
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+                        <label class="form-check mb-0">
+                            <input class="form-check-input" type="checkbox" name="herkeseAcik" value="true" checked="@(e.Answer is null || e.IsPublic)" />
+                            <span class="form-check-label small">İlan sayfasında herkese açık S.S.S. olarak göster (soranın adı görünmez)</span>
+                        </label>
+                        <button type="submit" class="btn btn-line btn-sm">@(e.Answer is null ? "Cevapla" : "Cevabı güncelle")</button>
+                    </div>
+                </form>
+            </div>
+        }
+    </section>
 </div>

@@ -5,16 +5,109 @@
     var signedIn = User.Identity?.IsAuthenticated == true;
     var returnUrl = Uri.EscapeDataString($"/ilan/{l.Slug}");
     var prefill = TempData["Gerekce"] as string;
+    var mentor = Model.Mentor;
+    var summary = l.Description.Length > 180 ? l.Description[..180].TrimEnd() + "…" : l.Description;
+    ViewData["OgTitle"] = l.Title;
+    ViewData["OgDescription"] = (mentor is null ? "" : $"{mentor.Title} {mentor.FullName}, {mentor.Institution}. ") + summary;
+    ViewData["OgPath"] = $"/ilan/{l.Slug}";
+    var ld = new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "JobPosting",
+        ["title"] = l.Title,
+        ["description"] = l.Description,
+        ["datePosted"] = l.PublishedAt?.ToString("yyyy-MM-dd"),
+        ["validThrough"] = l.ApplyBy?.ToString("yyyy-MM-dd"),
+        ["employmentType"] = "INTERN",
+        ["jobLocationType"] = l.WorkMode == WorkMode.Remote ? "TELECOMMUTE" : null,
+        ["hiringOrganization"] = mentor is null ? null : new Dictionary<string, object?> { ["@type"] = "Organization", ["name"] = mentor.Institution },
+        ["jobLocation"] = string.IsNullOrEmpty(l.City) ? null : new Dictionary<string, object?>
+        {
+            ["@type"] = "Place",
+            ["address"] = new Dictionary<string, object?> { ["@type"] = "PostalAddress", ["addressLocality"] = l.City, ["addressCountry"] = "TR" },
+        },
+    };
+    var ldJson = System.Text.Json.JsonSerializer.Serialize(ld.Where(kv => kv.Value is not null).ToDictionary(kv => kv.Key, kv => kv.Value))
+        .Replace("</", "<\\/");
+}
+@section Head {
+    <script type="application/ld+json">@Html.Raw(ldJson)</script>
 }
 <div class="container page">
     <div class="row g-4">
         <div class="col-lg-8">
             <a class="small" href="/ilanlar">← Tüm ilanlar</a>
             <div class="mt-2"><partial name="_ListingBody" model="Model" /></div>
+
+            <section class="panel" id="sorular" aria-labelledby="sorular-baslik">
+                <h2 class="h5" id="sorular-baslik">Sorular ve cevaplar</h2>
+                @if (Model.PublicEnquiries.Count == 0 && Model.MyEnquiries.Count == 0)
+                {
+                    <p class="text-muted small">Henüz herkese açık bir soru yok.</p>
+                }
+                @foreach (var e in Model.PublicEnquiries)
+                {
+                    <div class="qa">
+                        <p class="qa-q">@e.Question</p>
+                        <p class="qa-a pre-line">@e.Answer</p>
+                    </div>
+                }
+                @foreach (var e in Model.MyEnquiries.Where(x => !x.IsPublic || x.Answer is null))
+                {
+                    <div class="qa qa-mine">
+                        <p class="qa-q">@e.Question <span class="badge-x b-mute ms-1">Senin sorun</span></p>
+                        @if (e.Answer is null)
+                        {
+                            <p class="qa-a text-muted">Cevap bekleniyor.</p>
+                        }
+                        else
+                        {
+                            <p class="qa-a pre-line">@e.Answer</p>
+                        }
+                    </div>
+                }
+                @if (Model.IsStudent && Model.CanAsk)
+                {
+                    <form method="post" action="/ilan/@l.Slug/soru" class="mt-3" data-once>
+                        @Html.AntiForgeryToken()
+                        <label class="form-label" for="soru">Başvurmadan önce hocaya sor</label>
+                        <textarea class="form-control" id="soru" name="soru" rows="3" minlength="@EnquiryRules.MinLength" maxlength="@EnquiryRules.MaxQuestion" required placeholder="Örneğin: Projeye yüksek lisans öğrencisi olarak katılabilir miyim?"></textarea>
+                        <p class="small text-muted mt-1">Sorun yalnızca hocaya gider. Hoca cevabı herkese açık S.S.S. olarak gösterebilir; adın görünmez.</p>
+                        <button type="submit" class="btn btn-line btn-sm">Soruyu gönder</button>
+                    </form>
+                }
+                else if (!signedIn && l.Status != ListingStatus.Closed)
+                {
+                    <p class="small text-muted mb-0"><a href="/giris?returnUrl=@returnUrl">Giriş yap</a>, hocaya soru sor.</p>
+                }
+            </section>
+
+            @if (Model.CanReport)
+            {
+                <details class="report-box">
+                    <summary>Bu ilanı şikâyet et</summary>
+                    <form method="post" action="/sikayet" class="mt-2" data-once>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="hedef" value="Listing" />
+                        <input type="hidden" name="id" value="@l.Id" />
+                        <input type="hidden" name="donus" value="/ilan/@l.Slug" />
+                        <label class="form-label small" for="sikayet-neden">Neden? (sahte ilan, uygunsuz içerik, ücret yanıltması…)</label>
+                        <textarea class="form-control" id="sikayet-neden" name="neden" rows="2" minlength="@ReportRules.MinReason" maxlength="@ReportRules.MaxReason" required></textarea>
+                        <button type="submit" class="btn btn-quiet btn-sm mt-2">Şikâyeti gönder</button>
+                    </form>
+                </details>
+            }
         </div>
 
         <div class="col-lg-4">
             <div class="panel" style="position: sticky; top: 90px;">
+                @if (Model.IsStudent)
+                {
+                    <form method="post" action="/ilan/@l.Slug/kaydet" class="mb-3" data-once>
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-quiet btn-sm w-100" aria-pressed="@(Model.IsSaved ? "true" : "false")">@(Model.IsSaved ? "★ Kaydedildi (çıkar)" : "☆ İlanı kaydet")</button>
+                    </form>
+                }
                 @if (Model.Fit is int fitLabel)
                 {
                     <p class="fit-name @FitScale.Css(fitLabel) mb-3">@FitScale.Label(fitLabel)</p>

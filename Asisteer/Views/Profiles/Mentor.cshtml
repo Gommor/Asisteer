@@ -69,9 +69,37 @@
                         }
                     </ul>
                 }
+                @if (!string.IsNullOrWhiteSpace(p.OrcidId))
+                {
+                    <p class="mt-3 mb-0 small">
+                        <span class="badge-x b-ok">ORCID ile doğrulandı</span>
+                        <a href="https://orcid.org/@p.OrcidId" target="_blank" rel="noopener noreferrer">orcid.org/@p.OrcidId</a>
+                    </p>
+                }
                 <hr />
                 <div class="stat"><div class="n">@Model.CompletedProjects</div><div class="small text-muted">Tamamlanan proje</div></div>
+                @if (Model.ProjectTitles.Count > 0)
+                {
+                    <h2 class="h6 mt-3 mb-2">Asisteer'de yürütülen projeler</h2>
+                    <ul class="small mb-0 ps-3">
+                        @foreach (var t in Model.ProjectTitles) { <li>@t</li> }
+                    </ul>
+                }
             </div>
+            @if (User.Identity?.IsAuthenticated == true && !Model.IsSelf)
+            {
+                <details class="report-box">
+                    <summary>Bu profili şikâyet et</summary>
+                    <form method="post" action="/sikayet" class="mt-2" data-once>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="hedef" value="User" />
+                        <input type="hidden" name="id" value="@p.UserId" />
+                        <input type="hidden" name="donus" value="/akademisyenler/@p.UserId" />
+                        <textarea class="form-control" name="neden" rows="2" minlength="@ReportRules.MinReason" maxlength="@ReportRules.MaxReason" required aria-label="Şikâyet nedeni"></textarea>
+                        <button type="submit" class="btn btn-quiet btn-sm mt-2">Şikâyeti gönder</button>
+                    </form>
+                </details>
+            }
         </div>
     </div>
 </div>

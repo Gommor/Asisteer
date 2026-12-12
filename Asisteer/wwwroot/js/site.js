@@ -75,6 +75,8 @@ document.addEventListener("DOMContentLoaded", function () {
     initCharCounters();
     initConfirmDialogs();
     initAccountPanel();
+    initInlineGuards();
+    initBell();
     initHeroShowcase();
     initCvReadProgress();
 });
@@ -315,6 +317,45 @@ function initCharCounters() {
         }
         ta.addEventListener("input", update);
         update();
+    });
+}
+
+function initBell() {
+    var root = document.querySelector("[data-bell]");
+    if (!root) return;
+    var btn = root.querySelector("[data-bell-open]");
+    var pop = root.querySelector("[data-bell-pop]");
+    function close() { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var open = pop.hidden;
+        pop.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) { var first = pop.querySelector("button, a"); if (first) first.focus(); }
+    });
+    document.addEventListener("click", function (ev) { if (!root.contains(ev.target)) close(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !pop.hidden) { close(); btn.focus(); } });
+}
+
+/* Satır içi olay işleyicileri yerine: içerik güvenlik politikası satır içi betiğe izin vermez. */
+function initInlineGuards() {
+    document.querySelectorAll("form[data-confirm]").forEach(function (form) {
+        form.addEventListener("submit", function (ev) {
+            if (!window.confirm(form.getAttribute("data-confirm"))) {
+                ev.preventDefault();
+                ev.stopImmediatePropagation();
+            }
+        }, true);
+    });
+    document.querySelectorAll("[data-require-check]").forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+            var box = document.querySelector(btn.getAttribute("data-require-check"));
+            if (box && !box.checked) {
+                ev.preventDefault();
+                ev.stopImmediatePropagation();
+                window.alert(btn.getAttribute("data-require-msg") || "Devam etmek için kutuyu işaretle.");
+            }
+        }, true);
     });
 }
 

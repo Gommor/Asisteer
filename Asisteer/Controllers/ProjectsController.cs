@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize]
-public class ProjectsController(AppDbContext db) : AppController
+public class ProjectsController(AppDbContext db, Asisteer.Services.NotificationService notes) : AppController
 {
     private IQueryable<Project> MyProjects() =>
         db.Projects.Where(p => p.Application.StudentId == CurrentUserId || p.Application.Listing.MentorId == CurrentUserId);
@@ -31,6 +31,7 @@ public class ProjectsController(AppDbContext db) : AppController
             .Include(x => x.Application).ThenInclude(a => a.Student).ThenInclude(u => u.StudentProfile)
             .Include(x => x.Application).ThenInclude(a => a.Listing).ThenInclude(l => l.Mentor).ThenInclude(u => u.MentorProfile)
             .Include(x => x.CheckIns).Include(x => x.Evaluations).Include(x => x.ReferenceLetter)
+            .Include(x => x.Milestones)
             .FirstOrDefaultAsync(x => x.Id == id);
         if (p is null) return NotFound();
 
@@ -51,7 +52,56 @@ public class ProjectsController(AppDbContext db) : AppController
             MentorsEvaluationOfStudent = p.Evaluations.FirstOrDefault(e => e.FromSide == UserRole.Mentor),
             Letter = isMentor || p.ReferenceLetter?.Status == LetterStatus.Approved ? p.ReferenceLetter : null,
             HasCv = isMentor && await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == p.Application.StudentId),
+            Milestones = p.Milestones.OrderBy(m => m.DoneAt is not null).ThenBy(m => m.DueOn ?? DateOnly.MaxValue).ThenBy(m => m.CreatedAt).ToList(),
         });
+    }
+
+    public const int MaxMilestones = 30;
+
+    /// <summary>Hedef ve teslim listesine madde ekler. İki taraf da ekleyebilir.</summary>
+    [HttpPost("/projeler/{id:guid}/hedef")]
+    public async Task<IActionResult> AddMilestone(Guid id, string? baslik, DateOnly? tarih)
+    {
+        var p = await MyProjects().Include(x => x.Milestones).FirstOrDefaultAsync(x => x.Id == id);
+        if (p is null) return NotFound();
+        var title = baslik?.Trim() ?? "";
+        if (p.Status != ProjectStatus.Active) FlashError("Tamamlanan projeye hedef eklenemez.");
+        else if (title.Length is < 3 or > 200) FlashError("Hedefi 3-200 karakterle yaz.");
+        else if (p.Milestones.Count >= MaxMilestones) FlashError($"Bir projede en fazla {MaxMilestones} hedef olabilir.");
+        else
+        {
+            db.Milestones.Add(new Milestone { ProjectId = id, Title = title, DueOn = tarih });
+            await db.SaveChangesAsync();
+            Flash("Hedef eklendi.");
+        }
+        return Redirect($"/projeler/{id}#hedefler");
+    }
+
+    /// <summary>Hedefi tamamlandı ya da tamamlanmadı yapar; tamamlanınca karşı tarafa bildirim gider.</summary>
+    [HttpPost("/projeler/{id:guid}/hedef/{mid:guid}/durum")]
+    public async Task<IActionResult> ToggleMilestone(Guid id, Guid mid)
+    {
+        var p = await MyProjects().Include(x => x.Application).ThenInclude(a => a.Listing).FirstOrDefaultAsync(x => x.Id == id);
+        if (p is null) return NotFound();
+        var m = await db.Milestones.FirstOrDefaultAsync(x => x.Id == mid && x.ProjectId == id);
+        if (m is null) return NotFound();
+        m.DoneAt = m.DoneAt is null ? DateTimeOffset.UtcNow : null;
+        if (m.DoneAt is not null)
+        {
+            var other = p.Application.StudentId == CurrentUserId ? p.Application.Listing.MentorId : p.Application.StudentId;
+            await notes.AddAsync(other, NotificationKind.Milestone, $"“{p.Application.Listing.Title}” projesinde “{m.Title}” hedefi tamamlandı.", $"/projeler/{id}#hedefler");
+        }
+        await db.SaveChangesAsync();
+        return Redirect($"/projeler/{id}#hedefler");
+    }
+
+    [HttpPost("/projeler/{id:guid}/hedef/{mid:guid}/sil")]
+    public async Task<IActionResult> DeleteMilestone(Guid id, Guid mid)
+    {
+        var p = await MyProjects().FirstOrDefaultAsync(x => x.Id == id);
+        if (p is null) return NotFound();
+        await db.Milestones.Where(x => x.Id == mid && x.ProjectId == id).ExecuteDeleteAsync();
+        return Redirect($"/projeler/{id}#hedefler");
     }
 
     [HttpPost("/projeler/{id:guid}/check-in")]

@@ -1,0 +1,88 @@
+@model Asisteer.Controllers.StudentHubController.SavedVm
+@{
+    ViewData["Title"] = "Kaydettiklerim";
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Kaydettiklerim</h1>
+            <p>Kaydettiğin ilanlar ve aramalar. Kaydettiğin ilanın son başvuru gününe 2 gün kala bildirim gelir.</p>
+        </div>
+        <a class="btn btn-brand" href="/ilanlar">İlanlara göz at</a>
+    </div>
+
+    <h2 class="h4">İlanlar</h2>
+    @if (Model.Listings.Count == 0)
+    {
+        <div class="empty mb-4">
+            <p class="mb-1"><strong>Henüz kaydettiğin ilan yok.</strong></p>
+            <p class="mb-0">İlan kartındaki yer imi ya da ilan sayfasındaki “İlanı kaydet” ile buraya ekleyebilirsin.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3 mb-4">
+            @foreach (var l in Model.Listings)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-wrap">
+                        <partial name="_ListingCard" model="l" />
+                        <form method="post" action="/ilan/@l.Slug/kaydet" class="card-save" data-once>
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="donus" value="/ogrenci/kaydettiklerim" />
+                            <button type="submit" class="save-btn is-saved" aria-pressed="true" aria-label="Kayıttan çıkar" title="Kayıttan çıkar">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                    @if (l.Status == ListingStatus.Closed)
+                    {
+                        <p class="small text-muted mt-1">Bu ilan kapandı.</p>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <div class="panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="h4 mb-0">Kayıtlı aramalar</h2>
+            <form method="post" action="/ogrenci/haftalik-ozet" data-once>
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="acik" value="false" />
+                <label class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" name="acik" value="true" checked="@Model.WeeklyDigest" data-autosubmit />
+                    <span class="form-check-label">Uyan yeni ilanları haftada bir e-postayla gönder</span>
+                </label>
+                <noscript><button type="submit" class="btn btn-quiet btn-sm">Kaydet</button></noscript>
+            </form>
+        </div>
+        @if (Model.Searches.Count == 0)
+        {
+            <p class="text-muted mb-0">İlan listesinde filtre seçip “Bu aramayı kaydet” dersen burada görünür.</p>
+        }
+        else
+        {
+            <ul class="list-unstyled mb-0">
+                @foreach (var s in Model.Searches)
+                {
+                    var url = "/ilanlar?" + string.Join("&", new[]
+                    {
+                        s.Query is null ? null : "q=" + Uri.EscapeDataString(s.Query),
+                        s.City is null ? null : "sehir=" + Uri.EscapeDataString(s.City),
+                        s.Mode is null ? null : "mod=" + s.Mode,
+                        s.Level is null ? null : "seviye=" + Uri.EscapeDataString(s.Level),
+                        s.Pay is null ? null : "ucret=" + s.Pay,
+                    }.Where(x => x is not null));
+                    <li class="py-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <a href="@url" class="fw-semibold">@ListingSearch.Describe(s)</a>
+                        <form method="post" action="/ogrenci/aramalar/@s.Id/sil" data-once>
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-quiet btn-sm">Sil</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>

@@ -64,8 +64,22 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .Where(p => p.Application.StudentId == uid && p.Status == ProjectStatus.Active)
             .Include(p => p.Application).ThenInclude(a => a.Listing).ToListAsync();
 
+        var account = await db.Users.AsNoTracking().Where(u => u.Id == uid)
+            .Select(u => new { u.AccountEmailConfirmedAt, u.EmailVerifiedAt }).FirstAsync();
+        var hasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == uid);
+        var since = DateTimeOffset.UtcNow.AddDays(-30);
+        var invitations = await db.Invitations.AsNoTracking()
+            .Where(i => i.StudentId == uid && i.CreatedAt >= since && (i.Listing.Status == ListingStatus.Published || i.Listing.Status == ListingStatus.Full))
+            .Include(i => i.Listing).OrderByDescending(i => i.CreatedAt).Take(5).ToListAsync();
+        var mentorIds = invitations.Select(i => i.MentorId).Distinct().ToList();
+        var mentorNames = await db.MentorProfiles.AsNoTracking().Where(m => mentorIds.Contains(m.UserId))
+            .ToDictionaryAsync(m => m.UserId, m => $"{m.Title} {m.FullName}".Trim());
+
         return View(new StudentDashboardVm
         {
+            Strength = ProfileStrength.ForStudent(profile, hasCv, account.AccountEmailConfirmedAt is not null, account.EmailVerifiedAt is not null),
+            Invitations = invitations,
+            InvitationMentors = mentorNames,
             Profile = profile,
             Matches = matches,
             Page = sayfa,
@@ -772,7 +786,17 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .Include(a => a.Listing).ThenInclude(l => l.Mentor).ThenInclude(u => u.MentorProfile)
             .Include(a => a.Project)
             .OrderByDescending(a => a.CreatedAt).ToListAsync();
-        return View(apps);
+        var me = CurrentUserId;
+        var ids = apps.Select(a => a.Id).ToList();
+        var unread = await db.Messages.AsNoTracking()
+            .Where(m => ids.Contains(m.ApplicationId) && m.SenderId != me && m.ReadAt == null)
+            .GroupBy(m => m.ApplicationId).Select(g => new { g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.Key, x => x.Count);
+        var lastMessage = await db.Messages.AsNoTracking()
+            .Where(m => ids.Contains(m.ApplicationId))
+            .GroupBy(m => m.ApplicationId).Select(g => new { g.Key, At = g.Max(m => m.CreatedAt) })
+            .ToDictionaryAsync(x => x.Key, x => x.At);
+        return View(new StudentApplicationsVm { Applications = apps, Unread = unread, LastMessage = lastMessage });
     }
 
     [HttpPost("/ogrenci/basvurular/{id:guid}/geri-cek")]

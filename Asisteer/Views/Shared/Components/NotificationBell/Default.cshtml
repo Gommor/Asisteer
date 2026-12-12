@@ -1,0 +1,31 @@
+@model List<Notification>
+@{
+    var unread = (int)(ViewData["Unread"] ?? 0);
+}
+<div class="bell" data-bell>
+    <button type="button" class="bell-btn" data-bell-open aria-haspopup="menu" aria-expanded="false"
+            aria-label="Bildirimler@(unread > 0 ? $", {unread} okunmamış" : "")" title="Bildirimler">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        @if (unread > 0)
+        {
+            <span class="bell-count" aria-hidden="true">@(unread > 9 ? "9+" : unread.ToString())</span>
+        }
+    </button>
+    <div class="bell-pop" data-bell-pop role="menu" hidden>
+        @if (Model.Count == 0)
+        {
+            <p class="small text-muted m-2">Henüz bildirim yok.</p>
+        }
+        @foreach (var n in Model)
+        {
+            <form method="post" action="/bildirimler/@n.Id/ac" role="none">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="bell-item @(n.ReadAt is null ? "unread" : "")" role="menuitem">
+                    <span>@n.Text</span>
+                    <small>@n.CreatedAt.DateTime()</small>
+                </button>
+            </form>
+        }
+        <a class="bell-all" href="/bildirimler" role="menuitem">Tüm bildirimler</a>
+    </div>
+</div>

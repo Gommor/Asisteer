@@ -1,0 +1,105 @@
+@model Asisteer.Controllers.NetworkController.PoolVm
+@{
+    ViewData["Title"] = "Aday havuzu";
+    var returnPath = Context.Request.Path + Context.Request.QueryString;
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Aday havuzu</h1>
+            <p>“Projelere açığım” diyen öğrenciler. Ad ve iletişim bilgileri gösterilmez; davet ettiğin öğrenci ilanına başvurursa profilini görürsün.</p>
+        </div>
+    </div>
+    <form method="get" action="/akademisyen/aday-havuzu" class="panel row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label" for="beceri">Beceri ya da konu</label>
+            <input class="form-control" id="beceri" name="beceri" value="@Model.Skill" placeholder="python, makine öğrenmesi" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="seviye">Seviye</label>
+            <select class="form-select" id="seviye" name="seviye">
+                <option value="">Hepsi</option>
+                @foreach (var k in Labels.AllLevelKeys)
+                {
+                    <option value="@k" selected="@(Model.Level == k)">@Labels.LevelLabel(k)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="sehir">Şehir</label>
+            <select class="form-select" id="sehir" name="sehir">
+                <option value="">Hepsi</option>
+                @foreach (var c in Catalog.Cities)
+                {
+                    <option value="@c" selected="@(Model.City == c)">@c</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2"><button type="submit" class="btn btn-brand w-100">Ara</button></div>
+    </form>
+
+    @if (Model.MyListings.Count == 0)
+    {
+        <div class="flash flash-note">Davet gönderebilmek için yayında bir ilanın olmalı. <a href="/akademisyen/ilan-ver">İlan ver</a></div>
+    }
+
+    @if (Model.Cards.Count == 0)
+    {
+        <div class="empty">
+            <p class="mb-1"><strong>Bu ölçütlere uyan aday yok.</strong></p>
+            <p class="mb-0">Havuzda yalnızca kendi isteğiyle “Projelere açığım” diyen öğrenciler görünür. Filtreleri gevşetmeyi dene.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var c in Model.Cards)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="panel h-100 mb-0">
+                        <p class="small-label mb-1">@c.Level</p>
+                        <h2 class="h6 mb-1">@c.Department</h2>
+                        <p class="small text-muted mb-2">@c.University · @c.City · haftada @c.HoursPerWeek saat</p>
+                        <div class="mb-2">@foreach (var s in c.Skills.Take(8)) { <span class="chip">@s</span> }</div>
+                        <p class="small pre-line">@c.Goal</p>
+                        @if (c.Invited)
+                        {
+                            <p class="small text-muted mb-0">Bu adayı davet ettin.</p>
+                        }
+                        else if (Model.MyListings.Count > 0)
+                        {
+                            <details>
+                                <summary class="btn btn-line btn-sm">İlanıma davet et</summary>
+                                <form method="post" action="/akademisyen/aday-havuzu/davet" class="mt-2" data-once>
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="ogrenci" value="@c.StudentId" />
+                                    <input type="hidden" name="donus" value="@returnPath" />
+                                    <label class="form-label small" for="ilan-@c.StudentId">İlan</label>
+                                    <select class="form-select form-select-sm" id="ilan-@c.StudentId" name="ilan" required>
+                                        @foreach (var l in Model.MyListings)
+                                        {
+                                            <option value="@l.Id">@l.Title</option>
+                                        }
+                                    </select>
+                                    <label class="form-label small mt-2" for="not-@c.StudentId">Kısa not (isteğe bağlı)</label>
+                                    <textarea class="form-control form-control-sm" id="not-@c.StudentId" name="not" rows="2" maxlength="@InvitationRules.MaxNote"></textarea>
+                                    <button type="submit" class="btn btn-brand btn-sm mt-2">Daveti gönder</button>
+                                </form>
+                            </details>
+                        }
+                    </article>
+                </div>
+            }
+        </div>
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="d-flex justify-content-center gap-2 mt-4" aria-label="Sayfalar">
+                @for (var i = 1; i <= Model.TotalPages; i++)
+                {
+                    var url = $"/akademisyen/aday-havuzu?beceri={Uri.EscapeDataString(Model.Skill ?? "")}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&sayfa={i}";
+                    <a class="btn btn-sm @(i == Model.Page ? "btn-brand" : "btn-quiet")" href="@url" aria-current="@(i == Model.Page ? "page" : null)">@i</a>
+                }
+            </nav>
+        }
+    }
+</div>

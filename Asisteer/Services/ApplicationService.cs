@@ -7,16 +7,20 @@ namespace Asisteer.Services;
 
 public record ServiceResult(bool Ok, string? Error = null);
 
-public class ApplicationService(AppDbContext db, MatchService matches, ListingService listings, IEmailSender mail)
+public class ApplicationService(AppDbContext db, MatchService matches, ListingService listings, NotificationService notes)
 {
     public const int MinMotivation = 20;
     public const int MaxMotivation = 1000;
+
+    /// <summary>Aynı anda bekleyen (karar verilmemiş) başvuru sınırı: özensiz toplu başvuruyu önler.</summary>
+    public const int MaxOpenApplications = 5;
 
     public async Task<ServiceResult> ApplyAsync(Guid studentId, Guid listingId, string? motivation,
         IReadOnlyDictionary<Guid, string[]> answers)
     {
         var listing = await db.Listings.Include(l => l.Mentor).FirstOrDefaultAsync(l => l.Id == listingId);
         if (listing is null || !listing.IsOpenForApplications) return new(false, "Bu ilan başvuruya açık değil.");
+        if (Deadline.IsPast(listing.ApplyBy, Clock.Today())) return new(false, "Bu ilanın son başvuru tarihi geçti.");
 
         var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(s => s.UserId == studentId);
         if (profile?.PublishedAt is null) return new(false, "Başvurmadan önce profilini tamamla.");
@@ -53,6 +57,11 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         if (existing is not null && existing.Status != ApplicationStatus.Withdrawn)
             return new(false, "Bu ilana zaten başvurdun.");
 
+        var open = await db.Applications.CountAsync(a => a.StudentId == studentId
+            && (a.Status == ApplicationStatus.Pending || a.Status == ApplicationStatus.Waitlisted));
+        if (OpenLimitReached(open))
+            return new(false, $"Aynı anda en fazla {MaxOpenApplications} başvurun karar bekleyebilir. Yeni başvuru için bir karar gelmesini bekle ya da bir başvurunu geri çek.");
+
         var status = listing.AcceptedCount >= listing.Capacity ? ApplicationStatus.Waitlisted : ApplicationStatus.Pending;
         if (existing is null)
         {
@@ -75,13 +84,14 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         }
         await db.SaveChangesAsync();
 
-        if (listing.Mentor.NotifyByEmail)
-            await mail.SendAsync(listing.Mentor.ReachableEmail(), "Yeni başvuru: " + listing.Title,
-                $"<p>“{WebEncoder(listing.Title)}” ilanına {WebEncoder(profile.FullName)} başvurdu. Başvuruyu Asisteer akademisyen panelinden görebilirsin.</p>" + NotificationFooter);
+        await notes.AddAsync(listing.MentorId, NotificationKind.ApplicationReceived,
+            $"“{listing.Title}” ilanına {profile.FullName} başvurdu.",
+            $"/akademisyen/ilanlar/{listing.Id}", "Yeni başvuru: " + listing.Title);
+        await db.SaveChangesAsync();
         return new(true);
     }
 
-    private static string WebEncoder(string s) => WebUtility.HtmlEncode(s);
+    public static bool OpenLimitReached(int openApplications) => openApplications >= MaxOpenApplications;
 
     /// <summary>Bilgilendirme e-postalarının altındaki kapatma notu. Hesap güvenliği e-postalarında yoktur.</summary>
     public const string NotificationFooter =
@@ -157,11 +167,12 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         if (accept) await matches.RecomputeForListingAsync(listing.Id);
 
         var subject = accept ? "Başvurun kabul edildi" : "Başvurun hakkında karar verildi";
-        var body = accept
-            ? $"<p>“{WebEncoder(listing.Title)}” ilanına başvurun kabul edildi. Akademisyenle iletişim bilgilerini Asisteer'deki proje sayfandan görebilirsin.</p>"
-            : $"<p>“{WebEncoder(listing.Title)}” ilanı için başvurun bu kez olumlu sonuçlanmadı. Asisteer'de sana uyan başka ilanlara göz atabilirsin.</p>";
-        if (app.Student.NotifyByEmail)
-            await mail.SendAsync(app.Student.ReachableEmail(app.Student.StudentProfile), subject, body + NotificationFooter);
+        var text = accept
+            ? $"“{listing.Title}” ilanına başvurun kabul edildi. Akademisyenle iletişim bilgilerini proje sayfandan görebilirsin."
+            : $"“{listing.Title}” ilanı için başvurun bu kez olumlu sonuçlanmadı. Sana uyan başka ilanlara göz atabilirsin.";
+        await notes.AddAsync(app.StudentId, NotificationKind.ApplicationDecided, text,
+            accept ? "/projeler" : "/ogrenci/basvurular", subject);
+        await db.SaveChangesAsync();
         return new(true);
     }
 

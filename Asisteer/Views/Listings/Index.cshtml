@@ -77,6 +77,24 @@
         </div>
     </form>
 
+    @if (Model.CanSaveSearch)
+    {
+        <form method="post" action="/ilanlar/aramayi-kaydet" class="panel py-3 d-flex flex-wrap align-items-center gap-3" data-once>
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="q" value="@Model.Q" />
+            <input type="hidden" name="sehir" value="@Model.City" />
+            <input type="hidden" name="mod" value="@Model.Mode" />
+            <input type="hidden" name="seviye" value="@Model.Level" />
+            <input type="hidden" name="ucret" value="@Model.Pay" />
+            <span class="small fw-semibold">Bu aramayı kaydet</span>
+            <label class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" name="haftalik" value="true" />
+                <span class="form-check-label small">Uyan yeni ilanları haftada bir e-postayla bildir</span>
+            </label>
+            <button type="submit" class="btn btn-line btn-sm">Kaydet</button>
+        </form>
+    }
+
     @if (Model.Items.Count == 0)
     {
         <div class="empty">
@@ -89,7 +107,22 @@
         <div class="row g-3">
             @foreach (var l in Model.Items)
             {
-                <div class="col-md-6 col-lg-4"><partial name="_ListingCard" model="l" /></div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-wrap">
+                        <partial name="_ListingCard" model="l" />
+                        @if (User.IsInRole("Student"))
+                        {
+                            var saved = Model.SavedIds.Contains(l.Id);
+                            <form method="post" action="/ilan/@l.Slug/kaydet" class="card-save" data-once>
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="donus" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                <button type="submit" class="save-btn @(saved ? "is-saved" : "")" aria-pressed="@(saved ? "true" : "false")" aria-label="@(saved ? "Kayıttan çıkar" : "İlanı kaydet")" title="@(saved ? "Kayıttan çıkar" : "Kaydet")">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
             }
         </div>
         @if (Model.TotalPages > 1)

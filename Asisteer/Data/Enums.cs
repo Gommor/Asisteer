@@ -35,3 +35,21 @@ public enum LetterStatus { Draft, Approved }
 
 /// <summary>Tek kullanımlık e-posta bağlantısının amacı. Kurumsal rozet, hesap e-postasını doğrulama ya da şifre sıfırlama.</summary>
 public enum EmailPurpose { Institutional = 0, AccountEmail = 1, PasswordReset = 2 }
+
+/// <summary>Site içi bildirimin türü. Zil menüsünde simge ve e-posta özetinde gruplama için.</summary>
+public enum NotificationKind
+{
+    ApplicationReceived = 0,
+    ApplicationDecided = 1,
+    Message = 2,
+    EnquiryReceived = 3,
+    EnquiryAnswered = 4,
+    Invitation = 5,
+    DeadlineSoon = 6,
+    NewListings = 7,
+    Milestone = 8,
+    Moderation = 9,
+}
+
+/// <summary>Şikâyet edilen şey.</summary>
+public enum ReportTarget { Listing = 0, User = 1 }

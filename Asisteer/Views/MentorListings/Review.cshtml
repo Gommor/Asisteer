@@ -14,6 +14,7 @@
             <p>
                 <span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span>
                 · @a.CreatedAt.DateTime() tarihinde başvurdu
+                · <a href="/basvurular/@a.Id/mesajlar">Adayla yazış</a>
             </p>
         </div>
         @if (canReject)

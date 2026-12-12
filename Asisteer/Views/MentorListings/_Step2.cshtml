@@ -36,4 +36,13 @@
         <input asp-for="Capacity" class="form-control" type="number" min="@Math.Max(1, Model.AcceptedCount)" max="100" />
         <div class="form-text">Kapasite dolunca yeni başvurular bekleme listesine düşer.</div>
     </div>
+    <div class="col-md-6 field">
+        <label asp-for="ApplyBy" class="form-label">Son başvuru tarihi (isteğe bağlı)</label>
+        <input asp-for="ApplyBy" class="form-control" type="date" />
+        <div class="form-text">Bu günün sonuna kadar başvurulabilir; ertesi gün ilan kendiliğinden kapanır. Boş bırakırsan kapasite dolana kadar açık kalır.</div>
+    </div>
+    <div class="col-md-6 field">
+        <label asp-for="StartsAround" class="form-label">Tahmini başlangıç (isteğe bağlı)</label>
+        <input asp-for="StartsAround" class="form-control" type="date" />
+    </div>
 </div>

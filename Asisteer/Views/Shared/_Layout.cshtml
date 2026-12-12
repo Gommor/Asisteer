@@ -31,8 +31,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@(ViewData["Title"] is string t && t.Length > 0 ? t + " · Asisteer" : "Asisteer · Öğrenci ve akademisyen buluşması")</title>
-    <meta name="description" content="Asisteer, araştırma projesi arayan öğrencilerle öğrenci arayan akademisyenleri proje üzerinden buluşturur." />
-    <script>
+    @{
+        var ogTitle = ViewData["OgTitle"] as string ?? (ViewData["Title"] is string tt && tt.Length > 0 ? tt + " · Asisteer" : "Asisteer");
+        var ogDescription = ViewData["OgDescription"] as string ?? "Asisteer, araştırma projesi arayan öğrencilerle öğrenci arayan akademisyenleri proje üzerinden buluşturur.";
+        var ogUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{ViewData["OgPath"] as string ?? Context.Request.Path.Value}";
+        var nonce = Context.Items["csp-nonce"] as string;
+    }
+    <meta name="description" content="@ogDescription" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Asisteer" />
+    <meta property="og:title" content="@ogTitle" />
+    <meta property="og:description" content="@ogDescription" />
+    <meta property="og:url" content="@ogUrl" />
+    <meta property="og:image" content="@($"{Context.Request.Scheme}://{Context.Request.Host}/brand/asisteer-mark.png")" />
+    <meta name="twitter:card" content="summary" />
+    <script nonce="@nonce">
         (function () {
             try {
                 var saved = localStorage.getItem("asisteer.theme");
@@ -50,6 +63,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
 </head>
 <body>
     <header class="site-header">
@@ -70,10 +84,12 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav me-auto mb-2 mb-md-0 ms-md-3">
                         <li class="nav-item"><a class="nav-link @(Active("/ilan") ? "active" : "")" href="/ilanlar">İlanlar</a></li>
+                        <li class="nav-item"><a class="nav-link @(path == "/akademisyenler" ? "active" : "")" href="/akademisyenler">Akademisyenler</a></li>
                         @if (isStudent)
                         {
                             <li class="nav-item"><a class="nav-link @(path == "/ogrenci" ? "active" : "")" href="/ogrenci">Önerilenler</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/ogrenci/basvurular") ? "active" : "")" href="/ogrenci/basvurular">Başvurularım</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/ogrenci/kaydettiklerim") ? "active" : "")" href="/ogrenci/kaydettiklerim">Kaydettiklerim</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/projeler") ? "active" : "")" href="/projeler">Projelerim</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/ogrenciler") || Active("/ogrenci/profil") ? "active" : "")" href="@profileHref">Profilim</a></li>
                         }
@@ -81,6 +97,7 @@
                         {
                             <li class="nav-item"><a class="nav-link @(path == "/akademisyen" ? "active" : "")" href="/akademisyen">Panelim</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/akademisyen/ilan") ? "active" : "")" href="/akademisyen/ilan-ver">İlan ver</a></li>
+                            <li class="nav-item"><a class="nav-link @(Active("/akademisyen/aday-havuzu") ? "active" : "")" href="/akademisyen/aday-havuzu">Aday havuzu</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/projeler") ? "active" : "")" href="/projeler">Projelerim</a></li>
                             <li class="nav-item"><a class="nav-link @(Active("/akademisyenler") || Active("/akademisyen/profil") ? "active" : "")" href="@profileHref">Profilim</a></li>
                         }
@@ -92,6 +109,7 @@
                         </button>
                         @if (signedIn)
                         {
+                            @await Component.InvokeAsync("NotificationBell")
                             <div class="account-menu" data-account-menu>
                                 <a class="account-btn" href="@profileHref" data-account-open aria-haspopup="menu" aria-expanded="false" title="@accountLabel">
                                     <span class="account-mark" aria-hidden="true">@accountMark</span>
@@ -105,6 +123,11 @@
                                     @if (isStudent)
                                     {
                                         <a role="menuitem" href="@(editHref + "#cv")">CV entegre et</a>
+                                    }
+                                    <a role="menuitem" href="/bildirimler">Bildirimler</a>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a role="menuitem" href="/yonetim">Yönetim</a>
                                     }
                                     <button type="button" class="account-logout" role="menuitem" data-logout-open>Çıkış</button>
                                 </div>

@@ -1,0 +1,62 @@
+@model CompareVm
+@{
+    var l = Model.Listing;
+    ViewData["Title"] = "Adayları karşılaştır · " + l.Title;
+    var questions = l.Questions;
+}
+<div class="container page">
+    <a class="small" href="/akademisyen/ilanlar/@l.Id">← İlanı yönet</a>
+    <div class="page-head mt-2">
+        <div>
+            <h1 class="h3 mb-1">Adayları karşılaştır</h1>
+            <p class="mb-0">@l.Title · @Model.Applications.Count aday. Beceri sütunu ilanın istediği becerilerden kaçının adayda olduğunu gösterir.</p>
+        </div>
+    </div>
+    <div class="panel table-responsive">
+        <table class="table-x compare">
+            <thead>
+                <tr>
+                    <th scope="col">Aday</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col">Seviye</th>
+                    <th scope="col">Bölüm</th>
+                    <th scope="col">Beceri örtüşmesi</th>
+                    <th scope="col">Haftalık saat</th>
+                    <th scope="col">Şehir</th>
+                    @foreach (var q in questions)
+                    {
+                        <th scope="col">@q.Text</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model.Applications)
+                {
+                    var sp = a.Student.StudentProfile;
+                    var cov = sp is null ? default : FitScale.Coverage(sp.Skills, l.Skills);
+                    var answers = a.Answers.ToDictionary(x => x.QuestionId, x => x.Answer);
+                    <tr>
+                        <th scope="row"><a href="/akademisyen/basvurular/@a.Id">@(sp?.FullName ?? a.Student.Username)</a></th>
+                        <td><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></td>
+                        <td>@(sp is null ? "-" : Labels.LevelLabel(sp.Stage, sp.Status))</td>
+                        <td>@(sp?.DepartmentLabel ?? "-")</td>
+                        <td>
+                            @if (sp is not null && l.Skills.Count > 0)
+                            {
+                                <span class="fit-name @FitScale.Css(FitScale.FromSkills(sp.Skills, l.Skills))">@cov.Matched / @cov.Requested</span>
+                                <div class="small text-muted">@string.Join(", ", l.Skills.Where(s => sp.Skills.Any(ss => MatchService.SkillsMatch(ss, s))))</div>
+                            }
+                            else { <span>-</span> }
+                        </td>
+                        <td>@(sp?.HoursPerWeek.ToString() ?? "-") <span class="small text-muted">/ @l.HoursPerWeek</span></td>
+                        <td>@(sp?.City ?? "-")</td>
+                        @foreach (var q in questions)
+                        {
+                            <td class="small">@(answers.TryGetValue(q.Id, out var ans) ? ans : "-")</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

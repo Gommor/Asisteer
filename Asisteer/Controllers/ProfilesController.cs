@@ -79,6 +79,11 @@ public class ProfilesController(AppDbContext db, CvProtector cvs) : AppControlle
             IsSelf = self,
             Listings = listings,
             CompletedProjects = completed,
+            ProjectTitles = await db.Projects.AsNoTracking()
+                .Where(p => p.Status == ProjectStatus.Completed && p.Application.Listing.MentorId == id
+                    && p.Application.Student.StudentProfile != null && p.Application.Student.StudentProfile.ShowCompletedProjects)
+                .OrderByDescending(p => p.CompletedAt)
+                .Select(p => p.Application.Listing.Title).Take(10).ToListAsync(),
             Rating = scores.Count >= 3 ? new RatingVm { Average = scores.Average(), Count = scores.Count } : null,
         });
     }

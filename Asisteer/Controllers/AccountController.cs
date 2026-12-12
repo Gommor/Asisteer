@@ -239,6 +239,7 @@ public class AccountController(AuthService auth, AccountEmailService accountEmai
             new(ClaimTypes.Role, user.Role.ToString()),
             new(AuthSettings.StampClaim, user.SecurityStamp),
         };
+        if (user.IsAdmin) claims.Add(new Claim(ClaimTypes.Role, ModerationController.AdminRole));
         if (!string.IsNullOrWhiteSpace(user.Email))
             claims.Add(new Claim(ClaimTypes.Email, user.Email));
 

@@ -14,6 +14,10 @@ public class ListingIndexVm
     public int TotalPages { get; set; } = 1;
     public int TotalCount { get; set; }
     public List<Listing> Items { get; set; } = [];
+
+    /// <summary>Öğrencinin kaydettiği ilanlar; kartta dolu yer imi.</summary>
+    public HashSet<Guid> SavedIds { get; set; } = [];
+    public bool CanSaveSearch { get; set; }
 }
 
 public class RatingVm
@@ -48,6 +52,18 @@ public class ListingDetailVm
 
     /// <summary>Öğrenci yapay zekâ ile işlemeye daha önce onay verdi mi? Yoksa özet formunda onay kutusu çıkar.</summary>
     public bool LlmConsent { get; set; }
+
+    public bool IsSaved { get; set; }
+
+    /// <summary>Öğrencinin becerileri: ilan sayfasında "sende var / sende yok" işareti için.</summary>
+    public IReadOnlyCollection<string> StudentSkills { get; set; } = [];
+
+    /// <summary>Herkese açık soru-cevaplar ve (öğrenciyse) kendi sorduğu sorular.</summary>
+    public List<ListingEnquiry> PublicEnquiries { get; set; } = [];
+    public List<ListingEnquiry> MyEnquiries { get; set; } = [];
+    public bool CanAsk { get; set; }
+    public bool CanReport { get; set; }
+    public DateOnly Today { get; set; }
 }
 
 public class StudentPublicVm
@@ -73,6 +89,9 @@ public class MentorPublicVm
     public List<Listing> Listings { get; set; } = [];
     public RatingVm? Rating { get; set; }
     public int CompletedProjects { get; set; }
+
+    /// <summary>Öğrencisinin izin verdiği tamamlanan projelerin başlıkları.</summary>
+    public List<string> ProjectTitles { get; set; } = [];
 }
 
 public class ProjectDetailVm
@@ -88,4 +107,5 @@ public class ProjectDetailVm
     public Evaluation? MyEvaluation { get; set; }
     public Evaluation? MentorsEvaluationOfStudent { get; set; }
     public ReferenceLetter? Letter { get; set; }
+    public List<Milestone> Milestones { get; set; } = [];
 }

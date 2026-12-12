@@ -8,27 +8,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs) : AppController
+public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs, NotificationService notes) : AppController
 {
     private const int PageSize = 6;
 
     [HttpGet("/ilanlar")]
     public async Task<IActionResult> Index(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, int sayfa = 1)
     {
-        var query = db.Listings.AsNoTracking().Where(l => l.Status == ListingStatus.Published || l.Status == ListingStatus.Full);
-        if (!string.IsNullOrWhiteSpace(q))
-        {
-            var term = q.Trim();
-            var pattern = $"%{term.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_")}%";
-            query = query.Where(l => EF.Functions.ILike(l.Title, pattern)
-                || EF.Functions.ILike(l.Description, pattern)
-                || EF.Functions.ILike(string.Join(" ", l.Skills), pattern));
-        }
-        if (!string.IsNullOrWhiteSpace(sehir)) query = query.Where(l => l.City == sehir);
-        if (mod is not null) query = query.Where(l => l.WorkMode == mod);
-        if (!string.IsNullOrWhiteSpace(seviye) && Labels.AllLevelKeys.Contains(seviye))
-            query = query.Where(l => l.CandidateLevels.Contains(seviye));
-        if (ucret is not null) query = query.Where(l => l.Compensation == ucret);
+        var query = ListingSearch.Apply(
+            db.Listings.AsNoTracking().Where(l => l.Status == ListingStatus.Published || l.Status == ListingStatus.Full),
+            q, sehir, mod, seviye, ucret);
 
         var total = await query.CountAsync();
         var pages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));
@@ -39,10 +28,21 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             .Include(l => l.Mentor).ThenInclude(u => u.MentorProfile)
             .ToListAsync();
 
+        var saved = new HashSet<Guid>();
+        if (IsStudent)
+        {
+            var uid = CurrentUserId;
+            var ids = items.Select(i => i.Id).ToList();
+            saved = (await db.SavedListings.AsNoTracking().Where(s => s.StudentId == uid && ids.Contains(s.ListingId))
+                .Select(s => s.ListingId).ToListAsync()).ToHashSet();
+        }
+
         return View(new ListingIndexVm
         {
             Q = q, City = sehir, Mode = mod, Level = seviye, Pay = ucret,
             Page = sayfa, TotalPages = pages, TotalCount = total, Items = items,
+            SavedIds = saved,
+            CanSaveSearch = IsStudent && ListingSearch.HasAnyFilter(q, sehir, mod, seviye, ucret),
         });
     }
 
@@ -65,7 +65,16 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             MentorRating = await RatingAsync(listing.MentorId),
             IsOwner = isOwner,
             IsStudent = IsStudent,
+            Today = Clock.Today(),
+            CanReport = User.Identity?.IsAuthenticated == true && !isOwner,
+            PublicEnquiries = await db.ListingEnquiries.AsNoTracking()
+                .Where(e => e.ListingId == listing.Id && e.IsPublic && e.Answer != null)
+                .OrderBy(e => e.AnsweredAt).ToListAsync(),
         };
+
+        // Görüntülenme: sahibinin kendi bakışı sayılmaz. Sayaç tek bir UPDATE ile artar.
+        if (!isOwner)
+            await db.Listings.Where(x => x.Id == listing.Id).ExecuteUpdateAsync(s => s.SetProperty(x => x.ViewCount, x => x.ViewCount + 1));
 
         if (IsStudent)
         {
@@ -73,6 +82,11 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == uid);
             vm.StudentProfileReady = profile?.PublishedAt is not null;
             vm.Existing = await db.Applications.AsNoTracking().FirstOrDefaultAsync(a => a.ListingId == listing.Id && a.StudentId == uid);
+            vm.IsSaved = await db.SavedListings.AsNoTracking().AnyAsync(s => s.StudentId == uid && s.ListingId == listing.Id);
+            vm.MyEnquiries = await db.ListingEnquiries.AsNoTracking()
+                .Where(e => e.ListingId == listing.Id && e.AskerId == uid).OrderBy(e => e.CreatedAt).ToListAsync();
+            vm.CanAsk = listing.Status != ListingStatus.Closed && vm.MyEnquiries.Count < EnquiryRules.MaxPerListing;
+            vm.StudentSkills = profile?.Skills ?? [];
             if (profile?.PublishedAt is not null)
             {
                 var ev = MatchService.Evaluate(profile, listing);
@@ -195,6 +209,88 @@ public class ListingsController(AppDbContext db, ApplicationService applications
         Flash("Başvurun gönderildi. Akademisyenin kararını başvurularım sayfasında görürsün.");
         return RedirectToAction("Applications", "Student");
     }
+
+    /// <summary>İlanı kaydeder ya da kayıttan çıkarır.</summary>
+    [Authorize(Roles = nameof(UserRole.Student)), HttpPost("/ilan/{slug}/kaydet")]
+    public async Task<IActionResult> ToggleSave(string slug, string? donus)
+    {
+        var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Slug == slug && l.Status != ListingStatus.Draft);
+        if (listing is null) return NotFound();
+        var uid = CurrentUserId;
+        var row = await db.SavedListings.FirstOrDefaultAsync(s => s.StudentId == uid && s.ListingId == listing.Id);
+        if (row is null)
+        {
+            db.SavedListings.Add(new SavedListing { StudentId = uid, ListingId = listing.Id });
+            Flash("İlan kaydedildi. Kaydettiklerim sayfasından ulaşabilirsin.");
+        }
+        else
+        {
+            db.SavedListings.Remove(row);
+            Flash("İlan kayıtlardan çıkarıldı.");
+        }
+        await db.SaveChangesAsync();
+        return LocalRedirect(SafeBack(donus, $"/ilan/{slug}"));
+    }
+
+    /// <summary>İlan listesindeki filtreleri kayıtlı arama olarak saklar.</summary>
+    [Authorize(Roles = nameof(UserRole.Student)), HttpPost("/ilanlar/aramayi-kaydet")]
+    public async Task<IActionResult> SaveSearch(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, bool haftalik)
+    {
+        if (!ListingSearch.HasAnyFilter(q, sehir, mod, seviye, ucret))
+        {
+            FlashError("Kaydetmek için önce en az bir filtre seç.");
+            return Redirect("/ilanlar");
+        }
+        var uid = CurrentUserId;
+        if (await db.SavedSearches.CountAsync(s => s.StudentId == uid) >= SavedSearchRules.MaxPerStudent)
+        {
+            FlashError($"En fazla {SavedSearchRules.MaxPerStudent} arama kaydedebilirsin. Kaydettiklerim sayfasından birini sil.");
+            return Redirect("/ogrenci/kaydettiklerim");
+        }
+        db.SavedSearches.Add(new SavedSearch
+        {
+            StudentId = uid,
+            Query = string.IsNullOrWhiteSpace(q) ? null : q.Trim()[..Math.Min(100, q.Trim().Length)],
+            City = string.IsNullOrWhiteSpace(sehir) || !Catalog.IsCity(sehir) ? null : sehir,
+            Mode = mod is WorkMode m && Enum.IsDefined(m) ? m : null,
+            Level = !string.IsNullOrWhiteSpace(seviye) && Labels.AllLevelKeys.Contains(seviye) ? seviye : null,
+            Pay = ucret is Compensation c && Enum.IsDefined(c) ? c : null,
+        });
+        if (haftalik)
+            await db.Users.Where(u => u.Id == uid).ExecuteUpdateAsync(s => s.SetProperty(u => u.WeeklyDigest, true));
+        await db.SaveChangesAsync();
+        Flash(haftalik
+            ? "Arama kaydedildi. Uyan yeni ilanlar haftada bir e-postayla gelecek."
+            : "Arama kaydedildi. Kaydettiklerim sayfasından tek tıkla açabilirsin.");
+        return Redirect("/ogrenci/kaydettiklerim");
+    }
+
+    /// <summary>Başvurmadan önce hocaya soru. Hoca cevaplayınca öğrenciye bildirim gider.</summary>
+    [Authorize(Roles = nameof(UserRole.Student)), HttpPost("/ilan/{slug}/soru")]
+    public async Task<IActionResult> Ask(string slug, string? soru)
+    {
+        var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Slug == slug && l.Status != ListingStatus.Draft);
+        if (listing is null) return NotFound();
+        var uid = CurrentUserId;
+        var count = await db.ListingEnquiries.CountAsync(e => e.ListingId == listing.Id && e.AskerId == uid);
+        var error = EnquiryRules.QuestionError(soru, count, listing.Status);
+        if (error is not null)
+        {
+            FlashError(error);
+            return Redirect($"/ilan/{slug}#sorular");
+        }
+        db.ListingEnquiries.Add(new ListingEnquiry { ListingId = listing.Id, AskerId = uid, Question = soru!.Trim() });
+        await notes.AddAsync(listing.MentorId, NotificationKind.EnquiryReceived,
+            $"“{listing.Title}” ilanına başvurmadan önce bir soru soruldu.", $"/akademisyen/ilanlar/{listing.Id}#sorular",
+            "İlanına soru soruldu: " + listing.Title);
+        await db.SaveChangesAsync();
+        Flash("Sorun hocaya iletildi. Cevaplanınca bildirim gelecek.");
+        return Redirect($"/ilan/{slug}#sorular");
+    }
+
+    private string SafeBack(string? donus, string fallback) =>
+        !string.IsNullOrWhiteSpace(donus) && Url.IsLocalUrl(donus) && donus.StartsWith('/') && !donus.StartsWith("//", StringComparison.Ordinal)
+            ? donus : fallback;
 
     private async Task<RatingVm?> RatingAsync(Guid mentorId)
     {

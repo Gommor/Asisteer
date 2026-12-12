@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Mentor))]
-public class MentorListingsController(AppDbContext db, ListingService listings, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs)
+public class MentorListingsController(AppDbContext db, ListingService listings, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs, NotificationService notes)
     : AppController
 {
     // ---- Panel: ilanın başvuruları ----
@@ -28,7 +28,63 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             .OrderBy(a => a.Status == ApplicationStatus.Pending ? 0 : a.Status == ApplicationStatus.Waitlisted ? 1 : a.Status == ApplicationStatus.Accepted ? 2 : 3)
             .ThenBy(a => a.CreatedAt).ToListAsync();
         var deptNames = Catalog.Departments.Where(d => listing.DepartmentIds.Contains(d.Id)).Select(d => d.Name).ToList();
-        return View(new ManageListingVm { Listing = listing, Applications = apps, DepartmentNames = deptNames });
+        var me = CurrentUserId;
+        var appIds = apps.Select(a => a.Id).ToList();
+        var unread = await db.Messages.AsNoTracking()
+            .Where(m => appIds.Contains(m.ApplicationId) && m.SenderId != me && m.ReadAt == null)
+            .GroupBy(m => m.ApplicationId).Select(g => new { g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.Key, x => x.Count);
+        var counted = apps.Where(a => a.Status != ApplicationStatus.Withdrawn).ToList();
+        var strong = counted.Count(a => a.Student.StudentProfile is { } sp && FitScale.FromSkills(sp.Skills, listing.Skills) == 0);
+        return View(new ManageListingVm
+        {
+            Listing = listing,
+            Applications = apps,
+            DepartmentNames = deptNames,
+            StrongFits = strong,
+            Tip = ListingService.InterestTip(listing.ViewCount, counted.Count, listing.Skills.Count),
+            Enquiries = await db.ListingEnquiries.AsNoTracking().Where(e => e.ListingId == id).OrderBy(e => e.Answer != null).ThenByDescending(e => e.CreatedAt).ToListAsync(),
+            UnreadMessages = unread,
+        });
+    }
+
+    /// <summary>Ön başvuru sorusunu cevaplar; istenirse ilan sayfasında herkese açık S.S.S. olur.</summary>
+    [HttpPost("/akademisyen/sorular/{id:guid}/cevapla")]
+    public async Task<IActionResult> Answer(Guid id, string? cevap, bool herkeseAcik)
+    {
+        var e = await db.ListingEnquiries.Include(x => x.Listing).FirstOrDefaultAsync(x => x.Id == id && x.Listing.MentorId == CurrentUserId);
+        if (e is null) return NotFound();
+        if (EnquiryRules.AnswerError(cevap) is string error)
+        {
+            FlashError(error);
+            return Redirect($"/akademisyen/ilanlar/{e.ListingId}#sorular");
+        }
+        var first = e.Answer is null;
+        e.Answer = cevap!.Trim();
+        e.IsPublic = herkeseAcik;
+        e.AnsweredAt = DateTimeOffset.UtcNow;
+        if (first)
+            await notes.AddAsync(e.AskerId, NotificationKind.EnquiryAnswered,
+                $"“{e.Listing.Title}” ilanına sorduğun soru cevaplandı.", $"/ilan/{e.Listing.Slug}#sorular",
+                "Sorun cevaplandı: " + e.Listing.Title);
+        await db.SaveChangesAsync();
+        Flash(herkeseAcik ? "Cevap kaydedildi ve ilan sayfasında herkese açık gösteriliyor." : "Cevap kaydedildi; yalnızca soran öğrenci görür.");
+        return Redirect($"/akademisyen/ilanlar/{e.ListingId}#sorular");
+    }
+
+    /// <summary>Adayları yan yana: düzey, bölüm, beceri örtüşmesi, haftalık saat ve soru cevapları.</summary>
+    [HttpGet("/akademisyen/ilanlar/{id:guid}/karsilastir")]
+    public async Task<IActionResult> Compare(Guid id)
+    {
+        var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Id == id && l.MentorId == CurrentUserId);
+        if (listing is null) return NotFound();
+        var apps = await db.Applications.AsNoTracking()
+            .Where(a => a.ListingId == id && a.Status != ApplicationStatus.Withdrawn)
+            .Include(a => a.Student).ThenInclude(u => u.StudentProfile).ThenInclude(p => p!.Department)
+            .OrderBy(a => a.Status == ApplicationStatus.Pending ? 0 : a.Status == ApplicationStatus.Waitlisted ? 1 : a.Status == ApplicationStatus.Accepted ? 2 : 3)
+            .ThenBy(a => a.CreatedAt)
+            .ToListAsync();
+        return View(new CompareVm { Listing = listing, Applications = apps });
     }
 
     [HttpGet("/akademisyen/basvurular/{id:guid}")]
@@ -521,6 +577,8 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
                 l.DurationWeeks = vm.DurationWeeks;
                 l.HoursPerWeek = vm.HoursPerWeek;
                 l.Capacity = vm.Capacity;
+                l.ApplyBy = vm.ApplyBy;
+                l.StartsAround = vm.StartsAround;
                 break;
             case 3:
                 var validLevels = Labels.AllLevelKeys.ToHashSet();
@@ -564,6 +622,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
                 if (l.DurationWeeks is < 0 or > 104) e.Add("Süreyi 1-104 hafta arasında gir.");
                 if (l.HoursPerWeek is < 0 or > 60) e.Add("Haftalık saati 1-60 arasında gir.");
                 if (l.Capacity is < 0 or > 100) e.Add("Kapasiteyi 1-100 arasında gir.");
+                if (ListingService.DateProblem(l.ApplyBy, l.StartsAround, Clock.Today(), l.Status == ListingStatus.Draft) is string dateError) e.Add(dateError);
                 break;
             case 4:
                 if ((vm.CompensationNote ?? "").Length > 300) e.Add("Ücret açıklaması en fazla 300 karakter olabilir.");

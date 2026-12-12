@@ -1,0 +1,48 @@
+@model Asisteer.Controllers.MessagesController.ThreadVm
+@{
+    var a = Model.Application;
+    ViewData["Title"] = "Mesajlar · " + a.Listing.Title;
+    var back = Model.IAmMentor ? $"/akademisyen/basvurular/{a.Id}" : "/ogrenci/basvurular";
+}
+<div class="container page" style="max-width: 820px;">
+    <a class="small" href="@back">← @(Model.IAmMentor ? "Başvuruya dön" : "Başvurularım")</a>
+    <div class="page-head mt-2">
+        <div>
+            <h1 class="h3 mb-1">@Model.OtherName</h1>
+            <p class="mb-0">“@a.Listing.Title” başvurusu · <span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></p>
+        </div>
+    </div>
+
+    <div class="panel">
+        @if (Model.Messages.Count == 0)
+        {
+            <p class="text-muted mb-0">Henüz mesaj yok. @(Model.IAmMentor ? "Adaya projeyle ilgili soru sorabilir ya da görüşme önerebilirsin." : "Hocaya başvurunla ilgili kısa bir not yazabilirsin.")</p>
+        }
+        <ol class="thread" aria-label="Mesajlar">
+            @for (var i = 0; i < Model.Messages.Count; i++)
+            {
+                var m = Model.Messages[i];
+                var mine = m.SenderId == Model.Me;
+                <li class="bubble @(mine ? "bubble-me" : "bubble-them")" id="@(i == Model.Messages.Count - 1 ? "son" : null)">
+                    <div class="pre-line">@m.Text</div>
+                    <div class="bubble-meta">@(mine ? "Sen" : Model.OtherName) · @m.CreatedAt.DateTime()@(mine && m.ReadAt is not null ? " · okundu" : "")</div>
+                </li>
+            }
+        </ol>
+        @if (Model.CanWrite)
+        {
+            <form method="post" action="/basvurular/@a.Id/mesajlar" class="mt-3" data-once>
+                @Html.AntiForgeryToken()
+                <label class="form-label" for="metin">Mesaj</label>
+                <textarea class="form-control" id="metin" name="metin" rows="3" maxlength="@MessageRules.MaxLength" required data-char-counter="1:@MessageRules.MaxLength" data-counter-target="#metin-sayac"></textarea>
+                <div class="char-counter" id="metin-sayac"></div>
+                <button type="submit" class="btn btn-brand mt-2">Gönder</button>
+                <p class="small text-muted mt-2 mb-0">Mesajlar yalnızca sen ve @Model.OtherName tarafından görülür. Karşı taraf bildirim alır.</p>
+            </form>
+        }
+        else
+        {
+            <p class="small text-muted mt-3 mb-0">Başvuru geri çekildiği için yeni mesaj yazılamaz.</p>
+        }
+    </div>
+</div>

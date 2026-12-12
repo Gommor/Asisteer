@@ -1,0 +1,43 @@
+@model Asisteer.Controllers.NetworkController.DirectoryVm
+@{
+    ViewData["Title"] = "Akademisyenler";
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Akademisyenler</h1>
+            <p>Araştırma alanına göre hocalar. Açık ilanı olmasa da ilgi alanın uyan bir hocanın profilini inceleyebilirsin.</p>
+        </div>
+    </div>
+    <form method="get" action="/akademisyenler" class="panel d-flex flex-wrap gap-2 align-items-end">
+        <div class="flex-grow-1">
+            <label class="form-label" for="q">Alan, ad, kurum ya da bölüm</label>
+            <input class="form-control" id="q" name="q" value="@Model.Q" placeholder="makine öğrenmesi, Ege Üniversitesi" />
+        </div>
+        <button type="submit" class="btn btn-brand">Ara</button>
+    </form>
+    @if (Model.Mentors.Count == 0)
+    {
+        <div class="empty">Bu aramaya uyan akademisyen yok.</div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var m in Model.Mentors)
+            {
+                var open = Model.OpenListings.TryGetValue(m.UserId, out var n) ? n : 0;
+                <div class="col-md-6 col-lg-4">
+                    <a class="listing-card" href="/akademisyenler/@m.UserId">
+                        @if (open > 0)
+                        {
+                            <span class="badge-x b-ok">@open açık ilan</span>
+                        }
+                        <h3>@m.Title @m.FullName</h3>
+                        <div class="meta">@m.Institution@(!string.IsNullOrWhiteSpace(m.Department) ? " · " + m.Department : "") · @m.City</div>
+                        <div class="listing-card-skills">@foreach (var f in m.Fields.Take(6)) { <span class="chip">@f</span> }</div>
+                    </a>
+                </div>
+            }
+        </div>
+    }
+</div>

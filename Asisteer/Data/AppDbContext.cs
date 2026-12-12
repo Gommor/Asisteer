@@ -19,6 +19,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<ReferenceLetter> ReferenceLetters => Set<ReferenceLetter>();
     public DbSet<EmailVerification> EmailVerifications => Set<EmailVerification>();
     public DbSet<DataProtectionKeyRow> DataProtectionKeys => Set<DataProtectionKeyRow>();
+    public DbSet<SavedListing> SavedListings => Set<SavedListing>();
+    public DbSet<SavedSearch> SavedSearches => Set<SavedSearch>();
+    public DbSet<Notification> Notifications => Set<Notification>();
+    public DbSet<Message> Messages => Set<Message>();
+    public DbSet<ListingEnquiry> ListingEnquiries => Set<ListingEnquiry>();
+    public DbSet<Invitation> Invitations => Set<Invitation>();
+    public DbSet<Milestone> Milestones => Set<Milestone>();
+    public DbSet<Report> Reports => Set<Report>();
+    public DbSet<OutboxEmail> OutboxEmails => Set<OutboxEmail>();
+    public DbSet<LlmCall> LlmCalls => Set<LlmCall>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -140,5 +150,76 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => x.ProjectId).IsUnique();
             e.HasOne(x => x.Project).WithOne(x => x.ReferenceLetter).HasForeignKey<ReferenceLetter>(x => x.ProjectId);
         });
+
+        b.Entity<SavedListing>(e =>
+        {
+            e.HasKey(x => new { x.StudentId, x.ListingId });
+            e.HasOne<User>().WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<SavedSearch>(e =>
+        {
+            e.HasIndex(x => x.StudentId);
+            e.Property(x => x.Query).HasMaxLength(100);
+            e.Property(x => x.City).HasMaxLength(60);
+            e.Property(x => x.Level).HasMaxLength(40);
+            e.HasOne<User>().WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<Notification>(e =>
+        {
+            e.HasIndex(x => new { x.UserId, x.ReadAt });
+            e.Property(x => x.Text).HasMaxLength(300);
+            e.Property(x => x.Link).HasMaxLength(300);
+            e.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<Message>(e =>
+        {
+            e.HasIndex(x => new { x.ApplicationId, x.CreatedAt });
+            e.Property(x => x.Text).HasMaxLength(2000);
+            e.HasOne(x => x.Application).WithMany().HasForeignKey(x => x.ApplicationId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<ListingEnquiry>(e =>
+        {
+            e.HasIndex(x => x.ListingId);
+            e.Property(x => x.Question).HasMaxLength(600);
+            e.Property(x => x.Answer).HasMaxLength(1500);
+            e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<User>().WithMany().HasForeignKey(x => x.AskerId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<Invitation>(e =>
+        {
+            e.HasIndex(x => new { x.StudentId, x.ListingId }).IsUnique();
+            e.Property(x => x.Note).HasMaxLength(500);
+            e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<User>().WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<Milestone>(e =>
+        {
+            e.Property(x => x.Title).HasMaxLength(200);
+            e.HasOne(x => x.Project).WithMany(x => x.Milestones).HasForeignKey(x => x.ProjectId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<Report>(e =>
+        {
+            e.HasIndex(x => x.ResolvedAt);
+            e.Property(x => x.Reason).HasMaxLength(1000);
+            e.Property(x => x.Resolution).HasMaxLength(300);
+        });
+
+        b.Entity<OutboxEmail>(e =>
+        {
+            e.HasIndex(x => new { x.SentAt, x.NextAttemptAt });
+            e.Property(x => x.To).HasMaxLength(254);
+            e.Property(x => x.Subject).HasMaxLength(300);
+            e.Property(x => x.LastError).HasMaxLength(500);
+        });
+
+        b.Entity<LlmCall>(e => e.HasIndex(x => new { x.UserId, x.At }));
     }
 }

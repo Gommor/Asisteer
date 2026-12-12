@@ -104,7 +104,7 @@
         <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
             <button type="submit" class="btn btn-line" data-loading-text="Bekleniyor...">Oku ve formu doldur</button>
             <button type="submit" class="btn btn-brand" formaction="/ogrenci/profil/cv/ekle" data-loading-text="Kaydediliyor..."
-                    onclick="if (!document.getElementById('cv-onay').checked) { alert('CV bilgilerin yalnızca başvurduğun projenin akademisyeni tarafından görülebilir. Eklemek için bu kutuyu işaretle.'); return false; }">Profiline ekle (PDF)</button>
+                    data-require-check="#cv-onay" data-require-msg="CV bilgilerin yalnızca başvurduğun projenin akademisyeni tarafından görülebilir. Eklemek için bu kutuyu işaretle.">Profiline ekle (PDF)</button>
         </div>
         <label class="form-check mt-3">
             <input class="form-check-input" type="checkbox" id="cv-onay" name="onay" value="evet" />

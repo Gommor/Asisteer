@@ -2,6 +2,7 @@
 @{
     var l = Model.Listing;
     var m = Model.Mentor;
+    var deadline = Deadline.Badge(l.ApplyBy, Model.Today == default ? Clock.Today() : Model.Today);
 }
 <div class="d-flex flex-wrap gap-1 mb-2">
     <span class="badge-x @l.Status.BadgeClass()">@l.Status.Label()</span>
@@ -11,6 +12,10 @@
     @if (Model.Fit is int fit)
     {
         <span class="fit-name @FitScale.Css(fit)">@FitScale.Label(fit)</span>
+    }
+    @if (deadline is not null && l.Status != ListingStatus.Closed)
+    {
+        <span class="badge-x b-bad">@deadline</span>
     }
 </div>
 <h1 class="h2">@(string.IsNullOrWhiteSpace(l.Title) ? "Başlıksız ilan" : l.Title)</h1>
@@ -28,10 +33,36 @@
 <div class="panel">
     <h2 class="h5">Proje hakkında</h2>
     <div class="pre-line">@l.Description</div>
+    <dl class="facts mt-3">
+        <div><dt>Kontenjan</dt><dd>@l.Capacity kişi, @l.AcceptedCount dolu</dd></div>
+        <div><dt>Süre</dt><dd>@l.DurationWeeks hafta, haftada @l.HoursPerWeek saat</dd></div>
+        @if (l.ApplyBy is DateOnly applyBy)
+        {
+            <div><dt>Son başvuru</dt><dd>@applyBy.ToString("dd.MM.yyyy")</dd></div>
+        }
+        @if (l.StartsAround is DateOnly starts)
+        {
+            <div><dt>Tahmini başlangıç</dt><dd>@starts.ToString("dd.MM.yyyy")</dd></div>
+        }
+    </dl>
     @if (l.Skills.Count > 0)
     {
         <h3 class="h6 mt-4">Aranan beceriler</h3>
-        <div>@foreach (var s in l.Skills) { <span class="chip">@s</span> }</div>
+        @if (Model.IsStudent && Model.StudentProfileReady)
+        {
+            <div>
+                @foreach (var s in l.Skills)
+                {
+                    var have = Model.StudentSkills.Any(ss => MatchService.SkillsMatch(ss, s));
+                    <span class="chip @(have ? "chip-have" : "chip-miss")" title="@(have ? "Profilinde var" : "Profilinde yok")">@(have ? "✓ " : "✗ ")@s</span>
+                }
+            </div>
+            <p class="small text-muted mt-2 mb-0">✓ profilinde var, ✗ profilinde yok. Eksik beceriyi öğrendiysen profiline ekle.</p>
+        }
+        else
+        {
+            <div>@foreach (var s in l.Skills) { <span class="chip">@s</span> }</div>
+        }
     }
     @if (Model.IsStudent && Model.StudentProfileReady)
     {

@@ -35,7 +35,7 @@
                             <td class="text-end">
                                 <a class="btn btn-line btn-sm" href="/akademisyen/ilanlar/@d.Id/adim/@d.WizardStep">Kaldığın yerden devam et</a>
                                 <form method="post" asp-controller="MentorListings" asp-action="Delete" asp-route-id="@d.Id" class="d-inline"
-                                      onsubmit="return confirm('Bu taslak silinsin mi?');">
+                                      data-confirm="Bu taslak silinsin mi?">
                                     <button type="submit" class="btn btn-danger-line btn-sm">Sil</button>
                                 </form>
                             </td>

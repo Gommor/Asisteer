@@ -74,6 +74,67 @@
         </div>
 
         <div class="col-lg-4">
+            @if (Model.Strength.Percent < 100)
+            {
+                var next = Model.Strength.Next;
+                <div class="panel">
+                    <h2 class="h5 mb-2">Profilin %@Model.Strength.Percent tamam</h2>
+                    <div class="meter" role="progressbar" aria-valuenow="@Model.Strength.Percent" aria-valuemin="0" aria-valuemax="100" aria-label="Profil tamamlanma"><span style="width:@(Model.Strength.Percent)%"></span></div>
+                    @if (next is not null)
+                    {
+                        <p class="small mt-2 mb-1">Sıradaki adım: <a href="@next.Link" class="fw-semibold">@next.Text</a></p>
+                    }
+                    <details class="small text-muted">
+                        <summary>Bütün adımlar</summary>
+                        <ul class="list-unstyled mt-2 mb-0">
+                            @foreach (var s in Model.Strength.Steps)
+                            {
+                                <li>@(s.Done ? "✓" : "○") @s.Text</li>
+                            }
+                        </ul>
+                    </details>
+                </div>
+            }
+
+            @if (Model.Invitations.Count > 0)
+            {
+                <div class="panel">
+                    <h2 class="h5 mb-2">Sana gelen davetler</h2>
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var inv in Model.Invitations)
+                        {
+                            <li class="py-2 border-top">
+                                <a href="/ilan/@inv.Listing.Slug" class="fw-semibold">@inv.Listing.Title</a>
+                                <div class="small text-muted">@(Model.InvitationMentors.TryGetValue(inv.MentorId, out var mn) ? mn : "Bir akademisyen") seni başvurmaya davet etti · @inv.CreatedAt.Date()</div>
+                                @if (!string.IsNullOrWhiteSpace(inv.Note))
+                                {
+                                    <div class="small pre-line mt-1">“@inv.Note”</div>
+                                }
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <div class="panel">
+                <h2 class="h5 mb-2">Görünürlük</h2>
+                <form method="post" action="/ogrenci/gorunurluk" data-once>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="donus" value="/ogrenci" />
+                    <input type="hidden" name="acik" value="false" />
+                    <input type="hidden" name="projeler" value="false" />
+                    <label class="form-check">
+                        <input class="form-check-input" type="checkbox" name="acik" value="true" checked="@p.OpenToProjects" data-autosubmit />
+                        <span class="form-check-label"><strong>Projelere açığım</strong>: akademisyenler aday havuzunda seviyeni, bölümünü, becerilerini ve hedefini görüp seni bir ilana davet edebilir. Adın ve iletişim bilgilerin havuzda görünmez.</span>
+                    </label>
+                    <label class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" name="projeler" value="true" checked="@p.ShowCompletedProjects" data-autosubmit />
+                        <span class="form-check-label">Tamamladığım projeler ve hocanın değerlendirme ortalaması profilimde ve hocanın profilinde görünsün</span>
+                    </label>
+                    <noscript><button type="submit" class="btn btn-quiet btn-sm mt-2">Kaydet</button></noscript>
+                </form>
+            </div>
+
             <div class="panel">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <h2 class="h5 mb-0">Başvurularım</h2>

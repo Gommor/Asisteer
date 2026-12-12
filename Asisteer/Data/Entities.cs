@@ -42,6 +42,12 @@ public class User
     /// <summary>Kullanıcı hesabını sildiyse an. Kişisel veriler silinmiş, hesap girişe kapalıdır.</summary>
     public DateTimeOffset? DeletedAt { get; set; }
 
+    /// <summary>Kayıtlı aramalara uyan yeni ilanlar haftalık e-postayla gelsin mi. Varsayılan kapalı.</summary>
+    public bool WeeklyDigest { get; set; }
+
+    /// <summary>Yönetim paneline erişir: askıya alma, ilan kaldırma, şikâyet kuyruğu. Yalnızca veritabanından verilir.</summary>
+    public bool IsAdmin { get; set; }
+
     public string? PasswordHash { get; set; }
 
     /// <summary>Google hesap kimliği. Şifreli hesapta boş.</summary>
@@ -159,6 +165,12 @@ public class StudentProfile
     public int WizardStep { get; set; }
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 
+    /// <summary>"Projelere açığım": açıksa akademisyenler aday havuzunda görür ve davet gönderebilir.</summary>
+    public bool OpenToProjects { get; set; }
+
+    /// <summary>Tamamlanan projeler ve hocanın değerlendirme ortalaması herkese açık profilde görünsün mü.</summary>
+    public bool ShowCompletedProjects { get; set; }
+
     public string LevelKey => $"{Stage}:{Status}";
 }
 
@@ -191,6 +203,10 @@ public class MentorProfile
     public DateTimeOffset? PublishedAt { get; set; }
     public int WizardStep { get; set; }
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    /// <summary>ORCID ile bağlanınca ORCID'in verdiği kimlik (0000-0000-0000-0000). Elle yazılmaz.</summary>
+    public string? OrcidId { get; set; }
+    public DateTimeOffset? OrcidVerifiedAt { get; set; }
 }
 
 public class ListingQuestion
@@ -238,6 +254,15 @@ public class Listing
     public string? CompensationNote { get; set; }
     public InstitutionType InstitutionType { get; set; }
     public ListingStatus Status { get; set; } = ListingStatus.Draft;
+
+    /// <summary>Son başvuru günü (dahil). Geçince ilan kendiliğinden kapanır. Boşsa kapasite dolana kadar açık.</summary>
+    public DateOnly? ApplyBy { get; set; }
+
+    /// <summary>Projenin tahmini başlangıç günü.</summary>
+    public DateOnly? StartsAround { get; set; }
+
+    /// <summary>İlan sayfasının görüntülenme sayısı (sahibinin kendi bakışları sayılmaz).</summary>
+    public int ViewCount { get; set; }
 
     /// <summary>Taslak sihirbazında kaldığı adım (1-6).</summary>
     public int WizardStep { get; set; } = 1;
@@ -321,6 +346,7 @@ public class Project
     public List<CheckIn> CheckIns { get; set; } = [];
     public List<Evaluation> Evaluations { get; set; } = [];
     public ReferenceLetter? ReferenceLetter { get; set; }
+    public List<Milestone> Milestones { get; set; } = [];
 }
 
 public class CheckIn
@@ -383,4 +409,128 @@ public class DataProtectionKeyRow
     public int Id { get; set; }
     public string FriendlyName { get; set; } = "";
     public string Xml { get; set; } = "";
+}
+
+/// <summary>Öğrencinin kaydettiği ilan.</summary>
+public class SavedListing
+{
+    public Guid StudentId { get; set; }
+    public Guid ListingId { get; set; }
+    public Listing Listing { get; set; } = null!;
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+}
+
+/// <summary>Kayıtlı arama: ilan listesindeki filtreler. Haftalık özette yeni uyan ilanlar gönderilir.</summary>
+public class SavedSearch
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid StudentId { get; set; }
+    public string? Query { get; set; }
+    public string? City { get; set; }
+    public WorkMode? Mode { get; set; }
+    public string? Level { get; set; }
+    public Compensation? Pay { get; set; }
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    /// <summary>Son özetin gönderildiği an; bundan sonra yayınlanan ilanlar "yeni" sayılır.</summary>
+    public DateTimeOffset LastSentAt { get; set; } = DateTimeOffset.UtcNow;
+}
+
+/// <summary>Site içi bildirim. Zil menüsü ve bildirim sayfası buradan okur.</summary>
+public class Notification
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid UserId { get; set; }
+    public NotificationKind Kind { get; set; }
+    public string Text { get; set; } = "";
+
+    /// <summary>Sitede yerel bir yol (ör. /ogrenci/basvurular).</summary>
+    public string Link { get; set; } = "/";
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ReadAt { get; set; }
+}
+
+/// <summary>Başvuruya bağlı yazışma. Yalnızca başvuran öğrenci ve ilanın akademisyeni görür.</summary>
+public class Message
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ApplicationId { get; set; }
+    public Application Application { get; set; } = null!;
+    public Guid SenderId { get; set; }
+    public string Text { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ReadAt { get; set; }
+}
+
+/// <summary>Başvurmadan önce ilana sorulan soru. Hoca cevaplayıp herkese açarsa ilan sayfasında S.S.S. olarak görünür.</summary>
+public class ListingEnquiry
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ListingId { get; set; }
+    public Listing Listing { get; set; } = null!;
+    public Guid AskerId { get; set; }
+    public string Question { get; set; } = "";
+    public string? Answer { get; set; }
+    public bool IsPublic { get; set; }
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? AnsweredAt { get; set; }
+}
+
+/// <summary>Akademisyenin aday havuzundaki öğrenciye gönderdiği ilan daveti.</summary>
+public class Invitation
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid MentorId { get; set; }
+    public Guid StudentId { get; set; }
+    public Guid ListingId { get; set; }
+    public Listing Listing { get; set; } = null!;
+    public string? Note { get; set; }
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+}
+
+/// <summary>Projede hedef ve teslim listesi.</summary>
+public class Milestone
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ProjectId { get; set; }
+    public Project Project { get; set; } = null!;
+    public string Title { get; set; } = "";
+    public DateOnly? DueOn { get; set; }
+    public DateTimeOffset? DoneAt { get; set; }
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+}
+
+/// <summary>İlan ya da kullanıcı şikâyeti. Yönetim panelinde kuyruğa düşer.</summary>
+public class Report
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid ReporterId { get; set; }
+    public ReportTarget Target { get; set; }
+    public Guid TargetId { get; set; }
+    public string Reason { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ResolvedAt { get; set; }
+    public string? Resolution { get; set; }
+}
+
+/// <summary>Gönderilecek e-posta kuyruğu. İstek beklemez; arka plan işi gönderir ve hata alırsa yeniden dener.</summary>
+public class OutboxEmail
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public string To { get; set; } = "";
+    public string Subject { get; set; } = "";
+    public string Html { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? SentAt { get; set; }
+    public int Attempts { get; set; }
+    public DateTimeOffset NextAttemptAt { get; set; } = DateTimeOffset.UtcNow;
+    public string? LastError { get; set; }
+}
+
+/// <summary>Yapay zekâ çağrısı kaydı: istek sınırı uygulama yeniden başlasa da korunur.</summary>
+public class LlmCall
+{
+    public long Id { get; set; }
+    public Guid UserId { get; set; }
+    public DateTimeOffset At { get; set; }
 }

@@ -1,0 +1,43 @@
+@model List<Notification>
+@{
+    ViewData["Title"] = "Bildirimler";
+}
+<div class="container page" style="max-width: 820px;">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Bildirimler</h1>
+            <p>Başvurular, mesajlar, sorular, davetler ve son tarihler. E-posta bildirimlerini profilindeki Hesap bölümünden açıp kapatabilirsin.</p>
+        </div>
+        @if (Model.Any(n => n.ReadAt is null))
+        {
+            <form method="post" action="/bildirimler/hepsi-okundu" data-once>
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-quiet btn-sm">Hepsini okundu say</button>
+            </form>
+        }
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <p class="mb-1"><strong>Henüz bildirim yok.</strong></p>
+            <p class="mb-0">Başvuruna karar verildiğinde, mesaj geldiğinde ya da kaydettiğin ilanın son günü yaklaştığında burada görünür.</p>
+        </div>
+    }
+    else
+    {
+        <ul class="note-list">
+            @foreach (var n in Model)
+            {
+                <li class="@(n.ReadAt is null ? "unread" : "")">
+                    <form method="post" action="/bildirimler/@n.Id/ac">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="note-item">
+                            <span class="note-text">@n.Text</span>
+                            <span class="note-time">@n.CreatedAt.DateTime()</span>
+                        </button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+</div>

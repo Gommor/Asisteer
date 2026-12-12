@@ -1,54 +1,73 @@
-@model List<Application>
+@model StudentApplicationsVm
 @{
     ViewData["Title"] = "Başvurularım";
+    var open = Model.Applications.Count(a => a.Status is ApplicationStatus.Pending or ApplicationStatus.Waitlisted);
 }
 <div class="container page">
     <div class="page-head">
         <div>
             <h1 class="h2 mb-0">Başvurularım</h1>
-            <p>Gönderdiğin başvurular ve akademisyenlerin kararları.</p>
+            <p>Gönderdiğin başvurular, hocalarla yazışmaların ve kararlar. Aynı anda en fazla @ApplicationService.MaxOpenApplications başvurun karar bekleyebilir (şu an @open).</p>
         </div>
         <a class="btn btn-brand" href="/ilanlar">İlanlara göz at</a>
     </div>
 
-    @if (Model.Count == 0)
+    @if (Model.Applications.Count == 0)
     {
         <div class="empty">
-            <p class="mb-3"><strong>Henüz başvurun yok.</strong></p>
+            <p class="mb-1"><strong>Henüz başvurun yok.</strong></p>
+            <p class="mb-3">Profiline uyan ilanlar Önerilenler sayfasında uyum sırasına göre dizili; başvurmadan önce hocaya soru da sorabilirsin.</p>
             <a class="btn btn-brand" href="/ogrenci">Sana uyan ilanları gör</a>
         </div>
     }
     else
     {
-        <div class="panel-flat">
-            <table class="table-x">
-                <thead><tr><th>İlan</th><th>Akademisyen</th><th>Durum</th><th>Tarih</th><th></th></tr></thead>
-                <tbody>
-                    @foreach (var a in Model)
-                    {
-                        var mp = a.Listing.Mentor.MentorProfile;
-                        <tr>
-                            <td><a href="/ilan/@a.Listing.Slug">@a.Listing.Title</a></td>
-                            <td>@mp?.FullName</td>
-                            <td><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></td>
-                            <td>@a.CreatedAt.Date()</td>
-                            <td class="text-end">
-                                @if (a.Project is not null)
-                                {
-                                    <a class="btn btn-line btn-sm" href="/projeler/@a.Project.Id">Projeye git</a>
-                                }
-                                else if (a.Status is ApplicationStatus.Pending or ApplicationStatus.Waitlisted)
-                                {
-                                    <form method="post" asp-controller="Student" asp-action="Withdraw" asp-route-id="@a.Id" class="d-inline"
-                                          onsubmit="return confirm('Başvurunu geri çekmek istiyor musun?');">
-                                        <button type="submit" class="btn btn-danger-line btn-sm">Geri çek</button>
-                                    </form>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+        <div class="d-flex flex-column gap-3">
+            @foreach (var a in Model.Applications)
+            {
+                var mp = a.Listing.Mentor.MentorProfile;
+                var decided = a.Status is ApplicationStatus.Accepted or ApplicationStatus.Rejected or ApplicationStatus.Closed;
+                var unread = Model.Unread.TryGetValue(a.Id, out var u) ? u : 0;
+                var last = Model.LastMessage.TryGetValue(a.Id, out var lm) ? lm : (DateTimeOffset?)null;
+                var updated = new[] { a.CreatedAt, a.DecidedAt ?? a.CreatedAt, last ?? a.CreatedAt }.Max();
+                <article class="panel app-card">
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
+                        <div>
+                            <h2 class="h5 mb-1"><a href="/ilan/@a.Listing.Slug">@a.Listing.Title</a></h2>
+                            <p class="small text-muted mb-0">@(mp is null ? "" : $"{mp.Title} {mp.FullName} · {mp.Institution}") · son güncelleme @updated.DateTime()</p>
+                        </div>
+                        <span class="badge-x @a.Status.BadgeClass() align-self-start">@a.Status.Label()</span>
+                    </div>
+                    <ol class="steps-line" aria-label="Başvuru adımları">
+                        <li class="done"><span>Gönderildi</span><small>@a.CreatedAt.Date()</small></li>
+                        <li class="@(a.Status == ApplicationStatus.Withdrawn ? "done" : decided ? "done" : "current")">
+                            <span>@(a.Status == ApplicationStatus.Waitlisted ? "Bekleme listesinde" : a.Status == ApplicationStatus.Withdrawn ? "Geri çekildi" : "Hoca inceliyor")</span>
+                            <small>@(a.Status == ApplicationStatus.Withdrawn && a.DecidedAt is { } w ? w.Date() : "")</small>
+                        </li>
+                        <li class="@(decided ? "done" : "")">
+                            <span>@(a.Status switch { ApplicationStatus.Accepted => "Kabul edildi", ApplicationStatus.Rejected => "Olumsuz sonuçlandı", ApplicationStatus.Closed => "İlan kapandı", _ => "Karar" })</span>
+                            <small>@(decided && a.DecidedAt is { } d ? d.Date() : "")</small>
+                        </li>
+                    </ol>
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (a.Status != ApplicationStatus.Withdrawn)
+                        {
+                            <a class="btn btn-quiet btn-sm" href="/basvurular/@a.Id/mesajlar">Hocaya yaz@(unread > 0 ? $" ({unread} yeni)" : "")</a>
+                        }
+                        @if (a.Project is not null)
+                        {
+                            <a class="btn btn-line btn-sm" href="/projeler/@a.Project.Id">Projeye git</a>
+                        }
+                        else if (a.Status is ApplicationStatus.Pending or ApplicationStatus.Waitlisted)
+                        {
+                            <form method="post" asp-controller="Student" asp-action="Withdraw" asp-route-id="@a.Id" class="d-inline"
+                                  data-confirm="Başvurunu geri çekmek istiyor musun?">
+                                <button type="submit" class="btn btn-danger-line btn-sm">Geri çek</button>
+                            </form>
+                        }
+                    </div>
+                </article>
+            }
         </div>
     }
 </div>
