@@ -123,11 +123,10 @@
                                     <svg class="account-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" /></svg>
                                 </a>
                                 <div class="account-pop" data-account-pop role="menu" hidden>
-                                    <a role="menuitem" href="@profileHref">Profil</a>
                                     <a role="menuitem" href="@editHref">Profili düzenle</a>
                                     @if (needsVerify)
                                     {
-                                        <a role="menuitem" href="@(profileHref + "?dogrula=1")" class="verify-glow" data-verify-go>Hesabını doğrula <span class="verify-hint">mavi rozet al</span></a>
+                                        <a role="menuitem" href="/hesap/dogrulama" class="verify-glow">Hesabını doğrula <span class="verify-hint">mavi rozet al</span></a>
                                     }
                                     else
                                     {
