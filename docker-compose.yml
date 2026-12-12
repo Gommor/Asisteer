@@ -1,0 +1,35 @@
+# Uygulama ve PostgreSQL tek komutla: docker compose up --build
+# Tarayıcıda http://localhost:8080 aç. Anahtarlar (Gemini, SendGrid, Google) .env dosyasından gelir; .env GitHub'a gitmez.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-asisteer}
+      POSTGRES_DB: asisteer
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ConnectionStrings__Default: Host=db;Port=5432;Database=asisteer;Username=postgres;Password=${POSTGRES_PASSWORD:-asisteer}
+      Site__BaseUrl: ${SITE_BASE_URL:-http://localhost:8080}
+      Gemini__ApiKey: ${GEMINI_API_KEY:-}
+      Email__SendGridApiKey: ${SENDGRID_API_KEY:-}
+      Email__FromAddress: ${EMAIL_FROM:-}
+      Auth__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
+      Auth__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
+      Yonetim__Kullanicilar: ${ADMIN_USERNAMES:-}
+
+volumes:
+  pgdata:

@@ -15,7 +15,14 @@ Depoyu indir, depo klasöründe bir terminal aç ve veritabanı şifresini bir k
 dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=asisteer_mvc;Username=postgres;Password=SIFRE" --project Asisteer
 ```
 
-Veritabanı ve tablolar ilk açılışta kendiliğinden oluşur.
+Veritabanı ve tablolar ilk açılışta kendiliğinden oluşur. Şema EF Core migration'larıyla yönetilir (`Asisteer/Data/Migrations`); uygulama açılırken eksik migration'ları uygular. Migration'lardan önce kurulmuş eski bir veritabanı da ilk açılışta bir kez uyumlu hâle getirilir.
+
+Model değişince yeni migration:
+
+```powershell
+dotnet tool install --global dotnet-ef
+dotnet ef migrations add DegisiklikAdi --project Asisteer -o Data/Migrations
+```
 
 Gizli değerlerin hepsi `dotnet user-secrets` ile bilgisayarında saklanır ve GitHub'a gitmez. `appsettings.json` içindeki anahtar alanları boş kalmalı; doldurulursa uygulama açılmaz.
 
@@ -67,13 +74,41 @@ dotnet user-secrets set "Email:FromAddress" "gonderen@alanadin.com" --project As
 
 Gönderen adresin SendGrid'de doğrulanmış olması gerekir. E-postaların okul sunucularında karantinaya düşmemesi için kendi alan adını SendGrid'de doğrulat (Settings → Sender Authentication) ve DNS'e SPF, DKIM ve DMARC kayıtlarını ekle. Anahtar yokken e-posta gönderilmez, site çalışmaya devam eder. Geliştirme ortamında (`dotnet run` ile) anahtar yoksa e-postaların konusu ve içindeki bağlantılar konsola yazılır; şifre sıfırlama ve e-posta doğrulama böylece yerelde denenebilir.
 
+### Site adresi ve yöneticiler
+
+E-postalardaki bağlantılar için sitenin adresi ve yönetim paneline (`/yonetim`) girebilecek kullanıcı adları:
+
+```powershell
+dotnet user-secrets set "Site:BaseUrl" "https://alanadin.com" --project Asisteer
+dotnet user-secrets set "Yonetim:Kullanicilar" "kullanici_adim" --project Asisteer
+```
+
+Yönetici, kullanıcı adı listeye eklendikten sonra çıkış yapıp yeniden girince paneli görür.
+
+## Docker ile
+
+Uygulama ve PostgreSQL tek komutla:
+
+```powershell
+docker compose up --build
+```
+
+Tarayıcıda **http://localhost:8080** adresini aç. Anahtarları depo klasöründe bir `.env` dosyasına yazabilirsin (`GEMINI_API_KEY`, `SENDGRID_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_USERNAMES`); `.env` GitHub'a gitmez.
+
 ## Testler
 
 ```powershell
 dotnet test
 ```
 
-Testler sınıf ve servis düzeyindedir: erişim kuralları, kişisel veri maskeleme, talimat süzgeci, model çıktısı denetimi, eşleşme ve hesap işlemleri. Gerçek Gemini'ye ya da SendGrid'e bağlanmazlar.
+Testlerin çoğu sınıf ve servis düzeyindedir: erişim kuralları, kişisel veri maskeleme, talimat süzgeci, model çıktısı denetimi, eşleşme, hesap, son başvuru, mesaj ve şikâyet kuralları. Gerçek Gemini'ye ya da SendGrid'e bağlanmazlar.
+
+Uçtan uca testler gerçek uygulamayı ve PostgreSQL'i çalıştırır; boş bir veritabanı adresi verilirse çalışır, verilmezse atlanır:
+
+```powershell
+$env:ASISTEER_TEST_DB = "Host=localhost;Database=asisteer_e2e;Username=postgres;Password=SIFRE"
+dotnet test
+```
 
 ## Gerçek Gemini denemesi
 
@@ -90,7 +125,7 @@ Sonuç `tools/GercekGeminiDeneme/sonuc/sonuc.md` dosyasına yazılır. `--sahte`
 | Klasör | İçerik |
 |---|---|
 | `Asisteer/Controllers` | Sayfalar: giriş, öğrenci ve akademisyen profili, ilanlar, başvurular, projeler |
-| `Asisteer/Services` | İş kuralları: eşleşme, başvuru, e-posta, Gemini istemcisi ve güvenlik katmanı (`PiiMasker`, `PromptGuard`, `LlmOutputGuard`, `StudentDataAccess`) |
-| `Asisteer/Data` | Veri modeli ve veritabanı bağlamı |
+| `Asisteer/Services` | İş kuralları: eşleşme, başvuru, bildirim, e-posta kuyruğu, arka plan işleri (`BackgroundJobs`), Gemini istemcisi ve güvenlik katmanı (`PiiMasker`, `PromptGuard`, `LlmOutputGuard`, `StudentDataAccess`) |
+| `Asisteer/Data` | Veri modeli, veritabanı bağlamı ve migration'lar |
 | `Asisteer.Tests` | xUnit testleri |
 | `tools/GercekGeminiDeneme` | Gerçek modelle güvenlik denemesi |

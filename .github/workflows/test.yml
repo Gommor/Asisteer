@@ -7,6 +7,21 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: asisteer_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      # Uçtan uca testler bu veritabanını kullanır; değişken yoksa atlanır.
+      ASISTEER_TEST_DB: Host=localhost;Port=5432;Database=asisteer_e2e;Username=postgres;Password=ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
