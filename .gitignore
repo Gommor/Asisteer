@@ -370,3 +370,6 @@ secrets.json
 .env
 .env.*
 !.env.example
+
+# Gercek Gemini deneme araci: her calistirmada degisen sonuc dosyalari (arsiv klasorleri depoda kalir)
+tools/GercekGeminiDeneme/sonuc/sonuc.*
