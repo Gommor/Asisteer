@@ -143,6 +143,34 @@ public static class DemoListings
         Tünelde yeni deney yapılmaz, üç boyutlu akış analizi yoktur. Süre on haftadır, haftada yaklaşık altı saat. Çıktı karşılaştırma grafikleri, tablo ve kısa nottur. İş havacılık tarafındadır: aerodinamik.
         """;
 
+
+    private const string Kaynak =
+        """
+        Bir fabrikanın kalite biriminden alınmış, kaynak dikişlerinin yaklaşık iki bin fotoğrafı vardır. Fotoğrafların bir kısmı "sağlam", bir kısmı "gözenek", "çatlak" ve "eksik dolgu" olarak etiketlenmiştir. Amaç, bu etiketli fotoğraflarla küçük bir görüntü sınıflandırma modeli eğitmek ve hangi hata türünü ne kadar doğru ayırdığını göstermektir.
+
+        Fotoğraflar eğitim, doğrulama ve test olarak ayrılır. Hazır bir model (ResNet ya da MobileNet) PyTorch ile ince ayarlanır. Test kümesinde sınıf başına doğruluk ve karışıklık matrisi çıkarılır. Yanlış sınıflanan örneklerden birkaçı kısa notta gösterilir.
+
+        Yeni fotoğraf çekilmez, üretim hattına model yerleştirilmez. Makine ve malzeme tarafındaki öğrenci, hata türlerinin doğru okunmasında ve notun yazımında görev alır. Süre on iki haftadır, haftada yaklaşık sekiz saat. Çıktı eğitim kodu, sonuç tablosu ve kısa rapordur.
+        """;
+
+    private const string Sulama =
+        """
+        Araştırma serasında altı toprak nem sensörü ve bir sıcaklık sensörü on dakikada bir ölçüm gönderir; ölçümler bir veritabanında birikir. Amaç, bu ölçümleri gösteren basit bir web paneli yapmak ve nem önceden verilen eşiğin altına düştüğünde sorumluya uyarı göstermektir.
+
+        Panel Python (Flask ya da FastAPI) ve basit bir ön yüzle yazılır. Her sensör için son 24 saatin grafiği, eşik çizgisi ve eşik altında geçen süre gösterilir. Bilgisayar tarafındaki öğrenci paneli ve veritabanı sorgularını, ziraat ya da elektrik tarafındaki öğrenci sensör yerleşimini ve eşik değerlerinin sera notlarıyla eşleşmesini üstlenir.
+
+        Sulama vanası otomatik açılmaz, yalnızca uyarı verilir. Süre on haftadır, haftada yaklaşık altı saat; sera ziyareti için hibrit çalışılır. Çıktı çalışan panel, kurulum notu ve iki haftalık deneme kaydıdır.
+        """;
+
+    private const string Ivme =
+        """
+        Kampüsteki altı katlı bir binanın üç katına yerleştirilmiş ivmeölçerlerin son bir yıllık kayıtları vardır. Kayıtlar küçük sarsıntılarda ve rüzgârlı günlerde tetiklenmiştir. Amaç, bu kayıtları açıp katların tepkisini yan yana gösteren bir masaüstü ya da web aracı yazmak ve binanın baskın titreşim frekansını her olay için çıkarmaktır.
+
+        Kayıtlar okunur, taban düzeltmesi yapılır ve her kat için en büyük ivme ile Fourier spektrumu hesaplanır. Araç, olay seçilince üç katın zaman grafiğini ve spektrumunu aynı ekranda gösterir. Olaylar arasında baskın frekansın değişip değişmediği bir tabloda verilir.
+
+        Yapı güvenliği değerlendirmesi yazılmaz, yeni sensör takılmaz. Süre on haftadır, haftada yaklaşık altı saat. Proje bütçesinden aylık burs verilir. Çıktı araç, olay tablosu ve kısa nottur.
+        """;
+
     private static readonly (string Key, string Title, string Description, string[] Skills, string[] Departments,
         int Weeks, int Hours, WorkMode Mode, int Capacity, string? PaidNote, int ApplyInDays)[] Engineering =
     [
@@ -166,6 +194,15 @@ public static class DemoListings
             ["QGIS", "Python", "geopandas", "CBS"], ["Harita Mühendisliği", "İnşaat Mühendisliği"], 8, 5, WorkMode.Remote, 2, null, 30),
         ("kanat", "Deneme: Kanat profilinde XFOIL ile tünel verisi karşılaştırması", Kanat,
             ["XFOIL", "aerodinamik", "Python", "MATLAB"], ["Havacılık ve Uzay Mühendisliği", "Makine Mühendisliği"], 10, 6, WorkMode.Remote, 2, null, 50),
+        ("kaynak", "Deneme: Kaynak dikişi fotoğraflarında hata sınıflandırma", Kaynak,
+            ["Python", "PyTorch", "görüntü işleme", "derin öğrenme"],
+            ["Bilgisayar Mühendisliği", "Yapay Zeka ve Veri Mühendisliği", "Makine Mühendisliği", "Malzeme Bilimi ve Mühendisliği"], 12, 8, WorkMode.Remote, 3, null, 35),
+        ("sulama", "Deneme: Sera nem sensörleri için uyarı paneli", Sulama,
+            ["Python", "FastAPI", "SQL", "IoT"],
+            ["Bilgisayar Mühendisliği", "Yazılım Mühendisliği", "Ziraat Mühendisliği", "Elektrik-Elektronik Mühendisliği"], 10, 6, WorkMode.Hybrid, 2, null, 30),
+        ("ivme", "Deneme: Bina ivme kayıtlarını katlara göre gösteren araç", Ivme,
+            ["Python", "sinyal işleme", "veri görselleştirme", "yapı dinamiği"],
+            ["Bilgisayar Mühendisliği", "İnşaat Mühendisliği", "Jeoloji Mühendisliği"], 10, 6, WorkMode.Remote, 2, "Proje bütçesinden aylık burs", 40),
     ];
 
     private static async Task EnsureEngineeringAsync(AppDbContext db, IReadOnlyList<(Guid UserId, string City, InstitutionType Type)> mentors, List<string> levels)
