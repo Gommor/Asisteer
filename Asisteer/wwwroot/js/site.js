@@ -562,7 +562,7 @@ function initAccountMenu() {
         });
     }
 
-    var logout = document.querySelector("dialog.logout-dialog");
+    var logout = document.getElementById("cikis-dialog");
     var openLogout = root.querySelector("[data-logout-open]");
     if (logout && openLogout) {
         if (logout.parentElement !== document.body) document.body.appendChild(logout);
