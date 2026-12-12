@@ -51,6 +51,12 @@ public sealed record KnownPersonalData(string? FullName, IReadOnlyCollection<str
         => new(profile.FullName,
             [profile.ContactEmail, accountEmail ?? profile.User?.Email],
             [profile.GithubUrl, .. profile.OtherLinkList]);
+
+    /// <summary>Akademisyen profilinden bilinen ad, hesap e-postası ve bağlantılar.</summary>
+    public static KnownPersonalData ForMentor(MentorProfile? profile, string? accountEmail = null)
+        => new(string.IsNullOrWhiteSpace(profile?.FullName) ? null : profile.FullName,
+            [accountEmail],
+            profile is null ? [] : [.. profile.LinkList]);
 }
 
 public sealed record MaskResult(string Text, MaskReport Report);

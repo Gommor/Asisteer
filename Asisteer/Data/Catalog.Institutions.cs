@@ -16,6 +16,29 @@ public static partial class Catalog
 
     private static string? _institutionsByTypeJson;
 
+    /// <summary>
+    /// Özgeçmişte yazan kurum adını listedeki kayıt ve kurum tipiyle eşler. Önce üniversiteler, sonra diğer listeler
+    /// denenir. Tek karşılık yoksa null; o durumda ad olduğu gibi Diğer olarak yazılır.
+    /// </summary>
+    public static (InstitutionType Type, string Name)? MatchInstitution(string raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        var university = MatchUniversity(raw);
+        if (university is not null) return (InstitutionType.University, university);
+        foreach (var (type, names) in new[]
+        {
+            (InstitutionType.ResearchInstitute, ResearchInstitutes),
+            (InstitutionType.PublicAgency, PublicAgencies),
+            (InstitutionType.NonProfit, NonProfits),
+            (InstitutionType.Private, PrivateRd),
+        })
+        {
+            var name = Match(raw, names, []);
+            if (name is not null) return (type, name);
+        }
+        return null;
+    }
+
     private static string[] SortTr(string[] names) =>
         names.Distinct(StringComparer.Create(Tr, true)).OrderBy(n => n, StringComparer.Create(Tr, false)).ToArray();
 
