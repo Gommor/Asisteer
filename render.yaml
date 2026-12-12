@@ -1,0 +1,20 @@
+# Render kurulum dosyası (Blueprint). Render panelinde "New > Blueprint" ile bu depo seçilince servis buradan kurulur.
+# sync: false olan değerleri Render kurulum sırasında sorar; bunlar depoya yazılmaz.
+services:
+  - type: web
+    name: asisteer
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /saglik
+    autoDeploy: true
+    envVars:
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Site__BaseUrl
+        sync: false
+      - key: Yonetim__Kullanicilar
+        sync: false
+      - key: Gemini__ApiKey
+        sync: false

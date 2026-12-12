@@ -1,4 +1,4 @@
-# Asisteer: tek kapsayıcıda ASP.NET Core uygulaması. Veritabanı ayrı (docker-compose.yml).
+# Asisteer: tek kapsayıcıda ASP.NET Core uygulaması. Veritabanı ayrı (docker-compose.yml ya da Neon gibi bir servis).
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY Asisteer/Asisteer.csproj Asisteer/
@@ -9,6 +9,12 @@ RUN dotnet publish Asisteer/Asisteer.csproj -c Release -o /app --no-restore
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /app .
-ENV ASPNETCORE_URLS=http://+:8080
+# Render gibi servisler önde HTTPS'i kendisi karşılar ve isteği X-Forwarded-* başlıklarıyla iletir.
+# Bu ayar, uygulamanın asıl adresi (https) ve ziyaretçinin IP'sini o başlıklardan okumasını sağlar.
+ENV ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
+# Küçük (512 MB) makinelerde daha az bellek: sunucu modu çöp toplayıcı kapalı.
+ENV DOTNET_gcServer=0
+ENV PORT=8080
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "Asisteer.dll"]
+# Servis PORT değişkeni verirse o portta dinler.
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://+:${PORT} exec dotnet Asisteer.dll"]

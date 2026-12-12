@@ -274,3 +274,26 @@ public class DocumentVerificationRulesTests
         Assert.True(new Asisteer.Data.User { DocumentVerifiedAt = DateTimeOffset.UtcNow }.IsVerified);
     }
 }
+
+public class DbConnectionStringTests
+{
+    [Fact]
+    public void KeyValue_StaysAsIs() =>
+        Assert.Equal("Host=localhost;Database=x", Asisteer.Data.DbConnectionString.Normalize("Host=localhost;Database=x"));
+
+    [Fact]
+    public void Url_IsConverted_WithSsl()
+    {
+        var b = new Npgsql.NpgsqlConnectionStringBuilder(Asisteer.Data.DbConnectionString.Normalize(
+            "postgresql://kullanici:p%40rola@ep-ornek-123.eu-central-1.aws.neon.tech/asisteer?sslmode=require&channel_binding=require"));
+        Assert.Equal("ep-ornek-123.eu-central-1.aws.neon.tech", b.Host);
+        Assert.Equal(5432, b.Port);
+        Assert.Equal("asisteer", b.Database);
+        Assert.Equal("kullanici", b.Username);
+        Assert.Equal("p@rola", b.Password);
+        Assert.Equal(Npgsql.SslMode.Require, b.SslMode);
+    }
+
+    [Fact]
+    public void Empty_IsNull() => Assert.Null(Asisteer.Data.DbConnectionString.Normalize("  "));
+}

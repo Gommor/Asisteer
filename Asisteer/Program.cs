@@ -17,7 +17,8 @@ builder.Services.AddWebEncoders(o => o.TextEncoderSettings = new System.Text.Enc
 
 builder.Services.AddControllersWithViews(o => o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
-var connectionString = builder.Configuration.GetConnectionString("Default")
+// Barındırma servisleri (Neon, Render) adresi postgresql://kullanıcı:parola@sunucu/veritabanı biçiminde verir; Npgsql'in biçimine çevrilir.
+var connectionString = DbConnectionString.Normalize(builder.Configuration.GetConnectionString("Default"))
     ?? throw new InvalidOperationException("ConnectionStrings:Default tanımlı değil.");
 builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
 
