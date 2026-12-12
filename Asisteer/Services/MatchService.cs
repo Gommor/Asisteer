@@ -6,6 +6,15 @@ namespace Asisteer.Services;
 
 public record MatchEvaluation(bool Eligible, bool PassesFilters, double Score, List<string> Reasons, string? BlockReason);
 
+/// <summary>Eşleşme açıklamasının bir satırı: ölçüt tam, kısmen ya da hiç karşılanmıyor.</summary>
+public enum FitKind { Yes, Partial, No }
+
+public sealed record FitLine(FitKind Kind, string Text)
+{
+    public string Mark => Kind switch { FitKind.Yes => "✓", FitKind.Partial => "~", _ => "✗" };
+    public string Css => Kind switch { FitKind.Yes => "fit-yes", FitKind.Partial => "fit-partial", _ => "fit-no" };
+}
+
 public enum RankOutcome
 {
     Rules,
@@ -69,6 +78,57 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
         else score += 10;
 
         return new(true, true, Math.Round(score, 1), [FitSentence(common, l.Skills.Count, shared)], null);
+    }
+
+    /// <summary>
+    /// Öğrenciye gösterilen açıklama: sayı yerine ölçüt başına bir satır. Beceri, eksik beceri, konu, konum ve
+    /// haftalık saat. Kural puanının parçalarıyla aynı hesaptan gelir; modelden gelmez, her seferinde aynıdır.
+    /// Filtreyi geçmeyen ilan için boş döner (o durumda engel cümlesi gösterilir).
+    /// </summary>
+    public static IReadOnlyList<FitLine> Explain(StudentProfile s, Listing l)
+    {
+        var lines = new List<FitLine>();
+        if (!Evaluate(s, l).PassesFilters) return lines;
+
+        var common = l.Skills.Where(ls => s.Skills.Any(ss => SkillsMatch(ss, ls))).ToList();
+        var missing = l.Skills.Where(ls => !common.Contains(ls)).ToList();
+        if (l.Skills.Count > 0)
+        {
+            if (common.Count == l.Skills.Count)
+                lines.Add(new(FitKind.Yes, $"İstenen becerilerin hepsi sende var: {JoinTr(common)}"));
+            else if (common.Count * 2 >= l.Skills.Count)
+                lines.Add(new(FitKind.Yes, $"İstenen becerilerin çoğu sende var: {JoinTr(common)}"));
+            else if (common.Count > 0)
+                lines.Add(new(FitKind.Partial, $"İstenen becerilerin bir kısmı sende var: {JoinTr(common)}"));
+            if (missing.Count > 0)
+                lines.Add(new(FitKind.No, $"Eksik beceri: {JoinTr(missing.Take(3).ToList())}{(missing.Count > 3 ? " ve diğerleri" : "")}"));
+        }
+
+        var studentTokens = TextUtil.Tokens($"{s.Goal} {s.Bio} {string.Join(' ', s.Skills)}");
+        var listingTokens = TextUtil.Tokens($"{l.Title} {l.Description} {string.Join(' ', l.Skills)}");
+        var skillWords = common.Select(x => x.ToLower(Catalog.Tr)).ToList();
+        var shared = studentTokens.Intersect(listingTokens)
+            .Where(t => !skillWords.Any(skill => skill.Contains(t, StringComparison.Ordinal)))
+            .OrderBy(t => t, StringComparer.Create(Catalog.Tr, false))
+            .Take(3)
+            .ToList();
+        if (shared.Count > 0)
+            lines.Add(new(FitKind.Yes, $"Yazdığın hedef ilanın konusuyla örtüşüyor: {JoinTr(shared)}"));
+
+        var sameCity = TextUtil.NormalizeCity(s.City) == TextUtil.NormalizeCity(l.City);
+        if (l.WorkMode == WorkMode.Remote)
+            lines.Add(new(FitKind.Yes, "İlan uzaktan, şehir sorun değil"));
+        else if (sameCity)
+            lines.Add(new(FitKind.Yes, $"İlan senin şehrinde: {l.City}"));
+        else
+            lines.Add(new(FitKind.Partial, $"İlan {l.City} şehrinde; taşınmaya açık olduğunu belirttin"));
+
+        if (l.HoursPerWeek > 0)
+            lines.Add(s.HoursPerWeek >= l.HoursPerWeek
+                ? new(FitKind.Yes, "Haftalık ayırabileceğin süre yetiyor")
+                : new(FitKind.Partial, $"İlan haftada {l.HoursPerWeek} saat istiyor, sen {s.HoursPerWeek} saat ayırabiliyorsun"));
+
+        return lines;
     }
 
     /// <summary>Aynı profil ve ilan için her seferinde aynı cümle. Örtüşen her beceri ve oranı yazılır.</summary>

@@ -1,4 +1,5 @@
 using Asisteer.Data;
+using Asisteer.Services;
 
 namespace Asisteer.Models;
 
@@ -35,6 +36,9 @@ public class ListingDetailVm
     public bool Eligible { get; set; }
     public string? BlockReason { get; set; }
     public List<string> Reasons { get; set; } = [];
+
+    /// <summary>Ölçüt başına açıklama satırları. Boşsa Reasons gösterilir.</summary>
+    public IReadOnlyList<FitLine> FitLines { get; set; } = [];
 
     /// <summary>Öğrencinin sıralamasındaki yer. Yoksa bu ilan sıralamada değildir.</summary>
     public int? Fit { get; set; }

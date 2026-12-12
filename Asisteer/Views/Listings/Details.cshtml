@@ -64,7 +64,17 @@
                 else
                 {
                     <h2 class="h5">Başvur</h2>
-                    @if (Model.Reasons.Count > 0)
+                    @if (Model.FitLines.Count > 0)
+                    {
+                        <p class="small-label mb-1">Sana uyuyor mu</p>
+                        <ul class="fit-lines mb-3">
+                            @foreach (var line in Model.FitLines)
+                            {
+                                <li class="@line.Css"><span class="fit-mark" aria-hidden="true">@line.Mark</span><span>@line.Text</span></li>
+                            }
+                        </ul>
+                    }
+                    else if (Model.Reasons.Count > 0)
                     {
                         <p class="small-label mb-1">Sana uyuyor</p>
                         <ul class="reasons mb-3">@foreach (var r in Model.Reasons.Take(4)) { <li>@r</li> }</ul>

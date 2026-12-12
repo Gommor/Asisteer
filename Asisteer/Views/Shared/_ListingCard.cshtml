@@ -1,6 +1,7 @@
 @model Listing
 @{
     var reasons = ViewData["Reasons"] as List<string>;
+    var fitLines = ViewData["FitLines"] as IReadOnlyList<FitLine>;
     var fit = ViewData["Fit"] as int?;
     var mentor = Model.Mentor?.MentorProfile;
     var extraSkills = Math.Max(0, Model.Skills.Count - 5);
@@ -45,7 +46,17 @@
             }
         </div>
     }
-    @if (reasons is { Count: > 0 })
+    @if (fitLines is { Count: > 0 })
+    {
+        <p class="small-label mt-3 mb-1">Neden uyuyor</p>
+        <ul class="fit-lines">
+            @foreach (var line in fitLines.Take(5))
+            {
+                <li class="@line.Css"><span class="fit-mark" aria-hidden="true">@line.Mark</span><span>@line.Text</span></li>
+            }
+        </ul>
+    }
+    else if (reasons is { Count: > 0 })
     {
         <p class="small-label mt-3 mb-1">Neden uyuyor</p>
         <ul class="reasons">

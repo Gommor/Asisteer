@@ -79,6 +79,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
                 vm.Eligible = ev.Eligible;
                 vm.BlockReason = ev.BlockReason;
                 vm.Reasons = ev.Reasons;
+                vm.FitLines = MatchService.Explain(profile, listing);
                 if (ev.PassesFilters) vm.Fit = FitScale.FromSkills(profile.Skills, listing.Skills);
                 vm.HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == uid);
                 vm.LlmConsent = await LlmConsent.HasAsync(db, uid);

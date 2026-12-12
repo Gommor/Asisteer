@@ -35,6 +35,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                     {
                         Listing = m.Listing,
                         Reasons = live.PassesFilters ? live.Reasons : m.Reasons,
+                        FitLines = MatchService.Explain(profile, m.Listing),
                         Fit = FitScale.FromSkills(profile.Skills, m.Listing.Skills),
                     },
                     coverage.Ratio,

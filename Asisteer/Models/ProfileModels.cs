@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Asisteer.Data;
+using Asisteer.Services;
 
 namespace Asisteer.Models;
 
@@ -88,6 +89,9 @@ public class MatchCardVm
 {
     public Listing Listing { get; set; } = null!;
     public List<string> Reasons { get; set; } = [];
+
+    /// <summary>Ölçüt başına açıklama satırları. Boşsa Reasons gösterilir.</summary>
+    public IReadOnlyList<FitLine> FitLines { get; set; } = [];
 
     /// <summary>0 çok uyumlu, 4 çok uyumsuz. Sıradaki yerine göre.</summary>
     public int Fit { get; set; }
