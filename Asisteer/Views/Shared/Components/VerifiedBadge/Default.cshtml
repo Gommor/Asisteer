@@ -33,6 +33,10 @@
         {
             <p class="mb-2">Onaylı adresin: <strong>@Model.VerifiedEmail</strong>. Başkaları adresi görmez, yalnızca mavi rozeti görür. Yeni bir kurumsal adres onaylanırsa eskisinin yerine geçer.</p>
         }
+        else if (Model.DocumentKind is not null)
+        {
+            <p class="mb-2">Hesabın <strong>@Model.DocumentKind.Value.Label().ToLowerInvariant()</strong> ile doğrulandı. İstersen kurumsal bir adres de ekleyebilirsin.</p>
+        }
         else
         {
             <p class="mb-2">Üniversite, okul veya kamu kurumu adresini onaylayınca adının yanında mavi rozet görünür. Gmail, Hotmail gibi kişisel adresler kabul edilmez. Giriş yöntemin değişmez.</p>
@@ -49,5 +53,9 @@
             <input class="form-control" id="dogrulama-eposta" name="eposta" type="email" maxlength="254" autocomplete="email" required value="@Model.DraftEmail" />
             <button type="submit" class="btn btn-brand mt-3">Doğrulama e-postası gönder</button>
         </form>
+        @if (Model.Mark == VerificationMark.Gray)
+        {
+            <p class="small mt-3 mb-0">Mezun musun ya da kurum e-postan yok mu? <a href="/hesap/dogrulama#belge">Belgeyle doğrula</a></p>
+        }
     </dialog>
 }

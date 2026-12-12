@@ -70,6 +70,17 @@ public class User
 
     public DateTimeOffset? EmailVerifiedAt { get; set; }
 
+    /// <summary>
+    /// Kurum e-postası olmayanlar (mezun, üniversite dışındaki araştırmacı) için yöneticinin belgeye bakarak verdiği
+    /// onay. Rozet bunda da mavi görünür; türü <see cref="DocumentVerifiedKind"/> ile yazılır.
+    /// </summary>
+    public DateTimeOffset? DocumentVerifiedAt { get; set; }
+    public VerificationDocKind? DocumentVerifiedKind { get; set; }
+
+    /// <summary>Kurum e-postasıyla ya da belgeyle doğrulanmış mı. Sorgularda aynı koşul elle yazılır.</summary>
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    public bool IsVerified => (EmailVerifiedAt != null && VerifiedEmail != null) || DocumentVerifiedAt != null;
+
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
     public DateTimeOffset? SuspendedAt { get; set; }
 
@@ -533,4 +544,25 @@ public class LlmCall
     public long Id { get; set; }
     public Guid UserId { get; set; }
     public DateTimeOffset At { get; set; }
+}
+
+/// <summary>
+/// Belgeyle doğrulama isteği. Belge şifreli saklanır ve yönetici karar verince silinir; geriye yalnızca
+/// türü, notu ve kararı kalır.
+/// </summary>
+public class VerificationRequest
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
+    public VerificationDocKind Kind { get; set; }
+    public string Note { get; set; } = "";
+    public string? Link { get; set; }
+    public string? FileName { get; set; }
+    public string? FileType { get; set; }
+    public byte[]? File { get; set; }
+    public VerificationRequestStatus Status { get; set; }
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ReviewedAt { get; set; }
+    public string? ReviewNote { get; set; }
 }

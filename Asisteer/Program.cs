@@ -41,6 +41,7 @@ builder.Services.AddScoped<AccountEmailService>();
 builder.Services.AddScoped<AccountDataService>();
 builder.Services.AddScoped<EmailQueue>();
 builder.Services.AddScoped<NotificationService>();
+builder.Services.AddScoped<DocumentVerificationService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<VerificationState>();
 builder.Services.AddSingleton(builder.Configuration.GetSection("Site").Get<SiteOptions>() ?? new SiteOptions());
@@ -75,7 +76,8 @@ var authBuilder = builder.Services.AddAuthentication(CookieAuthenticationDefault
     .AddCookie(o =>
     {
         o.LoginPath = "/giris";
-        o.AccessDeniedPath = "/giris";
+        // Giriş yapmış ama yetkisi olmayan: giriş sayfası onu geri gönderip döngüye sokmasın diye ayrı sayfa.
+        o.AccessDeniedPath = "/erisim-yok";
         o.ExpireTimeSpan = TimeSpan.FromDays(30);
         o.SlidingExpiration = true;
         o.Cookie.Name = "asisteer.auth";

@@ -18,7 +18,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
         var query = ListingSearch.Apply(
             db.Listings.AsNoTracking().Where(l => l.Status == ListingStatus.Published || l.Status == ListingStatus.Full),
             q, sehir, mod, seviye, ucret);
-        if (dogrulanmis) query = query.Where(l => l.Mentor.EmailVerifiedAt != null && l.Mentor.VerifiedEmail != null);
+        if (dogrulanmis) query = query.Where(l => ((l.Mentor.EmailVerifiedAt != null && l.Mentor.VerifiedEmail != null) || l.Mentor.DocumentVerifiedAt != null));
 
         var total = await query.CountAsync();
         var pages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));

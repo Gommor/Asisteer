@@ -136,4 +136,18 @@ public static class Labels
     public static string[] StudentEvalLabels => ["Güvenilirlik", "İş kalitesi", "Öğrenme hızı"];
 
     public static string[] MentorEvalLabels => ["İletişim", "Yönlendirme", "Zamanına saygı"];
+
+    public static string Label(this VerificationDocKind v) => v switch
+    {
+        VerificationDocKind.Graduate => "Mezun belgesi",
+        VerificationDocKind.Institution => "Kurum görev belgesi",
+        _ => "Öğrenci ya da personel belgesi",
+    };
+
+    public static string Label(this VerificationRequestStatus v) => v switch
+    {
+        VerificationRequestStatus.Pending => "İnceleniyor",
+        VerificationRequestStatus.Approved => "Onaylandı",
+        _ => "Reddedildi",
+    };
 }

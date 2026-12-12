@@ -219,3 +219,58 @@ public class InstitutionalCanonicalTests
         Assert.Equal("ali@ogr.ege.edu.tr", email);
     }
 }
+
+public class DocumentVerificationRulesTests
+{
+    [Fact]
+    public void Request_NeedsNoteAndFileOrLink()
+    {
+        Assert.NotNull(Asisteer.Services.DocumentVerificationRules.RequestError("kısa", null, true, false, 0, false));
+        Assert.NotNull(Asisteer.Services.DocumentVerificationRules.RequestError("Ege Üniversitesi 2024 mezunuyum", null, false, false, 0, false));
+        Assert.Null(Asisteer.Services.DocumentVerificationRules.RequestError("Ege Üniversitesi 2024 mezunuyum", null, true, false, 0, false));
+        Assert.Null(Asisteer.Services.DocumentVerificationRules.RequestError("TÜBİTAK BİLGEM araştırmacısıyım", "https://bilgem.tubitak.gov.tr/kisi/ali", false, false, 0, false));
+    }
+
+    [Fact]
+    public void Request_BlocksPendingLimitAndVerified()
+    {
+        const string note = "Ege Üniversitesi 2024 mezunuyum";
+        Assert.NotNull(Asisteer.Services.DocumentVerificationRules.RequestError(note, null, true, true, 0, false));
+        Assert.NotNull(Asisteer.Services.DocumentVerificationRules.RequestError(note, null, true, false, Asisteer.Services.DocumentVerificationRules.MaxPerMonth, false));
+        Assert.NotNull(Asisteer.Services.DocumentVerificationRules.RequestError(note, null, true, false, 0, true));
+    }
+
+    [Theory]
+    [InlineData("http://kurum.gov.tr/ali", false)]
+    [InlineData("javascript:alert(1)", false)]
+    [InlineData("https://localhost/x", false)]
+    [InlineData("https://kurum.gov.tr/ali", true)]
+    public void Link_MustBeHttpsDomain(string link, bool ok) =>
+        Assert.Equal(ok, Asisteer.Services.DocumentVerificationRules.IsValidLink(link));
+
+    [Fact]
+    public void File_OnlyPdfPngJpg()
+    {
+        Assert.True(Asisteer.Services.DocumentVerificationRules.IsAllowedFile("%PDF-1.7"u8, out var t1));
+        Assert.Equal("application/pdf", t1);
+        Assert.True(Asisteer.Services.DocumentVerificationRules.IsAllowedFile(new byte[] { 0xFF, 0xD8, 0xFF, 0xE0 }, out _));
+        Assert.False(Asisteer.Services.DocumentVerificationRules.IsAllowedFile("<html>"u8, out _));
+        Assert.False(Asisteer.Services.DocumentVerificationRules.IsAllowedFile("PK\u0003\u0004"u8, out _));
+    }
+
+    [Fact]
+    public void Badge_SaysHowVerified()
+    {
+        Assert.Equal("Akademisyen maili onaylanmış", Asisteer.Services.DocumentVerificationRules.BadgeTip(Asisteer.Data.UserRole.Mentor, true, null));
+        Assert.Equal("Mezun belgesiyle doğrulandı", Asisteer.Services.DocumentVerificationRules.BadgeTip(Asisteer.Data.UserRole.Student, false, Asisteer.Data.VerificationDocKind.Graduate));
+        Assert.Equal("Kurum belgesiyle doğrulandı", Asisteer.Services.DocumentVerificationRules.BadgeTip(Asisteer.Data.UserRole.Mentor, false, Asisteer.Data.VerificationDocKind.Institution));
+    }
+
+    [Fact]
+    public void User_IsVerified_ByEmailOrDocument()
+    {
+        Assert.False(new Asisteer.Data.User().IsVerified);
+        Assert.True(new Asisteer.Data.User { VerifiedEmail = "a@uni.edu.tr", EmailVerifiedAt = DateTimeOffset.UtcNow }.IsVerified);
+        Assert.True(new Asisteer.Data.User { DocumentVerifiedAt = DateTimeOffset.UtcNow }.IsVerified);
+    }
+}

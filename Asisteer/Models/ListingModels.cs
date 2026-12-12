@@ -51,6 +51,8 @@ public class WizardVm
 
     // Adım 6: önizleme
     public List<string> Problems { get; set; } = [];
+    /// <summary>Taslak ilan, ama akademisyen henüz doğrulanmamış: yayınlama düğmesi kapalı.</summary>
+    public bool NeedsVerification { get; set; }
     public Listing? Preview { get; set; }
     public MentorProfile? Mentor { get; set; }
 

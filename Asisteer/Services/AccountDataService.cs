@@ -70,6 +70,8 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
                 rol = user.Role.ToString(),
                 kurumsalEposta = user.VerifiedEmail,
                 kurumsalEpostaDogrulandi = user.EmailVerifiedAt,
+                belgeyleDogrulandi = user.DocumentVerifiedAt,
+                belgeTuru = user.DocumentVerifiedKind?.Label(),
                 aydinlatmaOnayi = user.KvkkConsentAt,
                 yapayZekaOnayi = user.LlmConsentAt,
                 epostaBildirimleri = user.NotifyByEmail,
@@ -136,6 +138,7 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
         await db.ListingSummaries.Where(x => x.StudentId == userId).ExecuteDeleteAsync(ct);
         await db.MatchResults.Where(x => x.StudentId == userId).ExecuteDeleteAsync(ct);
         await db.EmailVerifications.Where(x => x.UserId == userId).ExecuteDeleteAsync(ct);
+        await db.VerificationRequests.Where(x => x.UserId == userId).ExecuteDeleteAsync(ct);
 
         var studentApps = await db.Applications.Where(a => a.StudentId == userId).ToListAsync(ct);
         foreach (var a in studentApps)
@@ -210,6 +213,8 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
         user.GoogleSubject = null;
         user.VerifiedEmail = null;
         user.EmailVerifiedAt = null;
+        user.DocumentVerifiedAt = null;
+        user.DocumentVerifiedKind = null;
         user.LlmConsentAt = null;
         user.NotifyByEmail = false;
         user.SecurityStamp = AccountEmailService.NewStamp();

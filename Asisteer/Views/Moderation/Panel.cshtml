@@ -6,16 +6,57 @@
     <div class="page-head">
         <div>
             <h1 class="h2 mb-0">Yönetim</h1>
-            <p>Şikâyet kuyruğu, kullanıcı askıya alma ve ilan kaldırma.</p>
+            <p>Doğrulama istekleri, şikâyet kuyruğu, kullanıcı askıya alma ve ilan kaldırma.</p>
         </div>
     </div>
     <div class="kpi-row">
         <div class="kpi"><span class="kpi-num">@Model.UserCount</span><span class="kpi-label">kullanıcı</span></div>
         <div class="kpi"><span class="kpi-num">@Model.ListingCount</span><span class="kpi-label">yayındaki ilan</span></div>
         <div class="kpi"><span class="kpi-num">@Model.ApplicationCount</span><span class="kpi-label">başvuru</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.Verifications.Count</span><span class="kpi-label">bekleyen doğrulama</span></div>
         <div class="kpi"><span class="kpi-num">@Model.Open.Count</span><span class="kpi-label">açık şikâyet</span></div>
         <div class="kpi"><span class="kpi-num">@Model.PendingEmails</span><span class="kpi-label">gönderilmeyi bekleyen e-posta</span></div>
     </div>
+
+
+    <section class="panel" id="dogrulama">
+        <h2 class="h5 mb-1">Doğrulama istekleri</h2>
+        <p class="small text-muted">Kurum e-postası olmayanların belgeleri. Belgedeki ad ve kurum, profildekiyle uyuşuyorsa onayla. e-Devlet belgelerinin barkodunu turkiye.gov.tr “Barkodlu Belge Doğrulama”da kontrol edebilirsin. Karardan sonra belge silinir.</p>
+        @if (Model.Verifications.Count == 0)
+        {
+            <p class="text-muted mb-0">Bekleyen istek yok.</p>
+        }
+        @foreach (var v in Model.Verifications)
+        {
+            var r = v.Request;
+            <div class="verify-queue-row">
+                <p class="qa-q mb-1">
+                    @if (v.ProfileLink is not null) { <a href="@v.ProfileLink">@(v.Name ?? v.Username)</a> } else { @(v.Name ?? v.Username) }
+                    <span class="small text-muted fw-normal">· @v.Role.Label()@if (v.Name is not null) { <text> · @v.Username</text> } · @r.CreatedAt.DateTime()</span>
+                </p>
+                <p class="small mb-1"><strong>@r.Kind.Label()</strong>@if (!string.IsNullOrWhiteSpace(v.Institution)) { <text> · Profildeki kurum: @v.Institution</text> }@if (v.OrcidId is not null) { <text> · ORCID bağlı: </text><a href="https://orcid.org/@v.OrcidId" rel="noopener noreferrer" target="_blank">@v.OrcidId</a> }</p>
+                <p class="pre-line small mb-1">@r.Note</p>
+                <p class="small mb-2">
+                    @if (r.File is not null) { <a href="/yonetim/dogrulama/@r.Id/belge">Belgeyi indir</a> }
+                    @if (r.File is not null && r.Link is not null) { <text> · </text> }
+                    @if (r.Link is not null) { <a href="@r.Link" rel="noopener noreferrer nofollow" target="_blank">@r.Link</a> }
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <form method="post" action="/yonetim/dogrulama/@r.Id/karar" data-once>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="onay" value="true" />
+                        <button type="submit" class="btn btn-brand btn-sm">Onayla</button>
+                    </form>
+                    <form method="post" action="/yonetim/dogrulama/@r.Id/karar" class="d-flex gap-2" data-once>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="onay" value="false" />
+                        <input class="form-control form-control-sm" name="neden" maxlength="300" required placeholder="Kullanıcıya gidecek neden" aria-label="Ret nedeni" />
+                        <button type="submit" class="btn btn-danger-line btn-sm">Reddet</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </section>
 
     <section class="panel">
         <h2 class="h5 mb-3">Açık şikâyetler</h2>

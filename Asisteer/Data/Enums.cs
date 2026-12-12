@@ -49,7 +49,21 @@ public enum NotificationKind
     NewListings = 7,
     Milestone = 8,
     Moderation = 9,
+    Verification = 10,
 }
 
 /// <summary>Şikâyet edilen şey.</summary>
 public enum ReportTarget { Listing = 0, User = 1 }
+
+/// <summary>Belgeyle doğrulamada kişinin durumu.</summary>
+public enum VerificationDocKind
+{
+    /// <summary>Mezun: e-Devlet mezun belgesi.</summary>
+    Graduate = 0,
+    /// <summary>Üniversite dışında çalışan araştırmacı: kurum görev belgesi ya da kurum sayfasındaki profili.</summary>
+    Institution = 1,
+    /// <summary>Öğrenci ya da akademisyen, ama kurum e-postası yok ya da kapanmış: öğrenci/personel belgesi.</summary>
+    Enrolment = 2,
+}
+
+public enum VerificationRequestStatus { Pending = 0, Approved = 1, Rejected = 2 }

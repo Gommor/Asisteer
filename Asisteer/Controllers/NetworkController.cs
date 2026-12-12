@@ -47,7 +47,7 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
         var me = CurrentUserId;
         var q = db.StudentProfiles.AsNoTracking()
             .Where(p => p.OpenToProjects && p.PublishedAt != null && p.User.DeletedAt == null && p.User.SuspendedAt == null);
-        if (dogrulanmis) q = q.Where(p => p.User.EmailVerifiedAt != null && p.User.VerifiedEmail != null);
+        if (dogrulanmis) q = q.Where(p => ((p.User.EmailVerifiedAt != null && p.User.VerifiedEmail != null) || p.User.DocumentVerifiedAt != null));
         if (!string.IsNullOrWhiteSpace(beceri))
         {
             var pattern = ListingSearch.LikePattern(beceri.Trim());
@@ -81,7 +81,7 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
                 Skills = p.Skills,
                 Goal = PoolGoal(p),
                 Invited = invited.Contains(p.UserId),
-                Verified = p.User.EmailVerifiedAt != null && p.User.VerifiedEmail != null,
+                Verified = ((p.User.EmailVerifiedAt != null && p.User.VerifiedEmail != null) || p.User.DocumentVerifiedAt != null),
             }).ToList(),
         });
     }
@@ -143,7 +143,7 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
     {
         var mentors = db.MentorProfiles.AsNoTracking()
             .Where(m => m.PublishedAt != null && m.User.DeletedAt == null && m.User.SuspendedAt == null);
-        if (dogrulanmis) mentors = mentors.Where(m => m.User.EmailVerifiedAt != null && m.User.VerifiedEmail != null);
+        if (dogrulanmis) mentors = mentors.Where(m => ((m.User.EmailVerifiedAt != null && m.User.VerifiedEmail != null) || m.User.DocumentVerifiedAt != null));
         foreach (var term in ListingSearch.Terms(q))
         {
             var pattern = ListingSearch.LikePattern(term);

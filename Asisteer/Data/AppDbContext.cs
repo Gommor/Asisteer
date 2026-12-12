@@ -29,6 +29,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Report> Reports => Set<Report>();
     public DbSet<OutboxEmail> OutboxEmails => Set<OutboxEmail>();
     public DbSet<LlmCall> LlmCalls => Set<LlmCall>();
+    public DbSet<VerificationRequest> VerificationRequests => Set<VerificationRequest>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -203,6 +204,18 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.Property(x => x.Title).HasMaxLength(200);
             e.HasOne(x => x.Project).WithMany(x => x.Milestones).HasForeignKey(x => x.ProjectId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<VerificationRequest>(e =>
+        {
+            e.HasIndex(x => new { x.Status, x.CreatedAt });
+            e.HasIndex(x => x.UserId);
+            e.Property(x => x.Note).HasMaxLength(1000);
+            e.Property(x => x.Link).HasMaxLength(300);
+            e.Property(x => x.FileName).HasMaxLength(200);
+            e.Property(x => x.FileType).HasMaxLength(60);
+            e.Property(x => x.ReviewNote).HasMaxLength(300);
+            e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         });
 
         b.Entity<Report>(e =>

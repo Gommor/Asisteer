@@ -65,7 +65,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .Include(p => p.Application).ThenInclude(a => a.Listing).ToListAsync();
 
         var account = await db.Users.AsNoTracking().Where(u => u.Id == uid)
-            .Select(u => new { u.AccountEmailConfirmedAt, u.EmailVerifiedAt }).FirstAsync();
+            .Select(u => new { u.AccountEmailConfirmedAt, Verified = (u.EmailVerifiedAt != null && u.VerifiedEmail != null) || u.DocumentVerifiedAt != null }).FirstAsync();
         var hasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == uid);
         var since = DateTimeOffset.UtcNow.AddDays(-30);
         var invitations = await db.Invitations.AsNoTracking()
@@ -77,7 +77,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
 
         return View(new StudentDashboardVm
         {
-            Strength = ProfileStrength.ForStudent(profile, hasCv, account.AccountEmailConfirmedAt is not null, account.EmailVerifiedAt is not null),
+            Strength = ProfileStrength.ForStudent(profile, hasCv, account.AccountEmailConfirmedAt is not null, account.Verified),
             Invitations = invitations,
             InvitationMentors = mentorNames,
             Profile = profile,

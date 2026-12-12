@@ -44,8 +44,16 @@
                 </ul>
             }
 
+            @if (Model.NeedsVerification)
+            {
+                <div class="verify-card mt-3">
+                    <span class="verify-card-mark" aria-hidden="true">!</span>
+                    <span class="small"><strong class="d-block">Yayınlamadan önce hesabını doğrula</strong>Öğrencileri sahte ilanlardan korumak için. Kurum e-postanla birkaç dakika sürer; kurum e-postan yoksa belgeyle de olur. Taslağın saklanır.
+                        <a class="d-block mt-1" href="/hesap/dogrulama">Hesabını doğrula →</a></span>
+                </div>
+            }
             <form method="post" asp-controller="MentorListings" asp-action="Publish" asp-route-id="@Model.ListingId" class="mt-3" data-once>
-                <button type="submit" class="btn btn-accent w-100" disabled="@(Model.Problems.Count > 0)">
+                <button type="submit" class="btn btn-accent w-100" disabled="@(Model.Problems.Count > 0 || Model.NeedsVerification)">
                     @(Model.IsLive ? "Değişiklikleri kaydet" : "İlanı yayınla")
                 </button>
             </form>

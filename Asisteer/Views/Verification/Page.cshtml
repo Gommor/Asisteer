@@ -1,0 +1,114 @@
+@model Asisteer.Controllers.VerificationController.PageVm
+@{
+    ViewData["Title"] = "Hesabını doğrula";
+    var u = Model.User;
+    var byEmail = u.EmailVerifiedAt is not null && u.VerifiedEmail is not null;
+    var isMentor = u.Role == UserRole.Mentor;
+}
+<div class="container page" style="max-width: 820px;">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Hesabını doğrula</h1>
+            <p>Doğrulanmış hesapların adının yanında mavi rozet görünür ve “yalnızca doğrulanmış” filtrelerinde çıkar.@if (isMentor) { <text> Akademisyenler ilan yayınlamadan önce doğrulanmalı.</text> }</p>
+        </div>
+    </div>
+
+    @if (u.IsVerified)
+    {
+        <div class="panel verify-state verify-state-ok">
+            <span class="verify-card-mark verify-card-mark-ok" aria-hidden="true">✓</span>
+            <div>
+                <strong>Hesabın doğrulandı.</strong>
+                <span class="d-block small">
+                    @if (byEmail) { <text>Kurum e-postasıyla: @u.VerifiedEmail. Başkaları adresi görmez, yalnızca rozeti görür.</text> }
+                    else { <text>@(u.DocumentVerifiedKind?.Label() ?? "Belge") ile, yönetici onayıyla. Rozetin üzerinde “@DocumentVerificationRules.BadgeTip(u.Role, false, u.DocumentVerifiedKind)” yazar.</text> }
+                </span>
+            </div>
+        </div>
+    }
+    else if (Model.Pending is not null)
+    {
+        <div class="panel verify-state">
+            <span class="verify-card-mark" aria-hidden="true">…</span>
+            <div>
+                <strong>Belgen inceleniyor.</strong>
+                <span class="d-block small">@Model.Pending.Kind.Label() · @Model.Pending.CreatedAt.DateTime() tarihinde gönderildi. Sonuçlanınca bildirim gelecek; belge karardan sonra silinir. Bu arada kurum e-postanla da doğrulayabilirsin.</span>
+            </div>
+        </div>
+    }
+    else if (Model.LastRejected is not null)
+    {
+        <div class="panel verify-state verify-state-no">
+            <div>
+                <strong>Son isteğin onaylanmadı.</strong>
+                @if (Model.LastRejected.ReviewNote is not null) { <span class="d-block small">Neden: @Model.LastRejected.ReviewNote</span> }
+                <span class="d-block small">Eksiği tamamlayıp yeniden gönderebilirsin.</span>
+            </div>
+        </div>
+    }
+
+    @if (!byEmail)
+    {
+        <section class="panel" id="eposta">
+            <h2 class="h5">1. Kurum e-postasıyla (en hızlı yol)</h2>
+            <p class="small text-muted">Öğrenciysen okulunun verdiği adres (…@@ogr.uni.edu.tr), akademisyensen kurum adresin. Gelen bağlantıya tıklayınca rozet hemen görünür. Bir adres yalnızca bir hesabı doğrulayabilir.</p>
+            @if (!string.IsNullOrWhiteSpace(Model.EmailError))
+            {
+                <p class="field-validation-error">@Model.EmailError</p>
+            }
+            <form method="post" action="/profil/eposta-dogrula" data-once class="d-flex flex-wrap gap-2 align-items-end">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="donus" value="/hesap/dogrulama" />
+                <div class="flex-grow-1">
+                    <label class="form-label" for="dg-eposta">Kurum e-postası</label>
+                    <input class="form-control" id="dg-eposta" name="eposta" type="email" maxlength="254" autocomplete="email" required value="@Model.EmailDraft" />
+                </div>
+                <button type="submit" class="btn btn-brand">Doğrulama e-postası gönder</button>
+            </form>
+        </section>
+    }
+
+    @if (!u.IsVerified && Model.Pending is null)
+    {
+        <section class="panel" id="belge">
+            <h2 class="h5">2. Belgeyle (kurum e-postan yoksa)</h2>
+            <p class="small text-muted">Mezunsan, okul e-postan kapandıysa ya da üniversite dışında bir kurumda çalışıyorsan. Yönetici belgene bakıp onaylar; belge şifreli saklanır, karardan sonra silinir. Rozetinde neyle doğrulandığın yazar.</p>
+            @if (!string.IsNullOrWhiteSpace(Model.DocError))
+            {
+                <p class="field-validation-error" role="alert">@Model.DocError</p>
+            }
+            <form method="post" action="/hesap/dogrulama/belge" enctype="multipart/form-data" data-once>
+                @Html.AntiForgeryToken()
+                <fieldset class="mb-3">
+                    <legend class="form-label">Durumun</legend>
+                    <label class="form-check d-block">
+                        <input class="form-check-input" type="radio" name="tur" value="@VerificationDocKind.Graduate" checked="@(Model.Kind == VerificationDocKind.Graduate)" />
+                        <span class="form-check-label"><strong>Mezunum.</strong> e-Devlet’ten “Mezun Belgesi Sorgulama” ile alınan barkodlu PDF’i yükle.</span>
+                    </label>
+                    <label class="form-check d-block">
+                        <input class="form-check-input" type="radio" name="tur" value="@VerificationDocKind.Institution" checked="@(Model.Kind == VerificationDocKind.Institution)" />
+                        <span class="form-check-label"><strong>Üniversite dışında bir kurumda çalışıyorum</strong> (araştırma enstitüsü, Ar-Ge birimi). Görev belgesi yükle ya da kurumun sitesindeki profilinin bağlantısını yaz.</span>
+                    </label>
+                    <label class="form-check d-block">
+                        <input class="form-check-input" type="radio" name="tur" value="@VerificationDocKind.Enrolment" checked="@(Model.Kind == VerificationDocKind.Enrolment)" />
+                        <span class="form-check-label"><strong>Öğrenciyim ya da üniversitede çalışıyorum ama kurum e-postam yok.</strong> e-Devlet öğrenci belgesi ya da personel kimlik kartı.</span>
+                    </label>
+                </fieldset>
+                <label class="form-label" for="dg-aciklama">Kısa açıklama</label>
+                <textarea class="form-control" id="dg-aciklama" name="aciklama" rows="3" maxlength="1000" required placeholder="Örn: Ege Üniversitesi Bilgisayar Mühendisliği 2024 mezunuyum.">@Model.Note</textarea>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <label class="form-label" for="dg-belge">Belge (PDF, PNG ya da JPG, en fazla 4 MB)</label>
+                        <input class="form-control" id="dg-belge" name="belge" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="dg-baglanti">ya da bağlantı (isteğe bağlı)</label>
+                        <input class="form-control" id="dg-baglanti" name="baglanti" type="url" maxlength="300" placeholder="https://kurum.gov.tr/personel/adin" value="@Model.Link" />
+                    </div>
+                </div>
+                <p class="small text-muted mt-2 mb-0">Belgede adının ve kurumunun görünmesi yeter; T.C. kimlik numarası gibi bilgileri karartabilirsin.</p>
+                <button type="submit" class="btn btn-brand mt-3">İnceleme için gönder</button>
+            </form>
+        </section>
+    }
+</div>

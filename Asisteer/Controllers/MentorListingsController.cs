@@ -371,6 +371,13 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
         }
 
         var wasDraft = l.Status == ListingStatus.Draft;
+        // Sahte ilan öğrencinin CV'sini ve iletişim bilgisini toplar; yeni ilanı yalnızca doğrulanmış akademisyen açar.
+        // Taslak yazmak serbest; yayındaki eski ilanlar etkilenmez.
+        if (wasDraft && !await MentorVerifiedAsync())
+        {
+            FlashError("İlanı yayınlamak için önce hesabını doğrula: kurum e-postanla ya da belgeyle. Taslağın saklandı.");
+            return RedirectToAction(nameof(Wizard), new { id, step = 6 });
+        }
         if (wasDraft)
         {
             l.Slug = await listings.UniqueSlugAsync(l.Title);
@@ -542,6 +549,9 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
     }
 
     /// <summary>Formdan gelmeyen alanları (durum, önizleme) doldurur.</summary>
+    private Task<bool> MentorVerifiedAsync() => db.Users.AsNoTracking()
+        .AnyAsync(u => u.Id == CurrentUserId && ((u.EmailVerifiedAt != null && u.VerifiedEmail != null) || u.DocumentVerifiedAt != null));
+
     private async Task FillViewAsync(WizardVm vm, Listing l, int step)
     {
         ViewBag.Step = step;
@@ -558,6 +568,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             vm.Preview = l;
             vm.Problems = ListingService.PublishProblems(l);
             vm.Mentor = await db.MentorProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
+            vm.NeedsVerification = l.Status == ListingStatus.Draft && !await MentorVerifiedAsync();
         }
     }
 

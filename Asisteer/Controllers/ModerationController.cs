@@ -11,7 +11,7 @@ namespace Asisteer.Controllers;
 /// Şikâyet gönderme (her kullanıcı) ve yönetim paneli (yalnızca yönetici): şikâyet kuyruğu, kullanıcıyı askıya
 /// alma, ilanı kaldırma. Yöneticiler yapılandırmadaki "Yonetim:Kullanicilar" listesinden atanır.
 /// </summary>
-public class ModerationController(AppDbContext db, NotificationService notes) : AppController
+public class ModerationController(AppDbContext db, NotificationService notes, DocumentVerificationService docs) : AppController
 {
     public const string AdminRole = "Admin";
 
@@ -65,6 +65,18 @@ public class ModerationController(AppDbContext db, NotificationService notes) : 
         public int ListingCount { get; set; }
         public int ApplicationCount { get; set; }
         public int PendingEmails { get; set; }
+        public List<VerifyRow> Verifications { get; set; } = [];
+    }
+
+    public sealed class VerifyRow
+    {
+        public VerificationRequest Request { get; init; } = null!;
+        public string Username { get; init; } = "";
+        public UserRole Role { get; init; }
+        public string? Name { get; init; }
+        public string? Institution { get; init; }
+        public string? OrcidId { get; init; }
+        public string? ProfileLink { get; init; }
     }
 
     [Authorize(Roles = AdminRole), HttpGet("/yonetim")]
@@ -97,8 +109,32 @@ public class ModerationController(AppDbContext db, NotificationService notes) : 
                 .OrderBy(u => u.Username).Take(30).ToListAsync();
         }
 
+        var pending = await db.VerificationRequests.AsNoTracking().Include(r => r.User)
+            .Where(r => r.Status == VerificationRequestStatus.Pending).OrderBy(r => r.CreatedAt).Take(50).ToListAsync();
+        var pendingIds = pending.Select(r => r.UserId).ToList();
+        var mentorInfo = await db.MentorProfiles.AsNoTracking().Where(m => pendingIds.Contains(m.UserId))
+            .ToDictionaryAsync(m => m.UserId, m => new { Name = m.Title + " " + m.FullName, m.Institution, m.OrcidId, m.OrcidVerifiedAt });
+        var studentInfo = await db.StudentProfiles.AsNoTracking().Where(s => pendingIds.Contains(s.UserId))
+            .ToDictionaryAsync(s => s.UserId, s => new { s.FullName, s.University, s.PublishedAt });
+        var verifications = pending.Select(r =>
+        {
+            mentorInfo.TryGetValue(r.UserId, out var m);
+            studentInfo.TryGetValue(r.UserId, out var st);
+            return new VerifyRow
+            {
+                Request = r,
+                Username = r.User.Username,
+                Role = r.User.Role,
+                Name = m?.Name.Trim() ?? st?.FullName,
+                Institution = m?.Institution ?? st?.University,
+                OrcidId = m?.OrcidVerifiedAt is not null ? m.OrcidId : null,
+                ProfileLink = r.User.Role == UserRole.Mentor ? $"/akademisyenler/{r.UserId}" : st?.PublishedAt is not null ? $"/ogrenciler/{r.UserId}" : null,
+            };
+        }).ToList();
+
         return View(new PanelVm
         {
+            Verifications = verifications,
             Open = reports.Where(r => r.ResolvedAt is null).Select(Row).ToList(),
             Resolved = reports.Where(r => r.ResolvedAt is not null).Take(20).Select(Row).ToList(),
             Q = q,
@@ -163,5 +199,28 @@ public class ModerationController(AppDbContext db, NotificationService notes) : 
         await db.SaveChangesAsync();
         Flash(ac ? $"{u.Username} hesabı yeniden açıldı." : $"{u.Username} askıya alındı; oturumları kapandı.");
         return Redirect("/yonetim?q=" + Uri.EscapeDataString(u.Username));
+    }
+
+    /// <summary>Yöneticinin belgeyi açması. İndirilir, tarayıcıda çalıştırılmaz.</summary>
+    [Authorize(Roles = AdminRole), HttpGet("/yonetim/dogrulama/{id:guid}/belge")]
+    public async Task<IActionResult> VerificationFile(Guid id, CancellationToken ct)
+    {
+        var file = await docs.ReadFileAsync(id, ct);
+        if (file is null) return NotFound();
+        Response.Headers.CacheControl = "no-store";
+        return File(file.Value.Bytes, file.Value.Type, file.Value.Name);
+    }
+
+    [Authorize(Roles = AdminRole), HttpPost("/yonetim/dogrulama/{id:guid}/karar")]
+    public async Task<IActionResult> DecideVerification(Guid id, bool onay, string? neden, CancellationToken ct)
+    {
+        if (!onay && string.IsNullOrWhiteSpace(neden))
+        {
+            FlashError("Reddederken kullanıcıya gidecek nedeni yaz.");
+            return Redirect("/yonetim#dogrulama");
+        }
+        var result = await docs.DecideAsync(id, onay, neden, ct);
+        if (result.Ok) Flash(result.Text); else FlashError(result.Text);
+        return Redirect("/yonetim#dogrulama");
     }
 }
