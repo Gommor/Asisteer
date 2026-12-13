@@ -43,6 +43,8 @@
                 }
             </div>
 
+            <partial name="_CareerTimeline" model="((IReadOnlyList<EducationEntry>)p.Education, (IReadOnlyList<ExperienceEntry>)p.Experience)" />
+
             <div class="panel">
                 <h2 class="h5 mb-3">Tamamlanan projeler</h2>
                 @if (Model.Projects.Count == 0)

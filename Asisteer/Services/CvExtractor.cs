@@ -18,7 +18,16 @@ public sealed record CvLocalExtraction(
     Stage? Stage,
     StudyStatus? Status)
 {
+    /// <summary>Eğitim kayıtları (birden çok okul olabilir).</summary>
+    public IReadOnlyList<EducationEntry> Education { get; init; } = [];
+
+    /// <summary>Staj, iş ve görevler, zaman aralıklarıyla.</summary>
+    public IReadOnlyList<ExperienceEntry> Experience { get; init; } = [];
+
     public bool HasAnyData =>
+        Education.Count > 0
+        || Experience.Count > 0
+        ||
         !string.IsNullOrWhiteSpace(FullName)
         || !string.IsNullOrWhiteSpace(University)
         || DepartmentId is not null
@@ -276,6 +285,7 @@ public static partial class CvExtractor
         var effectiveDept = dept?.Name ?? fallbackDepartment;
         var effectiveSkills = skills.Count > 0 ? skills : fallbackSkills;
         var goal = StudentVoice.FromDocument(sanitized, effectiveUni, effectiveDept, effectiveSkills);
+        var career = CareerExtractor.Extract(sanitized);
 
         return new CvLocalExtraction(
             fullName,
@@ -289,7 +299,11 @@ public static partial class CvExtractor
             linkPick.OtherLinks,
             city,
             stage,
-            status);
+            status)
+        {
+            Education = career.Education,
+            Experience = career.Experience,
+        };
     }
 
     private static (string University, Department? Dept) ExtractEducation(string[] lines)

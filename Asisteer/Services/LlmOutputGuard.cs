@@ -204,10 +204,15 @@ public static class LlmOutputGuard
         var stage = ResolveStage(Str(root, "stage"), grounding, report);
         var status = ResolveStatus(Str(root, "status"), grounding, report);
 
+        var education = ValidateEducation(root, grounding, report);
+        var experience = ValidateExperience(root, grounding, report);
+
         return new Validated<CvSuggestion>(new CvSuggestion(fullName, university, department, skills, goal)
         {
             Stage = stage,
             Status = status,
+            Education = education,
+            Experience = experience,
         }, report);
     }
 

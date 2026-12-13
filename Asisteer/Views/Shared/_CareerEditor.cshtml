@@ -1,4 +1,4 @@
-@model MentorProfileVm
+@model ICareerForm
 @using Microsoft.AspNetCore.Html
 @*
     Eğitim ve deneyim satırları. Her satır kendi anahtarıyla gönderilir ("Educations.index"); satır eklemek ve silmek
@@ -117,7 +117,7 @@
 
 <div class="career-block mt-4" data-career>
     <h3 class="h5 mb-1">Deneyim</h3>
-    <p class="text-muted small mb-3">Çalıştığın ve çalışmakta olduğun yerler: akademik görevler ve sektör deneyimi. Profilinde yeniden eskiye sıralanır.</p>
+    <p class="text-muted small mb-3">@(ViewData["CareerStudent"] is true ? "Staj, yarı zamanlı iş, gönüllü çalışma ve akademik görevler (asistanlık, araştırma). Profilinde yeniden eskiye sıralanır." : "Çalıştığın ve çalışmakta olduğun yerler: akademik görevler ve sektör deneyimi. Profilinde yeniden eskiye sıralanır.")</p>
     <div data-career-list>
         @for (var i = 0; i < Model.Experiences.Count; i++)
         {

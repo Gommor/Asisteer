@@ -71,7 +71,7 @@ public static partial class CareerExtractor
     public static Result Extract(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return new Result([], []);
-        var lines = text.Split('\n').Select(l => Regex.Replace(l, @"\s+", " ").Trim()).Where(l => l.Length > 0).ToArray();
+        var lines = JoinBrokenRanges(text.Split('\n').Select(l => Regex.Replace(l, @"\s+", " ").Trim()).Where(l => l.Length > 0).ToList());
         var education = new List<EducationEntry>();
         var experience = new List<ExperienceEntry>();
 
@@ -130,6 +130,24 @@ public static partial class CareerExtractor
         }
         Flush();
         return new Result(education, experience);
+    }
+
+    /// <summary>PDF'te satır sonuna sığmayan tarih aralığı birleştirilir: "… Sep 2021 –" + "Present".</summary>
+    private static string[] JoinBrokenRanges(List<string> lines)
+    {
+        var result = new List<string>(lines.Count);
+        for (var i = 0; i < lines.Count; i++)
+        {
+            var line = lines[i];
+            if (i + 1 < lines.Count && Regex.IsMatch(line, @"(?:19|20)\d{2}\s*[-–—]$")
+                && Regex.IsMatch(Fold(lines[i + 1]), @"^(?:(?:" + MonthPattern + @")\.?\s+)?(?:(?:19|20)\d{2}|" + NowPattern + @")\b", RegexOptions.CultureInvariant))
+            {
+                line += " " + lines[i + 1];
+                i++;
+            }
+            result.Add(line);
+        }
+        return [.. result];
     }
 
     private sealed class Draft(Section section, string line, Match range)
@@ -242,6 +260,20 @@ public static partial class CareerExtractor
                 title = string.Join(", ", parts.TakeWhile(p => p != inst));
             }
         }
+        // "Software Engineering Intern, Trendyol", "Stajyer, ABC Yazılım", "Intern at Google", "Trendyol | Backend Intern":
+        // kurum adı tanınmıyorsa görev sözcüğü taşıyan parça görev, diğeri kurumdur.
+        if (orgLine.Length == 0)
+        {
+            var parts = Regex.Split(title, @"\s*(?:,|\||–|—|\s-\s|\s+at\s+|\s+@\s+)\s*", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+                .Where(p => p.Length > 0).ToList();
+            if (parts.Count >= 2)
+            {
+                var roleIdx = parts.FindIndex(LooksLikeRole);
+                if (roleIdx < 0) roleIdx = 0;
+                title = parts[roleIdx];
+                orgLine = string.Join(", ", parts.Where((_, i) => i != roleIdx));
+            }
+        }
         if (title.Length < 2 || orgLine.Length < 2) return null;
 
         var (organization, unit) = SplitOrganization(orgLine);
@@ -324,6 +356,10 @@ public static partial class CareerExtractor
             if (Regex.IsMatch(f, pattern, RegexOptions.CultureInvariant)) return tr;
         return t;
     }
+
+    private static bool LooksLikeRole(string text) =>
+        Regex.IsMatch(Fold(text), @"\b(?:intern|internship|trainee|engineer|developer|assistant|analyst|specialist|consultant|manager|lead|designer|researcher|tutor|teaching|volunteer|founder|officer|coordinator|technician|stajyer|staj|muhendis|gelistirici|asistan|uzman|analist|danisman|yonetici|tasarimci|arastirmaci|gonullu|kurucu|teknisyen|koordinator|egitmen)",
+            RegexOptions.CultureInvariant);
 
     private static bool LooksAcademic(string text) =>
         Regex.IsMatch(Fold(text), @"universit|institute|enstitu|academy|akademi|college|fakulte|faculty|professor|lecturer|research|arastirma|ogretim|ogr\.|ars\.|doc\.|prof",

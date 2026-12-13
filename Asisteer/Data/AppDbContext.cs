@@ -86,6 +86,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.ContactEmail).HasMaxLength(254);
             e.Property(x => x.GithubUrl).HasMaxLength(300);
             e.Property(x => x.OtherLinks).HasMaxLength(1000);
+            e.Ignore(x => x.Education);
+            e.Ignore(x => x.Experience);
+            e.Property(x => x.EducationJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
+            e.Property(x => x.ExperienceJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
         });
 
         b.Entity<MentorProfile>(e =>

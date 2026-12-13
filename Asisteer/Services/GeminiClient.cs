@@ -47,6 +47,12 @@ public sealed record CvSuggestion(string FullName, string University, string Dep
 
     /// <summary>Student veya Graduate. Boşsa forma yazılmaz.</summary>
     public string Status { get; init; } = "";
+
+    /// <summary>Eğitim kayıtları (birden çok okul olabilir).</summary>
+    public IReadOnlyList<Asisteer.Data.EducationEntry> Education { get; init; } = [];
+
+    /// <summary>Staj, iş ve görevler, zaman aralıklarıyla.</summary>
+    public IReadOnlyList<Asisteer.Data.ExperienceEntry> Experience { get; init; } = [];
 }
 
 /// <summary>Akademisyenin özgeçmişinden profil önerisi. Bağlantılar modelden değil belgeden ayrılır.</summary>
@@ -131,6 +137,9 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Beş ile sekiz cümle yaz. İki veya üç cümlede bırakma.
             Okul, bölüm, beceriler, her proje ve her staj için ayrı bir cümle kur. Akıcı yaz. Hakkındaki paragrafı olduğu gibi yapıştırma.
             Örnek anlatım: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım."
+            education: belgedeki her üniversite eğitimi (en fazla 10), yeniden eskiye; lise yazma. level: Associate, Bachelor, Master, PhD ya da Other. field: bölüm ya da program adı, belgede yazdığı gibi. institution: okulun adı, belgede yazdığı gibi, şehir ve ülke olmadan. startYear ve endYear: belgede yazan yıllar; yoksa 0. ongoing: eğitim sürüyorsa true. thesis: tez başlığı belgede yazıyorsa, yoksa boş.
+            experience: belgedeki her staj, iş, yarı zamanlı iş, gönüllü çalışma ve asistanlık (en fazla 15). title: görev adı, belgede yazdığı gibi. organization: kurum ya da şirket adı, belgede yazdığı gibi, şehir ve ülke olmadan. unit: birim ya da ekip; yoksa boş. kind: Academic, Industry ya da Other. startYear, startMonth, endYear, endMonth: belgede yazan yıl ve ay numarası (1-12); yazmıyorsa 0. current: sürüyorsa true ve bitiş 0. summary: bir iki cümlelik özet, belgedeki madde işaretlerinden, en fazla 300 karakter.
+            Projeleri, kursları, sertifikaları ve ödülleri eğitim ya da deneyim olarak yazma.
             Adres, mahalle, sokak, telefon, e-posta, doğum bilgisi ve bağlantı yazma.
             Yalnızca belgede geçen bilgiyi kullan. Belgede olmayan iş, yıl, kurum veya beceri yazma. Üçüncü kişi kullanma.
 
@@ -423,7 +432,34 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["status"] = Str("Student, Graduate ya da boş."),
         ["skills"] = StrArray("Belgede geçen kısa beceri etiketleri.", 15),
         ["goal"] = Str("CV'deki okul, beceri, proje ve stajdan beş ile sekiz cümle."),
-    }, "fullName", "university", "department", "stage", "status", "skills", "goal");
+        ["education"] = EducationSchema,
+        ["experience"] = ExperienceSchema,
+    }, "fullName", "university", "department", "stage", "status", "skills", "goal", "education", "experience");
+
+    private static JsonObject EducationSchema => ObjArray("Eğitim kayıtları, yeniden eskiye.", 10, new JsonObject
+    {
+        ["level"] = Str("Associate, Bachelor, Master, PhD ya da Other."),
+        ["field"] = Str("Bölüm ya da program."),
+        ["institution"] = Str("Okul adı."),
+        ["startYear"] = Int("Başlangıç yılı; yoksa 0."),
+        ["endYear"] = Int("Bitiş yılı; sürüyorsa ya da yoksa 0."),
+        ["ongoing"] = Bool("Eğitim sürüyorsa true."),
+        ["thesis"] = Str("Tez başlığı; yoksa boş."),
+    }, "level", "field", "institution", "startYear", "endYear", "ongoing", "thesis");
+
+    private static JsonObject ExperienceSchema => ObjArray("Görevler ve iş deneyimi, yeniden eskiye.", 15, new JsonObject
+    {
+        ["title"] = Str("Görev adı."),
+        ["organization"] = Str("Kurum ya da şirket."),
+        ["unit"] = Str("Fakülte, bölüm ya da birim; yoksa boş."),
+        ["kind"] = Str("Academic, Industry ya da Other."),
+        ["startYear"] = Int("Başlangıç yılı; yoksa 0."),
+        ["startMonth"] = Int("Başlangıç ayı 1-12; yoksa 0."),
+        ["endYear"] = Int("Bitiş yılı; sürüyorsa ya da yoksa 0."),
+        ["endMonth"] = Int("Bitiş ayı 1-12; yoksa 0."),
+        ["current"] = Bool("Görev sürüyorsa true."),
+        ["summary"] = Str("Bir iki cümlelik özet."),
+    }, "title", "organization", "unit", "kind", "startYear", "startMonth", "endYear", "endMonth", "current", "summary");
 
     private static JsonObject Int(string description) => new() { ["type"] = "integer", ["description"] = description };
 
@@ -436,29 +472,8 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["city"] = Str("Kurumun ili; yoksa boş."),
         ["fields"] = StrArray("Belgede geçen araştırma ve çalışma alanları.", 12),
         ["about"] = Str("Birinci tekil kişi, üç ile beş cümle."),
-        ["education"] = ObjArray("Eğitim kayıtları, yeniden eskiye.", 10, new JsonObject
-        {
-            ["level"] = Str("Associate, Bachelor, Master, PhD ya da Other."),
-            ["field"] = Str("Bölüm ya da program."),
-            ["institution"] = Str("Okul adı."),
-            ["startYear"] = Int("Başlangıç yılı; yoksa 0."),
-            ["endYear"] = Int("Bitiş yılı; sürüyorsa ya da yoksa 0."),
-            ["ongoing"] = Bool("Eğitim sürüyorsa true."),
-            ["thesis"] = Str("Tez başlığı; yoksa boş."),
-        }, "level", "field", "institution", "startYear", "endYear", "ongoing", "thesis"),
-        ["experience"] = ObjArray("Görevler ve iş deneyimi, yeniden eskiye.", 15, new JsonObject
-        {
-            ["title"] = Str("Görev adı."),
-            ["organization"] = Str("Kurum ya da şirket."),
-            ["unit"] = Str("Fakülte, bölüm ya da birim; yoksa boş."),
-            ["kind"] = Str("Academic, Industry ya da Other."),
-            ["startYear"] = Int("Başlangıç yılı; yoksa 0."),
-            ["startMonth"] = Int("Başlangıç ayı 1-12; yoksa 0."),
-            ["endYear"] = Int("Bitiş yılı; sürüyorsa ya da yoksa 0."),
-            ["endMonth"] = Int("Bitiş ayı 1-12; yoksa 0."),
-            ["current"] = Bool("Görev sürüyorsa true."),
-            ["summary"] = Str("Bir iki cümlelik özet."),
-        }, "title", "organization", "unit", "kind", "startYear", "startMonth", "endYear", "endMonth", "current", "summary"),
+        ["education"] = EducationSchema,
+        ["experience"] = ExperienceSchema,
     }, "fullName", "title", "institution", "department", "city", "fields", "about", "education", "experience");
 
     private static JsonObject Bool(string description) => new() { ["type"] = "boolean", ["description"] = description };

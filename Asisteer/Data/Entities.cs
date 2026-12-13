@@ -172,6 +172,26 @@ public class StudentProfile
             ? []
             : OtherLinks.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
+    /// <summary>Eğitim kayıtları (birden çok üniversite olabilir), JSON.</summary>
+    public string EducationJson { get; set; } = "[]";
+
+    /// <summary>Deneyim kayıtları: çalıştığı yerler ve zaman aralıkları, JSON.</summary>
+    public string ExperienceJson { get; set; } = "[]";
+
+    [NotMapped]
+    public List<EducationEntry> Education
+    {
+        get => JsonSerializer.Deserialize<List<EducationEntry>>(EducationJson, JsonOpts.Options) ?? [];
+        set => EducationJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+
+    [NotMapped]
+    public List<ExperienceEntry> Experience
+    {
+        get => JsonSerializer.Deserialize<List<ExperienceEntry>>(ExperienceJson, JsonOpts.Options) ?? [];
+        set => ExperienceJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+
     public DateTimeOffset? PublishedAt { get; set; }
     public int WizardStep { get; set; }
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;

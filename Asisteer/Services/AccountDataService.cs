@@ -81,7 +81,8 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
             {
                 s.FullName, s.University, bolum = s.DepartmentLabel, seviye = s.Stage.ToString(), durum = s.Status.ToString(),
                 s.Skills, s.HoursPerWeek, calismaSekilleri = s.AcceptedModes.ToString(), s.City, s.CanRelocate,
-                s.Goal, s.ContactEmail, s.GithubUrl, digerBaglantilar = s.OtherLinkList, s.PublishedAt, s.UpdatedAt,
+                s.Goal, s.ContactEmail, s.GithubUrl, digerBaglantilar = s.OtherLinkList,
+                egitim = s.Education, deneyim = s.Experience, s.PublishedAt, s.UpdatedAt,
             },
             cv,
             akademisyenProfili = m is null ? null : new
@@ -188,6 +189,8 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
             sp.ContactEmail = null;
             sp.GithubUrl = null;
             sp.OtherLinks = null;
+            sp.EducationJson = "[]";
+            sp.ExperienceJson = "[]";
             sp.PublishedAt = null;
             sp.UpdatedAt = now;
         }

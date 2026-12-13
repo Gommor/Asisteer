@@ -98,3 +98,39 @@ public static class CareerLabels
         .ThenByDescending(e => e.EndYear ?? e.StartYear ?? 0)
         .ThenByDescending(e => e.Level);
 }
+
+/// <summary>
+/// Öğrencinin seviyesi ve durumu eğitim kayıtlarının yıllarından çıkar: şu an süren bir üniversite eğitimi varsa
+/// öğrenci, yoksa en yüksek bitmiş düzeyden mezun. "Diğer" kayıtlar (değişim programı, kurs) hesaba katılmaz.
+/// </summary>
+public static class StudyLevel
+{
+    /// <summary>Bitiş yılı bu yıl olan eğitim, bu aydan önce bitmiş sayılmaz (mezuniyet çoğunlukla Haziran'dadır).</summary>
+    public const int GraduationMonth = 7;
+
+    public static (Stage Stage, StudyStatus Status)? FromEducation(IEnumerable<EducationEntry> items, DateTimeOffset now)
+    {
+        var university = items.Where(e => e.Level != EducationLevel.Other).ToList();
+        if (university.Count == 0) return null;
+
+        var current = university.Where(e => IsCurrent(e, now)).ToList();
+        if (current.Count > 0) return (ToStage(current.Max(e => e.Level)), StudyStatus.Student);
+
+        var finished = university.Where(e => e.EndYear is not null).ToList();
+        if (finished.Count == 0) return null;
+        return (ToStage(finished.Max(e => e.Level)), StudyStatus.Graduate);
+    }
+
+    public static bool IsCurrent(EducationEntry e, DateTimeOffset now) =>
+        e.Ongoing
+        || e.EndYear > now.Year
+        || (e.EndYear == now.Year && now.Month < GraduationMonth);
+
+    private static Stage ToStage(EducationLevel level) => level switch
+    {
+        EducationLevel.Associate => Stage.Associate,
+        EducationLevel.Master => Stage.Masters,
+        EducationLevel.PhD => Stage.PhD,
+        _ => Stage.Undergraduate,
+    };
+}

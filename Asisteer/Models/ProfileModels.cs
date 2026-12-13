@@ -4,7 +4,7 @@ using Asisteer.Services;
 
 namespace Asisteer.Models;
 
-public class StudentProfileVm
+public class StudentProfileVm : ICareerForm
 {
     [Required(ErrorMessage = "Adını yaz."), StringLength(100, MinimumLength = 3, ErrorMessage = "Ad 3-100 karakter olmalı.")]
     public string FullName { get; set; } = "";
@@ -47,9 +47,15 @@ public class StudentProfileVm
     public string? OtherLinks { get; set; }
 
     public bool IsNew { get; set; }
+
+    /// <summary>Eğitim satırları (birden çok okul olabilir). Boş satırlar kaydedilmez.</summary>
+    public List<EducationRowVm> Educations { get; set; } = [];
+
+    /// <summary>Deneyim satırları: staj, iş ve görevler, zaman aralıklarıyla. Boş satırlar kaydedilmez.</summary>
+    public List<ExperienceRowVm> Experiences { get; set; } = [];
 }
 
-public class MentorProfileVm
+public class MentorProfileVm : ICareerForm
 {
     [Required(ErrorMessage = "Adını yaz."), StringLength(100, MinimumLength = 3, ErrorMessage = "Ad 3-100 karakter olmalı.")]
     public string FullName { get; set; } = "";
@@ -89,6 +95,13 @@ public class MentorProfileVm
 
     /// <summary>Deneyim satırları: çalıştığı yerler ve zaman aralıkları. Boş satırlar kaydedilmez.</summary>
     public List<ExperienceRowVm> Experiences { get; set; } = [];
+}
+
+/// <summary>Eğitim ve deneyim düzenleyicisini (_CareerEditor) kullanan formlar.</summary>
+public interface ICareerForm
+{
+    List<EducationRowVm> Educations { get; }
+    List<ExperienceRowVm> Experiences { get; }
 }
 
 public class EducationRowVm

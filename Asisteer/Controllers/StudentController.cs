@@ -17,6 +17,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         var uid = CurrentUserId;
         var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).FirstOrDefaultAsync(p => p.UserId == uid);
         if (profile?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
+        if (await RefreshStudyLevelAsync(profile)) profile.Status = StudyStatus.Graduate;
 
         var matchRows = await db.MatchResults.AsNoTracking()
             .Where(m => m.StudentId == uid && m.Listing.Status == ListingStatus.Published
@@ -88,6 +89,24 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             Applications = apps,
             Projects = projects,
         });
+    }
+
+    /// <summary>
+    /// Eğitim bitiş yılı geçince öğrenci kendiliğinden mezun olur: kayıtlı durum yıllara göre güncellenir.
+    /// Yalnızca öğrenciden mezuna geçiş yapılır; mezun elle öğrenci yapılmaz.
+    /// </summary>
+    private async Task<bool> RefreshStudyLevelAsync(StudentProfile profile)
+    {
+        if (profile.Status != StudyStatus.Student) return false;
+        if (StudyLevel.FromEducation(profile.Education, DateTimeOffset.UtcNow) is not { Status: StudyStatus.Graduate } level) return false;
+        var tracked = await db.StudentProfiles.FirstAsync(x => x.UserId == profile.UserId);
+        tracked.Stage = level.Stage;
+        tracked.Status = StudyStatus.Graduate;
+        tracked.UpdatedAt = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync();
+        profile.Stage = level.Stage;
+        await matches.RecomputeForStudentAsync(profile.UserId);
+        return true;
     }
 
     [HttpGet("/ogrenci/profil")]
@@ -275,7 +294,23 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         || suggestion.University.Length >= 2
         || suggestion.Department.Length >= 2
         || suggestion.Skills.Count > 0
-        || suggestion.Goal.Length >= 20;
+        || suggestion.Goal.Length >= 20
+        || suggestion.Education.Count > 0
+        || suggestion.Experience.Count > 0;
+
+    /// <summary>
+    /// Eğitim kayıtları varsa seviye ve durum yıllardan belirlenir: şu an süren üniversite eğitimi varsa öğrenci,
+    /// yoksa mezun. Kayıt yoksa formdaki seçim kalır.
+    /// </summary>
+    private static void ApplyStudyLevel(StudentProfileVm vm, IEnumerable<EducationEntry> education)
+    {
+        if (StudyLevel.FromEducation(education, DateTimeOffset.UtcNow) is not { } level) return;
+        vm.Stage = level.Stage;
+        vm.Status = level.Status;
+    }
+
+    private static void ApplyStudyLevel(StudentProfileVm vm) =>
+        ApplyStudyLevel(vm, CareerForm.ReadEducation(vm.Educations, new Microsoft.AspNetCore.Mvc.ModelBinding.ModelStateDictionary()));
 
     private static void ApplyModelToVm(StudentProfileVm vm, CvSuggestion suggestion)
     {
@@ -304,6 +339,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (!string.IsNullOrWhiteSpace(suggestion.ContactEmail)) vm.ContactEmail = suggestion.ContactEmail;
         if (!string.IsNullOrWhiteSpace(suggestion.GithubUrl)) vm.GithubUrl = suggestion.GithubUrl;
         if (suggestion.OtherLinks.Count > 0) vm.OtherLinks = string.Join('\n', suggestion.OtherLinks);
+        if (suggestion.Education.Count > 0) vm.Educations = suggestion.Education.Ordered().Select(EducationRowVm.From).ToList();
+        if (suggestion.Experience.Count > 0) vm.Experiences = suggestion.Experience.Ordered().Select(ExperienceRowVm.From).ToList();
+        ApplyStudyLevel(vm);
     }
 
     private static void ApplyLocalToVm(StudentProfileVm vm, CvLocalExtraction local)
@@ -325,6 +363,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (!string.IsNullOrWhiteSpace(local.City)) vm.City = local.City;
         if (local.Stage is not null) vm.Stage = local.Stage.Value;
         if (local.Status is not null) vm.Status = local.Status.Value;
+        if (local.Education.Count > 0) vm.Educations = local.Education.Ordered().Select(EducationRowVm.From).ToList();
+        if (local.Experience.Count > 0) vm.Experiences = local.Experience.Ordered().Select(ExperienceRowVm.From).ToList();
+        ApplyStudyLevel(vm);
     }
 
     [HttpPost("/ogrenci/profil/cv/ekle"), RequestSizeLimit(6 * 1024 * 1024)]
@@ -469,6 +510,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         string? otherLinks = null;
         if (!string.IsNullOrWhiteSpace(vm.OtherLinks) && !TextUtil.TryLinkList(vm.OtherLinks, out otherLinks, out var linkError))
             ModelState.AddModelError(nameof(vm.OtherLinks), linkError);
+        var education = CareerForm.ReadEducation(vm.Educations, ModelState);
+        var experience = CareerForm.ReadExperience(vm.Experiences, ModelState);
+        ApplyStudyLevel(vm, education);
 
         if (!ModelState.IsValid)
         {
@@ -501,6 +545,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         p.ContactEmail = contactEmail;
         p.GithubUrl = github;
         p.OtherLinks = otherLinks;
+        p.Education = education;
+        p.Experience = experience;
         p.UpdatedAt = DateTimeOffset.UtcNow;
         p.PublishedAt ??= DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
@@ -575,13 +621,16 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                 await db.SaveChangesAsync();
                 return Redirect("/ogrenci/baslangic?adim=3");
             case 3:
-                KeepOnly(nameof(vm.FullName), nameof(vm.University), nameof(vm.DepartmentId), nameof(vm.DepartmentCustom));
+                KeepOnly(nameof(vm.FullName), nameof(vm.University), nameof(vm.DepartmentId), nameof(vm.DepartmentCustom), nameof(vm.Educations), nameof(vm.Experiences));
                 if (vm.FullName.Trim().Length < 3) ModelState.AddModelError(nameof(vm.FullName), "Adını yaz.");
                 if (string.IsNullOrWhiteSpace(vm.University)) ModelState.AddModelError(nameof(vm.University), "Üniversiteni seç ya da Diğer ile yaz.");
                 if (vm.DepartmentId is not null && !Catalog.Departments.Any(d => d.Id == vm.DepartmentId))
                     ModelState.AddModelError(nameof(vm.DepartmentId), "Listeden bir bölüm seç.");
                 if (vm.DepartmentId is null && string.IsNullOrWhiteSpace(vm.DepartmentCustom))
                     ModelState.AddModelError(nameof(vm.DepartmentId), "Bölümünü listeden seç ya da Diğer ile yaz.");
+                var education = CareerForm.ReadEducation(vm.Educations, ModelState);
+                var experience = CareerForm.ReadExperience(vm.Experiences, ModelState);
+                ApplyStudyLevel(vm, education);
                 if (!ModelState.IsValid) return await ShowStart(3, vm);
                 tracked = await EnsureStudentDraft(tracked);
                 tracked.FullName = vm.FullName.Trim();
@@ -590,6 +639,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                 tracked.Status = vm.Status;
                 if (vm.DepartmentId is not null) { tracked.DepartmentId = vm.DepartmentId; tracked.DepartmentCustom = null; }
                 else { tracked.DepartmentId = null; tracked.DepartmentCustom = vm.DepartmentCustom!.Trim(); }
+                tracked.Education = education;
+                tracked.Experience = experience;
                 tracked.WizardStep = Math.Max(tracked.WizardStep, 4);
                 tracked.UpdatedAt = DateTimeOffset.UtcNow;
                 await db.SaveChangesAsync();
@@ -733,6 +784,12 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             profile.GithubUrl = github;
         if (!string.IsNullOrWhiteSpace(vm.OtherLinks) && TextUtil.TryLinkList(vm.OtherLinks, out var links, out _))
             profile.OtherLinks = links;
+        // Özgeçmişten gelen eğitim ve deneyim, geçerli olanlarıyla taslağa yazılır; Eğitim adımında kontrol edilir.
+        var scratch = new Microsoft.AspNetCore.Mvc.ModelBinding.ModelStateDictionary();
+        var education = CareerForm.ReadEducation(vm.Educations, scratch);
+        var experience = CareerForm.ReadExperience(vm.Experiences, scratch);
+        if (!onlyFilled || education.Count > 0) profile.Education = education;
+        if (!onlyFilled || experience.Count > 0) profile.Experience = experience;
         if (profile.WizardStep < nextStep) profile.WizardStep = nextStep;
         profile.UpdatedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
@@ -748,9 +805,10 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         return null;
     }
 
+    /// <summary>Yalnızca bu adımın alanlarının hataları kalır. Liste alanları ("Educations[0].Field") önekiyle eşlenir.</summary>
     private void KeepOnly(params string[] keys)
     {
-        foreach (var key in ModelState.Keys.Where(k => !keys.Contains(k)).ToList())
+        foreach (var key in ModelState.Keys.Where(k => !keys.Any(x => k == x || k.StartsWith(x + "[", StringComparison.Ordinal))).ToList())
             ModelState.Remove(key);
     }
 
@@ -776,6 +834,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             ContactEmail = p.ContactEmail,
             GithubUrl = p.GithubUrl,
             OtherLinks = p.OtherLinks,
+            Educations = p.Education.Ordered().Select(EducationRowVm.From).ToList(),
+            Experiences = p.Experience.Ordered().Select(ExperienceRowVm.From).ToList(),
         };
 
     [HttpGet("/ogrenci/basvurular")]
