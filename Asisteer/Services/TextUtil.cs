@@ -118,6 +118,12 @@ public static partial class TextUtil
         "için", "gibi", "olan", "olarak", "daha", "veya", "ile", "ancak", "çok", "kadar", "üzerinde", "üzerine",
         "proje", "projede", "projesi", "çalışma", "çalışmak", "istiyorum", "yapmak", "ilgili", "bilgi", "konusunda",
         "sahip", "arayan", "arıyoruz", "bunun", "olması", "olan", "ayrıca", "sonra", "önce",
+        // İngilizce dolgu sözcükleri: İngilizce yazılmış profil ve ilanlar bunlarla puan kazanmasın.
+        "that", "this", "with", "from", "have", "will", "would", "could", "should", "your", "their", "they", "them",
+        "these", "those", "there", "which", "what", "when", "where", "while", "about", "into", "also", "been", "being",
+        "more", "most", "such", "than", "then", "very", "some", "other", "only", "each", "both", "over", "under", "after",
+        "before", "using", "used", "based", "able", "like", "make", "made", "help", "want", "need", "looking", "interested",
+        "student", "students", "project", "projects", "work", "working", "experience", "knowledge", "skills", "including",
     ]);
 
     [GeneratedRegex(@"\s+")]

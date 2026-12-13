@@ -62,12 +62,12 @@ public static partial class Catalog
     public static bool IsCity(string? value) => value is not null && Cities.Contains(value);
 
     /// <summary>CV'deki adı listedeki kayıtla eşler. Tek karşılık yoksa null.</summary>
-    public static string? MatchUniversity(string raw) => Match(raw, Universities, UniversityAliases);
+    public static string? MatchUniversity(string raw) => Match(raw, Universities, UniversityAliases, englishWords: true);
 
     public static Department? MatchDepartment(string raw)
     {
         var name = Match(raw, Departments.Select(d => d.Name).ToList(), DepartmentAliases);
-        return name is null ? null : Departments.First(d => d.Name == name);
+        return name is null ? MatchDepartmentEnglish(raw) : Departments.First(d => d.Name == name);
     }
 
     private static readonly (string Alias, string Phrase)[] UniversityAliases =
@@ -101,9 +101,9 @@ public static partial class Catalog
         ("business administration", "isletme"),
     ];
 
-    private static string? Match(string raw, IReadOnlyList<string> catalog, (string Alias, string Phrase)[] aliases)
+    private static string? Match(string raw, IReadOnlyList<string> catalog, (string Alias, string Phrase)[] aliases, bool englishWords = false)
     {
-        var folded = Fold(raw);
+        var folded = englishWords ? string.Join(' ', Fold(raw).Split(' ').Select(UniversityWord)) : Fold(raw);
         var core = Core(folded);
         if (core.Length < 2 && folded.Length < 2) return null;
 

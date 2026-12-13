@@ -153,8 +153,12 @@ public static partial class MentorCvExtractor
         return "";
     }
 
+    private static readonly char[] TurkishLetters = ['ç', 'ğ', 'ı', 'ö', 'ş', 'ü', 'Ç', 'Ğ', 'İ', 'Ö', 'Ş', 'Ü'];
+
     private static string FindName(string[] lines)
     {
+        // Belgede Türkçeye özgü harf yoksa (İngilizce özgeçmiş) büyük harfli ad dilden bağımsız küçültülür: "SMITH" → "Smith".
+        var turkish = lines.Any(l => l.IndexOfAny(TurkishLetters) >= 0);
         foreach (var raw in lines.Take(10))
         {
             if (IsPrivate(raw) || raw.Contains(':')) continue;
@@ -168,7 +172,9 @@ public static partial class MentorCvExtractor
             if (Catalog.Cities.Any(c => PromptGuard.Fold(c) == folded)) continue;
             // TAMAMI BÜYÜK yazılmış adlar düzeltilir: "AYŞE YILMAZ" → "Ayşe Yılmaz".
             return string.Join(' ', words.Select(w => w.All(c => !char.IsLetter(c) || char.IsUpper(c))
-                ? char.ToUpper(w[0], Catalog.Tr) + w[1..].ToLower(Catalog.Tr)
+                ? (turkish
+                    ? char.ToUpper(w[0], Catalog.Tr) + w[1..].ToLower(Catalog.Tr)
+                    : char.ToUpperInvariant(w[0]) + w[1..].ToLowerInvariant())
                 : w));
         }
         return "";

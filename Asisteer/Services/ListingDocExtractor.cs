@@ -117,9 +117,9 @@ public static partial class ListingDocExtractor
     {
         var m = Regex.Match(f, @"(?<![0-9])(\d{1,3})\s*(?:hafta|week)", RegexOptions.CultureInvariant);
         if (m.Success && Num(m) is var w and >= 1 and <= 104 && !Regex.IsMatch(f[Math.Max(0, m.Index - 12)..m.Index], @"haftada|haftalik")) return w;
-        m = Regex.Match(f, @"(?<![0-9])(\d{1,2})\s*(?:ay|aylik|month)(?![a-z])", RegexOptions.CultureInvariant);
+        m = Regex.Match(f, @"(?<![0-9])(\d{1,2})\s*(?:ay|aylik|months?)(?![a-z])", RegexOptions.CultureInvariant);
         if (m.Success && Num(m) * 4 is var mw and >= 1 and <= 104) return mw;
-        m = Regex.Match(f, @"(?<![0-9])(\d)\s*(?:yil|yillik|year)(?![a-z])", RegexOptions.CultureInvariant);
+        m = Regex.Match(f, @"(?<![0-9])(\d)\s*(?:yil|yillik|years?)(?![a-z])", RegexOptions.CultureInvariant);
         if (m.Success && Num(m) * 52 is var yw and >= 1 and <= 104) return yw;
         return 0;
     }
@@ -131,7 +131,9 @@ public static partial class ListingDocExtractor
             @"haftada\s*(\d{1,2})\s*saat",
             @"haftalik[^0-9\n]{0,25}(\d{1,2})\s*saat",
             @"(\d{1,2})\s*saat\s*/\s*hafta",
-            @"(\d{1,2})\s*hours?\s*(?:per|a|/)\s*week",
+            @"(\d{1,2})\s*(?:hours?|hrs?)\s*(?:per|a|/|each)\s*week",
+            @"(\d{1,2})\s*(?:hours?|hrs?)\s*weekly",
+            @"weekly[^0-9\n]{0,25}(\d{1,2})\s*(?:hours?|hrs?)",
         })
         {
             var m = Regex.Match(f, p, RegexOptions.CultureInvariant);
@@ -164,7 +166,7 @@ public static partial class ListingDocExtractor
         if (Has(f, @"yuksek lisans (?:ogrenci|mezun|duzey|seviye)|master'?s? (?:student|degree)")) stages.Add(Stage.Masters);
         if (Has(f, @"doktora (?:ogrenci|aday|duzey|seviye)|phd (?:student|candidate)")) stages.Add(Stage.PhD);
         if (stages.Count == 0) return [];
-        var graduate = Has(f, @"mezun|graduate[ds]?\b");
+        var graduate = Has(f, @"mezun|(?<!under)graduate[ds]?\b");
         var student = Has(f, @"ogrenci|student") || !graduate;
         var keys = new List<string>();
         foreach (var s in stages)
@@ -193,7 +195,29 @@ public static partial class ListingDocExtractor
             if (Regex.IsMatch(text, @"(?<![a-z])" + Regex.Escape(name) + @"(?![a-z])", RegexOptions.CultureInvariant) && !ids.Contains(d.Id)) ids.Add(d.Id);
             if (ids.Count >= 10) break;
         }
+        // İngilizce bölüm adları ("Computer Engineering students") aynı satırlarda aranır.
+        var plain = " " + string.Join(" \n ", text.Split('\n').Select(Catalog.FoldPlain)) + " ";
+        foreach (var (tr, names) in Catalog.DepartmentEnglishNames.OrderByDescending(x => x.Value.Max(n => n.Length)))
+        {
+            if (ids.Count >= 10) break;
+            var d = Catalog.Departments.FirstOrDefault(x => x.Name == tr);
+            if (d is null || ids.Contains(d.Id)) continue;
+            if (names.Any(n => n.Length >= 5 && EnglishDepartmentMentioned(plain, n))) ids.Add(d.Id);
+        }
         return ids;
+    }
+
+    /// <summary>
+    /// Birden çok sözcüklü ad ("computer engineering") metinde geçmesi yeterli. Tek sözcüklü ad ("physics", "architecture")
+    /// yalnızca bölüm ya da öğrenciyle birlikte yazılmışsa sayılır: "software architecture" Mimarlık bölümü değildir.
+    /// </summary>
+    private static bool EnglishDepartmentMentioned(string plain, string name)
+    {
+        if (name.Contains(' ')) return plain.Contains(" " + name + " ", StringComparison.Ordinal);
+        var n = Regex.Escape(name);
+        return Regex.IsMatch(plain,
+            $@"(?:department|faculty|school|students?|graduates?|majors?|degree|background) (?:of |in )?{n}\b|\b{n} (?:department|students?|graduates?|majors?|degree|background)",
+            RegexOptions.CultureInvariant);
     }
 
     private static Compensation? FindCompensation(string[] lines, string f, out string note)

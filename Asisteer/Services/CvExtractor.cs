@@ -92,7 +92,159 @@ public static partial class CvExtractor
         ("html", "HTML / CSS"),
         ("css", "HTML / CSS"),
         ("nlp", "Doğal dil işleme"),
+        // İngilizce CV'lerde sık geçen ve listede Türkçe adıyla duran beceriler
+        ("medical image processing", "Tıbbi görüntü işleme"),
+        ("medical image analysis", "Tıbbi görüntü işleme"),
+        ("big data", "Büyük veri (Spark)"),
+        ("apache spark", "Büyük veri (Spark)"),
+        ("parallel programming", "Paralel programlama"),
+        ("compilers", "Derleyiciler"),
+        ("object-oriented programming", "Nesne yönelimli tasarım"),
+        ("oop", "Nesne yönelimli tasarım"),
+        ("requirements analysis", "Gereksinim analizi"),
+        ("business analysis", "İş analizi"),
+        ("process modeling", "Süreç modelleme (BPMN)"),
+        ("bpmn", "Süreç modelleme (BPMN)"),
+        ("robotics", "Robotik"),
+        ("sensor integration", "Sensör entegrasyonu"),
+        ("pid control", "PID ayarı"),
+        ("plc programming", "PLC programlama"),
+        ("power electronics", "Güç elektroniği"),
+        ("analog circuit design", "Analog devre tasarımı"),
+        ("digital circuit design", "Dijital devre tasarımı"),
+        ("pcb design", "PCB tasarımı"),
+        ("communication systems", "Haberleşme sistemleri"),
+        ("renewable energy", "Yenilenebilir enerji sistemleri"),
+        ("microcontroller programming", "Mikrodenetleyici programlama"),
+        ("real-time systems", "Gerçek zamanlı sistemler"),
+        ("internet of things", "IoT"),
+        ("technical drawing", "Teknik resim"),
+        ("finite element method", "Sonlu elemanlar analizi"),
+        ("fea", "Sonlu elemanlar analizi"),
+        ("computational fluid dynamics", "Hesaplamalı akışkanlar dinamiği (CFD)"),
+        ("cfd", "Hesaplamalı akışkanlar dinamiği (CFD)"),
+        ("heat transfer", "Isı transferi"),
+        ("vibration analysis", "Titreşim analizi"),
+        ("cnc programming", "CNC programlama"),
+        ("3d printing", "3B yazıcı"),
+        ("additive manufacturing", "Eklemeli imalat"),
+        ("quality control", "Kalite kontrol"),
+        ("lean manufacturing", "Yalın üretim"),
+        ("aerodynamics", "Aerodinamik"),
+        ("composite materials", "Kompozit malzemeler"),
+        ("structural analysis", "Yapısal analiz"),
+        ("earthquake engineering", "Deprem mühendisliği"),
+        ("geotechnics", "Geoteknik"),
+        ("geotechnical engineering", "Geoteknik"),
+        ("hydraulics", "Hidrolik"),
+        ("construction management", "Yapım yönetimi"),
+        ("geographic information systems", "Coğrafi bilgi sistemleri"),
+        ("gis", "Coğrafi bilgi sistemleri"),
+        ("remote sensing", "Uzaktan algılama"),
+        ("photogrammetry", "Fotogrametri"),
+        ("optimization", "Optimizasyon"),
+        ("linear programming", "Doğrusal programlama"),
+        ("simulation modeling", "Simülasyon modelleme"),
+        ("supply chain management", "Tedarik zinciri yönetimi"),
+        ("production planning", "Üretim planlama"),
+        ("quality management", "Kalite yönetimi"),
+        ("six sigma", "Altı Sigma"),
+        ("ergonomics", "Ergonomi"),
+        ("decision analysis", "Karar analizi"),
+        ("thermodynamics", "Termodinamik"),
+        ("process control", "Proses kontrolü"),
+        ("reactor design", "Reaktör tasarımı"),
+        ("wastewater treatment", "Su ve atık su arıtımı"),
+        ("life cycle assessment", "Yaşam döngüsü analizi"),
+        ("sustainability", "Sürdürülebilirlik"),
+        ("food microbiology", "Gıda mikrobiyolojisi"),
+        ("food analysis", "Gıda analizi"),
+        ("materials characterization", "Malzeme karakterizasyonu"),
+        ("polymers", "Polimerler"),
+        ("nanomaterials", "Nanomalzemeler"),
+        ("cell culture", "Hücre kültürü"),
+        ("dna isolation", "DNA izolasyonu"),
+        ("gel electrophoresis", "Jel elektroforezi"),
+        ("microscopy", "Mikroskopi"),
+        ("cloning", "Klonlama"),
+        ("bioinformatics", "Biyoinformatik"),
+        ("sequence analysis", "Dizi analizi"),
+        ("genomic data analysis", "Genomik veri analizi"),
+        ("phylogenetics", "Filogenetik"),
+        ("biosignal processing", "Biyosinyal işleme"),
+        ("biomaterials", "Biyomalzemeler"),
+        ("medical device design", "Medikal cihaz tasarımı"),
+        ("biomechanics", "Biyomekanik"),
+        ("clinical research", "Klinik çalışma tasarımı"),
+        ("systematic review", "Sistematik derleme"),
+        ("meta-analysis", "Meta-analiz"),
+        ("meta analysis", "Meta-analiz"),
+        ("biostatistics", "Biyoistatistik"),
+        ("survival analysis", "Sağkalım analizi"),
+        ("pharmacology", "Farmakoloji"),
+        ("patient care", "Hasta bakımı"),
+        ("survey design", "Anket tasarımı"),
+        ("data collection", "Veri toplama"),
+        ("report writing", "Rapor yazımı"),
+        ("english", "İngilizce"),
+        ("german", "Almanca"),
+        ("french", "Fransızca"),
+        ("arabic", "Arapça"),
+        ("russian", "Rusça"),
+        ("spanish", "İspanyolca"),
+        ("italian", "İtalyanca"),
+        ("japanese", "Japonca"),
+        ("chinese", "Çince"),
+        ("korean", "Korece"),
     ];
+
+    private static readonly string[] SkillSectionHeads =
+    [
+        "skills", "technical skills", "core skills", "key skills", "skills and tools", "tools and technologies", "technologies",
+        "competencies", "core competencies", "beceriler", "teknik beceriler", "yetenekler", "yetkinlikler", "bilgisayar becerileri",
+    ];
+
+    private static readonly string[] OtherSectionHeads =
+    [
+        "experience", "work experience", "professional experience", "education", "projects", "languages", "references",
+        "certificates", "certifications", "publications", "awards", "interests", "hobbies", "summary", "profile", "about me",
+        "deneyim", "is deneyimi", "egitim", "projeler", "diller", "yabanci diller", "referanslar", "sertifikalar", "yayinlar",
+        "oduller", "ilgi alanlari", "hobiler", "hakkimda", "ozet",
+    ];
+
+    /// <summary>
+    /// "Skills / Beceriler" bölümünde yazılı, listede olmayan beceriler ("Image Analysis", "OpenCV"). Bölüm başlığından sonraki
+    /// en fazla 6 satır, başka bir bölüm başlığına kadar okunur. Listedeki bir beceriye denk gelen yazım tekrar eklenmez.
+    /// </summary>
+    private static IEnumerable<string> SkillSectionItems(string text)
+    {
+        var lines = text.Split('\n');
+        for (var i = 0; i < lines.Length; i++)
+        {
+            var line = lines[i].Trim();
+            var colon = line.IndexOf(':');
+            var head = Catalog.FoldPlain(colon > 0 ? line[..colon] : line);
+            if (!SkillSectionHeads.Contains(head)) continue;
+            var chunk = new List<string>();
+            if (colon > 0 && colon < line.Length - 1) chunk.Add(line[(colon + 1)..]);
+            for (var j = i + 1; j < lines.Length && j <= i + 6; j++)
+            {
+                var next = lines[j].Trim();
+                if (next.Length == 0) continue;
+                var nc = next.IndexOf(':');
+                var nextHead = Catalog.FoldPlain(nc > 0 ? next[..nc] : next);
+                if (OtherSectionHeads.Contains(nextHead) || SkillSectionHeads.Contains(nextHead)) break;
+                chunk.Add(nc > 0 && nc < 30 ? next[(nc + 1)..] : next);
+            }
+            foreach (var item in string.Join(",", chunk).Split([',', ';', '•', '·', '|', '\t'], StringSplitOptions.RemoveEmptyEntries))
+            {
+                var t = item.Trim(' ', '.', '-', '–', '*', '(', ')');
+                if (t.Length is < 2 or > 40 || t.Count(ch => ch == ' ') > 4 || t.Contains(':') || t.All(ch => !char.IsLetter(ch))) continue;
+                yield return t;
+            }
+            yield break;
+        }
+    }
 
     private static readonly Lazy<IReadOnlyList<(string City, string Folded)>> FoldedCities = new(() =>
         Catalog.Cities
@@ -173,8 +325,37 @@ public static partial class CvExtractor
             }
         }
 
+        // İngilizce bölüm adı ("Computer Engineering", "B.Sc. in Physics"): yalnızca okul ya da derece geçen satırlarda aranır,
+        // "Work History" gibi başlıklar Tarih bölümü sayılmasın diye.
+        if (dept is null)
+        {
+            for (var i = 0; i < lines.Length && dept is null; i++)
+            {
+                var context = lines[i] + (i + 1 < lines.Length ? " " + lines[i + 1] : "");
+                if (!MentionsSchoolOrDegree(context)) continue;
+                dept = Catalog.MatchDepartmentEnglish(lines[i]);
+                if (dept is null && i + 1 < lines.Length && MentionsSchoolOrDegree(lines[i]))
+                    dept = Catalog.MatchDepartmentEnglish(lines[i + 1]);
+            }
+        }
+
         return (university, dept);
     }
+
+    private static bool MentionsSchoolOrDegree(string text)
+    {
+        var words = (" " + Catalog.FoldPlain(text) + " ");
+        foreach (var w in DegreeWords)
+            if (words.Contains(" " + w + " ", StringComparison.Ordinal)) return true;
+        return false;
+    }
+
+    private static readonly string[] DegreeWords =
+    [
+        "university", "universite", "universitesi", "college", "faculty", "department", "bachelor", "bachelors", "master", "masters",
+        "b sc", "bsc", "b s", "b eng", "beng", "b a", "m sc", "msc", "m s", "m eng", "meng", "ph d", "phd", "doctorate", "doctoral",
+        "degree", "major", "undergraduate", "graduate", "lisans", "bolumu", "fakultesi",
+    ];
 
     /// <summary>Listedeki okulun ayırt edici sözcükleri parçada ayrı sözcük olarak durmalı. En uzun karşılık kalır.</summary>
     private static (string? Name, int Score) MatchUniversityWords(string segment)
@@ -227,8 +408,9 @@ public static partial class CvExtractor
     {
         var set = new HashSet<string>(StringComparer.Ordinal);
         var folded = FoldAscii(raw);
+        // İngilizce üniversite adlarındaki genel sözcükler Türkçeye çevrilir: "Technical" → "teknik".
         foreach (var word in WordSplitRegex().Split(folded))
-            if (word.Length > 0) set.Add(word);
+            if (word.Length > 0) set.Add(Catalog.UniversityWord(word));
         return set;
     }
 
@@ -283,6 +465,14 @@ public static partial class CvExtractor
         {
             if (ContainsSkillToken(text, alias))
                 Add(skill);
+            if (found.Count >= 20) return found;
+        }
+
+        foreach (var item in SkillSectionItems(text))
+        {
+            var known = AllCatalogSkills.Value.Any(k => ContainsSkillToken(item, k))
+                || SkillAliases.Any(a => ContainsSkillToken(item, a.Alias));
+            if (!known) Add(item);
             if (found.Count >= 20) return found;
         }
 
@@ -372,13 +562,18 @@ public static partial class CvExtractor
     {
         var folded = FoldAscii(text);
         Stage? stage = null;
-        if (FindBounded(folded, "doktora", StringComparison.Ordinal) || FindBounded(folded, "phd", StringComparison.Ordinal))
+        // "B.Sc.", "M.Sc.", "Ph.D." gibi yazımlar noktasız biçime getirilerek de aranır.
+        var plain = " " + Catalog.FoldPlain(text) + " ";
+        bool Plain(params string[] ws) => ws.Any(w => plain.Contains(" " + w + " ", StringComparison.Ordinal));
+        if (FindBounded(folded, "doktora", StringComparison.Ordinal) || FindBounded(folded, "phd", StringComparison.Ordinal) || Plain("ph d", "doctorate", "doctoral"))
             stage = Data.Stage.PhD;
-        else if (FindBounded(folded, "yuksek lisans", StringComparison.Ordinal) || FindBounded(folded, "master", StringComparison.Ordinal) || FindBounded(folded, "msc", StringComparison.Ordinal))
+        else if (FindBounded(folded, "yuksek lisans", StringComparison.Ordinal) || FindBounded(folded, "master", StringComparison.Ordinal) || FindBounded(folded, "msc", StringComparison.Ordinal)
+            || Plain("m sc", "masters", "m eng", "meng", "mba", "m a"))
             stage = Data.Stage.Masters;
         else if (FindBounded(folded, "on lisans", StringComparison.Ordinal) || FindBounded(folded, "onlisans", StringComparison.Ordinal) || FindBounded(folded, "associate", StringComparison.Ordinal))
             stage = Data.Stage.Associate;
-        else if (FindBounded(folded, "lisans", StringComparison.Ordinal) || FindBounded(folded, "bachelor", StringComparison.Ordinal) || FindBounded(folded, "bsc", StringComparison.Ordinal))
+        else if (FindBounded(folded, "lisans", StringComparison.Ordinal) || FindBounded(folded, "bachelor", StringComparison.Ordinal) || FindBounded(folded, "bsc", StringComparison.Ordinal)
+            || Plain("b sc", "bachelors", "b eng", "beng", "b a", "b s", "undergraduate"))
             stage = Data.Stage.Undergraduate;
 
         // "Lise mezunu" süren üniversite eğitimini mezun yapmaz; o satırlar mezuniyet aramasından çıkarılır.
@@ -395,7 +590,8 @@ public static partial class CvExtractor
             || FindBounded(folded, "ogrencisi", StringComparison.Ordinal)
             || FindBounded(folded, "ogrencisiyim", StringComparison.Ordinal)
             || FindBounded(folded, "student", StringComparison.Ordinal)
-            || FindBounded(folded, "devam ediyor", StringComparison.Ordinal))
+            || FindBounded(folded, "devam ediyor", StringComparison.Ordinal)
+            || FindBounded(folded, "expected", StringComparison.Ordinal))
             status = StudyStatus.Student;
 
         return (stage, status);
