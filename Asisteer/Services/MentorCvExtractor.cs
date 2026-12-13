@@ -113,7 +113,7 @@ public static partial class MentorCvExtractor
         if (fields.Count == 0)
         {
             var general = CvExtractor.Extract(text);
-            fields = general.Skills.Take(MaxFields).Select(s => s.ToLower(Catalog.Tr)).ToList();
+            fields = general.Skills.Take(MaxFields).Select(s => TextUtil.Lower(s)).ToList();
             if (department.Length == 0 && general.DepartmentId is int id)
                 department = Catalog.Departments.FirstOrDefault(d => d.Id == id)?.Name ?? "";
             if (city.Length == 0 && Catalog.IsCity(general.City)) city = general.City!;
@@ -259,7 +259,7 @@ public static partial class MentorCvExtractor
             .Select(f => f.Trim(' ', '.', '-', '–', '*'))
             .Select(f => Spaces().Replace(f, " "))
             .Where(f => f.Length is >= 2 and <= 40 && !IsPrivate(f))
-            .Select(f => f.ToLower(Catalog.Tr))
+            .Select(f => TextUtil.Lower(f))
             .Distinct()
             .Take(MaxFields)
             .ToList();

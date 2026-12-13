@@ -6,12 +6,29 @@ namespace Asisteer.Services;
 
 public static partial class TextUtil
 {
-    /// <summary>Virgül ya da satır sonuyla ayrılmış etiketleri temizler: küçük harf (tr), tekrarsız, en fazla 40 karakter.</summary>
+    /// <summary>
+    /// Küçük harfe çevirir. Türkçeye özgü harf (ç, ğ, ı, İ, ö, ş, ü) içeren sözcük Türkçe kuralıyla (I → ı),
+    /// içermeyen sözcük dilden bağımsız kuralla (I → i) çevrilir: "Image Analysis" → "image analysis", "IŞIK" → "ışık".
+    /// </summary>
+    public static string Lower(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return "";
+        return WordRegex().Replace(text, m => m.Value.IndexOfAny(TurkishLetters) >= 0
+            ? m.Value.ToLower(Catalog.Tr)
+            : m.Value.ToLowerInvariant());
+    }
+
+    private static readonly char[] TurkishLetters = ['ç', 'ğ', 'ı', 'ö', 'ş', 'ü', 'Ç', 'Ğ', 'İ', 'Ö', 'Ş', 'Ü'];
+
+    [GeneratedRegex(@"\p{L}+")]
+    private static partial Regex WordRegex();
+
+    /// <summary>Virgül ya da satır sonuyla ayrılmış etiketleri temizler: küçük harf (Lower), tekrarsız, en fazla 40 karakter.</summary>
     public static List<string> ParseTags(string? input, int max = 20)
     {
         if (string.IsNullOrWhiteSpace(input)) return [];
         return input.Split([',', ';', '\n', '\r'], StringSplitOptions.RemoveEmptyEntries)
-            .Select(t => WhitespaceRegex().Replace(t.Trim(), " ").ToLower(Catalog.Tr))
+            .Select(t => Lower(WhitespaceRegex().Replace(t.Trim(), " ")))
             .Where(t => t.Length is >= 2 and <= 40)
             .Distinct()
             .Take(max)
@@ -66,7 +83,7 @@ public static partial class TextUtil
         return true;
     }
 
-    public static string NormalizeCity(string? city) => (city ?? "").Trim().ToLower(Catalog.Tr);
+    public static string NormalizeCity(string? city) => Lower((city ?? "").Trim());
 
     public static string Slugify(string title)
     {
@@ -90,7 +107,7 @@ public static partial class TextUtil
     public static HashSet<string> Tokens(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return [];
-        return TokenRegex().Matches(text.ToLower(Catalog.Tr))
+        return TokenRegex().Matches(Lower(text))
             .Select(m => m.Value)
             .Where(t => t.Length >= 4 && !StopWords.Contains(t))
             .ToHashSet();

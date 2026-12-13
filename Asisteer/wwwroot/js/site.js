@@ -1,13 +1,21 @@
 // Asisteer: küçük arayüz yardımcıları.
+
+// Küçük harf: Türkçeye özgü harf içeren sözcük Türkçe kuralıyla (I → ı), diğerleri dilden bağımsız (I → i).
+// "Image Analysis" → "image analysis", "IŞIK" → "ışık". Sunucudaki TextUtil.Lower ile aynı kural.
+function asisteerLower(s) {
+    return (s || "").replace(/\p{L}+/gu, function (w) {
+        return /[çğışöüÇĞİŞÖÜ]/.test(w) ? w.toLocaleLowerCase("tr-TR") : w.toLowerCase();
+    });
+}
 document.addEventListener("DOMContentLoaded", function () {
     // Liste süzme: <input data-filter-list="#id"> yazdıkça hedef listedeki etiketleri süzer.
     document.querySelectorAll("[data-filter-list]").forEach(function (input) {
         var target = document.querySelector(input.getAttribute("data-filter-list"));
         if (!target) return;
         input.addEventListener("input", function () {
-            var q = input.value.toLocaleLowerCase("tr-TR").trim();
+            var q = asisteerLower(input.value).trim();
             target.querySelectorAll("[data-filter-item]").forEach(function (item) {
-                var text = item.textContent.toLocaleLowerCase("tr-TR");
+                var text = asisteerLower(item.textContent);
                 item.style.display = !q || text.indexOf(q) !== -1 ? "" : "none";
             });
         });
@@ -589,7 +597,7 @@ function initSkillPicker(root) {
     var max = parseInt(root.getAttribute("data-max"), 10) || 20;
     // Akademisyenin çalışma alanları gibi başka listeler için sözcük: "beceri" yerine "alan".
     var noun = root.getAttribute("data-skill-noun") || "beceri";
-    var lower = function (s) { return s.toLocaleLowerCase("tr-TR").trim(); };
+    var lower = function (s) { return asisteerLower(s).trim(); };
     var el = function (sel) { return root.querySelector(sel); };
 
     var groupsByKey = {};
@@ -824,7 +832,7 @@ function initCombo(root) {
     var list = root.querySelector("[data-combo-list]");
     var custom = root.querySelector("[data-combo-custom]");
     var otherBtn = root.querySelector("[data-combo-other]");
-    var lower = function (s) { return (s || "").toLocaleLowerCase("tr-TR").trim(); };
+    var lower = function (s) { return asisteerLower(s).trim(); };
     var items = [];
     var valueInput = null;
     var select = null;

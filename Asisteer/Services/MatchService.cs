@@ -60,7 +60,7 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
         // İlgi ve metin örtüşmesi (20). Ortak beceriler cümlede ayrıca sayıldığı için çıkarılır.
         var studentTokens = TextUtil.Tokens($"{s.Goal} {s.Bio} {string.Join(' ', s.Skills)}");
         var listingTokens = TextUtil.Tokens($"{l.Title} {l.Description} {string.Join(' ', l.Skills)}");
-        var skillWords = common.Select(x => x.ToLower(Catalog.Tr)).ToList();
+        var skillWords = common.Select(x => TextUtil.Lower(x)).ToList();
         var shared = studentTokens.Intersect(listingTokens)
             .Where(t => !skillWords.Any(skill => skill.Contains(t, StringComparison.Ordinal)))
             .OrderBy(t => t, StringComparer.Create(Catalog.Tr, false))
@@ -106,7 +106,7 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
 
         var studentTokens = TextUtil.Tokens($"{s.Goal} {s.Bio} {string.Join(' ', s.Skills)}");
         var listingTokens = TextUtil.Tokens($"{l.Title} {l.Description} {string.Join(' ', l.Skills)}");
-        var skillWords = common.Select(x => x.ToLower(Catalog.Tr)).ToList();
+        var skillWords = common.Select(x => TextUtil.Lower(x)).ToList();
         var shared = studentTokens.Intersect(listingTokens)
             .Where(t => !skillWords.Any(skill => skill.Contains(t, StringComparison.Ordinal)))
             .OrderBy(t => t, StringComparer.Create(Catalog.Tr, false))
@@ -165,7 +165,7 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
     }
 
     private static string NormalizeSkill(string value) =>
-        string.Join(' ', value.Trim().ToLower(Catalog.Tr).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        string.Join(' ', TextUtil.Lower(value.Trim()).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
     /// <summary>Öğrencinin tüm yayındaki ilanlarla eşleşmelerini yeniden hesaplar ve saklar.</summary>
     public async Task<RankOutcome> RecomputeForStudentAsync(Guid studentId)
