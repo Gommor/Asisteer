@@ -155,8 +155,10 @@ public static partial class Catalog
     public static string FoldPlain(string raw)
     {
         var sb = new System.Text.StringBuilder(raw.Length);
-        foreach (var ch in raw.ToLowerInvariant())
+        foreach (var original in raw)
         {
+            // "İ".ToLowerInvariant() "i" + birleşik nokta verir; harf harf çevrilir.
+            var ch = original is 'İ' or 'I' ? 'i' : char.ToLowerInvariant(original);
             var c = ch switch
             {
                 'ç' => 'c', 'ğ' => 'g', 'ı' => 'i', 'ö' => 'o', 'ş' => 's', 'ü' => 'u', 'â' => 'a', 'î' => 'i', 'û' => 'u',

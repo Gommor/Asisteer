@@ -1,0 +1,100 @@
+using System.Globalization;
+
+namespace Asisteer.Data;
+
+/// <summary>Eğitim kaydının düzeyi.</summary>
+public enum EducationLevel { Associate = 0, Bachelor = 1, Master = 2, PhD = 3, Other = 4 }
+
+/// <summary>Deneyimin türü: akademik görev, sektör deneyimi ya da diğer.</summary>
+public enum ExperienceKind { Academic = 0, Industry = 1, Other = 2 }
+
+/// <summary>Akademisyen profilindeki bir eğitim kaydı (lisans, yüksek lisans, doktora…). Profilde JSON olarak saklanır.</summary>
+public sealed class EducationEntry
+{
+    public const int MaxEntries = 10;
+    public const int MaxText = 160;
+    public const int MaxThesis = 300;
+
+    public EducationLevel Level { get; set; }
+    /// <summary>Bölüm ya da program ("Bilgisayar Mühendisliği").</summary>
+    public string Field { get; set; } = "";
+    public string Institution { get; set; } = "";
+    public int? StartYear { get; set; }
+    public int? EndYear { get; set; }
+    /// <summary>Sürüyor: bitiş yılı yok.</summary>
+    public bool Ongoing { get; set; }
+    public string? Thesis { get; set; }
+}
+
+/// <summary>Akademisyen profilindeki bir deneyim kaydı: çalıştığı yer, görevi ve zaman aralığı. Profilde JSON olarak saklanır.</summary>
+public sealed class ExperienceEntry
+{
+    public const int MaxEntries = 15;
+    public const int MaxText = 160;
+    public const int MaxSummary = 400;
+
+    public string Title { get; set; } = "";
+    public string Organization { get; set; } = "";
+    /// <summary>Fakülte, bölüm ya da birim (isteğe bağlı).</summary>
+    public string? Unit { get; set; }
+    public ExperienceKind Kind { get; set; }
+    public int? StartYear { get; set; }
+    public int? StartMonth { get; set; }
+    public int? EndYear { get; set; }
+    public int? EndMonth { get; set; }
+    /// <summary>Halen bu görevde.</summary>
+    public bool Current { get; set; }
+    public string? Summary { get; set; }
+}
+
+public static class CareerLabels
+{
+    private static readonly string[] Months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+
+    public static string Label(this EducationLevel v) => v switch
+    {
+        EducationLevel.Associate => "Ön lisans",
+        EducationLevel.Bachelor => "Lisans",
+        EducationLevel.Master => "Yüksek lisans",
+        EducationLevel.PhD => "Doktora",
+        _ => "Diğer",
+    };
+
+    public static string Label(this ExperienceKind v) => v switch
+    {
+        ExperienceKind.Academic => "Akademik",
+        ExperienceKind.Industry => "Sektör",
+        _ => "Diğer",
+    };
+
+    public static string MonthName(int month) => month is >= 1 and <= 12 ? Months[month - 1] : "";
+
+    private static string Point(int? year, int? month) =>
+        year is not int y ? "" : month is int m and >= 1 and <= 12 ? $"{Months[m - 1]} {y}" : y.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>"2017 – 2024", "Ağu 2022 – Şub 2023", "2025 – Halen".</summary>
+    public static string Period(this EducationEntry e)
+    {
+        var start = Point(e.StartYear, null);
+        var end = e.Ongoing ? "Devam ediyor" : Point(e.EndYear, null);
+        return start.Length > 0 && end.Length > 0 ? $"{start} – {end}" : start.Length > 0 ? start : end;
+    }
+
+    public static string Period(this ExperienceEntry e)
+    {
+        var start = Point(e.StartYear, e.StartMonth);
+        var end = e.Current ? "Halen" : Point(e.EndYear, e.EndMonth);
+        return start.Length > 0 && end.Length > 0 ? $"{start} – {end}" : start.Length > 0 ? start : end;
+    }
+
+    /// <summary>Yeniden eskiye: sürenler önce, sonra bitiş, sonra başlangıç yılı.</summary>
+    public static IEnumerable<ExperienceEntry> Ordered(this IEnumerable<ExperienceEntry> items) => items
+        .OrderByDescending(e => e.Current)
+        .ThenByDescending(e => (e.EndYear ?? e.StartYear ?? 0) * 100 + (e.EndMonth ?? e.StartMonth ?? 0))
+        .ThenByDescending(e => (e.StartYear ?? 0) * 100 + (e.StartMonth ?? 0));
+
+    public static IEnumerable<EducationEntry> Ordered(this IEnumerable<EducationEntry> items) => items
+        .OrderByDescending(e => e.Ongoing)
+        .ThenByDescending(e => e.EndYear ?? e.StartYear ?? 0)
+        .ThenByDescending(e => e.Level);
+}

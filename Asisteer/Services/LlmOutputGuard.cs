@@ -444,8 +444,106 @@ public static class LlmOutputGuard
         var about = CleanOutput(Str(root, "about"), report, known: null, MentorAboutMax);
         if (HasDecisionLanguage(about) || about.Length < 20) about = "";
 
-        return new Validated<MentorCvSuggestion>(new MentorCvSuggestion(fullName, title, institution, department, city, fields, about), report);
+        var education = ValidateEducation(root, grounding, report);
+        var experience = ValidateExperience(root, grounding, report);
+
+        return new Validated<MentorCvSuggestion>(new MentorCvSuggestion(fullName, title, institution, department, city, fields, about)
+        {
+            Education = education,
+            Experience = experience,
+        }, report);
     }
+
+    /// <summary>
+    /// Eğitim kayıtları: kurum ve bölüm belgede geçmeli, yıllar belgede yazılı ve makul aralıkta olmalı. Dayanağı olmayan
+    /// kayıt atılır. Kurum ve bölüm sitedeki yazıma getirilir.
+    /// </summary>
+    private static List<EducationEntry> ValidateEducation(JsonElement root, Grounding? grounding, OutputReport report)
+    {
+        var list = new List<EducationEntry>();
+        if (!root.TryGetProperty("education", out var arr) || arr.ValueKind != JsonValueKind.Array) return list;
+        foreach (var item in arr.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object) continue;
+            var institution = GroundedField(Str(item, "institution"), EducationEntry.MaxText, grounding, report);
+            if (institution.Length < 3) continue;
+            var field = GroundedField(Str(item, "field"), EducationEntry.MaxText, grounding, report);
+            var thesis = GroundedField(Str(item, "thesis"), EducationEntry.MaxThesis, grounding, report);
+            var level = Enum.TryParse<EducationLevel>(Str(item, "level"), true, out var lv) && Enum.IsDefined(lv) ? lv : EducationLevel.Other;
+            var ongoing = Bool(item, "ongoing");
+            var entry = new EducationEntry
+            {
+                Level = level,
+                Field = field,
+                Institution = institution,
+                StartYear = Year(item, "startYear", grounding, report),
+                EndYear = ongoing ? null : Year(item, "endYear", grounding, report),
+                Ongoing = ongoing,
+                Thesis = thesis.Length == 0 ? null : thesis,
+            };
+            if (entry is { StartYear: int a, EndYear: int b } && b < a) entry.EndYear = null;
+            list.Add(Asisteer.Services.CareerExtractor.Normalize(entry));
+            if (list.Count >= EducationEntry.MaxEntries) break;
+        }
+        return list;
+    }
+
+    /// <summary>Deneyim kayıtları: görev ve kurum belgede geçmeli, yıllar belgede yazılı olmalı; özet temizlenir.</summary>
+    private static List<ExperienceEntry> ValidateExperience(JsonElement root, Grounding? grounding, OutputReport report)
+    {
+        var list = new List<ExperienceEntry>();
+        if (!root.TryGetProperty("experience", out var arr) || arr.ValueKind != JsonValueKind.Array) return list;
+        foreach (var item in arr.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object) continue;
+            var title = GroundedField(Str(item, "title"), ExperienceEntry.MaxText, grounding, report);
+            var organization = GroundedField(Str(item, "organization"), ExperienceEntry.MaxText, grounding, report);
+            if (title.Length < 2 || organization.Length < 2) continue;
+            var unit = GroundedField(Str(item, "unit"), ExperienceEntry.MaxText, grounding, report);
+            var kind = Enum.TryParse<ExperienceKind>(Str(item, "kind"), true, out var k) && Enum.IsDefined(k) ? k : ExperienceKind.Other;
+            var current = Bool(item, "current");
+            var summary = CleanOutput(Str(item, "summary"), report, known: null, ExperienceEntry.MaxSummary);
+            if (HasDecisionLanguage(summary)) summary = "";
+            var entry = new ExperienceEntry
+            {
+                Title = title,
+                Organization = organization,
+                Unit = unit.Length == 0 ? null : unit,
+                Kind = kind,
+                StartYear = Year(item, "startYear", grounding, report),
+                StartMonth = Month(item, "startMonth"),
+                EndYear = current ? null : Year(item, "endYear", grounding, report),
+                EndMonth = current ? null : Month(item, "endMonth"),
+                Current = current,
+                Summary = summary.Length == 0 ? null : summary,
+            };
+            if (entry.StartYear is null) entry.StartMonth = null;
+            if (entry.EndYear is null) entry.EndMonth = null;
+            if (entry is { StartYear: int a, EndYear: int b } && b < a) { entry.EndYear = null; entry.EndMonth = null; }
+            list.Add(Asisteer.Services.CareerExtractor.Normalize(entry));
+            if (list.Count >= ExperienceEntry.MaxEntries) break;
+        }
+        return list;
+    }
+
+    /// <summary>Yıl 1950 ile gelecek 7 yıl arasında olmalı ve belgede yazılı olmalı; değilse boş.</summary>
+    private static int? Year(JsonElement item, string name, Grounding? grounding, OutputReport report)
+    {
+        if (!item.TryGetProperty(name, out var el) || el.ValueKind != JsonValueKind.Number || !el.TryGetInt32(out var y) || y == 0) return null;
+        if (y < 1950 || y > DateTime.UtcNow.Year + 7) { report.UngroundedItems++; return null; }
+        if (grounding is not null && !grounding.Corpus.Contains(y.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal))
+        {
+            report.UngroundedItems++;
+            return null;
+        }
+        return y;
+    }
+
+    private static int? Month(JsonElement item, string name) =>
+        item.TryGetProperty(name, out var el) && el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out var m) && m is >= 1 and <= 12 ? m : null;
+
+    private static bool Bool(JsonElement item, string name) =>
+        item.TryGetProperty(name, out var el) && el.ValueKind == JsonValueKind.True;
 
     /// <summary>Unvan listedeki bir yazımla eşleşirse o yazım kullanılır; değilse belgede geçiyorsa olduğu gibi kalır.</summary>
     private static string ResolveTitle(string raw, Grounding? grounding, OutputReport report)

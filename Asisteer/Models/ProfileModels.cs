@@ -83,6 +83,55 @@ public class MentorProfileVm
 
     /// <summary>Profil kaydından sonra ilan sayfası açılır.</summary>
     public bool ContinueToListing { get; set; }
+
+    /// <summary>Eğitim satırları (birden çok üniversite olabilir). Boş satırlar kaydedilmez.</summary>
+    public List<EducationRowVm> Educations { get; set; } = [];
+
+    /// <summary>Deneyim satırları: çalıştığı yerler ve zaman aralıkları. Boş satırlar kaydedilmez.</summary>
+    public List<ExperienceRowVm> Experiences { get; set; } = [];
+}
+
+public class EducationRowVm
+{
+    public EducationLevel? Level { get; set; }
+    public string? Field { get; set; }
+    public string? Institution { get; set; }
+    public int? StartYear { get; set; }
+    public int? EndYear { get; set; }
+    public bool Ongoing { get; set; }
+    public string? Thesis { get; set; }
+
+    public bool IsBlank => string.IsNullOrWhiteSpace(Field) && string.IsNullOrWhiteSpace(Institution)
+        && StartYear is null && EndYear is null && string.IsNullOrWhiteSpace(Thesis);
+
+    public static EducationRowVm From(EducationEntry e) => new()
+    {
+        Level = e.Level, Field = e.Field, Institution = e.Institution, StartYear = e.StartYear, EndYear = e.EndYear,
+        Ongoing = e.Ongoing, Thesis = e.Thesis,
+    };
+}
+
+public class ExperienceRowVm
+{
+    public string? Title { get; set; }
+    public string? Organization { get; set; }
+    public string? Unit { get; set; }
+    public ExperienceKind? Kind { get; set; }
+    public int? StartYear { get; set; }
+    public int? StartMonth { get; set; }
+    public int? EndYear { get; set; }
+    public int? EndMonth { get; set; }
+    public bool Current { get; set; }
+    public string? Summary { get; set; }
+
+    public bool IsBlank => string.IsNullOrWhiteSpace(Title) && string.IsNullOrWhiteSpace(Organization) && string.IsNullOrWhiteSpace(Unit)
+        && StartYear is null && EndYear is null && string.IsNullOrWhiteSpace(Summary);
+
+    public static ExperienceRowVm From(ExperienceEntry x) => new()
+    {
+        Title = x.Title, Organization = x.Organization, Unit = x.Unit, Kind = x.Kind, StartYear = x.StartYear, StartMonth = x.StartMonth,
+        EndYear = x.EndYear, EndMonth = x.EndMonth, Current = x.Current, Summary = x.Summary,
+    };
 }
 
 public class MatchCardVm

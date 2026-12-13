@@ -218,6 +218,26 @@ public class MentorProfile
     /// <summary>ORCID ile bağlanınca ORCID'in verdiği kimlik (0000-0000-0000-0000). Elle yazılmaz.</summary>
     public string? OrcidId { get; set; }
     public DateTimeOffset? OrcidVerifiedAt { get; set; }
+
+    /// <summary>Eğitim kayıtları (birden çok üniversite olabilir), JSON.</summary>
+    public string EducationJson { get; set; } = "[]";
+
+    /// <summary>Deneyim kayıtları: çalıştığı yerler ve zaman aralıkları, JSON.</summary>
+    public string ExperienceJson { get; set; } = "[]";
+
+    [NotMapped]
+    public List<EducationEntry> Education
+    {
+        get => JsonSerializer.Deserialize<List<EducationEntry>>(EducationJson, JsonOpts.Options) ?? [];
+        set => EducationJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+
+    [NotMapped]
+    public List<ExperienceEntry> Experience
+    {
+        get => JsonSerializer.Deserialize<List<ExperienceEntry>>(ExperienceJson, JsonOpts.Options) ?? [];
+        set => ExperienceJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
 }
 
 public class ListingQuestion

@@ -95,6 +95,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.Institution).HasMaxLength(160);
             e.Property(x => x.Department).HasMaxLength(120);
             e.Property(x => x.Links).HasMaxLength(1000);
+            e.Ignore(x => x.Education);
+            e.Ignore(x => x.Experience);
+            e.Property(x => x.EducationJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
+            e.Property(x => x.ExperienceJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
         });
 
         b.Entity<Listing>(e =>

@@ -31,6 +31,8 @@ public static partial class CvLinks
             if (!TextUtil.TryHttpsUrl(cleaned, out var url)) return;
             if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return;
             if (IsBareSocialRoot(uri)) return;
+            // Yayın bağlantıları (DOI) kişinin profil adresi değildir.
+            if (uri.Host.EndsWith("doi.org", StringComparison.OrdinalIgnoreCase)) return;
             if (!seen.Add(url)) return;
 
             if (IsGithubProfile(uri))
@@ -58,6 +60,32 @@ public static partial class CvLinks
 
         return new Pick(github, others) { ContactEmail = email };
     }
+
+    /// <summary>
+    /// Özgeçmişte yalnızca kimlik numarası olarak yazılmış akademik profiller adrese çevrilir:
+    /// "ORCID: 0000-0002-…", "Google Scholar: Dg6R6ooAAAAJ", "Scopus ID: 57949386400".
+    /// </summary>
+    public static IReadOnlyList<string> AcademicIdLinks(string? text)
+    {
+        var links = new List<string>();
+        if (string.IsNullOrWhiteSpace(text)) return links;
+        var orcid = OrcidIdRegex().Match(text);
+        if (orcid.Success) links.Add("https://orcid.org/" + orcid.Groups[1].Value.ToUpperInvariant());
+        var scholar = ScholarIdRegex().Match(text);
+        if (scholar.Success) links.Add("https://scholar.google.com/citations?user=" + scholar.Groups[1].Value);
+        var scopus = ScopusIdRegex().Match(text);
+        if (scopus.Success) links.Add("https://www.scopus.com/authid/detail.uri?authorId=" + scopus.Groups[1].Value);
+        return links;
+    }
+
+    [GeneratedRegex(@"orcid(?:\s*id)?\s*[:#]?\s*(?:https?://orcid\.org/)?(\d{4}-\d{4}-\d{4}-\d{3}[\dXx])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex OrcidIdRegex();
+
+    [GeneratedRegex(@"google\s+scholar(?:\s*id)?\s*:\s*([A-Za-z0-9_-]{12})\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex ScholarIdRegex();
+
+    [GeneratedRegex(@"scopus(?:\s*author)?\s*id\s*:\s*(\d{8,12})\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex ScopusIdRegex();
 
     private static string ExtractEmail(string? text, IReadOnlyList<string> extras)
     {

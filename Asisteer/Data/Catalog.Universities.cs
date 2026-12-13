@@ -217,7 +217,10 @@ public static partial class Catalog
 
     public static string UniversitiesJson { get; } = JsonSerializer.Serialize(Universities);
 
-    /// <summary>Yalnızca boşluktan sonraki harfi büyütür; tireden sonrasını olduğu gibi bırakır.</summary>
+    /// <summary>
+    /// Boşluktan sonraki harfi büyütür. Tireden sonraki parça üç harf ve uzunsa o da büyür ("İstanbul Üniversitesi-Cerrahpaşa",
+    /// "Türk-Alman"); kısa ekler olduğu gibi kalır ("Bezm-i Âlem").
+    /// </summary>
     private static string TitleTr(string raw)
     {
         var chars = raw.ToLower(Tr).ToCharArray();
@@ -225,6 +228,13 @@ public static partial class Catalog
         for (var i = 0; i < chars.Length; i++)
         {
             if (char.IsWhiteSpace(chars[i])) { cap = true; continue; }
+            if (chars[i] == '-')
+            {
+                var len = 0;
+                for (var j = i + 1; j < chars.Length && char.IsLetter(chars[j]); j++) len++;
+                cap = len >= 3;
+                continue;
+            }
             if (!cap) continue;
             chars[i] = char.ToUpper(chars[i], Tr);
             cap = false;

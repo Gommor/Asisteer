@@ -30,6 +30,7 @@
             {
                 <div class="panel"><h2 class="h5">Hakkında</h2><div class="pre-line">@p.About</div></div>
             }
+            <partial name="_CareerTimeline" model="((IReadOnlyList<EducationEntry>)p.Education, (IReadOnlyList<ExperienceEntry>)p.Experience)" />
             @if (Model.Works.Count > 0)
             {
                 <div class="panel">

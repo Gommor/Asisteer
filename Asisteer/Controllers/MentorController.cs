@@ -70,6 +70,8 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
         string? links = null;
         if (!string.IsNullOrWhiteSpace(vm.Links) && !TextUtil.TryLinkList(vm.Links, out links, out var linkError))
             ModelState.AddModelError(nameof(vm.Links), linkError);
+        var education = CareerForm.ReadEducation(vm.Educations, ModelState);
+        var experience = CareerForm.ReadExperience(vm.Experiences, ModelState);
         if (!ModelState.IsValid)
         {
             await SetDocViewAsync();
@@ -95,6 +97,8 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
         p.Links = string.IsNullOrEmpty(links) ? null : links;
         p.ProfileUrl = null;
         p.About = string.IsNullOrWhiteSpace(vm.About) ? null : vm.About.Trim();
+        p.Education = education;
+        p.Experience = experience;
         p.PublishedAt ??= DateTimeOffset.UtcNow;
         p.UpdatedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
@@ -133,6 +137,8 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
         {
             case 1:
                 KeepOnly(nameof(vm.FullName), nameof(vm.Title));
+                vm.FullName ??= "";
+                vm.Title ??= "";
                 if (vm.FullName.Trim().Length < 3) ModelState.AddModelError(nameof(vm.FullName), "Adını yaz.");
                 if (string.IsNullOrWhiteSpace(vm.Title)) ModelState.AddModelError(nameof(vm.Title), "Unvanını seç ya da yaz.");
                 if (!ModelState.IsValid) return await ShowMentorStart(1, vm, listing: listing);
@@ -161,13 +167,17 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
                 await db.SaveChangesAsync();
                 return Redirect(Go(3));
             case 3:
-                KeepOnly(nameof(vm.FieldsText), nameof(vm.About));
+                KeepOnly(nameof(vm.FieldsText), nameof(vm.About), nameof(vm.Educations), nameof(vm.Experiences));
                 var fields = TextUtil.ParseTags(vm.FieldsText, 12);
                 if (fields.Count == 0) ModelState.AddModelError(nameof(vm.FieldsText), "En az bir çalışma alanı yaz.");
+                var education = CareerForm.ReadEducation(vm.Educations, ModelState);
+                var experience = CareerForm.ReadExperience(vm.Experiences, ModelState);
                 if (!ModelState.IsValid) return await ShowMentorStart(3, vm, listing: listing);
                 tracked = await EnsureMentorDraft(tracked);
                 tracked.Fields = fields;
                 tracked.About = string.IsNullOrWhiteSpace(vm.About) ? null : vm.About.Trim();
+                tracked.Education = education;
+                tracked.Experience = experience;
                 tracked.WizardStep = Math.Max(tracked.WizardStep, 4);
                 tracked.UpdatedAt = DateTimeOffset.UtcNow;
                 await db.SaveChangesAsync();
@@ -241,9 +251,10 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
         return null;
     }
 
+    /// <summary>Yalnızca bu adımın alanlarının hataları kalır. Liste alanları ("Educations[0].Field") önekiyle eşlenir.</summary>
     private void KeepOnly(params string[] keys)
     {
-        foreach (var key in ModelState.Keys.Where(k => !keys.Contains(k)).ToList())
+        foreach (var key in ModelState.Keys.Where(k => !keys.Any(x => k == x || k.StartsWith(x + "[", StringComparison.Ordinal))).ToList())
             ModelState.Remove(key);
     }
 
@@ -262,6 +273,8 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
             FieldsText = TextUtil.JoinTags(p.Fields),
             Links = string.Join('\n', p.LinkList),
             About = p.About,
+            Educations = p.Education.Ordered().Select(EducationRowVm.From).ToList(),
+            Experiences = p.Experience.Ordered().Select(ExperienceRowVm.From).ToList(),
         };
 
     // ------------------------------------------------------------------ yapay zekâ onayı ve özgeçmişten doldurma
@@ -419,6 +432,12 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
             tracked.Links = links;
             tracked.ProfileUrl = null;
         }
+        // Özgeçmişten gelen eğitim ve deneyim, geçerli olanlarıyla taslağa yazılır; 3. adımda kontrol edilir.
+        var scratch = new Microsoft.AspNetCore.Mvc.ModelBinding.ModelStateDictionary();
+        var education = CareerForm.ReadEducation(vm.Educations, scratch);
+        var experience = CareerForm.ReadExperience(vm.Experiences, scratch);
+        if (education.Count > 0) tracked.Education = education;
+        if (experience.Count > 0) tracked.Experience = experience;
         tracked.WizardStep = Math.Max(tracked.WizardStep, 1);
         tracked.UpdatedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
@@ -438,6 +457,8 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
         if (fields.Count > 0) vm.FieldsText = TextUtil.JoinTags(fields);
         if (s.About.Length >= 20) vm.About = s.About.Length <= 1500 ? s.About : s.About[..1500];
         if (s.Links.Count > 0) vm.Links = string.Join('\n', s.Links);
+        if (s.Education.Count > 0) vm.Educations = s.Education.Ordered().Select(EducationRowVm.From).ToList();
+        if (s.Experience.Count > 0) vm.Experiences = s.Experience.Ordered().Select(ExperienceRowVm.From).ToList();
     }
 
     /// <summary>
@@ -461,6 +482,8 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
         if (fields.Count > 0) { vm.FieldsText = TextUtil.JoinTags(fields); filled++; }
         if (local.About.Length >= 20) { vm.About = local.About; filled++; }
         if (local.Links.Count > 0) { vm.Links = string.Join('\n', local.Links); filled++; }
+        if (local.Education.Count > 0) { vm.Educations = local.Education.Ordered().Select(EducationRowVm.From).ToList(); filled++; }
+        if (local.Experience.Count > 0) { vm.Experiences = local.Experience.Ordered().Select(ExperienceRowVm.From).ToList(); filled++; }
         return filled;
     }
 

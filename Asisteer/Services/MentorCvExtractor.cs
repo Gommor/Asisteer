@@ -15,10 +15,16 @@ public sealed record MentorLocalExtraction(
     string About,
     IReadOnlyList<string> Links)
 {
+    /// <summary>Eğitim kayıtları (birden çok üniversite olabilir).</summary>
+    public IReadOnlyList<EducationEntry> Education { get; init; } = [];
+
+    /// <summary>Deneyim kayıtları: çalıştığı yerler ve zaman aralıkları.</summary>
+    public IReadOnlyList<ExperienceEntry> Experience { get; init; } = [];
+
     public int FilledCount =>
         (FullName.Length > 0 ? 1 : 0) + (Title.Length > 0 ? 1 : 0) + (Institution.Length > 0 ? 1 : 0)
         + (Department.Length > 0 ? 1 : 0) + (City.Length > 0 ? 1 : 0) + (Fields.Count > 0 ? 1 : 0)
-        + (About.Length > 0 ? 1 : 0) + (Links.Count > 0 ? 1 : 0);
+        + (About.Length > 0 ? 1 : 0) + (Links.Count > 0 ? 1 : 0) + (Education.Count > 0 ? 1 : 0) + (Experience.Count > 0 ? 1 : 0);
 }
 
 /// <summary>
@@ -51,7 +57,8 @@ public static partial class MentorCvExtractor
     private static readonly string[] AboutLabels =
     [
         "hakkimda", "hakkinda", "kisa tanitim", "tanitim", "ozet", "profil", "biyografi", "ozgecmis ozeti",
-        "about me", "about", "summary", "profile", "biography",
+        "about me", "about", "summary", "profile", "biography", "research profile", "professional summary",
+        "research statement", "executive summary", "personal statement", "akademik profil", "arastirma profili",
     ];
 
     private static readonly string[] ProjectLabels =
@@ -72,6 +79,9 @@ public static partial class MentorCvExtractor
         "dersler", "verdigi dersler", "odul", "oduller", "iletisim", "deneyim", "is deneyimi", "idari gorevler",
         "uyelikler", "sertifikalar", "beceriler", "yabanci dil", "diller",
         "education", "publications", "courses", "teaching", "awards", "contact", "experience", "skills", "languages",
+        "academic experience", "industry experience", "professional experience", "work experience", "teaching experience",
+        "research grants", "grants", "research grants funding secured", "awards honours", "awards and honours", "patents",
+        "invited talks", "volunteer activities", "references", "akademik deneyim", "projeler ve fonlar", "patentler",
     ];
 
     private static readonly string[] InstitutionWords =
@@ -88,7 +98,7 @@ public static partial class MentorCvExtractor
     public static MentorLocalExtraction Extract(string? text, IEnumerable<string>? links = null)
     {
         var linkPick = CvLinks.From(text, links);
-        var allLinks = new List<string>();
+        var allLinks = new List<string>(CvLinks.AcademicIdLinks(text));
         if (linkPick.GithubUrl.Length > 0) allLinks.Add(linkPick.GithubUrl);
         allLinks.AddRange(linkPick.OtherLinks);
         var linkList = allLinks.Distinct(StringComparer.OrdinalIgnoreCase).Take(5).ToList();
@@ -107,9 +117,38 @@ public static partial class MentorCvExtractor
         var (institution, type, instLine) = FindInstitution(lines);
         var department = FindDepartment(lines, instLine);
         var city = FindCity(lines, instLine);
-        var fields = FindFields(lines);
+        var career = CareerExtractor.Extract(sanitized);
 
-        // Alan etiketi yoksa belgede geçen bilinen beceri ve yöntemler alan olarak önerilir.
+        // Halen sürdürülen akademik görev varsa kurum ve bölüm oradan alınır: özgeçmişin başındaki ilk üniversite
+        // çoğu zaman eğitim bilgisidir, çalıştığı yer değil.
+        var currentJob = career.Experience.FirstOrDefault(e => e.Current && e.Kind == ExperienceKind.Academic)
+            ?? career.Experience.FirstOrDefault(e => e.Current);
+        if (currentJob is not null && currentJob.Kind == ExperienceKind.Academic)
+        {
+            if (Catalog.MatchInstitution(currentJob.Organization) is { } m) { institution = m.Name; type = m.Type; }
+            else
+            {
+                institution = currentJob.Organization;
+                type = PromptGuard.Fold(institution).Contains("universite", StringComparison.Ordinal) ? InstitutionType.University : type;
+            }
+            if (!string.IsNullOrWhiteSpace(currentJob.Unit)) department = currentJob.Unit!;
+            if (title.Length == 0 && Catalog.AcademicTitles.Contains(currentJob.Title)) title = currentJob.Title;
+        }
+
+        var fields = FindFields(lines);
+        var aboutText = Section(lines, AboutLabels, maxLines: 12);
+
+        // Alan etiketi yoksa tanıtım ve görev açıklamalarındaki bilinen araştırma alanları önerilir; yayın listesi
+        // ve ödüller kullanılmaz (oradaki her yöntem kişinin alanı değildir).
+        if (fields.Count == 0)
+        {
+            var focus = string.Join('\n', new[] { string.Join(' ', lines.Take(4)), aboutText }
+                .Concat(career.Experience.Where(e => e.Current).Select(e => e.Summary ?? "")));
+            fields = ResearchFields.Find(focus, MaxFields);
+            if (fields.Count < 3)
+                fields = fields.Concat(ResearchFields.Find(string.Join('\n', career.Experience.Select(e => e.Summary ?? "")), MaxFields))
+                    .Distinct().Take(MaxFields).ToList();
+        }
         if (fields.Count == 0)
         {
             var general = CvExtractor.Extract(text);
@@ -122,7 +161,11 @@ public static partial class MentorCvExtractor
         var about = FindAbout(lines);
         if (about.Length == 0) about = ComposeAbout(lines, institution, department, title, fields);
 
-        return new MentorLocalExtraction(fullName, title, institution, type, department, city, fields, about, linkList);
+        return new MentorLocalExtraction(fullName, title, institution, type, department, city, fields, about, linkList)
+        {
+            Education = career.Education,
+            Experience = career.Experience,
+        };
     }
 
     // ------------------------------------------------------------------ unvan ve ad
@@ -162,7 +205,8 @@ public static partial class MentorCvExtractor
         foreach (var raw in lines.Take(10))
         {
             if (IsPrivate(raw) || raw.Contains(':')) continue;
-            var line = StripTitle(raw).Trim(' ', ',', '-', '–', '|');
+            var line = NameSuffix().Replace(CvSuffix().Replace(raw, ""), "");
+            line = StripTitle(line).Trim(' ', ',', '-', '–', '|');
             var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (words.Length is < 2 or > 4) continue;
             if (!words.All(w => w.Length >= 2 && w.All(c => char.IsLetter(c) || c is '-' or '\'') && char.IsUpper(w[0]))) continue;
@@ -367,6 +411,14 @@ public static partial class MentorCvExtractor
         var last = cut.LastIndexOf('.');
         return (last > AboutMax / 2 ? cut[..(last + 1)] : cut).Trim();
     }
+
+    /// <summary>Ad satırının sonundaki derece: "BURCU BEKTAŞ GÜNEŞ, PhD".</summary>
+    [GeneratedRegex(@"[,\s]+(?:ph\.?\s?d\.?|m\.?\s?sc\.?|msc|mba|m\.?\s?a\.?)\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex NameSuffix();
+
+    /// <summary>"Ad Soyad — Curriculum Vitae" başlığındaki ek.</summary>
+    [GeneratedRegex(@"\s*[—–|-]\s*(?:curriculum vitae|cv|resume|özgeçmiş|ozgecmis)\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex CvSuffix();
 
     [GeneratedRegex(@"[ \t]{2,}")]
     private static partial Regex Spaces();

@@ -1,0 +1,235 @@
+@model MentorProfileVm
+@using Microsoft.AspNetCore.Html
+@*
+    Eğitim ve deneyim satırları. Her satır kendi anahtarıyla gönderilir ("Educations.index"); satır eklemek ve silmek
+    sıralamayı bozmaz. Boş bırakılan satır kaydedilmez. Özgeçmişten okunan kayıtlar burada dolu gelir, kontrol edilip kaydedilir.
+*@
+@{
+    var minYear = CareerForm.MinYear;
+    var maxYear = CareerForm.MaxYear;
+    string Err(string key)
+    {
+        var e = ViewData.ModelState.TryGetValue(key, out var entry) ? entry.Errors.FirstOrDefault()?.ErrorMessage : null;
+        return e ?? "";
+    }
+    IHtmlContent Months(string name, int? selected) => new HtmlString(
+        $"<select class=\"form-select\" name=\"{name}\" aria-label=\"Ay\"><option value=\"\">Ay</option>"
+        + string.Concat(Enumerable.Range(1, 12).Select(m => $"<option value=\"{m}\"{(selected == m ? " selected" : "")}>{CareerLabels.MonthName(m)}</option>"))
+        + "</select>");
+}
+
+<div class="career-block" data-career>
+    <h3 class="h5 mb-1">Eğitim</h3>
+    <p class="text-muted small mb-3">Lisans, yüksek lisans ve doktora; birden çok okul ekleyebilirsin. Profilinde yeniden eskiye sıralanır.</p>
+    <div data-career-list>
+        @for (var i = 0; i < Model.Educations.Count; i++)
+        {
+            var r = Model.Educations[i];
+            var k = $"Educations[{i}]";
+            <div class="career-row" data-career-row>
+                <input type="hidden" name="Educations.index" value="@i" />
+                <div class="row g-2">
+                    <div class="col-md-3">
+                        <label class="form-label small">Düzey</label>
+                        <select class="form-select" name="@(k).Level">
+                            <option value="">Seç…</option>
+                            @foreach (var lv in Enum.GetValues<EducationLevel>())
+                            {
+                                <option value="@lv" selected="@(r.Level == lv)">@lv.Label()</option>
+                            }
+                        </select>
+                        <span class="field-validation-error">@Err(k + ".Level")</span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">Bölüm / program</label>
+                        <input class="form-control" name="@(k).Field" value="@r.Field" maxlength="@EducationEntry.MaxText" placeholder="Bilgisayar Mühendisliği" />
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label small">Okul</label>
+                        <input class="form-control" name="@(k).Institution" value="@r.Institution" maxlength="@EducationEntry.MaxText" placeholder="İstanbul Teknik Üniversitesi" />
+                        <span class="field-validation-error">@Err(k + ".Institution")</span>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small">Başlangıç</label>
+                        <input class="form-control" type="number" name="@(k).StartYear" value="@r.StartYear" min="@minYear" max="@maxYear" placeholder="Yıl" />
+                        <span class="field-validation-error">@Err(k + ".StartYear")</span>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small">Bitiş</label>
+                        <input class="form-control" type="number" name="@(k).EndYear" value="@r.EndYear" min="@minYear" max="@maxYear" placeholder="Yıl" data-career-end />
+                        <span class="field-validation-error">@Err(k + ".EndYear")</span>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <label class="form-check mb-2"><input class="form-check-input" type="checkbox" name="@(k).Ongoing" value="true" checked="@r.Ongoing" data-career-now /> <span class="form-check-label">Devam ediyor</span></label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small">Tez (isteğe bağlı)</label>
+                        <input class="form-control" name="@(k).Thesis" value="@r.Thesis" maxlength="@EducationEntry.MaxThesis" />
+                    </div>
+                </div>
+                <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+            </div>
+        }
+    </div>
+    <template data-career-template>
+        <div class="career-row" data-career-row>
+            <input type="hidden" name="Educations.index" value="__i__" />
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label small">Düzey</label>
+                    <select class="form-select" name="Educations[__i__].Level">
+                        <option value="">Seç…</option>
+                        @foreach (var lv in Enum.GetValues<EducationLevel>())
+                        {
+                            <option value="@lv">@lv.Label()</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Bölüm / program</label>
+                    <input class="form-control" name="Educations[__i__].Field" maxlength="@EducationEntry.MaxText" placeholder="Bilgisayar Mühendisliği" />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small">Okul</label>
+                    <input class="form-control" name="Educations[__i__].Institution" maxlength="@EducationEntry.MaxText" placeholder="İstanbul Teknik Üniversitesi" />
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label small">Başlangıç</label>
+                    <input class="form-control" type="number" name="Educations[__i__].StartYear" min="@minYear" max="@maxYear" placeholder="Yıl" />
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label small">Bitiş</label>
+                    <input class="form-control" type="number" name="Educations[__i__].EndYear" min="@minYear" max="@maxYear" placeholder="Yıl" data-career-end />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <label class="form-check mb-2"><input class="form-check-input" type="checkbox" name="Educations[__i__].Ongoing" value="true" data-career-now /> <span class="form-check-label">Devam ediyor</span></label>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small">Tez (isteğe bağlı)</label>
+                    <input class="form-control" name="Educations[__i__].Thesis" maxlength="@EducationEntry.MaxThesis" />
+                </div>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+        </div>
+    </template>
+    <button type="button" class="btn btn-line btn-sm" data-career-add>+ Eğitim ekle</button>
+</div>
+
+<div class="career-block mt-4" data-career>
+    <h3 class="h5 mb-1">Deneyim</h3>
+    <p class="text-muted small mb-3">Çalıştığın ve çalışmakta olduğun yerler: akademik görevler ve sektör deneyimi. Profilinde yeniden eskiye sıralanır.</p>
+    <div data-career-list>
+        @for (var i = 0; i < Model.Experiences.Count; i++)
+        {
+            var r = Model.Experiences[i];
+            var k = $"Experiences[{i}]";
+            <div class="career-row" data-career-row>
+                <input type="hidden" name="Experiences.index" value="@i" />
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <label class="form-label small">Görev</label>
+                        <input class="form-control" name="@(k).Title" value="@r.Title" maxlength="@ExperienceEntry.MaxText" placeholder="Dr. Öğr. Üyesi" />
+                        <span class="field-validation-error">@Err(k + ".Title")</span>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label small">Kurum</label>
+                        <input class="form-control" name="@(k).Organization" value="@r.Organization" maxlength="@ExperienceEntry.MaxText" placeholder="İstanbul Gedik Üniversitesi" />
+                        <span class="field-validation-error">@Err(k + ".Organization")</span>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small">Tür</label>
+                        <select class="form-select" name="@(k).Kind">
+                            @foreach (var kd in Enum.GetValues<ExperienceKind>())
+                            {
+                                <option value="@kd" selected="@(r.Kind == kd)">@kd.Label()</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">Birim (isteğe bağlı)</label>
+                        <input class="form-control" name="@(k).Unit" value="@r.Unit" maxlength="@ExperienceEntry.MaxText" placeholder="Bilgisayar Mühendisliği" />
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small">Başlangıç</label>
+                        @Months(k + ".StartMonth", r.StartMonth)
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small">&nbsp;</label>
+                        <input class="form-control" type="number" name="@(k).StartYear" value="@r.StartYear" min="@minYear" max="@maxYear" placeholder="Yıl" aria-label="Başlangıç yılı" />
+                        <span class="field-validation-error">@Err(k + ".StartYear")</span>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small">Bitiş</label>
+                        <span data-career-end>@Months(k + ".EndMonth", r.EndMonth)</span>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small">&nbsp;</label>
+                        <input class="form-control" type="number" name="@(k).EndYear" value="@r.EndYear" min="@minYear" max="@maxYear" placeholder="Yıl" aria-label="Bitiş yılı" data-career-end />
+                        <span class="field-validation-error">@Err(k + ".EndYear")</span>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-check mb-1"><input class="form-check-input" type="checkbox" name="@(k).Current" value="true" checked="@r.Current" data-career-now /> <span class="form-check-label">Halen burada çalışıyorum</span></label>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label small">Kısa açıklama (isteğe bağlı)</label>
+                        <textarea class="form-control" name="@(k).Summary" rows="2" maxlength="@ExperienceEntry.MaxSummary">@r.Summary</textarea>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+            </div>
+        }
+    </div>
+    <template data-career-template>
+        <div class="career-row" data-career-row>
+            <input type="hidden" name="Experiences.index" value="__i__" />
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label class="form-label small">Görev</label>
+                    <input class="form-control" name="Experiences[__i__].Title" maxlength="@ExperienceEntry.MaxText" placeholder="Dr. Öğr. Üyesi" />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small">Kurum</label>
+                    <input class="form-control" name="Experiences[__i__].Organization" maxlength="@ExperienceEntry.MaxText" placeholder="İstanbul Gedik Üniversitesi" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Tür</label>
+                    <select class="form-select" name="Experiences[__i__].Kind">
+                        @foreach (var kd in Enum.GetValues<ExperienceKind>())
+                        {
+                            <option value="@kd">@kd.Label()</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Birim (isteğe bağlı)</label>
+                    <input class="form-control" name="Experiences[__i__].Unit" maxlength="@ExperienceEntry.MaxText" placeholder="Bilgisayar Mühendisliği" />
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label small">Başlangıç</label>
+                    @Months("Experiences[__i__].StartMonth", null)
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label small">&nbsp;</label>
+                    <input class="form-control" type="number" name="Experiences[__i__].StartYear" min="@minYear" max="@maxYear" placeholder="Yıl" aria-label="Başlangıç yılı" />
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label small">Bitiş</label>
+                    <span data-career-end>@Months("Experiences[__i__].EndMonth", null)</span>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label small">&nbsp;</label>
+                    <input class="form-control" type="number" name="Experiences[__i__].EndYear" min="@minYear" max="@maxYear" placeholder="Yıl" aria-label="Bitiş yılı" data-career-end />
+                </div>
+                <div class="col-md-12">
+                    <label class="form-check mb-1"><input class="form-check-input" type="checkbox" name="Experiences[__i__].Current" value="true" data-career-now /> <span class="form-check-label">Halen burada çalışıyorum</span></label>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small">Kısa açıklama (isteğe bağlı)</label>
+                    <textarea class="form-control" name="Experiences[__i__].Summary" rows="2" maxlength="@ExperienceEntry.MaxSummary"></textarea>
+                </div>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+        </div>
+    </template>
+    <button type="button" class="btn btn-line btn-sm" data-career-add>+ Deneyim ekle</button>
+</div>

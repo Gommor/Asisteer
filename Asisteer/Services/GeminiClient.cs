@@ -57,9 +57,15 @@ public sealed record MentorCvSuggestion(
     /// <summary>Belgedeki kişisel site, kurum sayfası, Scholar, ORCID gibi https adresleri. Modelden gelmez.</summary>
     public IReadOnlyList<string> Links { get; init; } = [];
 
+    /// <summary>Eğitim kayıtları (birden çok üniversite olabilir).</summary>
+    public IReadOnlyList<Asisteer.Data.EducationEntry> Education { get; init; } = [];
+
+    /// <summary>Deneyim kayıtları: çalıştığı yerler ve zaman aralıkları.</summary>
+    public IReadOnlyList<Asisteer.Data.ExperienceEntry> Experience { get; init; } = [];
+
     public bool HasAnyData =>
         FullName.Length >= 3 || Title.Length > 0 || Institution.Length >= 2 || Department.Length >= 2
-        || City.Length > 0 || Fields.Count > 0 || About.Length >= 20;
+        || City.Length > 0 || Fields.Count > 0 || About.Length >= 20 || Education.Count > 0 || Experience.Count > 0;
 }
 
 /// <summary>
@@ -174,6 +180,9 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             city: kurumun bulunduğu Türkiye ili, yalnızca belgede yazıyorsa. Yoksa boş.
             fields: en fazla 12 kısa araştırma ve çalışma alanı etiketi, her biri 2-40 karakter. Belgede yazdığı dilde ve biçimde yaz. Belgede olmayan alan ekleme.
             about: Türkçe, birinci tekil kişi, üç ile beş cümle. Araştırma alanlarını, yürüttüğü veya yer aldığı projeleri, danışmanlık ettiği tez ve öğrenci çalışmalarını anlat. Yalnızca belgede geçen bilgiyi kullan.
+            education: belgedeki her eğitim kaydı (en fazla 10), yeniden eskiye. level: Associate, Bachelor, Master, PhD ya da Other. field: bölüm ya da program adı, belgede yazdığı gibi. institution: okulun adı, belgede yazdığı gibi, şehir ve ülke olmadan. startYear ve endYear: belgede yazan yıllar; yoksa 0. ongoing: eğitim sürüyorsa true. thesis: tez başlığı belgede yazıyorsa, yoksa boş.
+            experience: belgedeki her görev ve iş deneyimi (en fazla 15), akademik ve sektör ayrı ayrı. title: görev adı, belgede yazdığı gibi. organization: kurum ya da şirket adı, belgede yazdığı gibi, şehir ve ülke olmadan. unit: fakülte, bölüm ya da birim; yoksa boş. kind: Academic, Industry ya da Other. startYear, startMonth, endYear, endMonth: belgede yazan yıl ve ay numarası (1-12); yazmıyorsa 0. current: "Present", "halen" gibi sürüyorsa true ve bitiş 0. summary: görevin bir iki cümlelik özeti, belgedeki madde işaretlerinden, en fazla 300 karakter.
+            Yayınları, ödülleri, fonları ve projeleri eğitim ya da deneyim olarak yazma. Belgede olmayan kurum, yıl ya da görev ekleme.
             Yayın listesini, adresi, telefonu, e-postayı, doğum bilgisini ve bağlantıları yazma. Üçüncü kişi kullanma.
 
             {PromptGuard.DataRules(nonce)}
@@ -187,7 +196,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         if (!checkedOutput.Ok) throw Rejected("mentor-cv", checkedOutput.Report, info);
         LogDone("mentor-cv", info);
         var links = CvLinks.From(cv.Source, (cv.Links ?? []).Concat(extraLinks ?? []));
-        var all = new List<string>();
+        var all = new List<string>(CvLinks.AcademicIdLinks(cv.Source));
         if (links.GithubUrl.Length > 0) all.Add(links.GithubUrl);
         all.AddRange(links.OtherLinks);
         return new GeminiResult<MentorCvSuggestion>(checkedOutput.Value! with { Links = all.Distinct(StringComparer.OrdinalIgnoreCase).Take(5).ToList() }, info);
@@ -427,7 +436,40 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["city"] = Str("Kurumun ili; yoksa boş."),
         ["fields"] = StrArray("Belgede geçen araştırma ve çalışma alanları.", 12),
         ["about"] = Str("Birinci tekil kişi, üç ile beş cümle."),
-    }, "fullName", "title", "institution", "department", "city", "fields", "about");
+        ["education"] = ObjArray("Eğitim kayıtları, yeniden eskiye.", 10, new JsonObject
+        {
+            ["level"] = Str("Associate, Bachelor, Master, PhD ya da Other."),
+            ["field"] = Str("Bölüm ya da program."),
+            ["institution"] = Str("Okul adı."),
+            ["startYear"] = Int("Başlangıç yılı; yoksa 0."),
+            ["endYear"] = Int("Bitiş yılı; sürüyorsa ya da yoksa 0."),
+            ["ongoing"] = Bool("Eğitim sürüyorsa true."),
+            ["thesis"] = Str("Tez başlığı; yoksa boş."),
+        }, "level", "field", "institution", "startYear", "endYear", "ongoing", "thesis"),
+        ["experience"] = ObjArray("Görevler ve iş deneyimi, yeniden eskiye.", 15, new JsonObject
+        {
+            ["title"] = Str("Görev adı."),
+            ["organization"] = Str("Kurum ya da şirket."),
+            ["unit"] = Str("Fakülte, bölüm ya da birim; yoksa boş."),
+            ["kind"] = Str("Academic, Industry ya da Other."),
+            ["startYear"] = Int("Başlangıç yılı; yoksa 0."),
+            ["startMonth"] = Int("Başlangıç ayı 1-12; yoksa 0."),
+            ["endYear"] = Int("Bitiş yılı; sürüyorsa ya da yoksa 0."),
+            ["endMonth"] = Int("Bitiş ayı 1-12; yoksa 0."),
+            ["current"] = Bool("Görev sürüyorsa true."),
+            ["summary"] = Str("Bir iki cümlelik özet."),
+        }, "title", "organization", "unit", "kind", "startYear", "startMonth", "endYear", "endMonth", "current", "summary"),
+    }, "fullName", "title", "institution", "department", "city", "fields", "about", "education", "experience");
+
+    private static JsonObject Bool(string description) => new() { ["type"] = "boolean", ["description"] = description };
+
+    private static JsonObject ObjArray(string description, int maxItems, JsonObject properties, params string[] required) => new()
+    {
+        ["type"] = "array",
+        ["description"] = description,
+        ["maxItems"] = maxItems,
+        ["items"] = Schema(properties, required),
+    };
 
     private static JsonObject ListingDocSchema => Schema(new JsonObject
     {

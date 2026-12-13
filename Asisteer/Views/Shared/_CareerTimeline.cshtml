@@ -1,0 +1,47 @@
+@model (IReadOnlyList<EducationEntry> Education, IReadOnlyList<ExperienceEntry> Experience)
+@* Profilde eğitim ve deneyim: yeniden eskiye, zaman aralığıyla. *@
+@if (Model.Experience.Count > 0)
+{
+    <div class="panel">
+        <h2 class="h5">Deneyim</h2>
+        <ol class="career-timeline">
+            @foreach (var x in Model.Experience.Ordered())
+            {
+                <li>
+                    <div class="career-when">@x.Period()</div>
+                    <div class="career-what">
+                        <strong>@x.Title</strong>
+                        @if (x.Kind == ExperienceKind.Industry) { <span class="chip chip-more">Sektör</span> }
+                        <div>@x.Organization@(string.IsNullOrWhiteSpace(x.Unit) ? "" : " · " + x.Unit)</div>
+                        @if (!string.IsNullOrWhiteSpace(x.Summary))
+                        {
+                            <div class="small text-muted mt-1">@x.Summary</div>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+    </div>
+}
+@if (Model.Education.Count > 0)
+{
+    <div class="panel">
+        <h2 class="h5">Eğitim</h2>
+        <ol class="career-timeline">
+            @foreach (var e in Model.Education.Ordered())
+            {
+                <li>
+                    <div class="career-when">@e.Period()</div>
+                    <div class="career-what">
+                        <strong>@e.Level.Label()@(string.IsNullOrWhiteSpace(e.Field) ? "" : ", " + e.Field)</strong>
+                        <div>@e.Institution</div>
+                        @if (!string.IsNullOrWhiteSpace(e.Thesis))
+                        {
+                            <div class="small text-muted mt-1">Tez: @e.Thesis</div>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+    </div>
+}

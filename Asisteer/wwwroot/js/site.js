@@ -970,3 +970,47 @@ function initCombo(root) {
         if (mode === "text") custom.value = initial;
     }
 }
+
+// Akademisyen profilinde eğitim ve deneyim satırları: ekle, kaldır, "halen" işaretliyken bitiş alanlarını kapat.
+document.addEventListener("DOMContentLoaded", function () {
+    var seq = 1000;
+    function syncNow(row) {
+        var now = row.querySelector("[data-career-now]");
+        if (!now) return;
+        row.querySelectorAll("[data-career-end]").forEach(function (el) {
+            var fields = el.matches("input, select") ? [el] : Array.prototype.slice.call(el.querySelectorAll("input, select"));
+            fields.forEach(function (f) {
+                f.disabled = now.checked;
+                if (now.checked) f.value = "";
+            });
+        });
+    }
+    document.querySelectorAll("[data-career]").forEach(function (block) {
+        var list = block.querySelector("[data-career-list]");
+        var tpl = block.querySelector("template[data-career-template]");
+        var add = block.querySelector("[data-career-add]");
+        if (!list || !tpl || !add) return;
+        list.querySelectorAll("[data-career-row]").forEach(syncNow);
+        add.addEventListener("click", function () {
+            var key = String(seq++);
+            var holder = document.createElement("div");
+            holder.innerHTML = tpl.innerHTML.replace(/__i__/g, key);
+            var row = holder.firstElementChild;
+            list.appendChild(row);
+            syncNow(row);
+            var first = row.querySelector("input:not([type=hidden]), select");
+            if (first) first.focus();
+        });
+        block.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-career-remove]");
+            if (!btn) return;
+            var row = btn.closest("[data-career-row]");
+            if (row) row.remove();
+        });
+        block.addEventListener("change", function (e) {
+            if (!e.target.matches("[data-career-now]")) return;
+            var row = e.target.closest("[data-career-row]");
+            if (row) syncNow(row);
+        });
+    });
+});
