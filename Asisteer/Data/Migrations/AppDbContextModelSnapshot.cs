@@ -661,6 +661,11 @@ namespace Asisteer.Data.Migrations
                     b.Property<int>("AcceptedCount")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("AllowEnquiries")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
                     b.Property<DateOnly?>("ApplyBy")
                         .HasColumnType("date");
 

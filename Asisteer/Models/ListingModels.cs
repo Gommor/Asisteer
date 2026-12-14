@@ -50,6 +50,9 @@ public class WizardVm
     // Adım 5: başvuru soruları
     public List<QuestionInput> Questions { get; set; } = [];
 
+    /// <summary>Başvuru öncesi soru kabul edilsin mi (5. adım).</summary>
+    public bool AllowEnquiries { get; set; } = true;
+
     // Adım 6: önizleme
     public List<string> Problems { get; set; } = [];
     /// <summary>Taslak ilan, ama akademisyen henüz doğrulanmamış: yayınlama düğmesi kapalı.</summary>
@@ -78,6 +81,7 @@ public class WizardVm
         Compensation = l.Compensation,
         CompensationNote = l.CompensationNote,
         InstitutionType = l.InstitutionType,
+        AllowEnquiries = l.AllowEnquiries,
         Questions = l.Questions.Select(q => new QuestionInput
         {
             Id = q.Id,

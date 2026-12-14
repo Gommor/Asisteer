@@ -107,7 +107,7 @@
         <h2 class="h5 mb-3">Başvuru öncesi sorular</h2>
         @if (Model.Enquiries.Count == 0)
         {
-            <p class="text-muted small mb-0">Henüz soru yok. Öğrenciler ilan sayfasından başvurmadan önce soru sorabilir.</p>
+            <p class="text-muted small mb-0">@(Model.Listing.AllowEnquiries ? "Henüz soru yok. Öğrenciler ilan sayfasından başvurmadan önce soru sorabilir." : "Bu ilanda başvuru öncesi soru kapalı. Açmak için ilanı düzenleyip Sorular adımındaki seçeneği işaretle.")</p>
         }
         @foreach (var e in Model.Enquiries)
         {

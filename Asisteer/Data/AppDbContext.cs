@@ -107,6 +107,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
         b.Entity<Listing>(e =>
         {
+            e.Property(x => x.AllowEnquiries).HasDefaultValue(true);
             e.HasIndex(x => x.Slug).IsUnique();
             e.HasIndex(x => x.Status);
             e.Ignore(x => x.Questions);

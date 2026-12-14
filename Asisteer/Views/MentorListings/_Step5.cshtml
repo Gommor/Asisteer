@@ -44,3 +44,11 @@
 {
     <button type="submit" name="eylem" value="soru-ekle" class="btn btn-line" formnovalidate>+ Soru ekle</button>
 }
+
+<hr class="my-4" />
+<div class="form-check">
+    <input class="form-check-input" type="checkbox" id="allow-enquiries" name="AllowEnquiries" value="true" checked="@Model.AllowEnquiries" />
+    <input type="hidden" name="AllowEnquiries" value="false" />
+    <label class="form-check-label" for="allow-enquiries"><strong>Başvuru öncesi soru kabul et</strong></label>
+    <div class="form-text">Açıksa öğrenciler başvurmadan önce ilan sayfasından sana kısa soru sorabilir (ilan başına en fazla @EnquiryRules.MaxPerListing soru). Kapatırsan soru kutusu görünmez; öğrenciler yalnızca başvurduktan sonra mesaj yazabilir.</div>
+</div>

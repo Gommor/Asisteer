@@ -316,6 +316,9 @@ public class Listing
     public int ViewCount { get; set; }
 
     /// <summary>Taslak sihirbazında kaldığı adım (1-6).</summary>
+    /// <summary>Öğrenciler başvurmadan önce ilana soru sorabilir mi. Akademisyen sihirbazda kapatabilir; varsayılan açık.</summary>
+    public bool AllowEnquiries { get; set; } = true;
+
     public int WizardStep { get; set; } = 1;
 
     public string QuestionsJson { get; set; } = "[]";

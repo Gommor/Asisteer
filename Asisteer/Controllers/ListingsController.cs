@@ -86,7 +86,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             vm.IsSaved = await db.SavedListings.AsNoTracking().AnyAsync(s => s.StudentId == uid && s.ListingId == listing.Id);
             vm.MyEnquiries = await db.ListingEnquiries.AsNoTracking()
                 .Where(e => e.ListingId == listing.Id && e.AskerId == uid).OrderBy(e => e.CreatedAt).ToListAsync();
-            vm.CanAsk = listing.Status != ListingStatus.Closed && vm.MyEnquiries.Count < EnquiryRules.MaxPerListing;
+            vm.CanAsk = listing.AllowEnquiries && listing.Status != ListingStatus.Closed && vm.MyEnquiries.Count < EnquiryRules.MaxPerListing;
             vm.StudentSkills = profile?.Skills ?? [];
             if (profile?.PublishedAt is not null)
             {
@@ -272,6 +272,11 @@ public class ListingsController(AppDbContext db, ApplicationService applications
     {
         var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Slug == slug && l.Status != ListingStatus.Draft);
         if (listing is null) return NotFound();
+        if (!listing.AllowEnquiries)
+        {
+            FlashError("Bu ilan başvuru öncesi soru kabul etmiyor. Sorunu başvurduktan sonra mesajla iletebilirsin.");
+            return Redirect($"/ilan/{slug}#sorular");
+        }
         var uid = CurrentUserId;
         var count = await db.ListingEnquiries.CountAsync(e => e.ListingId == listing.Id && e.AskerId == uid);
         var error = EnquiryRules.QuestionError(soru, count, listing.Status);

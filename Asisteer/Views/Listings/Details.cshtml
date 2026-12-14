@@ -43,7 +43,7 @@
                 <h2 class="h5" id="sorular-baslik">Sorular ve cevaplar</h2>
                 @if (Model.PublicEnquiries.Count == 0 && Model.MyEnquiries.Count == 0)
                 {
-                    <p class="text-muted small">Henüz herkese açık bir soru yok.</p>
+                    <p class="text-muted small">@(l.AllowEnquiries ? "Henüz herkese açık bir soru yok." : "Bu ilan başvuru öncesi soru kabul etmiyor. Sorularını başvurduktan sonra hocaya mesajla iletebilirsin.")</p>
                 }
                 @foreach (var e in Model.PublicEnquiries)
                 {
@@ -76,7 +76,7 @@
                         <button type="submit" class="btn btn-line btn-sm">Soruyu gönder</button>
                     </form>
                 }
-                else if (!signedIn && l.Status != ListingStatus.Closed)
+                else if (!signedIn && l.AllowEnquiries && l.Status != ListingStatus.Closed)
                 {
                     <p class="small text-muted mb-0"><a href="/giris?returnUrl=@returnUrl">Giriş yap</a>, hocaya soru sor.</p>
                 }

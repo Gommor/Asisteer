@@ -620,6 +620,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
                             .Distinct().ToList()
                         : [],
                 }).ToList();
+                l.AllowEnquiries = vm.AllowEnquiries;
                 break;
         }
     }
