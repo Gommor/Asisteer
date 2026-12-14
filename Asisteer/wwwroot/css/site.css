@@ -1019,3 +1019,6 @@ button.verify-badge { cursor: pointer; }
 .career-when { color: var(--muted); font-size: .88rem; white-space: nowrap; }
 .career-what .chip { font-size: .72rem; margin-left: .35rem; vertical-align: middle; }
 @media (max-width: 575.98px) { .career-timeline li { grid-template-columns: 1fr; gap: .15rem; } }
+
+/* Başvuru listesi sıralama seçimi */
+.sort-toggle { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem; }

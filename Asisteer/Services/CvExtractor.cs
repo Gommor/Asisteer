@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Asisteer.Data;
@@ -219,6 +220,15 @@ public static partial class CvExtractor
         "certificates", "certifications", "publications", "awards", "interests", "hobbies", "summary", "profile", "about me",
         "deneyim", "is deneyimi", "egitim", "projeler", "diller", "yabanci diller", "referanslar", "sertifikalar", "yayinlar",
         "oduller", "ilgi alanlari", "hobiler", "hakkimda", "ozet",
+        "contact", "contact information", "personal information", "iletisim", "iletisim bilgileri", "kisisel bilgiler",
+        "kurslar", "courses", "yetenekler ve ilgi alanlari",
+    ];
+
+    /// <summary>Beceri bölümüne karışan kurum adları: iki sütunlu CV'lerde fakülte ya da okul adı beceri gibi okunmasın.</summary>
+    private static readonly string[] InstitutionWords =
+    [
+        "fakultesi", "universitesi", "yuksekokulu", "enstitusu", "lisesi", "bolumu", "meslek yuksekokulu",
+        "faculty", "university", "college", "school", "institute", "department",
     ];
 
     /// <summary>
@@ -249,6 +259,9 @@ public static partial class CvExtractor
             {
                 var t = item.Trim(' ', '.', '-', '–', '*', '(', ')');
                 if (t.Length is < 2 or > 40 || t.Count(ch => ch == ' ') > 4 || t.Contains(':') || t.All(ch => !char.IsLetter(ch))) continue;
+                var folded = Catalog.FoldPlain(t);
+                if (OtherSectionHeads.Contains(folded) || SkillSectionHeads.Contains(folded)) continue;
+                if (InstitutionWords.Any(w => (" " + folded + " ").Contains(" " + w + " ", StringComparison.Ordinal))) continue;
                 yield return t;
             }
             yield break;
@@ -280,12 +293,16 @@ public static partial class CvExtractor
         var city = ExtractCity(lines);
         var (stage, status) = ExtractStageAndStatus(sanitized);
         var fullName = ExtractFullName(lines, university, dept?.Name);
+        skills = WithoutName(skills, fullName);
 
         var effectiveUni = !string.IsNullOrEmpty(university) ? university : fallbackUniversity;
         var effectiveDept = dept?.Name ?? fallbackDepartment;
         var effectiveSkills = skills.Count > 0 ? skills : fallbackSkills;
         var goal = StudentVoice.FromDocument(sanitized, effectiveUni, effectiveDept, effectiveSkills);
         var career = CareerExtractor.Extract(sanitized);
+        var education = career.Education.Count > 0
+            ? career.Education
+            : FallbackEducation(sanitized, university, dept, stage, career.Experience);
 
         return new CvLocalExtraction(
             fullName,
@@ -301,9 +318,58 @@ public static partial class CvExtractor
             stage,
             status)
         {
-            Education = career.Education,
+            Education = education,
             Experience = career.Experience,
         };
+    }
+
+    [GeneratedRegex(@"(?<!\d)((?:19|20)\d{2})\s*[-–—]\s*((?:19|20)\d{2}(?!\d)|halen|devam ediyor|günümüz|present|current|now)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex YearRangeRegex();
+
+    /// <summary>
+    /// Eğitim bölümü satır satır okunamadıysa (iki sütunlu tasarımda PDF metni karışık sırayla gelir) okul, bölüm ve
+    /// metindeki bir yıl aralığından tek bir eğitim kaydı kurulur: "2023-2027" + "Bilgisayar Mühendisliği" + "Gedik Üniversitesi".
+    /// Deneyim kayıtlarının yıl aralıkları kullanılmaz. Okul bulunamadıysa kayıt kurulmaz.
+    /// </summary>
+    private static IReadOnlyList<EducationEntry> FallbackEducation(
+        string text, string university, Department? dept, Stage? stage, IReadOnlyList<ExperienceEntry> experience)
+    {
+        if (string.IsNullOrWhiteSpace(university)) return [];
+        var nowYear = DateTime.UtcNow.Year;
+        int? start = null, end = null;
+        var ongoing = false;
+        foreach (Match m in YearRangeRegex().Matches(text))
+        {
+            var from = int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);
+            if (from < 1950 || from > nowYear) continue;
+            if (experience.Any(x => x.StartYear == from)) continue;
+            int? to = int.TryParse(m.Groups[2].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var y) ? y : null;
+            if (to is int t && (t < from || t > nowYear + 7)) continue;
+            start = from;
+            end = to;
+            ongoing = to is null;
+            break;
+        }
+        var level = stage switch
+        {
+            Stage.Associate => EducationLevel.Associate,
+            Stage.Masters => EducationLevel.Master,
+            Stage.PhD => EducationLevel.PhD,
+            _ => EducationLevel.Bachelor,
+        };
+        return
+        [
+            new EducationEntry
+            {
+                Level = level,
+                Field = dept?.Name ?? "",
+                Institution = university,
+                StartYear = start,
+                EndYear = end,
+                Ongoing = ongoing,
+            },
+        ];
     }
 
     private static (string University, Department? Dept) ExtractEducation(string[] lines)
@@ -493,6 +559,14 @@ public static partial class CvExtractor
         return found;
     }
 
+    /// <summary>İki sütunlu CV'de ad soyad beceri bölümüne karışabilir ("BERKAY", "GÜNEY"): addaki sözcükler beceri sayılmaz.</summary>
+    private static IReadOnlyList<string> WithoutName(IReadOnlyList<string> skills, string? fullName)
+    {
+        if (string.IsNullOrWhiteSpace(fullName)) return skills;
+        var nameWords = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(Catalog.FoldPlain).ToHashSet();
+        return skills.Where(sk => !Catalog.FoldPlain(sk).Split(' ', StringSplitOptions.RemoveEmptyEntries).All(nameWords.Contains)).ToList();
+    }
+
     private static bool ContainsSkillToken(string text, string skill)
     {
         if (skill is "C" or "R")
@@ -636,11 +710,18 @@ public static partial class CvExtractor
         {
             var first = lines[i].Trim();
             var second = lines[i + 1].Trim();
-            if (IsNameToken(first) && IsNameToken(second))
-                return first + " " + second;
+            if (IsNameToken(first) && IsNameToken(second)
+                && !IsNonNameHeader(FoldAscii(first)) && !IsNonNameHeader(FoldAscii(second)))
+                return NameCase(first) + " " + NameCase(second);
         }
         return "";
     }
+
+    /// <summary>Büyük harfle yazılmış ad ("BERKAY") Türkçe kurala göre "Berkay" olur.</summary>
+    private static string NameCase(string word) =>
+        word.Length > 1 && word.All(ch => !char.IsLetter(ch) || char.IsUpper(ch))
+            ? word[..1] + word[1..].ToLower(Catalog.Tr)
+            : word;
 
     private static bool IsNameToken(string word) =>
         word.Length >= 2
@@ -664,6 +745,9 @@ public static partial class CvExtractor
         "staj", "beceri", "beceriler", "diller", "unreal", "unity", "blender", "flutter",
         "react", "python", "github", "linkedin", "dotnet", "mobile", "web", "sql",
         "modelleme", "isik", "dil", "dili", "muhendislik", "muhendisligi", "fakultesi", "fakulte",
+        "muhendisi", "muhendis", "engineer", "developer", "ogrencisi", "student", "bilgisayar", "computer",
+        "projeler", "sertifikalar", "hakkimda", "egitim", "iletisim", "referanslar", "ozet", "profil",
+        "projects", "certificates", "summary", "profile", "languages",
     };
 
     private static readonly Lazy<HashSet<string>> SkillWords = new(() =>

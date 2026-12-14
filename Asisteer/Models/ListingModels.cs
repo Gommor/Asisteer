@@ -1,3 +1,4 @@
+using Asisteer.Services;
 using Asisteer.Data;
 
 namespace Asisteer.Models;
@@ -92,6 +93,12 @@ public class CompareVm
 {
     public Listing Listing { get; set; } = null!;
     public List<Application> Applications { get; set; } = [];
+
+    /// <summary>Başvuru kimliğine göre adayın ilana uyumu.</summary>
+    public Dictionary<Guid, ApplicantFit> Fits { get; set; } = [];
+
+    /// <summary>"uyum" ya da "tarih".</summary>
+    public string Order { get; set; } = ApplicantOrder.ByFit;
 }
 
 public class ManageListingVm
@@ -108,6 +115,12 @@ public class ManageListingVm
 
     public List<ListingEnquiry> Enquiries { get; set; } = [];
     public Dictionary<Guid, int> UnreadMessages { get; set; } = [];
+
+    /// <summary>Başvuru kimliğine göre adayın ilana uyumu.</summary>
+    public Dictionary<Guid, ApplicantFit> Fits { get; set; } = [];
+
+    /// <summary>"uyum" ya da "tarih".</summary>
+    public string Order { get; set; } = ApplicantOrder.ByFit;
 }
 
 public class ApplicationReviewVm

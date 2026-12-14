@@ -5,12 +5,17 @@
     var questions = l.Questions;
 }
 <div class="container page">
-    <a class="small" href="/akademisyen/ilanlar/@l.Id">← İlanı yönet</a>
+    <a class="small" href="/akademisyen/ilanlar/@l.Id?sira=@Model.Order">← İlanı yönet</a>
     <div class="page-head mt-2">
         <div>
             <h1 class="h3 mb-1">Adayları karşılaştır</h1>
             <p class="mb-0">@l.Title · @Model.Applications.Count aday. Beceri sütunu ilanın istediği becerilerden kaçının adayda olduğunu gösterir.</p>
         </div>
+        <nav class="sort-toggle" aria-label="Aday sırası">
+            <span class="small text-muted">Sırala:</span>
+            <a class="btn btn-sm @(Model.Order == ApplicantOrder.ByFit ? "btn-line" : "btn-quiet")" href="?sira=uyum" aria-current="@(Model.Order == ApplicantOrder.ByFit ? "true" : null)">Uyuma göre</a>
+            <a class="btn btn-sm @(Model.Order == ApplicantOrder.ByDate ? "btn-line" : "btn-quiet")" href="?sira=tarih" aria-current="@(Model.Order == ApplicantOrder.ByDate ? "true" : null)">Başvuru tarihine göre</a>
+        </nav>
     </div>
     <div class="panel table-responsive">
         <table class="table-x compare">
@@ -43,7 +48,7 @@
                         <td>
                             @if (sp is not null && l.Skills.Count > 0)
                             {
-                                <span class="fit-name @FitScale.Css(FitScale.FromSkills(sp.Skills, l.Skills))">@cov.Matched / @cov.Requested</span>
+                                <span class="fit-name @FitScale.Css(Model.Fits.TryGetValue(a.Id, out var cf) ? cf.Band : 2)">@cov.Matched / @cov.Requested</span>
                                 <div class="small text-muted">@string.Join(", ", l.Skills.Where(s => sp.Skills.Any(ss => MatchService.SkillsMatch(ss, s))))</div>
                             }
                             else { <span>-</span> }

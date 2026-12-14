@@ -41,10 +41,20 @@
     <div class="panel">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2 class="h5 mb-0">Başvurular</h2>
-            @if (counted > 1)
-            {
-                <a class="btn btn-quiet btn-sm" href="/akademisyen/ilanlar/@l.Id/karsilastir">Adayları karşılaştır</a>
-            }
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                @if (Model.Applications.Count > 1)
+                {
+                    <nav class="sort-toggle" aria-label="Başvuru sırası">
+                    <span class="small text-muted">Sırala:</span>
+                    <a class="btn btn-sm @(Model.Order == ApplicantOrder.ByFit ? "btn-line" : "btn-quiet")" href="?sira=uyum" aria-current="@(Model.Order == ApplicantOrder.ByFit ? "true" : null)">Uyuma göre</a>
+                    <a class="btn btn-sm @(Model.Order == ApplicantOrder.ByDate ? "btn-line" : "btn-quiet")" href="?sira=tarih" aria-current="@(Model.Order == ApplicantOrder.ByDate ? "true" : null)">Başvuru tarihine göre</a>
+                </nav>
+                }
+                @if (counted > 1)
+                {
+                    <a class="btn btn-quiet btn-sm" href="/akademisyen/ilanlar/@l.Id/karsilastir?sira=@Model.Order">Adayları karşılaştır</a>
+                }
+            </div>
         </div>
         @if (Model.Applications.Count == 0)
         {
@@ -56,13 +66,22 @@
         else
         {
             <table class="table-x">
-                <thead><tr><th>Aday</th><th>Seviye</th><th>Durum</th><th>Tarih</th><th></th></tr></thead>
+                <thead><tr><th>Aday</th><th>Uyum</th><th>Seviye</th><th>Durum</th><th>Tarih</th><th></th></tr></thead>
                 <tbody>
                     @foreach (var a in Model.Applications)
                     {
                         var sp = a.Student.StudentProfile;
+                        var fit = Model.Fits.TryGetValue(a.Id, out var f) ? f : ApplicantFit.None;
                         <tr>
                             <td><a href="/akademisyen/basvurular/@a.Id">@(sp?.FullName ?? a.Student.Username)</a></td>
+                            <td>
+                                @if (sp is null) { <span>-</span> }
+                                else
+                                {
+                                    <span class="fit-name @FitScale.Css(fit.Band)">@FitScale.Label(fit.Band)</span>
+                                    <div class="small text-muted">@fit.SkillText</div>
+                                }
+                            </td>
                             <td>@(sp is null ? "-" : Labels.LevelLabel(sp.Stage, sp.Status))</td>
                             <td><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></td>
                             <td>@a.CreatedAt.Date()</td>

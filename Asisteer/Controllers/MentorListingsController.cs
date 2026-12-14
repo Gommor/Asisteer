@@ -15,7 +15,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
     // ---- Panel: ilanın başvuruları ----
 
     [HttpGet("/akademisyen/ilanlar/{id:guid}")]
-    public async Task<IActionResult> Manage(Guid id)
+    public async Task<IActionResult> Manage(Guid id, string? sira)
     {
         var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Id == id && l.MentorId == CurrentUserId);
         if (listing is null) return NotFound();
@@ -25,8 +25,11 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             .Where(a => a.ListingId == id)
             .Include(a => a.Student).ThenInclude(u => u.StudentProfile)
             .Include(a => a.Project)
-            .OrderBy(a => a.Status == ApplicationStatus.Pending ? 0 : a.Status == ApplicationStatus.Waitlisted ? 1 : a.Status == ApplicationStatus.Accepted ? 2 : 3)
-            .ThenBy(a => a.CreatedAt).ToListAsync();
+            .ToListAsync();
+        // Durum grupları korunur; grup içinde varsayılan sıra uyumdur (yalnızca kurallar, yapay zekâ yok).
+        var order = ApplicantOrder.Normalize(sira);
+        var fits = apps.ToDictionary(a => a.Id, a => ApplicantOrder.FitOf(a.Student.StudentProfile, listing));
+        apps = ApplicantOrder.Sort(apps, fits, order);
         var deptNames = Catalog.Departments.Where(d => listing.DepartmentIds.Contains(d.Id)).Select(d => d.Name).ToList();
         var me = CurrentUserId;
         var appIds = apps.Select(a => a.Id).ToList();
@@ -35,7 +38,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             .GroupBy(m => m.ApplicationId).Select(g => new { g.Key, Count = g.Count() })
             .ToDictionaryAsync(x => x.Key, x => x.Count);
         var counted = apps.Where(a => a.Status != ApplicationStatus.Withdrawn).ToList();
-        var strong = counted.Count(a => a.Student.StudentProfile is { } sp && FitScale.FromSkills(sp.Skills, listing.Skills) == 0);
+        var strong = counted.Count(a => a.Student.StudentProfile is not null && fits[a.Id].Band == 0);
         return View(new ManageListingVm
         {
             Listing = listing,
@@ -45,6 +48,8 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             Tip = ListingService.InterestTip(listing.ViewCount, counted.Count, listing.Skills.Count),
             Enquiries = await db.ListingEnquiries.AsNoTracking().Where(e => e.ListingId == id).OrderBy(e => e.Answer != null).ThenByDescending(e => e.CreatedAt).ToListAsync(),
             UnreadMessages = unread,
+            Fits = fits,
+            Order = order,
         });
     }
 
@@ -74,17 +79,17 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
 
     /// <summary>Adayları yan yana: düzey, bölüm, beceri örtüşmesi, haftalık saat ve soru cevapları.</summary>
     [HttpGet("/akademisyen/ilanlar/{id:guid}/karsilastir")]
-    public async Task<IActionResult> Compare(Guid id)
+    public async Task<IActionResult> Compare(Guid id, string? sira)
     {
         var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Id == id && l.MentorId == CurrentUserId);
         if (listing is null) return NotFound();
         var apps = await db.Applications.AsNoTracking()
             .Where(a => a.ListingId == id && a.Status != ApplicationStatus.Withdrawn)
             .Include(a => a.Student).ThenInclude(u => u.StudentProfile).ThenInclude(p => p!.Department)
-            .OrderBy(a => a.Status == ApplicationStatus.Pending ? 0 : a.Status == ApplicationStatus.Waitlisted ? 1 : a.Status == ApplicationStatus.Accepted ? 2 : 3)
-            .ThenBy(a => a.CreatedAt)
             .ToListAsync();
-        return View(new CompareVm { Listing = listing, Applications = apps });
+        var order = ApplicantOrder.Normalize(sira);
+        var fits = apps.ToDictionary(a => a.Id, a => ApplicantOrder.FitOf(a.Student.StudentProfile, listing));
+        return View(new CompareVm { Listing = listing, Applications = ApplicantOrder.Sort(apps, fits, order), Fits = fits, Order = order });
     }
 
     [HttpGet("/akademisyen/basvurular/{id:guid}")]

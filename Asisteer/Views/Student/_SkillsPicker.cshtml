@@ -1,0 +1,39 @@
+@model StudentProfileVm
+@* Öğrenci becerileri: etiket seçici. Profil düzenleme sayfası ve başlangıç sihirbazı aynı seçiciyi kullanır.
+   Bölüme göre gruplar ViewData["SkillDeptSelect"] ile verilen bölüm listesinden okunur. *@
+@{
+    var deptSelect = ViewData["SkillDeptSelect"] as string ?? "#DepartmentId";
+}
+<div class="field" data-skill-picker data-dept-select="@deptSelect" data-max="20">
+    <label class="form-label" for="skill-search">Becerilerin</label>
+    <input type="hidden" asp-for="SkillsText" data-skill-value />
+    <div class="skill-picker">
+        <div class="skill-selected">
+            <div class="skill-selected-head">
+                <span>Seçtiklerin</span>
+                <span class="skill-count" data-skill-count></span>
+            </div>
+            <div data-skill-selected></div>
+        </div>
+
+        <div class="skill-dept" data-skill-dept hidden>
+            <button type="button" class="skill-dept-toggle on" data-dept-toggle aria-pressed="true">
+                <span class="skill-dept-check" aria-hidden="true"></span>
+                <span class="skill-dept-label">
+                    <span data-dept-name></span>
+                    <span class="skill-dept-note">(İşareti kaldırınca gruplar kapanır, diğer becerileri arama kutusundan eklersin.)</span>
+                </span>
+            </button>
+        </div>
+        <p class="skill-hint" data-skill-nodept>Bölümünü seçince ona uygun gruplar çıkar. Aramadan da beceri ekleyebilirsin.</p>
+
+        <div class="skill-search">
+            <input type="search" id="skill-search" class="form-control" placeholder="Beceri ara: ör. SPSS, PCR, Figma, Python" autocomplete="off" data-skill-search />
+            <div class="skill-results" data-skill-results hidden></div>
+        </div>
+
+        <div data-skill-groups></div>
+    </div>
+    <div class="form-text">Akademisyenlerin ilanlarında yazdığı becerilerle eşleştirilir. En fazla 20 beceri.</div>
+    <script type="application/json" data-skill-catalog>@Html.Raw(SkillCatalog.Json)</script>
+</div>

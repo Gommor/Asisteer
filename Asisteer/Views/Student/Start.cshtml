@@ -240,11 +240,20 @@
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="adim" value="5" />
                 <h2 class="h4 mb-3">Beceriler ve tanıtım</h2>
-                <div class="field">
-                    <label asp-for="SkillsText" class="form-label">Becerilerin</label>
-                    <input asp-for="SkillsText" class="form-control" placeholder="Virgülle ayır: Python, SPSS, saha görüşmesi" />
-                    <div class="form-text">CV doldurduysa burada durur. İstediğini silip ekleyebilirsin.</div>
-                </div>
+                @* Bölüm 3. adımda seçildi: gruplar için bu sayfada gizli bir listede durur. *@
+                <select id="wizard-skill-dept" hidden aria-hidden="true" tabindex="-1">
+                    @if (Model.DepartmentId is int wdept)
+                    {
+                        <option value="@wdept" selected>@(Catalog.Departments.FirstOrDefault(d => d.Id == wdept)?.Name)</option>
+                    }
+                    else
+                    {
+                        <option value=""></option>
+                    }
+                </select>
+                @{ ViewData["SkillDeptSelect"] = "#wizard-skill-dept"; }
+                <partial name="_SkillsPicker" model="Model" />
+                <p class="form-text mt-n2">CV yüklediysen okunan beceriler seçili gelir. İstediğini kaldırıp yenilerini ekleyebilirsin.</p>
                 <div class="field">
                     <label asp-for="Goal" class="form-label">Ne üzerine çalışmak istiyorsun?</label>
                     <textarea asp-for="Goal" class="form-control" rows="6"></textarea>
