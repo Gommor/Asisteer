@@ -6,31 +6,44 @@ public readonly record struct SkillCoverage(int Matched, int Requested)
     public double Ratio => Requested == 0 ? 0 : (double)Matched / Requested;
 }
 
-/// <summary>Uyum kategorisi istenen becerilerin ne kadarının öğrencide olduğuna göre belirlenir. 0 çok uyumlu, 2 az uyumlu.</summary>
+/// <summary>
+/// Uyum etiketi istenen becerilerin ne kadarının öğrencide olduğuna göre belirlenir. Sıra küçükten büyüğe iyiden kötüye:
+/// 0 çok uyumlu (en az üçte iki), 1 uyumlu (en az yarısı), 2 az uyumlu (en az biri), 3 ilan beceri istememiş,
+/// 4 uyumsuz (hiçbiri). Uyumsuz ilanlar öğrencinin önerilerinde ayrı, katlanmış bölümde durur.
+/// </summary>
 public static class FitScale
 {
+    public const int VeryGood = 0;
+    public const int Good = 1;
+    public const int Weak = 2;
+    public const int NoSkillsRequested = 3;
+    public const int None = 4;
+
     public static SkillCoverage Coverage(IReadOnlyCollection<string> studentSkills, IReadOnlyCollection<string> listingSkills)
     {
         var matched = listingSkills.Count(ls => studentSkills.Any(ss => MatchService.SkillsMatch(ss, ls)));
         return new SkillCoverage(matched, listingSkills.Count);
     }
 
-    /// <summary>İlan beceri yazmamışsa veya hiçbiri tutmuyorsa az uyumlu. En az üçte ikisi tutuyorsa çok uyumlu. Arası uyumlu.</summary>
-    public static int FromSkills(IReadOnlyCollection<string> studentSkills, IReadOnlyCollection<string> listingSkills)
+    public static int FromSkills(IReadOnlyCollection<string> studentSkills, IReadOnlyCollection<string> listingSkills) =>
+        FromCoverage(Coverage(studentSkills, listingSkills));
+
+    public static int FromCoverage(SkillCoverage c)
     {
-        var coverage = Coverage(studentSkills, listingSkills);
-        if (coverage.Requested == 0 || coverage.Matched == 0) return 2;
-        if (coverage.Matched * 3 >= coverage.Requested * 2) return 0;
-        return 1;
+        if (c.Requested == 0) return NoSkillsRequested;
+        if (c.Matched == 0) return None;
+        if (c.Matched * 3 >= c.Requested * 2) return VeryGood;
+        if (c.Matched * 2 >= c.Requested) return Good;
+        return Weak;
     }
 
     public static string Label(int band) => Math.Clamp(band, 0, 4) switch
     {
-        0 => "Çok uyumlu",
-        1 => "Uyumlu",
-        2 => "Az uyumlu",
-        3 => "Uyumsuz",
-        _ => "Çok uyumsuz",
+        VeryGood => "Çok uyumlu",
+        Good => "Uyumlu",
+        Weak => "Az uyumlu",
+        NoSkillsRequested => "Beceri belirtilmemiş",
+        _ => "Uyumsuz",
     };
 
     public static string Css(int band) => "fit-" + Math.Clamp(band, 0, 4);

@@ -173,6 +173,12 @@ public class StudentDashboardVm
     public int Page { get; set; } = 1;
     public int TotalPages { get; set; } = 1;
     public int TotalCount { get; set; }
+
+    /// <summary>İstenen becerilerden hiçbiri öğrencide olmayan ilanlar: öneri sayılmaz, altta katlanmış gösterilir.</summary>
+    public List<MatchCardVm> Unmatched { get; set; } = [];
+
+    /// <summary>Öğrenci beceri girmemişse uyum hesaplanamaz; sayfada beceri ekleme uyarısı çıkar.</summary>
+    public bool HasSkills { get; set; } = true;
     public List<Application> Applications { get; set; } = [];
     public List<Project> Projects { get; set; } = [];
     public ProfileStrength.Result Strength { get; set; } = null!;

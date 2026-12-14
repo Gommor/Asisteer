@@ -640,7 +640,7 @@ a:hover { color: var(--brand-dark); }
 .fit-name.fit-0 { background: var(--ok-soft); color: var(--ok); }
 .fit-name.fit-1 { background: var(--ok-soft); color: var(--ok); }
 .fit-name.fit-2 { background: var(--accent-soft); color: var(--accent-dark); }
-.fit-name.fit-3 { background: var(--bad-soft); color: var(--bad); }
+.fit-name.fit-3 { background: var(--brand-soft); color: var(--muted); }
 .fit-name.fit-4 { background: var(--bad-soft); color: var(--bad); }
 
 /* Auth (Giriş & Kayıt) */
@@ -1022,3 +1022,6 @@ button.verify-badge { cursor: pointer; }
 
 /* Başvuru listesi sıralama seçimi */
 .sort-toggle { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+
+/* Önerilenler: becerilerle eşleşmeyen ilanlar */
+.unmatched > summary { cursor: pointer; list-style: revert; }

@@ -25,6 +25,14 @@
                     <button type="submit" class="btn btn-line btn-sm">Sıralamayı güncelle</button>
                 </form>
             </div>
+            @if (!Model.HasSkills)
+            {
+                <div class="panel mb-3">
+                    <p class="mb-2"><strong>Becerilerini ekle, sana uygun ilanları sıralayalım.</strong></p>
+                    <p class="mb-2 small">Uyum, ilanların istediği becerilerle seninkiler karşılaştırılarak hesaplanır. Beceri girmeden ilanlar uyumlarına göre ayrılamaz.</p>
+                    <a class="btn btn-brand btn-sm" href="/ogrenci/profil/duzenle">Becerilerimi ekle</a>
+                </div>
+            }
             @if (Model.TotalCount == 0)
             {
                 <div class="empty">
@@ -70,6 +78,21 @@
                         }
                     </nav>
                 }
+            }
+            @if (Model.Unmatched.Count > 0)
+            {
+                <details class="panel mt-4 unmatched">
+                    <summary><strong>Becerilerinle eşleşmeyen @Model.Unmatched.Count ilan daha var</strong> <span class="small text-muted">— göster</span></summary>
+                    <p class="small text-muted mt-2">Bu ilanların istediği becerilerden hiçbiri profilinde yok. Farklı bir alanda kendini denemek istersen yine de bakabilirsin.</p>
+                    <div class="row g-3">
+                        @foreach (var m in Model.Unmatched)
+                        {
+                            <div class="col-md-6">
+                                <partial name="_ListingCard" model="m.Listing" view-data='new ViewDataDictionary(ViewData) { { "Reasons", m.Reasons }, { "FitLines", m.FitLines }, { "Fit", m.Fit } }' />
+                            </div>
+                        }
+                    </div>
+                </details>
             }
         </div>
 

@@ -11,7 +11,7 @@ public sealed record ApplicantFit(int Band, int Matched, int Requested, double S
     public string SkillText => Requested == 0 ? "İlan beceri istemiyor" : $"{Matched}/{Requested} beceri";
 
     /// <summary>Profili olmayan (silinmiş ya da yarım) aday: en sona.</summary>
-    public static readonly ApplicantFit None = new(2, 0, 0, 0);
+    public static readonly ApplicantFit None = new(FitScale.None, 0, 0, 0);
 }
 
 /// <summary>

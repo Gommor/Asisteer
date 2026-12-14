@@ -52,6 +52,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .ThenByDescending(x => x.PublishedAt)
             .Select(x => x.Card)
             .ToList();
+        // Hiç beceri tutmayan ilan öneri sayılmaz: sayfanın altında katlanmış bölümde durur.
+        var unmatched = ordered.Where(c => c.Fit == FitScale.None).ToList();
+        ordered = ordered.Where(c => c.Fit != FitScale.None).ToList();
         const int pageSize = 4;
         var pages = Math.Max(1, (int)Math.Ceiling(ordered.Count / (double)pageSize));
         sayfa = Math.Clamp(sayfa, 1, pages);
@@ -86,6 +89,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             Page = sayfa,
             TotalPages = pages,
             TotalCount = ordered.Count,
+            Unmatched = unmatched,
+            HasSkills = profile.Skills.Count > 0,
             Applications = apps,
             Projects = projects,
         });

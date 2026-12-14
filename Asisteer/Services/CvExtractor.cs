@@ -53,6 +53,9 @@ public static partial class CvExtractor
             .OrderByDescending(s => s.Length)
             .ToList());
 
+    /// <summary>İngilizce ve kısa yazımların listedeki karşılığı; beceri eşleştirmesi de bunu kullanır.</summary>
+    internal static IReadOnlyList<(string Alias, string Skill)> Aliases => SkillAliases;
+
     private static readonly (string Alias, string Skill)[] SkillAliases =
     [
         ("natural language processing", "Doğal dil işleme"),

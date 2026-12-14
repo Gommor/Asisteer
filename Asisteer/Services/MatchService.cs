@@ -23,7 +23,7 @@ public enum RankOutcome
 }
 
 /// <summary>
-/// Sert filtre (seviye, bölüm, çalışma şekli, şehir) kuraldır. Geçen ilanlar, öğrenci yapay zekâ ile işlemeye
+/// Sert filtre (seviye, bölüm, çalışma şekli, gidip gelinemeyen şehir) kuraldır. Geçen ilanlar, öğrenci yapay zekâ ile işlemeye
 /// onay verdiyse Gemini ile sıralanır; model yalnızca ilan kimliklerinin sırasını döndürür. Anahtar, onay yoksa
 /// veya çağrı düşerse kural puanı durur.
 /// Gerekçe, eşleşen beceri ve ifadelerden kurulmuş sabit bir edilgen cümledir; modelden gelmez.
@@ -31,6 +31,10 @@ public enum RankOutcome
 /// </summary>
 public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle throttle, ILogger<MatchService> log)
 {
+    /// <summary>
+    /// Kural puanı (100): beceri 40, ilgi ve metin 20 (tanıtım, eğitim ve deneyim), konum ve çalışma şekli 30,
+    /// haftalık saat 10. Önce sert filtreler: düzey, bölüm, çalışma şekli ve gidip gelinemeyen şehir.
+    /// </summary>
     public static MatchEvaluation Evaluate(StudentProfile s, Listing l)
     {
         var reasons = new List<string>();
@@ -41,48 +45,106 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
         if (l.DepartmentIds.Count > 0 && (s.DepartmentId is null || !l.DepartmentIds.Contains(s.DepartmentId.Value)))
             return new(false, false, 0, reasons, "İlan bölümüne açık değil.");
 
-        // Sert filtre: çalışma şekli ve şehir.
+        // Sert filtre: çalışma şekli ve şehir. Hibritte yakın şehir (150 km), yerinde günlük gidiş mesafesi (90 km) olur.
         if (!s.AcceptedModes.HasFlag(l.WorkMode.ToFlag()))
             return new(true, false, 0, reasons, $"{l.WorkMode.Label()} çalışmayı kabul etmiyorsun.");
-
-        var sameCity = TextUtil.NormalizeCity(s.City) == TextUtil.NormalizeCity(l.City);
-        if (l.WorkMode != WorkMode.Remote && !sameCity && !s.CanRelocate)
+        var place = Place(s, l);
+        if (!place.Allowed)
             return new(true, false, 0, reasons, $"İlan {l.City} şehrinde ve taşınmaya açık değilsin.");
 
         double score = 0;
 
-        // Beceri örtüşmesi (40). Karşılaştırma harf büyüklüğünden bağımsızdır; cümle istenen becerilerin hepsini sayar.
+        // Beceri (40): istenen becerilerden kaçı öğrencide var.
         var common = l.Skills.Where(ls => s.Skills.Any(ss => SkillsMatch(ss, ls))).ToList();
-        if (l.Skills.Count > 0)
-            score += 40.0 * common.Count / l.Skills.Count;
-        else score += 20;
+        score += l.Skills.Count > 0 ? 40.0 * common.Count / l.Skills.Count : 20;
 
-        // İlgi ve metin örtüşmesi (20). Ortak beceriler cümlede ayrıca sayıldığı için çıkarılır.
-        var studentTokens = TextUtil.Tokens($"{s.Goal} {s.Bio} {string.Join(' ', s.Skills)}");
-        var listingTokens = TextUtil.Tokens($"{l.Title} {l.Description} {string.Join(' ', l.Skills)}");
-        var skillWords = common.Select(x => TextUtil.Lower(x)).ToList();
-        var shared = studentTokens.Intersect(listingTokens)
-            .Where(t => !skillWords.Any(skill => skill.Contains(t, StringComparison.Ordinal)))
-            .OrderBy(t => t, StringComparer.Create(Catalog.Tr, false))
-            .Take(4)
-            .ToList();
-        score += Math.Min(20, studentTokens.Intersect(listingTokens).Count() * 4);
+        // İlgi ve metin (20): tanıtım, eğitim ve deneyimdeki sözcüklerin ilan metniyle örtüşmesi. Beceri sözcükleri
+        // beceri puanında sayıldığı için burada sayılmaz.
+        var shared = SharedWords(s, l);
+        score += Math.Min(20, shared.Count * 4);
 
-        // Çalışma şekli ve konum (30).
-        if (l.WorkMode == WorkMode.Remote || sameCity) score += 30;
-        else score += 12;
-  
+        // Konum ve çalışma şekli (30): uzaktan ya da aynı şehir tam puan; yakınlık çalışma şekline göre puanlanır.
+        score += place.Points;
+
         // Haftalık saat (10).
         if (l.HoursPerWeek > 0)
             score += s.HoursPerWeek >= l.HoursPerWeek ? 10 : 10.0 * s.HoursPerWeek / l.HoursPerWeek;
         else score += 10;
 
-        return new(true, true, Math.Round(score, 1), [FitSentence(common, l.Skills.Count, shared)], null);
+        return new(true, true, Math.Round(score, 1), [FitSentence(common, l.Skills.Count, shared.Take(4).ToList())], null);
+    }
+
+    /// <summary>Konum ve çalışma şekli: filtreyi geçiyor mu, kaç puan, şehirler ne kadar yakın.</summary>
+    internal readonly record struct PlaceFit(bool Allowed, double Points, Proximity Proximity, double? Km);
+
+    internal static PlaceFit Place(StudentProfile s, Listing l)
+    {
+        if (l.WorkMode == WorkMode.Remote) return new(true, 30, Proximity.Same, null);
+        var proximity = CityDistance.Of(s.City, l.City);
+        var km = CityDistance.Km(s.City, l.City);
+        var reachable = proximity == Proximity.Same
+            || (l.WorkMode == WorkMode.Hybrid && proximity == Proximity.Near)
+            || (l.WorkMode == WorkMode.OnSite && km <= CityDistance.DailyCommuteKm);
+        if (!reachable && !s.CanRelocate) return new(false, 0, proximity, km);
+        double points = (l.WorkMode, proximity) switch
+        {
+            (_, Proximity.Same) => 30,
+            (WorkMode.Hybrid, Proximity.Near) => 24,
+            (WorkMode.Hybrid, Proximity.Region) => 16,
+            (WorkMode.Hybrid, _) => 10,
+            (_, Proximity.Near) => 18,
+            (_, Proximity.Region) => 10,
+            _ => 8,
+        };
+        return new(true, points, proximity, km);
+    }
+
+    /// <summary>Eğitim (alan, tez) ve deneyim (görev, birim, özet) metni.</summary>
+    private static string CareerText(StudentProfile s) => string.Join(' ',
+        s.Education.Select(e => $"{e.Field} {e.Thesis}")
+            .Concat(s.Experience.Select(x => $"{x.Title} {x.Unit} {x.Summary}")));
+
+    /// <summary>Tanıtım, eğitim ve deneyim ile ilan metninin ortak sözcükleri; beceri sözcükleri hariç, alfabetik.</summary>
+    private static List<string> SharedWords(StudentProfile s, Listing l)
+    {
+        var studentTokens = TextUtil.Tokens($"{s.Goal} {s.Bio} {CareerText(s)}");
+        var listingTokens = TextUtil.Tokens($"{l.Title} {l.Description}");
+        var skillWords = TextUtil.Tokens(string.Join(' ', s.Skills.Concat(l.Skills)));
+        return studentTokens.Intersect(listingTokens)
+            .Where(t => !skillWords.Contains(t))
+            .OrderBy(t => t, StringComparer.Create(Catalog.Tr, false))
+            .ToList();
+    }
+
+    /// <summary>İlanla ilgili ilk deneyim ya da eğitim kaydı: metni ilanın konusu ya da becerileriyle örtüşen.</summary>
+    private static string? RelatedCareer(StudentProfile s, Listing l)
+    {
+        var listingWords = TextUtil.Tokens($"{l.Title} {l.Description} {string.Join(' ', l.Skills)}");
+        foreach (var x in s.Experience.Ordered())
+        {
+            var words = TextUtil.Tokens($"{x.Title} {x.Unit} {x.Summary}");
+            if (words.Overlaps(listingWords) || l.Skills.Any(sk => SkillMentioned($"{x.Title} {x.Unit} {x.Summary}", sk)))
+                return $"İlgili deneyimin var: {x.Title}{(string.IsNullOrWhiteSpace(x.Organization) ? "" : ", " + x.Organization)}";
+        }
+        var deptNames = Catalog.Departments.Where(d => l.DepartmentIds.Contains(d.Id)).Select(d => d.Name).ToList();
+        foreach (var e in s.Education.Ordered())
+        {
+            var words = TextUtil.Tokens($"{e.Field} {e.Thesis}");
+            if (deptNames.Contains(e.Field) || words.Overlaps(listingWords))
+                return $"İlgili eğitimin var: {e.Level.Label()}, {e.Field}";
+        }
+        return null;
+    }
+
+    private static bool SkillMentioned(string text, string skill)
+    {
+        var key = SkillMatch.Key(skill);
+        return key.Length >= 3 && (" " + SkillMatch.Key(text) + " ").Contains(" " + key + " ", StringComparison.Ordinal);
     }
 
     /// <summary>
-    /// Öğrenciye gösterilen açıklama: sayı yerine ölçüt başına bir satır. Beceri, eksik beceri, konu, konum ve
-    /// haftalık saat. Kural puanının parçalarıyla aynı hesaptan gelir; modelden gelmez, her seferinde aynıdır.
+    /// Öğrenciye gösterilen açıklama: sayı yerine ölçüt başına bir satır. Beceri, eksik beceri, konu, ilgili deneyim,
+    /// konum ve haftalık saat. Kural puanının parçalarıyla aynı hesaptan gelir; modelden gelmez, her seferinde aynıdır.
     /// Filtreyi geçmeyen ilan için boş döner (o durumda engel cümlesi gösterilir).
     /// </summary>
     public static IReadOnlyList<FitLine> Explain(StudentProfile s, Listing l)
@@ -104,24 +166,24 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
                 lines.Add(new(FitKind.No, $"Eksik beceri: {JoinTr(missing.Take(3).ToList())}{(missing.Count > 3 ? " ve diğerleri" : "")}"));
         }
 
-        var studentTokens = TextUtil.Tokens($"{s.Goal} {s.Bio} {string.Join(' ', s.Skills)}");
-        var listingTokens = TextUtil.Tokens($"{l.Title} {l.Description} {string.Join(' ', l.Skills)}");
-        var skillWords = common.Select(x => TextUtil.Lower(x)).ToList();
-        var shared = studentTokens.Intersect(listingTokens)
-            .Where(t => !skillWords.Any(skill => skill.Contains(t, StringComparison.Ordinal)))
-            .OrderBy(t => t, StringComparer.Create(Catalog.Tr, false))
-            .Take(3)
-            .ToList();
+        var shared = SharedWords(s, l).Take(3).ToList();
         if (shared.Count > 0)
-            lines.Add(new(FitKind.Yes, $"Yazdığın hedef ilanın konusuyla örtüşüyor: {JoinTr(shared)}"));
+            lines.Add(new(FitKind.Yes, $"Profilin ilanın konusuyla örtüşüyor: {JoinTr(shared)}"));
+        if (RelatedCareer(s, l) is string career)
+            lines.Add(new(FitKind.Yes, career));
 
-        var sameCity = TextUtil.NormalizeCity(s.City) == TextUtil.NormalizeCity(l.City);
+        var place = Place(s, l);
+        var km = place.Km is double d ? $"yaklaşık {Math.Max(10, Math.Round(d / 10) * 10):0} km" : null;
         if (l.WorkMode == WorkMode.Remote)
             lines.Add(new(FitKind.Yes, "İlan uzaktan, şehir sorun değil"));
-        else if (sameCity)
+        else if (place.Proximity == Proximity.Same)
             lines.Add(new(FitKind.Yes, $"İlan senin şehrinde: {l.City}"));
+        else if (l.WorkMode == WorkMode.Hybrid && place.Proximity == Proximity.Near)
+            lines.Add(new(FitKind.Partial, $"İlan {l.City} şehrinde, {km} uzakta; hibrit çalışmada gidip gelinebilir"));
+        else if (l.WorkMode == WorkMode.OnSite && place.Km <= CityDistance.DailyCommuteKm)
+            lines.Add(new(FitKind.Partial, $"İlan {l.City} şehrinde, {km} uzakta; her gün gidip gelmen gerekir"));
         else
-            lines.Add(new(FitKind.Partial, $"İlan {l.City} şehrinde; taşınmaya açık olduğunu belirttin"));
+            lines.Add(new(FitKind.Partial, $"İlan {l.City} şehrinde{(km is null ? "" : $" ({km})")}; taşınmaya açık olduğunu belirttin"));
 
         if (l.HoursPerWeek > 0)
             lines.Add(s.HoursPerWeek >= l.HoursPerWeek
@@ -154,18 +216,8 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
             ? items.FirstOrDefault() ?? ""
             : string.Join(", ", items.Take(items.Count - 1)) + " ve " + items[^1];
 
-    internal static bool SkillsMatch(string studentSkill, string listingSkill)
-    {
-        var student = NormalizeSkill(studentSkill);
-        var listing = NormalizeSkill(listingSkill);
-        if (student.Length < 2 || listing.Length < 2) return false;
-        if (student == listing) return true;
-        if (student.Length >= 4 && listing.Contains(student, StringComparison.Ordinal)) return true;
-        return listing.Length >= 4 && student.Contains(listing, StringComparison.Ordinal);
-    }
-
-    private static string NormalizeSkill(string value) =>
-        string.Join(' ', TextUtil.Lower(value.Trim()).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+    /// <summary>İki beceri aynı mı; kurallar <see cref="SkillMatch"/>'te.</summary>
+    internal static bool SkillsMatch(string studentSkill, string listingSkill) => SkillMatch.Matches(studentSkill, listingSkill);
 
     /// <summary>Öğrencinin tüm yayındaki ilanlarla eşleşmelerini yeniden hesaplar ve saklar.</summary>
     public async Task<RankOutcome> RecomputeForStudentAsync(Guid studentId)
