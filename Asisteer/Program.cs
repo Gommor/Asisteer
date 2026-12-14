@@ -201,6 +201,29 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Kendi alan adı varsa Render'ın verdiği *.onrender.com adresiyle gelen sayfa istekleri ona kalıcı olarak yönlendirilir.
+// Ayar: Site__CanonicalHost (ör. asisteer.org). Boşsa hiçbir şey yapılmaz. Form gönderimleri (POST) ve giriş dönüşleri yönlendirilmez.
+var canonicalHost = app.Configuration["Site:CanonicalHost"]?.Trim().TrimEnd('/');
+if (!string.IsNullOrWhiteSpace(canonicalHost))
+{
+    app.Use(async (ctx, next) =>
+    {
+        var host = ctx.Request.Host.Host;
+        // Google ve ORCID girişleri başladıkları adreste biter: dönüş isteği yönlendirilirse doğrulama çerezi
+        // yeni adreste bulunmaz ve "oauth state was missing or invalid" hatası çıkar.
+        var path = ctx.Request.Path;
+        var signInFlow = path.StartsWithSegments("/giris/google") || path.StartsWithSegments("/akademisyen/orcid");
+        if (!signInFlow && (HttpMethods.IsGet(ctx.Request.Method) || HttpMethods.IsHead(ctx.Request.Method))
+            && host.EndsWith(".onrender.com", StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(host, canonicalHost, StringComparison.OrdinalIgnoreCase))
+        {
+            ctx.Response.Redirect("https://" + canonicalHost + ctx.Request.PathBase + ctx.Request.Path + ctx.Request.QueryString, permanent: true);
+            return;
+        }
+        await next();
+    });
+}
+
 app.UseHttpsRedirection();
 
 // Bütün yanıtlarda temel güvenlik başlıkları: tarayıcı içerik türünü tahmin etmez, site başka sitede çerçevelenmez.
