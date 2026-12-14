@@ -1,0 +1,26 @@
+@model Asisteer.Services.EmailConfirmVm
+@{
+    ViewData["Title"] = "Hesabını sil";
+}
+<div class="container page">
+    <div class="panel" style="max-width: 34rem;">
+        <h1 class="h3">Hesabını sil</h1>
+        @if (Model.CanConfirm)
+        {
+            <p>Bu bağlantı <strong>@Asisteer.Services.AccountEmailService.MaskEmail(Model.Email ?? "")</strong> adresine gönderildi. Aşağıdaki düğmeye basınca hesabın kalıcı olarak silinir.</p>
+            <p class="small text-muted">Profilin, CV'n, başvuru gerekçelerin, yorumların ve iletişim bilgilerin silinir; bekleyen başvuruların geri çekilir, ilanların kapanır. Proje ve başvuru kayıtları karşı tarafın geçmişi için adsız olarak kalır. Bu işlem geri alınamaz.</p>
+            <form method="post" action="/hesap/sil/onay" data-once>
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="t" value="@Model.Token" />
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-danger-line">Hesabımı kalıcı olarak sil</button>
+                    <a class="btn btn-quiet" href="/">Vazgeç</a>
+                </div>
+            </form>
+        }
+        else
+        {
+            <p class="mb-0">@(Model.Error ?? "Bağlantı geçersiz ya da süresi dolmuş. Hesabın silinmedi.")</p>
+        }
+    </div>
+</div>

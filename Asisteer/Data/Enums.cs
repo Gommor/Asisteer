@@ -34,7 +34,7 @@ public enum CheckInAnswer { Ongoing, Problem, Done }
 public enum LetterStatus { Draft, Approved }
 
 /// <summary>Tek kullanımlık e-posta bağlantısının amacı. Kurumsal rozet, hesap e-postasını doğrulama ya da şifre sıfırlama.</summary>
-public enum EmailPurpose { Institutional = 0, AccountEmail = 1, PasswordReset = 2 }
+public enum EmailPurpose { Institutional = 0, AccountEmail = 1, PasswordReset = 2, AccountDeletion = 3 }
 
 /// <summary>Site içi bildirimin türü. Zil menüsünde simge ve e-posta özetinde gruplama için.</summary>
 public enum NotificationKind

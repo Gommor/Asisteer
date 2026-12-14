@@ -122,14 +122,31 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
     /// </summary>
     public async Task<AccountMessage> DeleteAsync(Guid userId, string? typedUsername, string? password, CancellationToken ct = default)
     {
-        var user = await db.Users
-            .Include(u => u.StudentProfile).Include(u => u.MentorProfile)
-            .FirstOrDefaultAsync(u => u.Id == userId && u.DeletedAt == null, ct);
+        var check = await CheckDeleteAsync(userId, typedUsername, password, ct);
+        return check.Ok ? await DeleteConfirmedAsync(userId, ct) : check;
+    }
+
+    /// <summary>Silme isteğinin ilk adımı: kullanıcı adı ve (şifreli hesapta) şifre doğru mu. Hiçbir şey silmez.</summary>
+    public async Task<AccountMessage> CheckDeleteAsync(Guid userId, string? typedUsername, string? password, CancellationToken ct = default)
+    {
+        var user = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == userId && u.DeletedAt == null, ct);
         if (user is null) return new(false, "Hesap bulunamadı.");
         if (!string.Equals((typedUsername ?? "").Trim(), user.Username, StringComparison.OrdinalIgnoreCase))
             return new(false, "Onay için kullanıcı adını doğru yaz.");
         if (user.PasswordHash is not null && !PasswordHasher.Verify(password ?? "", user.PasswordHash))
             return new(false, "Şifren hatalı.");
+        return new(true, "");
+    }
+
+    /// <summary>
+    /// Silmenin kendisi. Kullanıcı adı ve şifre denetimi ya da e-postadaki onay bağlantısı çağıran tarafta yapılmış olmalı.
+    /// </summary>
+    public async Task<AccountMessage> DeleteConfirmedAsync(Guid userId, CancellationToken ct = default)
+    {
+        var user = await db.Users
+            .Include(u => u.StudentProfile).Include(u => u.MentorProfile)
+            .FirstOrDefaultAsync(u => u.Id == userId && u.DeletedAt == null, ct);
+        if (user is null) return new(false, "Hesap bulunamadı.");
 
         var now = time.GetUtcNow();
         await using var tx = await db.Database.BeginTransactionAsync(ct);

@@ -109,6 +109,10 @@
         <h2 class="h5 mb-2" id="hesap-sil-baslik">Hesabını sil</h2>
         <p class="mb-2">Profilin, CV'n, başvuru gerekçelerin, yorumların ve iletişim bilgilerin silinir; bekleyen başvuruların geri çekilir, ilanların kapanır. Bu işlem geri alınamaz.</p>
         <p class="small text-muted mb-3">Proje ve başvuru kayıtları karşı tarafın geçmişi için adsız olarak kalır.</p>
+        @if (Model.Confirmed && !string.IsNullOrWhiteSpace(Model.Email))
+        {
+            <p class="small mb-3">Hesap e-postan doğrulanmış olduğu için hesabın hemen silinmez: <strong>@Asisteer.Services.AccountEmailService.MaskEmail(Model.Email)</strong> adresine onay bağlantısı gönderilir. Silme, bağlantıya basıp açılan sayfada onaylayınca gerçekleşir.</p>
+        }
         <form method="post" action="/hesap/sil" data-once>
             @Html.AntiForgeryToken()
             <label class="form-label" for="sil-ad">Onay için kullanıcı adını yaz: <strong>@username</strong></label>
@@ -120,7 +124,7 @@
             }
             <div class="logout-actions">
                 <button type="button" class="btn btn-quiet" data-confirm-cancel>Vazgeç</button>
-                <button type="submit" class="btn btn-danger-line">Hesabımı kalıcı olarak sil</button>
+                <button type="submit" class="btn btn-danger-line">@(Model.Confirmed && !string.IsNullOrWhiteSpace(Model.Email) ? "Onay e-postası gönder" : "Hesabımı kalıcı olarak sil")</button>
             </div>
         </form>
     </dialog>

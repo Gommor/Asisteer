@@ -23,6 +23,11 @@ public sealed class AccountEmailService(
 {
     public static readonly TimeSpan ResetLifetime = TimeSpan.FromMinutes(30);
     public static readonly TimeSpan ConfirmLifetime = TimeSpan.FromHours(24);
+    public static readonly TimeSpan DeletionLifetime = TimeSpan.FromHours(1);
+
+    /// <summary>Silme onayı istenmeli mi: hesap e-postası doğrulanmışsa (Google hesabında hep doğrulanmış) evet.</summary>
+    public static bool DeletionNeedsEmail(User user) =>
+        user.AccountEmailConfirmedAt is not null && !string.IsNullOrWhiteSpace(user.Email);
 
     /// <summary>"Şifremi unuttum" sonrasında her durumda aynı cümle: kimin kayıtlı olduğu bu sayfadan öğrenilemez.</summary>
     public const string ForgotReply =
@@ -90,6 +95,57 @@ public sealed class AccountEmailService(
         return sent.Ok
             ? new(true, "Yeni adresine doğrulama e-postası gönderildi. Bağlantıya basana kadar eski adresin geçerli kalır.")
             : sent;
+    }
+
+    /// <summary>
+    /// Hesap silme onayı: doğrulanmış hesap e-postasına bir saat geçerli, tek kullanımlık bağlantı gider.
+    /// Bağlantıya basılıp açılan sayfada düğmeye basılınca hesap silinir; e-posta tarayıcılarının bağlantıyı açması silmez.
+    /// </summary>
+    public async Task<AccountMessage> RequestDeletionAsync(Guid userId, string origin, CancellationToken ct = default)
+    {
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId && u.DeletedAt == null, ct);
+        if (user is null) return new(false, "Hesap bulunamadı.");
+        if (!DeletionNeedsEmail(user)) return new(false, "Hesap e-postan doğrulanmamış.");
+
+        var sent = await SendLinkAsync(user, user.Email!, EmailPurpose.AccountDeletion, DeletionLifetime, origin, ct);
+        return sent.Ok
+            ? new(true, $"Hesabını silmek için onay bağlantısı {MaskEmail(user.Email!)} adresine gönderildi. Bağlantı 1 saat geçerlidir; e-postadaki düğmeye basmadan hesabın silinmez. Spam klasörüne de bak.")
+            : sent;
+    }
+
+    /// <summary>Silme bağlantısı açıldığında: geçerliyse onay düğmesi gösterilir.</summary>
+    public async Task<EmailConfirmVm> InspectDeletionAsync(string? token, CancellationToken ct = default)
+    {
+        var row = await FindAsync(token, EmailPurpose.AccountDeletion, ct);
+        var error = Check(row);
+        if (error is null && await ActiveUserAsync(row!.UserId, ct) is null) error = "Hesap bulunamadı.";
+        return error is not null ? new EmailConfirmVm { Error = DeletionError(error) } : new EmailConfirmVm { Token = token, Email = row!.Email };
+    }
+
+    /// <summary>Silme bağlantısını tüketir ve kimin hesabı olduğunu döner. Silmeyi çağıran yapar.</summary>
+    public async Task<AccountConfirmResult> ConsumeDeletionAsync(string? token, CancellationToken ct = default)
+    {
+        var row = await FindAsync(token, EmailPurpose.AccountDeletion, ct);
+        if (Check(row) is string error) return Fail(DeletionError(error));
+        var user = await ActiveUserAsync(row!.UserId, ct);
+        if (user is null) return Fail("Hesap bulunamadı.");
+        var now = time.GetUtcNow();
+        await ConsumeAsync(user.Id, EmailPurpose.AccountDeletion, now, ct);
+        row.ConsumedAt = now;
+        await db.SaveChangesAsync(ct);
+        return new(true, "", user.Id, user.Role);
+    }
+
+    private static string DeletionError(string _) =>
+        "Bağlantı geçersiz, kullanılmış ya da süresi dolmuş. Hesabın silinmedi; silmek istiyorsan profilindeki Hesap bölümünden yeniden iste.";
+
+    /// <summary>"ab***@gmail.com": adresin tamamı ekranda görünmez.</summary>
+    public static string MaskEmail(string email)
+    {
+        var at = email.IndexOf('@');
+        if (at <= 0) return email;
+        var name = email[..at];
+        return (name.Length <= 2 ? name[..1] : name[..2]) + "***" + email[at..];
     }
 
     /// <summary>Bağlantı açıldığında: geçerliyse onay düğmesi gösterilir. E-posta tarayıcıları bağlantıyı açsa da adres değişmez.</summary>
@@ -223,9 +279,12 @@ public sealed class AccountEmailService(
         db.EmailVerifications.Add(row);
         await db.SaveChangesAsync(ct);
 
-        var (path, subject, body) = purpose == EmailPurpose.PasswordReset
-            ? ("/sifre-sifirla?t=", "Asisteer şifre sıfırlama", (Func<string, string>)(url => ResetBody(user.Username, url)))
-            : ("/hesap/eposta/onay?t=", "Asisteer e-posta doğrulama", url => ConfirmBody(email, url));
+        var (path, subject, body) = purpose switch
+        {
+            EmailPurpose.PasswordReset => ("/sifre-sifirla?t=", "Asisteer şifre sıfırlama", (Func<string, string>)(url => ResetBody(user.Username, url))),
+            EmailPurpose.AccountDeletion => ("/hesap/sil/onay?t=", "Asisteer hesabını silme onayı", url => DeletionBody(user.Username, url)),
+            _ => ("/hesap/eposta/onay?t=", "Asisteer e-posta doğrulama", url => ConfirmBody(email, url)),
+        };
         var link = origin.TrimEnd('/') + path + token;
         if (!await mail.SendAsync(email, subject, body(link)))
         {
@@ -322,6 +381,14 @@ public sealed class AccountEmailService(
         <p>Asisteer hesabın için şifre sıfırlama istendi. Yeni şifreni belirlemek için düğmeye bas.</p>
         {Button(url, "Yeni şifre belirle")}
         <p>Bağlantı 30 dakika geçerlidir ve bir kez kullanılabilir. İsteyen sen değilsen bu iletiyi yok say; şifren değişmez.</p>
+        """);
+
+    private static string DeletionBody(string username, string url) => Wrap($"""
+        <p>Merhaba {WebUtility.HtmlEncode(username)},</p>
+        <p>Asisteer hesabının silinmesi istendi. Silmeyi onaylamak için düğmeye bas; açılan sayfada son bir kez onay istenecek.</p>
+        {Button(url, "Hesabımı silmeyi onayla")}
+        <p>Silinince profilin, CV'n, başvuru gerekçelerin ve iletişim bilgilerin kalıcı olarak silinir; bu işlem geri alınamaz.</p>
+        <p>Bağlantı 1 saat geçerlidir ve bir kez kullanılabilir. İsteyen sen değilsen bu iletiyi yok say; hesabın silinmez. Hesabına başkası girmiş olabilir diye düşünüyorsan şifreni değiştir.</p>
         """);
 
     private static string ConfirmBody(string email, string url) => Wrap($"""
