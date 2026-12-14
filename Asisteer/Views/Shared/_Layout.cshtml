@@ -1,5 +1,6 @@
 @using System.Security.Claims
 @inject Asisteer.Services.VerificationState VerifyState
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
 @{
     var path = Context.Request.Path.Value ?? "/";
     bool Active(string p) => path.StartsWith(p, StringComparison.OrdinalIgnoreCase);
@@ -32,6 +33,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @* Google Search Console site doğrulaması: Site__GoogleVerification ortam değişkeni doluysa yazılır. *@
+    @if (Config["Site:GoogleVerification"] is { Length: > 0 } gsv)
+    {
+        <meta name="google-site-verification" content="@gsv" />
+    }
     <title>@(ViewData["Title"] is string t && t.Length > 0 ? t + " · Asisteer" : "Asisteer · Öğrenci ve akademisyen buluşması")</title>
     @{
         var ogTitle = ViewData["OgTitle"] as string ?? (ViewData["Title"] is string tt && tt.Length > 0 ? tt + " · Asisteer" : "Asisteer");

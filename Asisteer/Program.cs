@@ -119,7 +119,10 @@ if (googleEnabled)
         o.ClientId = googleClientId!;
         o.ClientSecret = googleClientSecret!;
         o.SignInScheme = AuthSettings.ExternalScheme;
-        o.CallbackPath = "/giris/google/yanit";
+        // Dönüş adresi ayardan değiştirilebilir (Auth__Google__CallbackPath); Google Cloud'daki yetkili yönlendirme
+        // adresleriyle aynı olmalı. Varsayılan eski adres, yerel kurulum bozulmasın diye.
+        var googleCallback = builder.Configuration["Auth:Google:CallbackPath"];
+        o.CallbackPath = string.IsNullOrWhiteSpace(googleCallback) || !googleCallback.StartsWith('/') ? "/giris/google/yanit" : googleCallback.Trim();
         o.CorrelationCookie.SameSite = SameSiteMode.Lax;
         o.CorrelationCookie.SecurePolicy = cookieSecure;
     });
