@@ -95,6 +95,35 @@
 
     <hr class="my-4" />
 
+    <div id="orcid">
+        <h3 class="h6 mb-2">ORCID</h3>
+        @if (!string.IsNullOrWhiteSpace(Model.OrcidId))
+        {
+            <p class="mb-2"><span class="badge-x b-ok">Doğrulandı</span> <a href="https://orcid.org/@Model.OrcidId" target="_blank" rel="noopener noreferrer">orcid.org/@Model.OrcidId</a></p>
+            <p class="live-hint">@(Model.IsMentor ? "Profilinde ORCID rozetin ve ORCID'deki son yayınların görünür." : "Profilinde ORCID rozetin ve ORCID kaydının bağlantısı görünür.")</p>
+            <form method="post" action="/hesap/orcid/kaldir" data-confirm="ORCID bağlantısı kaldırılsın mı?">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-quiet btn-sm">Bağlantıyı kaldır</button>
+            </form>
+        }
+        else if (Model.OrcidEnabled)
+        {
+            <p class="live-hint">@(Model.IsMentor
+                ? "ORCID hesabınla giriş yapınca ORCID iD'n doğrulanmış olarak profiline eklenir ve yayın listen profilinde görünür."
+                : "İsteğe bağlı. ORCID hesabın varsa giriş yapınca ORCID iD'n doğrulanmış olarak profiline eklenir.")</p>
+            <form method="post" action="/hesap/orcid/baglan">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-line btn-sm">ORCID ile bağlan</button>
+            </form>
+        }
+        else
+        {
+            <p class="live-hint mb-0">ORCID bağlantısı bu sitede henüz açılmadı.</p>
+        }
+    </div>
+
+    <hr class="my-4" />
+
     <h3 class="h6 mb-2">Verilerin</h3>
     <div class="d-flex flex-wrap gap-2">
         <a class="btn btn-quiet btn-sm" href="/hesap/verilerim">Verilerimi indir (JSON)</a>

@@ -166,6 +166,10 @@ public class StudentProfile
     /// <summary>Satır başına bir https adresi.</summary>
     public string? OtherLinks { get; set; }
 
+    /// <summary>ORCID ile bağlanınca ORCID'in verdiği kimlik (0000-0000-0000-0000). Elle yazılmaz.</summary>
+    public string? OrcidId { get; set; }
+    public DateTimeOffset? OrcidVerifiedAt { get; set; }
+
     [NotMapped]
     public IReadOnlyList<string> OtherLinkList =>
         string.IsNullOrWhiteSpace(OtherLinks)

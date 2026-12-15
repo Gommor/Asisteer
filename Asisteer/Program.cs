@@ -127,7 +127,7 @@ if (googleEnabled)
         o.CorrelationCookie.SecurePolicy = cookieSecure;
     });
 }
-// ORCID ile bağlanma (akademisyen profili): anahtar yoksa düğme görünmez.
+// ORCID ile bağlanma (akademisyen ve öğrenci, Bildirimler ve hesap sayfası): anahtar yoksa düğme görünmez.
 var orcidId = builder.Configuration["Auth:Orcid:ClientId"];
 var orcidSecret = builder.Configuration["Auth:Orcid:ClientSecret"];
 var orcidEnabled = !string.IsNullOrWhiteSpace(orcidId) && !string.IsNullOrWhiteSpace(orcidSecret);
@@ -140,7 +140,7 @@ if (orcidEnabled)
         o.ClientSecret = orcidSecret!;
         o.AuthorizationEndpoint = orcidBase + "/oauth/authorize";
         o.TokenEndpoint = orcidBase + "/oauth/token";
-        o.CallbackPath = "/akademisyen/orcid/yanit";
+        o.CallbackPath = "/hesap/orcid/yanit";
         o.SignInScheme = AuthSettings.ExternalScheme;
         o.Scope.Clear();
         o.Scope.Add("/authenticate");
@@ -212,7 +212,7 @@ if (!string.IsNullOrWhiteSpace(canonicalHost))
         // Google ve ORCID girişleri başladıkları adreste biter: dönüş isteği yönlendirilirse doğrulama çerezi
         // yeni adreste bulunmaz ve "oauth state was missing or invalid" hatası çıkar.
         var path = ctx.Request.Path;
-        var signInFlow = path.StartsWithSegments("/giris/google") || path.StartsWithSegments("/akademisyen/orcid");
+        var signInFlow = path.StartsWithSegments("/giris/google") || path.StartsWithSegments("/hesap/orcid");
         if (!signInFlow && (HttpMethods.IsGet(ctx.Request.Method) || HttpMethods.IsHead(ctx.Request.Method))
             && host.EndsWith(".onrender.com", StringComparison.OrdinalIgnoreCase)
             && !string.Equals(host, canonicalHost, StringComparison.OrdinalIgnoreCase))

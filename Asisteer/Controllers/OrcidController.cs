@@ -8,22 +8,27 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-/// <summary>Akademisyen profiline doğrulanmış ORCID iD bağlama. ORCID elle yazılmaz; yalnızca ORCID girişinden gelir.</summary>
-[Authorize(Roles = nameof(UserRole.Mentor))]
+/// <summary>
+/// Akademisyen ve öğrenci profiline doğrulanmış ORCID iD bağlama (Bildirimler ve hesap sayfası).
+/// ORCID elle yazılmaz; yalnızca ORCID girişinden gelir. Bir ORCID iD yalnızca bir profile bağlanabilir.
+/// </summary>
+[Authorize(Roles = nameof(UserRole.Mentor) + "," + nameof(UserRole.Student))]
 public class OrcidController(AppDbContext db, AuthSettings settings) : AppController
 {
-    [HttpPost("/akademisyen/orcid/baglan")]
+    private const string Back = "/bildirimler#orcid";
+
+    [HttpPost("/hesap/orcid/baglan")]
     public IActionResult Connect()
     {
         if (!settings.OrcidEnabled)
         {
             FlashError("ORCID bağlantısı henüz ayarlı değil.");
-            return Redirect("/akademisyen/profil/duzenle");
+            return Redirect(Back);
         }
-        return Challenge(new AuthenticationProperties { RedirectUri = "/akademisyen/orcid/tamam" }, OrcidService.Scheme);
+        return Challenge(new AuthenticationProperties { RedirectUri = "/hesap/orcid/tamam" }, OrcidService.Scheme);
     }
 
-    [HttpGet("/akademisyen/orcid/tamam")]
+    [HttpGet("/hesap/orcid/tamam")]
     public async Task<IActionResult> Complete()
     {
         var external = await HttpContext.AuthenticateAsync(AuthSettings.ExternalScheme);
@@ -32,29 +37,48 @@ public class OrcidController(AppDbContext db, AuthSettings settings) : AppContro
         if (!external.Succeeded || !OrcidService.IsValidId(orcid))
         {
             FlashError("ORCID bağlantısı tamamlanamadı. Yeniden dene.");
-            return Redirect("/akademisyen/profil/duzenle");
+            return Redirect(Back);
         }
         var me = CurrentUserId;
-        if (await db.MentorProfiles.AnyAsync(m => m.OrcidId == orcid && m.UserId != me))
+        if (await db.MentorProfiles.AnyAsync(m => m.OrcidId == orcid && m.UserId != me)
+            || await db.StudentProfiles.AnyAsync(s => s.OrcidId == orcid && s.UserId != me))
         {
-            FlashError("Bu ORCID iD başka bir akademisyen profiline bağlı.");
-            return Redirect("/akademisyen/profil/duzenle");
+            FlashError("Bu ORCID iD başka bir profile bağlı.");
+            return Redirect(Back);
         }
-        await db.MentorProfiles.Where(m => m.UserId == me).ExecuteUpdateAsync(s => s
-            .SetProperty(m => m.OrcidId, orcid)
-            .SetProperty(m => m.OrcidVerifiedAt, DateTimeOffset.UtcNow));
-        Flash("ORCID iD profiline bağlandı; profilinde doğrulanmış olarak ve yayın listesiyle görünür.");
-        return Redirect("/akademisyen/profil/duzenle");
+
+        var now = DateTimeOffset.UtcNow;
+        var updated = IsMentor
+            ? await db.MentorProfiles.Where(m => m.UserId == me).ExecuteUpdateAsync(s => s
+                .SetProperty(m => m.OrcidId, orcid)
+                .SetProperty(m => m.OrcidVerifiedAt, now))
+            : await db.StudentProfiles.Where(p => p.UserId == me).ExecuteUpdateAsync(s => s
+                .SetProperty(p => p.OrcidId, orcid)
+                .SetProperty(p => p.OrcidVerifiedAt, now));
+        if (updated == 0)
+        {
+            FlashError("ORCID bağlamak için önce profilini oluştur.");
+            return Redirect(Back);
+        }
+        Flash(IsMentor
+            ? "ORCID iD profiline bağlandı; profilinde doğrulanmış olarak ve yayın listesiyle görünür."
+            : "ORCID iD profiline bağlandı; profilinde doğrulanmış olarak görünür.");
+        return Redirect(Back);
     }
 
-    [HttpPost("/akademisyen/orcid/kaldir")]
+    [HttpPost("/hesap/orcid/kaldir")]
     public async Task<IActionResult> Remove()
     {
         var me = CurrentUserId;
-        await db.MentorProfiles.Where(m => m.UserId == me).ExecuteUpdateAsync(s => s
-            .SetProperty(m => m.OrcidId, (string?)null)
-            .SetProperty(m => m.OrcidVerifiedAt, (DateTimeOffset?)null));
+        if (IsMentor)
+            await db.MentorProfiles.Where(m => m.UserId == me).ExecuteUpdateAsync(s => s
+                .SetProperty(m => m.OrcidId, (string?)null)
+                .SetProperty(m => m.OrcidVerifiedAt, (DateTimeOffset?)null));
+        else
+            await db.StudentProfiles.Where(p => p.UserId == me).ExecuteUpdateAsync(s => s
+                .SetProperty(p => p.OrcidId, (string?)null)
+                .SetProperty(p => p.OrcidVerifiedAt, (DateTimeOffset?)null));
         Flash("ORCID bağlantısı kaldırıldı.");
-        return Redirect("/akademisyen/profil/duzenle");
+        return Redirect(Back);
     }
 }

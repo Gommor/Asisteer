@@ -1326,6 +1326,12 @@ namespace Asisteer.Data.Migrations
                     b.Property<bool>("OpenToProjects")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("OrcidId")
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("OrcidVerifiedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("OtherLinks")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");

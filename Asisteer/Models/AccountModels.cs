@@ -76,5 +76,10 @@ public class AccountPanelVm
     /// <summary>Doğrulanmış adresi değiştirme formu açık mı.</summary>
     public bool ChangeOpen { get; set; }
 
+    /// <summary>Bağlı ORCID iD (yoksa boş), rol ve sitede ORCID girişinin açık olup olmadığı.</summary>
+    public string? OrcidId { get; set; }
+    public bool IsMentor { get; set; }
+    public bool OrcidEnabled { get; set; }
+
     public string ReturnPath { get; set; } = "/";
 }

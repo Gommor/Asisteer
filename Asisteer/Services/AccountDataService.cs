@@ -81,14 +81,14 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
             {
                 s.FullName, s.University, bolum = s.DepartmentLabel, seviye = s.Stage.ToString(), durum = s.Status.ToString(),
                 s.Skills, s.HoursPerWeek, calismaSekilleri = s.AcceptedModes.ToString(), s.City, s.CanRelocate,
-                s.Goal, s.ContactEmail, s.GithubUrl, digerBaglantilar = s.OtherLinkList,
+                s.Goal, s.ContactEmail, s.GithubUrl, digerBaglantilar = s.OtherLinkList, s.OrcidId,
                 egitim = s.Education, deneyim = s.Experience, s.PublishedAt, s.UpdatedAt,
             },
             cv,
             akademisyenProfili = m is null ? null : new
             {
                 m.FullName, m.Title, m.Institution, m.Department, kurumTipi = m.InstitutionType.ToString(), m.City,
-                m.Fields, baglantilar = m.LinkList, m.About, egitim = m.Education, deneyim = m.Experience, m.PublishedAt, m.UpdatedAt,
+                m.Fields, baglantilar = m.LinkList, m.OrcidId, m.About, egitim = m.Education, deneyim = m.Experience, m.PublishedAt, m.UpdatedAt,
             },
             basvurular = applications.Select(a => new
             {
@@ -206,6 +206,8 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
             sp.ContactEmail = null;
             sp.GithubUrl = null;
             sp.OtherLinks = null;
+            sp.OrcidId = null;
+            sp.OrcidVerifiedAt = null;
             sp.EducationJson = "[]";
             sp.ExperienceJson = "[]";
             sp.PublishedAt = null;
