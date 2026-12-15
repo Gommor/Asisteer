@@ -82,9 +82,7 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
         if (l.WorkMode == WorkMode.Remote) return new(true, 30, Proximity.Same, null);
         var proximity = CityDistance.Of(s.City, l.City);
         var km = CityDistance.Km(s.City, l.City);
-        var reachable = proximity == Proximity.Same
-            || (l.WorkMode == WorkMode.Hybrid && proximity == Proximity.Near)
-            || (l.WorkMode == WorkMode.OnSite && km <= CityDistance.DailyCommuteKm);
+        var reachable = Reachable(l.WorkMode, proximity, km);
         if (!reachable && !s.CanRelocate) return new(false, 0, proximity, km);
         double points = (l.WorkMode, proximity) switch
         {
@@ -97,6 +95,41 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
             _ => 8,
         };
         return new(true, points, proximity, km);
+    }
+
+    /// <summary>Taşınmadan gidip gelinebilir mi: aynı şehir, hibritte yakın şehir (150 km), yerinde günlük gidiş mesafesi (90 km).</summary>
+    private static bool Reachable(WorkMode mode, Proximity proximity, double? km) =>
+        mode == WorkMode.Remote
+        || proximity == Proximity.Same
+        || (mode == WorkMode.Hybrid && proximity == Proximity.Near)
+        || (mode == WorkMode.OnSite && km <= CityDistance.DailyCommuteKm);
+
+    /// <summary>
+    /// Uyum etiketini bir kademe düşüren durum: öğrencinin ayırabileceği süre ilanın istediğinin yarısından az ya da
+    /// ilan için taşınması gerekiyor (taşınmaya açık olduğu için filtreden geçmiş). Yoksa null.
+    /// </summary>
+    public static string? FitPenalty(StudentProfile s, Listing l)
+    {
+        var hoursShort = l.HoursPerWeek > 0 && s.HoursPerWeek * 2 < l.HoursPerWeek;
+        var needsMove = l.WorkMode != WorkMode.Remote
+            && !Reachable(l.WorkMode, CityDistance.Of(s.City, l.City), CityDistance.Km(s.City, l.City));
+        return (hoursShort, needsMove) switch
+        {
+            (true, true) => "ayırabileceğin süre istenenin yarısından az ve taşınman gerekiyor",
+            (true, false) => "ayırabileceğin süre istenenin yarısından az",
+            (false, true) => "ilan için taşınman gerekiyor",
+            _ => null,
+        };
+    }
+
+    /// <summary>
+    /// Uyum etiketi: istenen becerilerin ne kadarının öğrencide olduğuna göre (<see cref="FitScale"/>); saat ya da konum
+    /// ciddi yetersizse (<see cref="FitPenalty"/>) bir kademe düşer. Çok uyumlu → Uyumlu, Uyumlu → Az uyumlu.
+    /// </summary>
+    public static int FitBand(StudentProfile s, Listing l)
+    {
+        var band = FitScale.FromSkills(s.Skills, l.Skills);
+        return FitPenalty(s, l) is null ? band : FitScale.Lower(band);
     }
 
     /// <summary>Eğitim (alan, tez) ve deneyim (görev, birim, özet) metni.</summary>
@@ -189,6 +222,10 @@ public class MatchService(AppDbContext db, GeminiClient gemini, LlmThrottle thro
             lines.Add(s.HoursPerWeek >= l.HoursPerWeek
                 ? new(FitKind.Yes, "Haftalık ayırabileceğin süre yetiyor")
                 : new(FitKind.Partial, $"İlan haftada {l.HoursPerWeek} saat istiyor, sen {s.HoursPerWeek} saat ayırabiliyorsun"));
+
+        var band = FitScale.FromSkills(s.Skills, l.Skills);
+        if (FitPenalty(s, l) is string why && FitScale.Lower(band) != band)
+            lines.Add(new(FitKind.Partial, $"Uyum etiketi beceriye göre bir kademe düşük gösteriliyor: {why}"));
 
         return lines;
     }

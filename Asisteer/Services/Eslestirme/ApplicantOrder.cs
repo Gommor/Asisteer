@@ -32,7 +32,7 @@ public static class ApplicantOrder
     {
         if (student is null) return ApplicantFit.None;
         var coverage = FitScale.Coverage(student.Skills, listing.Skills);
-        var band = FitScale.FromSkills(student.Skills, listing.Skills);
+        var band = MatchService.FitBand(student, listing);
         var score = MatchService.Evaluate(student, listing).Score;
         return new ApplicantFit(band, coverage.Matched, coverage.Requested, score);
     }

@@ -10,6 +10,7 @@ public readonly record struct SkillCoverage(int Matched, int Requested)
 /// Uyum etiketi istenen becerilerin ne kadarının öğrencide olduğuna göre belirlenir. Sıra küçükten büyüğe iyiden kötüye:
 /// 0 çok uyumlu (en az üçte iki), 1 uyumlu (en az yarısı), 2 az uyumlu (en az biri), 3 ilan beceri istememiş,
 /// 4 uyumsuz (hiçbiri). Uyumsuz ilanlar öğrencinin önerilerinde ayrı, katlanmış bölümde durur.
+/// Sayfalarda gösterilen etiket MatchService.FitBand ile hesaplanır: saat ya da konum ciddi yetersizse bir kademe düşer.
 /// </summary>
 public static class FitScale
 {
@@ -36,6 +37,14 @@ public static class FitScale
         if (c.Matched * 2 >= c.Requested) return Good;
         return Weak;
     }
+
+    /// <summary>Bir kademe aşağı: Çok uyumlu → Uyumlu, Uyumlu → Az uyumlu. Diğerleri değişmez.</summary>
+    public static int Lower(int band) => band switch
+    {
+        VeryGood => Good,
+        Good => Weak,
+        _ => band,
+    };
 
     public static string Label(int band) => Math.Clamp(band, 0, 4) switch
     {
