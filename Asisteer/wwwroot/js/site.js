@@ -1014,3 +1014,37 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+
+/* Profil düzenleme: Eğitim, Deneyim, Projeler… başlıkları tıklanınca açılıp kapanır (kapalı başlar).
+   Hata olan ya da tarayıcının doğrulamasına takılan bölüm kendiliğinden açılır. */
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-career-fold] [data-career], #egitim-deneyim [data-career]").forEach(function (block, n) {
+        var h = block.querySelector(":scope > h3");
+        if (!h) return;
+        var body = document.createElement("div");
+        body.className = "career-fold-body";
+        body.id = "career-fold-" + n;
+        while (h.nextSibling) body.appendChild(h.nextSibling);
+        block.appendChild(body);
+        var rows = body.querySelectorAll("[data-career-list] > [data-career-row]").length;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "career-fold-toggle";
+        btn.setAttribute("aria-controls", body.id);
+        btn.innerHTML = '<span class="career-fold-arrow" aria-hidden="true">▸</span><span></span>' +
+            (rows ? '<span class="career-fold-count">' + rows + '</span>' : "");
+        btn.children[1].textContent = h.textContent.trim();
+        h.textContent = "";
+        h.appendChild(btn);
+        h.classList.add("career-fold-head");
+        function set(open) {
+            block.classList.toggle("is-open", open);
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            body.hidden = !open;
+        }
+        var hasError = body.querySelector(".input-validation-error, .field-validation-error:not(:empty)");
+        set(!!hasError);
+        btn.addEventListener("click", function () { set(body.hidden); });
+        body.addEventListener("invalid", function () { set(true); }, true);
+    });
+});

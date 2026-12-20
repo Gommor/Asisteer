@@ -9,7 +9,7 @@ namespace Asisteer.Services;
 public sealed record FitWeights
 {
     /// <summary>Saklanan eşleşmenin hangi motor ve ağırlıklarla hesaplandığı.</summary>
-    public string EngineVersion { get; init; } = "2.5"; // 2.1: BroaderCap; 2.2: ceza yalnızca F1'e, 0,75; 2.3: saat çarpanı (17.12); 2.4: kardeş sınırı, oranlı ceza, "hiç gerekli yok" tavanı, metinde eş anlam (18.12); 2.4.1: tireli beceri adları parçalanır (18.12); 2.4.2: tez F3'ten çıktı, F3 adı "Düzey ve bölüm" (19.12); 2.5: F3 yok, F2 profil uyumu, ağırlıklar 0,55/0,30/0,15 (20.12)
+    public string EngineVersion { get; init; } = "2.6"; // 2.1: BroaderCap; 2.2: ceza yalnızca F1'e, 0,75; 2.3: saat çarpanı (17.12); 2.4: kardeş sınırı, oranlı ceza, "hiç gerekli yok" tavanı, metinde eş anlam (18.12); 2.4.1: tireli beceri adları parçalanır (18.12); 2.4.2: tez F3'ten çıktı, F3 adı "Düzey ve bölüm" (19.12); 2.5: F3 yok, F2 profil uyumu, ağırlıklar 0,55/0,30/0,15 (20.12); 2.6: araç adlarında anlamsal en çok 0,45; genel beceriden araç en çok 0,4, iki+ kademe konu 0,5 (20.12)
 
     // ---- Özellik ağırlıkları (Tablo 8: 0,50 / 0,20 / 0,15 / 0,15; 2.5'ten beri F3 yok: 0,55 / 0,30 / 0,15, kullanıcı kararı 20.12)
     /// <summary>F1 Gereksinim karşılama. Becerinin ana belirleyici olması [1, 28, 29, 55].</summary>
@@ -50,6 +50,16 @@ public sealed record FitWeights
     /// </summary>
     public double BroaderCap { get; init; } = 0.6;
     /// <summary>
+    /// İstenen bir KONU, adaydaki genel beceriden iki ya da daha çok kademe aşağıdaysa (Optimizasyon → Doğrusal programlama,
+    /// Yapay zeka → Görüntü işleme) üst sınır: en zayıf "kısmen" (0,5 = MissingBelow). Kullanıcı kararı 20.12, motor 2.6.
+    /// </summary>
+    public double BroaderFarCap { get; init; } = 0.5;
+    /// <summary>
+    /// İstenen bir ARAÇ (<see cref="SkillOntology.IsNamedTool"/>: PyTorch, OpenFOAM, Gurobi) adaydaki genel beceriden geliyorsa,
+    /// kademe ne olursa olsun üst sınır 0,4 = eksik: alanı bilmek aracı kullandığını göstermez (kullanıcı kararı 20.12, motor 2.6).
+    /// </summary>
+    public double BroaderToolCap { get; init; } = 0.4;
+    /// <summary>
     /// Aday ile istenen beceri aynı üst kavramın kardeşiyse (React → istenen Angular, Stata → SAS) üst sınır: benzer aracı bilmek
     /// istenen aracı bildiğini göstermez. 0,45 &lt; MissingBelow: Gerekli ise eksik sayılır (cezaya girer), ama küçük bir katkı ve
     /// "yakın beceri var" açıklaması kalır. 0,6 ve 0,45 denendi; 0,45 yargıçla daha uyumlu (kullanıcı kararı 18.12); 1 = sınır yok.
@@ -81,6 +91,12 @@ public sealed record FitWeights
     public bool UseTextAliases { get; init; } = true;
     /// <summary>Anlamsal eşleşmenin üst sınırı: açık beceri metinden çıkarılandan üstün olmalı [55]; 0,6–0,8 denenir.</summary>
     public double SemanticCap { get; init; } = 0.7;
+    /// <summary>
+    /// İstenen beceri bir araç ya da ürün adıysa (PyTorch, FastAPI, SQL; <see cref="SkillOntology.IsNamedTool"/>) anlamsal üst sınır.
+    /// Adı geçmeyen bir cümlenin anlamca yakın olması o aracı kullandığını göstermez; 0,45 &lt; MissingBelow (kullanıcı kararı 20.12,
+    /// motor 2.6). 1 = <see cref="SemanticCap"/> geçerli.
+    /// </summary>
+    public double ToolSemanticCap { get; init; } = 0.45;
     /// <summary>Kosinüs eşikleri τ_alt, τ_üst (gereksinim ↔ kanıt). Modele göre ayarlanır.</summary>
     public double SemanticLow { get; init; } = 0.45;
     public double SemanticHigh { get; init; } = 0.80;

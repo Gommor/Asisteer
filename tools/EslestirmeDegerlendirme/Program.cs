@@ -64,7 +64,10 @@ FitWeights BaseW()
     if (argv.Contains("--ceza-yok")) b = b with { UsePenalty = false };
     if (Opt("--gerekli") is string gw) b = b with { RequiredWeight = double.Parse(gw, CultureInfo.InvariantCulture) };
     if (Opt("--beta") is string be) b = b with { RatioPower = double.Parse(be, CultureInfo.InvariantCulture) };
-    if (Opt("--motor") == "2.4.2") return b with { ProfileFit = false, WRequirements = 0.50, WTopic = 0.20, WBackground = 0.15, WConditions = 0.15 };
+    if (Opt("--motor") == "2.5") b = b with { BroaderFarCap = 1, BroaderToolCap = 1, ToolSemanticCap = 1 };
+    if (Opt("--arac-sinir") is string ac) b = b with { ToolSemanticCap = double.Parse(ac, CultureInfo.InvariantCulture) };
+    if (Opt("--genel-sinir") is string gs) b = b with { BroaderFarCap = double.Parse(gs, CultureInfo.InvariantCulture) };
+    if (Opt("--motor") == "2.4.2") return b with { BroaderFarCap = 1, BroaderToolCap = 1, ToolSemanticCap = 1, ProfileFit = false, WRequirements = 0.50, WTopic = 0.20, WBackground = 0.15, WConditions = 0.15 };
     if (Opt("--deneme") is not string d) return b;
     var kv = d.Split(',').Skip(1).Select(x => x.Split('=')).ToDictionary(x => x[0], x => x[1]);
     double D(string k, double def) => kv.TryGetValue(k, out var v) ? double.Parse(v, CultureInfo.InvariantCulture) : def;

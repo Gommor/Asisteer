@@ -189,7 +189,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         foreach (var line in lines.Where(x => x.Mark == FitKind.No).OrderBy(x => x.Importance))
             suggestions.Add($"{line.Skill} eklemek bu ilan için uyumunu artırır.");
         foreach (var line in lines.Where(x => x.Mark == FitKind.Partial && x.Kind == MatchKind.Semantic))
-            suggestions.Add($"{line.Skill} profilinde dolaylı geçiyor; biliyorsan becerilerine açıkça eklemen uyumunu artırır.");
+            suggestions.Add($"{line.Skill} adı profilinde geçmiyor; kullandıysan becerilerine ekle.");
 
         string? notRecommended = block is not null ? $"Başvuramazsın: {block}"
             : band is FitScale.None ? $"Düşük uyum: {LowFitDetail(lines, summary)}"
@@ -245,7 +245,11 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             {
                 var wp = SkillOntology.WuPalmer(s.Name, r.Skill);
                 if (wp < w.OntologyMin || wp >= 1) continue;
-                if (SkillOntology.IsNarrowerThan(r.Skill, s.Name)) wp = Math.Min(wp, w.BroaderCap);
+                if (SkillOntology.IsNarrowerThan(r.Skill, s.Name))
+                    // Genel beceri → araç: eksik; → iki+ kademe aşağıdaki konu: en zayıf kısmen; → bir kademe: kısmen (2.6).
+                    wp = Math.Min(wp, SkillOntology.IsNamedTool(r.Skill) ? w.BroaderToolCap
+                        : SkillOntology.StepsBelow(r.Skill, s.Name) >= 2 ? Math.Min(w.BroaderCap, w.BroaderFarCap)
+                        : w.BroaderCap);
                 else if (!SkillOntology.IsNarrowerThan(s.Name, r.Skill)) wp = Math.Min(wp, w.SiblingCap);
                 Offer(wp, MatchKind.Ontology, OntologyText(s.Name, r.Skill), s.Name);
             }
@@ -262,28 +266,46 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             }
             if (bestIdx >= 0)
             {
-                var v = w.SemanticCap * Scale(bestCos, w.SemanticLow, w.SemanticHigh);
+                // Araç adı (PyTorch, SQL) cümlede hiç geçmiyorsa anlamca yakınlık onu kullandığını göstermez (2.6). Adın bir parçası
+                // geçiyorsa ("MATLAB/Simulink" ← "Simulink'te modelledim") sınır uygulanmaz.
+                var cap = SkillOntology.IsNamedTool(r.Skill) && !NamesPart(ev.SemanticUnits[bestIdx].Text, r.Skill)
+                    ? Math.Min(w.SemanticCap, w.ToolSemanticCap) : w.SemanticCap;
+                var v = cap * Scale(bestCos, w.SemanticLow, w.SemanticHigh);
                 if (v > 0)
                 {
                     var u = ev.SemanticUnits[bestIdx];
-                    Offer(v, MatchKind.Semantic, $"{u.Label}: “{Shorten(u.Text, 110)}”");
+                    Offer(v, MatchKind.Semantic, $"Adı geçmiyor; anlamca en yakın kanıt {u.Label}: “{Shorten(u.Text, 110)}”");
                 }
             }
         }
 
         var mark = best.Value >= w.FullAt ? FitKind.Yes : best.Value >= w.MissingBelow ? FitKind.Partial : FitKind.No;
-        var evidenceText = mark == FitKind.No && best.Kind != MatchKind.None
-            ? $"Yalnızca zayıf bir ilişki var ({best.Evidence})"
-            : best.Evidence;
+        // Eksik satırında zayıf anlamsal alıntı gösterilmez (alakasız görünür); yakın/genel beceri ise "yetmiyor" diye yazılır.
+        var evidenceText = mark != FitKind.No ? best.Evidence
+            : best.Kind == MatchKind.Ontology ? $"{best.Evidence}; bu beceriyi tek başına karşılamıyor"
+            : $"Profilinde {r.Skill} ya da ona yakın bir beceri görünmüyor";
         return new RequirementLine(r.Skill, r.Importance, Math.Round(best.Value, 4), best.Kind, mark, evidenceText) { Source = best.Source };
     }
 
     private static string OntologyText(string have, string want)
     {
         if (SkillOntology.IsNarrowerThan(have, want)) return $"Profilinde {have} var; {have}, {want} kapsamında bir beceri";
-        if (SkillOntology.IsNarrowerThan(want, have)) return $"Profilinde daha genel olan {have} var";
+        if (SkillOntology.IsNarrowerThan(want, have))
+            return SkillOntology.StepsBelow(want, have) >= 2
+                ? $"Profilinde yalnızca genel bir alan olarak {have} var"
+                : $"Profilinde daha genel olan {have} var";
         var parent = SkillOntology.CommonParent(have, want);
         return parent is null ? $"Profilinde yakın bir beceri var: {have}" : $"Profilinde yakın bir beceri var: {have} (ikisi de {parent})";
+    }
+
+    /// <summary>Araç adının 3 harf ve üstü bir parçası (/, boşluk, - ile ayrılmış) metinde geçiyor mu; ek almış biçim de sayılır.</summary>
+    private static bool NamesPart(string text, string skill)
+    {
+        var hay = " " + text.ToLower(Catalog.Tr);
+        return skill.Split(['/', ' ', '-', '(', ')', ','], StringSplitOptions.RemoveEmptyEntries)
+            .Where(p => p.Length >= 3)
+            .Any(p => hay.Contains(" " + p.ToLower(Catalog.Tr), StringComparison.Ordinal)
+                   || hay.Contains("(" + p.ToLower(Catalog.Tr), StringComparison.Ordinal));
     }
 
     /// <summary>Beceri adı metinde bütün sözcük olarak geçiyor mu. Çok kısa adlar (R, C) metinde aranmaz.</summary>
@@ -465,7 +487,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             string? text = f.Key switch
             {
                 "F1" => RequirementStrength(lines),
-                "F2" => topicEvidence is null ? null : $"İlgi alanın ilanın konusuyla örtüşüyor ({topicEvidence})",
+                "F2" => TopicStrength(topicEvidence),
                 "F3" => backgroundReason,
                 "F4" => conditions.All(x => x.Kind == FitKind.Yes)
                     ? string.Join("; ", conditions.Select(x => x.Text))
@@ -486,13 +508,32 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             var pref = lines.Where(x => x.Mark != FitKind.No).ToList();
             return pref.Count == 0 ? null : $"Tercih edilen becerilerden sende olanlar: {JoinTr(pref.Select(Named).ToList())}";
         }
-        return met.Count == req.Count
-            ? $"Gerekli becerilerin hepsi sende: {JoinTr(met.Select(Named).ToList())}"
-            : $"Gerekli becerilerden sende olanlar: {JoinTr(met.Select(Named).ToList())}";
+        var full = met.Where(x => x.Mark == FitKind.Yes).ToList();
+        var part = met.Where(x => x.Mark == FitKind.Partial).ToList();
+        if (part.Count == 0)
+            return full.Count == req.Count
+                ? $"Gerekli becerilerin hepsi sende: {JoinTr(full.Select(Named).ToList())}"
+                : $"Gerekli becerilerden sende olanlar: {JoinTr(full.Select(Named).ToList())}";
+        var partText = $"kısmen olanlar: {JoinTr(part.Select(Named).ToList())}";
+        return full.Count == 0
+            ? $"Gerekli becerilerden {partText}"
+            : $"Gerekli becerilerden sende olanlar: {JoinTr(full.Select(Named).ToList())}; {partText}";
+    }
+
+    /// <summary>F2 güçlü yanı. En yakın metin eğitim alanı ya da bölümse "ilgi alanın" denmez (2.6).</summary>
+    private static string? TopicStrength(string? evidence)
+    {
+        if (evidence is null) return null;
+        foreach (var (prefix, phrase) in new[] { ("eğitimin (", "eğitim alanınla"), ("bölümün (", "bölümünle") })
+            if (evidence.StartsWith(prefix, StringComparison.Ordinal) && evidence.EndsWith(')'))
+                return $"İlanın konusu {phrase} ilgili: {evidence[prefix.Length..^1]}";
+        return $"İlgi alanın ilanın konusuyla örtüşüyor ({evidence})";
     }
 
     private static string Named(RequirementLine x) => x.Kind switch
     {
+        MatchKind.Ontology when x.Source is { } s && SkillOntology.IsNarrowerThan(x.Skill, s) => $"{x.Skill} (genel becerinden: {s})",
+        MatchKind.Ontology when x.Source is { } s && SkillOntology.IsNarrowerThan(s, x.Skill) => $"{x.Skill} ({s} üzerinden)",
         MatchKind.Ontology => $"{x.Skill} (yakın beceriyle)",
         MatchKind.Semantic => $"{x.Skill} (deneyiminden)",
         _ => x.Skill,

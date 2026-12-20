@@ -1,6 +1,6 @@
 # Asisteer eşleştirme modeli: nasıl çalışıyor
 
-**Kapsam.** Öğrenci profili ile proje ilanının eşleştirilmesi (`eslestirme-v2` dalı, motor 2.5).
+**Kapsam.** Öğrenci profili ile proje ilanının eşleştirilmesi (`eslestirme-v2` dalı, motor 2.6).
 
 **Kimin için.** Ekip arkadaşları: modelin bugün ne yaptığını ve neden böyle olduğunu bilmek, sunumda anlatabilmek için. Ayrıntılı geçmiş `ESLESTIRME_RAPORU.md` dosyasındadır; burada yalnızca son hâl ve son kararlar var.
 
@@ -55,13 +55,22 @@ Motor her gereksinim için profilde üç yoldan kanıt arar ve en yüksek sonucu
 | **Beceri ağı** | Becerileri bir ağaçta tutar (alan → grup → beceri). İki beceri ağaçta yakınsa puan verir (Wu–Palmer benzerliği, en az 0,75). | En çok 1 |
 | **Anlamsal benzerlik** | Gereksinimi profildeki cümlelerle (deneyim, proje, tez, sertifika) yerel modelle karşılaştırır. | En çok 0,7 |
 
-Beceri ağının iki sınırı vardır:
+Beceriler iki türe ayrılır (motor 2.6):
 
-- Öğrencide yalnızca daha genel beceri varsa en çok 0,6 alır. Örnek: öğrencide "Derin öğrenme" var, ilan "PyTorch" istiyor.
-- Öğrencide yalnızca kardeş bir araç varsa en çok 0,45 alır. Örnek: öğrencide "React" var, ilan "Angular" istiyor.
-- Ters yön sınırsızdır: öğrencide "Keras" varsa, istenen "Derin öğrenme" tam karşılanır.
+- **Araç:** yazılım, programlama dili ya da ürün adı. Örnek: PyTorch, SQL, SolidWorks, ANSYS, Abaqus, Arduino.
+- **Konu:** bir alan ya da yöntem. Örnek: Görüntü işleme, Sonlu elemanlar analizi, Doğrusal programlama.
 
-Anlamsal benzerlik en çok 0,7 verir, çünkü açıkça yazılmış bir beceri metinden çıkarılandan her zaman üstün sayılmalıdır. 3 harften kısa adlara ("R") uygulanmaz.
+Öğrencide istenen beceri yoksa, sadece yakın bir beceri varsa:
+
+| Öğrencide olan | İstenen | Sonuç | Neden |
+|---|---|---|---|
+| Bir üst konu ("Optimizasyon") | Konu ("Doğrusal programlama") | ~ kısmen (0,6) | Alanı bilen alt konuyu kısmen bilir |
+| İki+ kademe üst konu ("Yapay zeka") | Konu ("Görüntü işleme") | ~ en zayıf kısmen (0,5) | Uzak ama aynı alan |
+| Genel beceri ("Sonlu elemanlar analizi") | Araç ("Abaqus") | ✗ eksik (0,4) | Alanı bilmek o aracı kullandığını göstermez |
+| Kardeş araç ("React") | Araç ("Angular") | ✗ eksik (0,45) | Benzer aracı bilmek yetmez |
+| Alt beceri ("Keras") | Üst beceri ("Derin öğrenme") | ✓ var | Ters yön sınırsız |
+
+Anlamsal benzerlik en çok 0,7 verir, çünkü açıkça yazılmış bir beceri metinden çıkarılandan her zaman üstün sayılmalıdır. İstenen bir araçsa ve adı cümlede geçmiyorsa anlamsal benzerlik en çok 0,45 olur, yani eksik: "Python ve Gemini API ile web uygulaması" cümlesi FastAPI ya da PyTorch kullanıldığını göstermez. Adın bir parçası geçiyorsa ("Simulink'te model kurdum" → MATLAB / Simulink) sınır yoktur. 3 harften kısa adlara ("R") uygulanmaz.
 
 Her gereksinim ekranda şöyle gösterilir:
 
@@ -142,7 +151,7 @@ Aynı örnekte iki değişiklik:
 
 | Kişi | Ne görür |
 |---|---|
-| **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini, en güçlü iki gerekçeyi, ✓ ~ ✗ satırlarını kanıtlarıyla (örnek: “X” projende kullanmışsın), eksikleri ve "Profilini güçlendir" önerisini görür. |
+| **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini, en güçlü iki gerekçeyi, ✓ ~ ✗ satırlarını nedenleriyle (örnek: “Profilinde daha genel olan Derin öğrenme var”), eksikleri ve "Profilini güçlendir" önerisini görür. |
 | **Akademisyen** | Puanı ve dökümünü görür. Örnek: "Gereksinim 30/55 · Profil uyumu 25/30 · Konum 13/15, ceza ×0,67, haftalık saat yetmediği için ×0,74". |
 
 Gemini'nin akademisyene yazdığı "uyum yazısı" eşleştirme değildir. Motorun tablosunu dayanak alır ve yalnızca tamamlar; puan üretmez.
@@ -198,7 +207,8 @@ Her kararda önce bir gerekçe kondu, sonra seçenekler test kümelerinde karş�
 | Proje konusu yerine profil uyumu (profilin bütün metinleri, eşik 0,30–0,55) | Uygun çiftlerin yarısından çoğunda "proje konusu zayıf" görünüyordu | "Zayıf" görünen çift oranı %57 → %37 |
 | Eksik gerekli beceri cezası (C) kalır, sertliği 1 | Tercih edilen beceriler olmazsa olmaz beceriyi kapatmamalı | C kaldırılıp gerekliye fazla ağırlık verilince iki kademelik hata 5 → 20 |
 | "En az X ay deneyim" puana girmez | Sitede bu alan yok | — |
-| Etiket sınırları 35 / 55 / 75 | Literatürdeki başlangıç değerleri | Ayarlanan sınırlar daha iyi sonuç vermedi |
+| Etiket sınırları 35 / 55 / 75 | Literatürdeki başlangıç değerleri | — |
+| Araç ve konu ayrımı (2.6) | Adı geçmeyen araç benzer cümleden, alt konu çok genel bir alandan "kısmen" sayılıyordu | Yakın kümede kappa 0,892 → 0,928, iki kademelik hata 4 → 0 |
 
 ## 12. Nasıl test edildi
 
@@ -207,15 +217,15 @@ Gerçek kullanıcı verisi olmadığı için uydurma test kümeleri hazırlandı
 | Küme | Boyut | Sonuç |
 |---|---|---|
 | Ana küme | 20 profil × 20 ilan (400 çift) | NDCG@10 0,996; tam isabet %97 |
-| Yakın çift kümesi (benzer ilanların kontrollü kopyaları) | 267 çift | Etiket uyumu (kappa) 0,892; tam isabet %78 |
-| Bağımsız küme (ayar için kullanılmadı) | 512 çift | Zor çiftlerde kappa 0,832; iki kademelik hata yok |
-| Mühendislik bölüm kümesi (10 bölüm; yalnızca öğrencinin bölümüne açık ve başvurabildiği ilanlar) | 150 çift | Kappa 0,887; tam isabet %73; iki kademelik hata 1 |
+| Yakın çift kümesi (benzer ilanların kontrollü kopyaları) | 267 çift | Etiket uyumu (kappa) 0,918; tam isabet %79; iki kademelik hata yok |
+| Bağımsız küme (ayar için kullanılmadı) | 512 çift | Zor çiftlerde kappa 0,826; iki kademelik hata yok |
+| Mühendislik bölüm kümesi (10 bölüm; yalnızca öğrencinin bölümüne açık ve başvurabildiği ilanlar) | 150 çift | Kappa 0,886; tam isabet %72; iki kademelik hata 1 |
 
 Mühendislik bölüm kümesinde öğrenciler yalnızca kendi bölümlerine açık ilanlarla karşılaştırıldı. Kesin koşulları geçemeyen çiftler etiketlenmedi: ilk turda motorun "başvuramaz" dediği 102 çiftin hepsine yargıç da 0 vermişti.
 
 Motorun bilinen eğilimi temkinli olmak: yargıcın "çok uygun" dediği çiftlerin bir kısmında 1 gerekli beceri eksik olduğu için "Uyumlu" diyor.
 
-Sonuçlar motor 2.5 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d25_karsilastirma.md`). Araç: `tools/EslestirmeDegerlendirme/`. Birim testleri: 374, hepsi geçiyor (`Asisteer.Tests`).
+Sonuçlar motor 2.6 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d26_karsilastirma.md`; 2.5 ile karşılaştırma orada). Araç: `tools/EslestirmeDegerlendirme/`. Birim testleri: 374, hepsi geçiyor (`Asisteer.Tests`).
 
 ---
 
@@ -233,7 +243,12 @@ Sonuçlar motor 2.5 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d25_ka
 
 **Sunumda vurgulanabilecekler**
 
-- Puan değil gerekçe: öğrenci "Gerekli 3 becerinin 2'si sende, X projende kullanmışsın" gibi açıklamalar görür.
+- Puan değil gerekçe: öğrenci her gereksinim için ✓ / ~ / ✗ ve nedenini görür. Örnekler:
+  - ✓ "Profilinde yazılı" / "Sertifikan içinde geçiyor"
+  - ~ "Profilinde daha genel olan Derin öğrenme var" / "Adı geçmiyor; anlamca en yakın kanıt … projen"
+  - ✗ "Profilinde SQL ya da ona yakın bir beceri görünmüyor" (eksikte alakasız alıntı gösterilmez)
+  - Özet tam ve kısmeni ayırır: "Gerekli becerilerden sende olanlar: Python; kısmen olanlar: PyTorch".
+- Araç ve konu ayrımı: "Yapay zeka" yazan öğrenci "PyTorch" isteyen ilanda kısmen sayılmaz; aracı kullandığını gösteren bir şey yoksa eksik görünür.
 - Olmazsa olmaz beceriler telafi edilemez: tercih edilen beceriler eksik bir gerekli beceriyi kapatamaz.
 - Kesin koşullar yargıçla birebir uyuştu: motorun "başvuramaz" dediği 102 çiftin hepsine yargıç da 0 verdi.
 - Model temkinli: emin olmadığında bir kademe düşük etiket verir; zayıf ilanı göstermemek, uygunsuz ilanı göstermekten daha az zararlı.
@@ -242,7 +257,7 @@ Sonuçlar motor 2.5 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d25_ka
 
 - `modeller/turkish-e5/asisteer_model.json` git'te yok. Canlıya alırken içinde `ProfileLow 0,30` ve `ProfileHigh 0,55` olmalı; güncel kopya `tools/ModelHazirla/asisteer_model.turkish-e5.json`.
 - v2 master'a birleşince canlıda da `gemini-3.8-flash` kullanılacak (karar 20.12). Render'da `Gemini__Model` ortam değişkeni varsa kaldırılmalı.
-- Sunum ve posterdeki test sayısı (355 → 374) ve eşleştirme anlatımı 2.5'e göre güncellenmeli.
+- Sunum ve posterdeki test sayısı (355 → 374) ve eşleştirme anlatımı 2.6'ya göre güncellenmeli.
 
 **İleride**
 

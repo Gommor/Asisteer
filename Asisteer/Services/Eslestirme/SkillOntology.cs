@@ -69,6 +69,58 @@ public static class SkillOntology
         return na.Paths.Any(p => p.Length > 1 && p[..^1].Contains(bName));
     }
 
+    /// <summary>
+    /// Genel becerinin (broad) istenen becerinin (narrow) kaç kademe üstünde olduğu: Derin öğrenme → PyTorch 1,
+    /// Yapay zeka → Görüntü işleme 2. Alt kavramı değilse 0.
+    /// </summary>
+    public static int StepsBelow(string narrow, string broad)
+    {
+        var kn = SkillMatch.CanonicalKey(narrow);
+        var kb = SkillMatch.CanonicalKey(broad);
+        if (!Nodes.Value.TryGetValue(kn, out var nn) || !Nodes.Value.TryGetValue(kb, out var nb)) return 0;
+        var best = 0;
+        foreach (var p in nn.Paths)
+        {
+            var i = Array.LastIndexOf(p, nb.Name, p.Length - 2);
+            if (i >= 0 && (best == 0 || p.Length - 1 - i < best)) best = p.Length - 1 - i;
+        }
+        return best;
+    }
+
+    private static readonly Lazy<HashSet<string>> ToolKeys = new(() =>
+    {
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var x in SkillTree.Tools)
+        {
+            var k = SkillMatch.CanonicalKey(x);
+            if (!Nodes.Value.ContainsKey(k)) throw new InvalidOperationException($"Araç listesinde katalogda olmayan beceri: {x}");
+            keys.Add(k);
+        }
+        return keys;
+    });
+
+    /// <summary>
+    /// Beceri bir araç, dil ya da ürün adı mı (PyTorch, SolidWorks, SQL); kavram değil (Görüntü işleme, Sonlu elemanlar analizi).
+    /// Katalogdaki beceriler için <see cref="SkillTree.Tools"/> listesi esastır. Katalog dışı adlarda (akademisyenin yazdığı "FastAPI")
+    /// ad biçimine bakılır: Türkçe harf içeren ya da ikinci sözcüğü küçük harfle başlayan adlar kavramdır; rakam ya da . # + / içeren,
+    /// iç büyük harfli (FastAPI) ya da 5+ harf büyük harfli (CATIA) adlar araçtır; kısa kısaltmalar (IoT, NLP) kavram sayılır.
+    /// </summary>
+    public static bool IsNamedTool(string skill)
+    {
+        var s = skill.Trim();
+        if (s.Length == 0) return false;
+        var key = SkillMatch.CanonicalKey(s);
+        if (Nodes.Value.ContainsKey(key)) return ToolKeys.Value.Contains(key);
+        if (s.Length < 2 || s.IndexOfAny("çğıöşüÇĞİÖŞÜâîû".ToCharArray()) >= 0) return false;
+        var words = s.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (words.Skip(1).Any(x => char.IsLower(x[0]))) return false;   // "Veri modelleme"
+        if (s.IndexOfAny(".#+/0123456789".ToCharArray()) >= 0) return true;
+        if (words.Length > 1) return true;                                // "Spring Security"
+        var w0 = words[0];
+        if (w0.Count(char.IsLetter) <= 4) return false;                   // IoT, NLP
+        return w0.All(ch => !char.IsLetter(ch) || char.IsUpper(ch)) || w0.Skip(1).Any(char.IsUpper);
+    }
+
     /// <summary>Ağaçta tanımlı mı.</summary>
     public static bool Knows(string skill) => Nodes.Value.ContainsKey(SkillMatch.CanonicalKey(skill));
 

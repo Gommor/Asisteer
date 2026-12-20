@@ -1036,3 +1036,12 @@ button.verify-badge { cursor: pointer; }
 
 /* Önerilenler: becerilerle eşleşmeyen ilanlar */
 .unmatched > summary { cursor: pointer; list-style: revert; }
+
+/* Profil düzenleme: açılır-kapanır Eğitim / Deneyim / Projeler */
+.career-fold-head { margin-bottom: .5rem; }
+.career-fold-toggle { display: inline-flex; align-items: center; gap: .5rem; width: 100%; padding: .35rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.career-fold-toggle:hover { color: var(--brand, inherit); }
+.career-fold-toggle:focus-visible { outline: 2px solid var(--brand, currentColor); outline-offset: 3px; border-radius: 4px; }
+.career-fold-arrow { display: inline-block; width: 1em; transition: transform .15s ease; }
+[data-career].is-open .career-fold-arrow { transform: rotate(90deg); }
+.career-fold-count { font-size: .75rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--line); }

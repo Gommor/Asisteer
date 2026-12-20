@@ -55,6 +55,51 @@ public static class SkillTree
     public static readonly IReadOnlySet<string> ExactOnlyGroups = new HashSet<string> { "languages" };
 
     /// <summary>
+    /// Araç, dil, yazılım ya da ürün adı olan beceriler (kavram değil). Eşleştirmede (motor 2.6) bunlar metinde adı geçmeden
+    /// anlamsal benzerlikle ya da yalnızca genel bir becerinin varlığıyla "kısmen" sayılmaz: alanı bilmek aracı kullandığını
+    /// göstermez. Listede olmayan katalog becerisi kavramdır; katalog dışı adlar için <see cref="Services.SkillOntology.IsNamedTool"/>
+    /// ad biçimine bakar. Mühendislik ve bilişim öncelikli derlendi (kullanıcı kararı 20.12).
+    /// </summary>
+    public static readonly IReadOnlySet<string> Tools = new HashSet<string>
+    {
+        // Bilişim
+        "Python", "Java", "C", "C++", "C#", "JavaScript", "TypeScript", "Go", "Rust", "Kotlin", "Swift", "PHP", "R", "MATLAB", "SQL", "Dart",
+        "HTML / CSS", "React", "Angular", "Vue.js", "Node.js", "ASP.NET Core", "Spring Boot", "Django", "Flask", "Flutter", "React Native",
+        "Next.js", "Express.js", "Laravel", "Firebase", "GraphQL",
+        "Pandas", "NumPy", "scikit-learn", "TensorFlow", "PyTorch", "Keras", "OpenCV", "Hugging Face",
+        "PostgreSQL", "MySQL", "Microsoft SQL Server", "MongoDB", "Redis", "SQLite", "Oracle Database",
+        "Git", "Linux", "Docker", "Kubernetes", "AWS", "Microsoft Azure", "Google Cloud",
+        "Unity", "Unreal Engine", "Godot", "Blender", "Jira", "Power BI", "Tableau",
+        // Elektrik-elektronik
+        "Arduino", "Raspberry Pi", "STM32", "ESP32", "FreeRTOS", "VHDL", "Verilog",
+        "MATLAB / Simulink", "LTspice", "Altium Designer", "KiCad", "LabVIEW", "Multisim", "PSpice", "Xilinx Vivado", "Intel Quartus",
+        "Cadence Virtuoso", "Siemens TIA Portal", "ROS", "GNU Radio", "CST Studio Suite", "HFSS",
+        "DIgSILENT PowerFactory", "PSCAD", "PVsyst", "HOMER Pro", "ETAP",
+        // Makine, üretim, enerji, otomotiv, gemi, havacılık
+        "SolidWorks", "AutoCAD", "CATIA", "Siemens NX", "Fusion 360", "PTC Creo", "Autodesk Inventor", "Solid Edge",
+        "ANSYS", "COMSOL", "OpenFOAM", "Ansys Fluent", "STAR-CCM+", "LS-DYNA", "HyperMesh", "MSC Nastran", "Abaqus", "Mastercam",
+        "XFLR5", "EnergyPlus", "TRNSYS", "EES", "AUTOSAR", "CarSim", "GT-SUITE", "Maxsurf", "Thermo-Calc",
+        // İnşaat, harita, maden, petrol
+        "SAP2000", "ETABS", "AutoCAD Civil 3D", "Revit", "Primavera P6", "MS Project", "ideCAD", "STA4CAD", "Probina Orion",
+        "Tekla Structures", "Navisworks", "PLAXIS", "OpenSees", "HEC-RAS", "HEC-HMS",
+        "ArcGIS", "QGIS", "Google Earth Engine", "ERDAS Imagine", "Agisoft Metashape", "Pix4D", "Netcad", "ENVI",
+        "Surpac", "Datamine", "Petrel",
+        // Endüstri, kimya, çevre
+        "GAMS", "CPLEX", "Gurobi", "Excel Solver", "Minitab", "AnyLogic", "Arena", "FlexSim",
+        "Aspen Plus", "Aspen HYSYS", "ChemCAD", "DWSIM", "AERMOD", "SimaPro", "OpenLCA",
+        // Bilimsel hesaplama, istatistik, araştırma
+        "Fortran", "Mathematica", "VASP", "Quantum ESPRESSO", "LAMMPS", "GROMACS", "Astropy",
+        "SPSS", "Stata", "SAS", "GraphPad Prism", "NVivo", "MAXQDA", "AMOS", "JASP", "Jamovi", "SmartPLS", "LISREL", "ATLAS.ti",
+        "EViews", "Gretl", "PsychoPy", "E-Prime", "Praat", "Zotero / Mendeley", "LaTeX", "Excel VBA", "BLAST", "Bioconductor",
+        "3D Slicer", "BeBiS",
+        // Tasarım, medya, diğer
+        "SketchUp", "3ds Max", "Adobe Photoshop", "ArchiCAD", "Rhino", "Grasshopper", "Lumion", "V-Ray", "Dynamo", "Enscape",
+        "Twinmotion", "Adobe Illustrator", "Adobe InDesign", "After Effects", "Figma", "Adobe XD", "Canva",
+        "Adobe Premiere", "DaVinci Resolve", "Final Cut Pro", "Google Analytics", "WordPress", "Moodle",
+        "Logic Pro", "Ableton Live", "Sibelius / MuseScore", "SDL Trados", "MemoQ", "Lexpera", "Kazancı", "Westlaw", "HeinOnline",
+    };
+
+    /// <summary>
     /// Daha özel beceri → daha genel beceri ya da kavram. Ebeveyn katalogda yoksa ara kavramdır ve
     /// <see cref="ConceptGroups"/>'ta hangi grubun altında olduğu yazılıdır.
     /// </summary>
