@@ -281,9 +281,9 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         }
 
         var mark = best.Value >= w.FullAt ? FitKind.Yes : best.Value >= w.MissingBelow ? FitKind.Partial : FitKind.No;
-        // Eksik satırında zayıf anlamsal alıntı gösterilmez (alakasız görünür); yakın/genel beceri ise "yetmiyor" diye yazılır.
+        // Eksik satırında zayıf anlamsal alıntı gösterilmez (alakasız görünür); yakın/genel beceri ise kendi gerekçesiyle yazılır.
         var evidenceText = mark != FitKind.No ? best.Evidence
-            : best.Kind == MatchKind.Ontology ? $"{best.Evidence}; bu beceriyi tek başına karşılamıyor"
+            : best.Kind == MatchKind.Ontology ? best.Evidence
             : $"Profilinde {r.Skill} ya da ona yakın bir beceri görünmüyor";
         return new RequirementLine(r.Skill, r.Importance, Math.Round(best.Value, 4), best.Kind, mark, evidenceText) { Source = best.Source };
     }
@@ -291,12 +291,16 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     private static string OntologyText(string have, string want)
     {
         if (SkillOntology.IsNarrowerThan(have, want)) return $"Profilinde {have} var; {have}, {want} kapsamında bir beceri";
+        // Neden tam sayılmadığı satırın kendisinde yazılır: istenen beceri ayrıca yazmıyor (kullanıcı kararı 20.12).
         if (SkillOntology.IsNarrowerThan(want, have))
-            return SkillOntology.StepsBelow(want, have) >= 2
-                ? $"Profilinde yalnızca genel bir alan olarak {have} var"
-                : $"Profilinde daha genel olan {have} var";
+            return SkillOntology.IsNamedTool(want)
+                ? $"Profilinde daha genel olan {have} var; {want} ayrıca yazmıyor, alanı bilmek bu aracı kullandığını göstermez"
+                : SkillOntology.StepsBelow(want, have) >= 2
+                    ? $"Profilinde yalnızca genel bir alan olarak {have} var; {want} çok daha özel bir konu ve ayrıca yazmıyor"
+                    : $"Profilinde daha genel olan {have} var; {want} ayrıca yazmıyor";
         var parent = SkillOntology.CommonParent(have, want);
-        return parent is null ? $"Profilinde yakın bir beceri var: {have}" : $"Profilinde yakın bir beceri var: {have} (ikisi de {parent})";
+        return parent is null ? $"Profilinde yakın bir beceri var: {have}; {want} ayrıca yazmıyor"
+            : $"Profilinde yakın bir beceri var: {have} (ikisi de {parent}); {want} ayrıca yazmıyor";
     }
 
     /// <summary>Araç adının 3 harf ve üstü bir parçası (/, boşluk, - ile ayrılmış) metinde geçiyor mu; ek almış biçim de sayılır.</summary>

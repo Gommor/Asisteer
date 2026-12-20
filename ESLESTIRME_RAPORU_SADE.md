@@ -158,7 +158,7 @@ Aynı örnekte iki değişiklik:
 
 | Kişi | Ne görür |
 |---|---|
-| **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini ve en güçlü iki gerekçeyi görür. İlan sayfasında açıklama üç başlığa ayrılır: **Beceriler**, **Profil uyumu**, **Süre ve konum**. Her başlığın yanında derecesi (güçlü / orta / zayıf), altında iyi ve zayıf yanları birlikte yazar (örnek: “Profilinde daha genel olan Makine öğrenmesi var”). Uyumu artırma önerileri ve "Profilini güçlendir" ayrı verilir. |
+| **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini ve en güçlü iki gerekçeyi görür. İlan sayfasında açıklama üç başlığa ayrılır: **Beceriler**, **Profil uyumu**, **Süre ve konum**. Her başlığın yanında derecesi (güçlü / orta / zayıf), altında iyi ve zayıf yanları birlikte yazar (örnek: “Profilinde daha genel olan Yapay zeka var; Makine öğrenmesi ayrıca yazmıyor”). Uyumu artırma önerileri ve "Profilini güçlendir" ayrı verilir. |
 | **Akademisyen** | Puanı ve dökümünü görür. Örnek: "Gereksinim 30/55 · Profil uyumu 25/30 · Konum 13/15, ceza ×0,67, haftalık saat yetmediği için ×0,74". |
 
 Gemini'nin akademisyene yazdığı "uyum yazısı" eşleştirme değildir. Motorun tablosunu dayanak alır ve yalnızca tamamlar; puan üretmez.
@@ -255,7 +255,10 @@ Sonuçlar motor 2.6 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d26_ka
 
 - Puan değil gerekçe: öğrenci her gereksinim için ✓ / ~ / ✗ ve nedenini görür. Örnekler:
   - ✓ "Profilinde yazılı" / "Sertifikan içinde geçiyor"
-  - ~ "Profilinde daha genel olan Yapay zeka var" (istenen Makine öğrenmesi) / "Adı geçmiyor; anlamca en yakın kanıt … projen"
+  - ~ "Profilinde daha genel olan Yapay zeka var; Makine öğrenmesi ayrıca yazmıyor" / "Adı geçmiyor; anlamca en yakın kanıt … projen"
+  - ✗ "Profilinde yalnızca genel bir alan olarak Yapay zeka var; Derin öğrenme çok daha özel bir konu ve ayrıca yazmıyor"
+  - ✗ "Profilinde daha genel olan Derin öğrenme var; TensorFlow ayrıca yazmıyor, alanı bilmek bu aracı kullandığını göstermez"
+  - Her kısmen ya da yakın-beceri satırı neden tam sayılmadığını kendisi söyler.
   - ✗ "Profilinde SQL ya da ona yakın bir beceri görünmüyor" (eksikte alakasız alıntı gösterilmez)
   - Özet tam ve kısmeni ayırır: "Gerekli becerilerden sende olanlar: Python; kısmen olanlar: Makine öğrenmesi".
 - Araç ve konu ayrımı: "Yapay zeka" yazan öğrenci "PyTorch" isteyen ilanda kısmen sayılmaz; aracı kullandığını gösteren bir şey yoksa eksik görünür. Konuda da yalnızca bir kademe aşağısı kısmen sayılır.
