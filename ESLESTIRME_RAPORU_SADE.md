@@ -2,7 +2,9 @@
 
 **Kapsam.** Öğrenci profili ile proje ilanının eşleştirilmesi (`eslestirme-v2` dalı, motor 2.5).
 
-**Dosya yolları.** Depo köküne (`Asisteer/`) göredir. Geçmişin ve her kararın ayrıntısı `ESLESTIRME_RAPORU.md` dosyasındadır.
+**Kimin için.** Ekip arkadaşları: modelin bugün ne yaptığını ve neden böyle olduğunu bilmek, sunumda anlatabilmek için. Ayrıntılı geçmiş `ESLESTIRME_RAPORU.md` dosyasındadır; burada yalnızca son hâl ve son kararlar var.
+
+**Sunumda tek cümleyle.** Asisteer, ilanın her gereksinimini öğrencinin profilinde tek tek arar, olmazsa olmaz becerileri ayrıca tartar, profilin ilan konusuna yakınlığını yerel bir Türkçe modelle ölçer ve öğrenciye puan yerine gerekçeli bir etiket gösterir; öğrenci verisi eşleştirme için dışarı çıkmaz.
 
 ---
 
@@ -141,7 +143,7 @@ Aynı örnekte iki değişiklik:
 | Kişi | Ne görür |
 |---|---|
 | **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini, en güçlü iki gerekçeyi, ✓ ~ ✗ satırlarını kanıtlarıyla (örnek: “X” projende kullanmışsın), eksikleri ve "Profilini güçlendir" önerisini görür. |
-| **Akademisyen** | Puanı ve dökümünü görür. Örnek: "Gereksinim 18/50 · Profil uyumu 25/30 · Konum 13/15, ceza ×0,67, haftalık saat yetmediği için ×0,74". |
+| **Akademisyen** | Puanı ve dökümünü görür. Örnek: "Gereksinim 30/55 · Profil uyumu 25/30 · Konum 13/15, ceza ×0,67, haftalık saat yetmediği için ×0,74". |
 
 Gemini'nin akademisyene yazdığı "uyum yazısı" eşleştirme değildir. Motorun tablosunu dayanak alır ve yalnızca tamamlar; puan üretmez.
 
@@ -184,7 +186,21 @@ Model: `gemini-3.8-flash` (`Services/YapayZeka/GeminiClient.cs`).
 
 ---
 
-## 11. Nasıl test edildi
+## 11. Son kararlar ve neden böyle
+
+Her kararda önce bir gerekçe kondu, sonra seçenekler test kümelerinde karşılaştırıldı. Seçimler tek numaralı profillerde yapıldı, sonuçlar çift numaralılarda okundu.
+
+| Karar | Neden | Hangi test gösterdi |
+|---|---|---|
+| Eşleştirmede Gemini yok, yerel Türkçe model var | Veri dışarı çıkmaz, herkes aynı yöntemle puanlanır | Yerel model Google'ın bulut modeliyle aynı düzeyde sıraladı (yakın küme NDCG@10 0,973 / 0,967) |
+| Haftalık saat bütün puanı çarpar (S) | Saat bir benzerlik değil, "yapabilir mi" sorusu | Fazladan saat isteyen ilanlar önceden 82 puan alıyordu; S ile yakın kümede kappa 0,800 → 0,883 |
+| Düzey ve bölüm puana girmez, yalnızca kesin koşul | Önerilen her ilan zaten bunları sağlıyor; puanda ikinci kez sayılıyordu | Mühendislik bölüm kümesi 1. turda zor çiftlerde kappa 0,849 → 0,884 |
+| Proje konusu yerine profil uyumu (profilin bütün metinleri, eşik 0,30–0,55) | Uygun çiftlerin yarısından çoğunda "proje konusu zayıf" görünüyordu | "Zayıf" görünen çift oranı %57 → %37 |
+| Eksik gerekli beceri cezası (C) kalır, sertliği 1 | Tercih edilen beceriler olmazsa olmaz beceriyi kapatmamalı | C kaldırılıp gerekliye fazla ağırlık verilince iki kademelik hata 5 → 20 |
+| "En az X ay deneyim" puana girmez | Sitede bu alan yok | — |
+| Etiket sınırları 35 / 55 / 75 | Literatürdeki başlangıç değerleri | Ayarlanan sınırlar daha iyi sonuç vermedi |
+
+## 12. Nasıl test edildi
 
 Gerçek kullanıcı verisi olmadığı için uydurma test kümeleri hazırlandı. Kümeler yapay zekâ yargıcıyla 0–3 arasında etiketlendi. Motorun etiketleri bunlarla karşılaştırıldı.
 
@@ -203,10 +219,34 @@ Sonuçlar motor 2.5 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d25_ka
 
 ---
 
-## 12. Sınırlılıklar
+## 13. Sınırlılıklar
 
 - Test kümeleri uydurma; gerçek kullanıcı verisi yok.
 - Etiketler insan değil, yapay zekâ yargıcından geliyor. İnsan yalnızca motorla yargıcın ayrıştığı çiftleri inceledi.
 - Motor, projeden çıkarılabilen ama yazılmamış becerileri kaçırabiliyor. Bu yüzden en iyi eşleşmelerde temkinli kalıyor.
 - Hız yalnızca 400 çiftte ölçüldü; binlerce ilanla ölçülmedi.
 - Test verisini yazan ve etiketleyen aynı model ailesi (Claude); tek yargıç.
+
+---
+
+## 14. Öneriler ve açık işler
+
+**Sunumda vurgulanabilecekler**
+
+- Puan değil gerekçe: öğrenci "Gerekli 3 becerinin 2'si sende, X projende kullanmışsın" gibi açıklamalar görür.
+- Olmazsa olmaz beceriler telafi edilemez: tercih edilen beceriler eksik bir gerekli beceriyi kapatamaz.
+- Kesin koşullar yargıçla birebir uyuştu: motorun "başvuramaz" dediği 102 çiftin hepsine yargıç da 0 verdi.
+- Model temkinli: emin olmadığında bir kademe düşük etiket verir; zayıf ilanı göstermemek, uygunsuz ilanı göstermekten daha az zararlı.
+
+**Açık işler**
+
+- `modeller/turkish-e5/asisteer_model.json` git'te yok. Canlıya alırken içinde `ProfileLow 0,30` ve `ProfileHigh 0,55` olmalı; güncel kopya `tools/ModelHazirla/asisteer_model.turkish-e5.json`.
+- v2 master'a birleşmeden önce: Render'da Gemini modeli için `Gemini__Model=gemini-3.5-flash-lite` eklenecek mi, karar verilmeli.
+- Sunum ve posterdeki test sayısı (355 → 374) ve eşleştirme anlatımı 2.5'e göre güncellenmeli.
+
+**İleride**
+
+- Gerçek kullanıcılarla ölçüm: `MatchEvents` tablosu öneri gösterme, açma, başvuru ve 👍/👎 olaylarını etiketle birlikte zaten kaydediyor; "Çok uyumlu" önerilerin gerçekten daha çok başvuru alıp almadığına bakılabilir.
+- Akademisyenlerden küçük bir insan etiketi kümesi (ör. 50 çift) toplayıp yapay zekâ yargıcıyla karşılaştırmak.
+- "1 gerekli eksik ama çok uygun" çiftler: ilan sahibi bir gerekli beceriyi "öğrenilebilir" diye işaretleyebilirse ceza o beceri için yumuşatılabilir.
+- Binlerce ilanla hız ölçümü.
