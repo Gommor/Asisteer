@@ -1,11 +1,11 @@
-# Örnek raporlar (motor 2.6, model: ytu-ce-cosmos/turkish-e5-large)
+# Örnek raporlar (motor 2.6.2, model: ytu-ce-cosmos/turkish-e5-large)
 
 ## B01 Selin Ocakoğlu
 
 **1. Z16 Göletlerde su kalitesi izleme için LoRa tabanlı IoT düğümü** — Düşük uyum, puan 24.9 (Gereksinim 0/55 · Profil uyumu 19/30 · Konum 6/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Maden planlama ve şev duraylılığı konusunda sahaya dayalı…” hedefinle ilgili
   - ✗ ESP32 (Gerekli, None, 0): Profilinde ESP32 ya da ona yakın bir beceri görünmüyor
   - ✗ IoT (Gerekli, None, 0): Profilinde IoT ya da ona yakın bir beceri görünmüyor
   - ✗ Mikrodenetleyici programlama (Gerekli, Semantic, 0.1): Profilinde Mikrodenetleyici programlama ya da ona yakın bir beceri görünmüyor
@@ -20,7 +20,7 @@
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 3 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Kaya mekaniği ve Açık ocak madenciliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Açık ocak basamak şevlerinde duraylılık analizi” projen)
+- Güçlü: İlanın konusu “Açık ocak basamak şevlerinde duraylılık analizi” projenle ilgili
   - ✓ Kaya mekaniği (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Açık ocak madenciliği (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Sonlu elemanlar analizi (Tercih edilen, Semantic, 0.53): Adı geçmiyor; anlamca en yakın kanıt “Açık ocak basamak şevlerinde duraylılık analizi” projen: “Açık ocak basamak şevlerinde duraylılık analizi.”
@@ -32,7 +32,7 @@
 **3. Z02 Mikrotremor ölçümleriyle ilçe ölçeğinde zemin hakim periyodu haritası** — Düşük uyum, puan 35 (Gereksinim 13/55 · Profil uyumu 19/30 · Konum 3/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende (ikisi kısmen), tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Maden planlama ve şev duraylılığı konusunda sahaya dayalı…” hedefinle ilgili
   - ~ Mikrotremor ölçümleri (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt “Kaya numunelerinde tek eksenli basınç deneyleri” projen: “Kaya numunelerinde tek eksenli basınç deneyleri.”
   - ~ Jeofizik yöntemler (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt “Kaya numunelerinde tek eksenli basınç deneyleri” projen: “Kaya numunelerinde tek eksenli basınç deneyleri.”
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
@@ -45,7 +45,7 @@
 **4. Z03 Kuyu logu verisinden makine öğrenmesiyle litoloji tahmini** — Düşük uyum, puan 34.2 (Gereksinim 0/55 · Profil uyumu 19/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Maden planlama ve şev duraylılığı konusunda sahaya dayalı…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Kuyu logu analizi (Gerekli, Semantic, 0.39): Profilinde Kuyu logu analizi ya da ona yakın bir beceri görünmüyor
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
@@ -59,7 +59,7 @@
 **5. Z04 Düşük tenörlü bakır cevherinde flotasyon koşullarının optimizasyonu** — Düşük uyum, puan 19.4 (Gereksinim 0/55 · Profil uyumu 18/30 · Konum 2/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kaya numunelerinde tek eksenli basınç deneyleri” projen)
+- Güçlü: İlanın konusu “Kaya numunelerinde tek eksenli basınç deneyleri” projenle ilgili
   - ✗ Cevher hazırlama (Gerekli, Semantic, 0.2): Profilinde Cevher hazırlama ya da ona yakın bir beceri görünmüyor
   - ✗ Flotasyon (Gerekli, None, 0): Profilinde Flotasyon ya da ona yakın bir beceri görünmüyor
   - ✗ Deney tasarımı (Gerekli, Semantic, 0.47): Profilinde Deney tasarımı ya da ona yakın bir beceri görünmüyor
@@ -77,7 +77,7 @@ Diğerleri: Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; Z08 başvuramaz; 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 3 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Güneş enerjisi sistemleri ve PVsyst
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kırsal tesis için hibrit sistem boyutlandırma” projen)
+- Güçlü: İlanın konusu “Kırsal tesis için hibrit sistem boyutlandırma” projenle ilgili
   - ✓ Güneş enerjisi sistemleri (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PVsyst (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ HOMER Pro (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -90,7 +90,7 @@ Diğerleri: Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; Z08 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende (ikisi kısmen), tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: EnergyPlus; kısmen olanlar: Bina enerji simülasyonu (deneyiminden) ve Isı transferi (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kampüs binasında yalıtım senaryolarının enerji analizi” projen)
+- Güçlü: İlanın konusu “Kampüs binasında yalıtım senaryolarının enerji analizi” projenle ilgili
   - ~ Bina enerji simülasyonu (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt “Kampüs binasında yalıtım senaryolarının enerji analizi” projen: “Fakülte binası için EnergyPlus modeli kurup dış duvar yalıtımı ve pencere değişiminin yıllık ısıtma yüküne et…”
   - ✓ EnergyPlus (Gerekli, Exact, 1): “Kampüs binasında yalıtım senaryolarının enerji analizi” projen içinde geçiyor
   - ~ Isı transferi (Gerekli, Semantic, 0.5): Adı geçmiyor; anlamca en yakın kanıt “Kampüs binasında yalıtım senaryolarının enerji analizi” projen: “Fakülte binası için EnergyPlus modeli kurup dış duvar yalıtımı ve pencere değişiminin yıllık ısıtma yüküne et…”
@@ -147,7 +147,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **1. Z08 Elektrikli araç batarya paketinin ısıl modeli ve soğutma stratejisi** — Uyumlu, puan 59 (Gereksinim 20/55 · Profil uyumu 26/30 · Konum 13/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende (biri kısmen).
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Elektrikli yarış aracı için batarya paketi modeli” projen)
+- Güçlü: İlanın konusu “Elektrikli yarış aracı için batarya paketi modeli” projenle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: MATLAB / Simulink ve Elektrikli araçlar
   - ✓ MATLAB / Simulink (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Elektrikli araçlar (Gerekli, Exact, 1): Profilinde yazılı
@@ -161,7 +161,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **2. Z21 Karbon fiber İHA kol yapısının sonlu elemanlar analizi ve deneysel doğrulama** — Düşük uyum, puan 22 (Gereksinim 0/55 · Profil uyumu 16/30 · Konum 6/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Elektrikli yarış aracı için batarya paketi modeli” projen)
+- Güçlü: İlanın konusu “Elektrikli yarış aracı için batarya paketi modeli” projenle ilgili
   - ✗ Sonlu elemanlar analizi (Gerekli, Semantic, 0.46): Profilinde Sonlu elemanlar analizi ya da ona yakın bir beceri görünmüyor
   - ✗ Abaqus (Gerekli, None, 0): Profilinde Abaqus ya da ona yakın bir beceri görünmüyor
   - ✗ Kompozit malzemeler (Gerekli, None, 0): Profilinde Kompozit malzemeler ya da ona yakın bir beceri görünmüyor
@@ -174,7 +174,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **3. Z16 Göletlerde su kalitesi izleme için LoRa tabanlı IoT düğümü** — Düşük uyum, puan 20.3 (Gereksinim 0/55 · Profil uyumu 14/30 · Konum 6/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Elektrikli araç güç aktarma ve batarya sistemleri üzerine…” hedefinle ilgili
   - ✗ ESP32 (Gerekli, Semantic, 0.08): Profilinde ESP32 ya da ona yakın bir beceri görünmüyor
   - ✗ IoT (Gerekli, Semantic, 0.09): Profilinde IoT ya da ona yakın bir beceri görünmüyor
   - ✗ Mikrodenetleyici programlama (Gerekli, Semantic, 0.18): Profilinde Mikrodenetleyici programlama ya da ona yakın bir beceri görünmüyor
@@ -188,7 +188,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **4. Z18 Model öngörülü kontrol ile mobil robotta engelden kaçınarak yörünge takibi** — Düşük uyum, puan 20.2 (Gereksinim 0/55 · Profil uyumu 14/30 · Konum 6/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Elektrikli yarış aracı için batarya paketi modeli” projen)
+- Güçlü: İlanın konusu “Elektrikli yarış aracı için batarya paketi modeli” projenle ilgili
   - ✗ Model öngörülü kontrol (MPC) (Gerekli, Semantic, 0.31): Profilinde Model öngörülü kontrol (MPC) ya da ona yakın bir beceri görünmüyor
   - ✗ ROS (Gerekli, None, 0): Profilinde ROS ya da ona yakın bir beceri görünmüyor
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
@@ -219,7 +219,7 @@ Diğerleri: Z09 16; Z32 11; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z
 
 - Gerekli 6 becerinin 6'sı sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Isıl işlem, Metalografi, SEM, XRD, Korozyon ve Sertlik ölçümü
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“7075 alüminyum alaşımında yaşlandırma süresinin sertlik ve korozyona etkisi” projen)
+- Güçlü: İlanın konusu “7075 alüminyum alaşımında yaşlandırma süresinin sertlik ve korozyona etkisi” projenle ilgili
   - ✓ Isıl işlem (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Metalografi (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SEM (Gerekli, Exact, 1): Profilinde yazılı
@@ -233,7 +233,7 @@ Diğerleri: Z09 16; Z32 11; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z
 **2. Z11 Eklemeli imalatla üretilmiş Ti-6Al-4V numunelerde yorulma davranışı** — Kısmen uyumlu, puan 36.1 (Gereksinim 10/55 · Profil uyumu 22/30 · Konum 4/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin 2'si sende (biri kısmen).
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Lisans araştırma stajyeri deneyimin)
+- Güçlü: İlanın konusu “Lisans araştırma stajyeri” deneyiminle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Mekanik testler (Sertlik ölçümü üzerinden)
   - ✗ Yorulma testi (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Sertlik ölçümü (ikisi de Mekanik testler); bu beceriyi tek başına karşılamıyor
   - ✗ Eklemeli imalat (Gerekli, None, 0): Profilinde Eklemeli imalat ya da ona yakın bir beceri görünmüyor
@@ -247,7 +247,7 @@ Diğerleri: Z09 16; Z32 11; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z
 **3. Z27 Perovskit güneş hücrelerinde nem ve ısı altında kararlılık ölçümleri** — Düşük uyum, puan 26.4 (Gereksinim 7/55 · Profil uyumu 19/30 · Konum 0/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Lisans araştırma stajyeri deneyimin)
+- Güçlü: İlanın konusu “Lisans araştırma stajyeri” deneyiminle ilgili
   - ✗ UV-Vis spektroskopisi (Gerekli, Semantic, 0.17): Profilinde UV-Vis spektroskopisi ya da ona yakın bir beceri görünmüyor
   - ✓ XRD (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Deneysel düzenek kurma (Gerekli, Semantic, 0.28): Profilinde Deneysel düzenek kurma ya da ona yakın bir beceri görünmüyor
@@ -260,7 +260,7 @@ Diğerleri: Z09 16; Z32 11; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z
 **4. Z12 Elektroeğirme ile hava filtrasyonu için nanolif membran geliştirme** — Düşük uyum, puan 21.1 (Gereksinim 7/55 · Profil uyumu 14/30 · Konum 0/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yüksek lisansa başlamadan önce hafif alaşımlar ya da yüzey…” hedefinle ilgili
   - ✗ Elektroeğirme (Gerekli, Semantic, 0.12): Profilinde Elektroeğirme ya da ona yakın bir beceri görünmüyor
   - ✓ SEM (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Tekstil testleri (Gerekli, Semantic, 0.2): Profilinde Tekstil testleri ya da ona yakın bir beceri görünmüyor
@@ -291,7 +291,7 @@ Diğerleri: Z04 16; Z29 2; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z0
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Anten ve RF tasarımı ve HFSS
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“2,4 GHz mikroşerit yama anten tasarımı” projen)
+- Güçlü: İlanın konusu “2,4 GHz mikroşerit yama anten tasarımı” projenle ilgili
   - ✓ Anten ve RF tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ HFSS (Gerekli, Exact, 1): “2,4 GHz mikroşerit yama anten tasarımı” projen içinde geçiyor
   - ✗ CST Studio Suite (Tercih edilen, Ontology, 0.4): Profilinde daha genel olan Anten ve RF tasarımı var; bu beceriyi tek başına karşılamıyor
@@ -302,7 +302,7 @@ Diğerleri: Z04 16; Z29 2; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z0
 
 - Gerekli 6 becerinin 5'i sende (biri kısmen), tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Yazılım tanımlı radyo (SDR) (GNU Radio üzerinden), GNU Radio, Sinyal işleme ve Python; kısmen olanlar: Kablosuz haberleşme (genel becerinden: Haberleşme sistemleri)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“RTL-SDR ile FM alıcı” projen)
+- Güçlü: İlanın konusu “RTL-SDR ile FM alıcı” projenle ilgili
   - ✓ Yazılım tanımlı radyo (SDR) (Gerekli, Ontology, 0.86): Profilinde GNU Radio var; GNU Radio, Yazılım tanımlı radyo (SDR) kapsamında bir beceri
   - ✓ GNU Radio (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Sinyal işleme (Gerekli, Exact, 1): Profilinde yazılı
@@ -317,7 +317,7 @@ Diğerleri: Z04 16; Z29 2; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z0
 **3. Z13 İletken iplikli örme kumaşla nefes takibi yapan akıllı tişört** — Kısmen uyumlu, puan 37.4 (Gereksinim 5/55 · Profil uyumu 18/30 · Konum 15/15, ceza ×0.25)
 
 - Gerekli 4 becerinin 1'i sende, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Kablosuz haberleşme ya da anten tasarımı alanında yayına…” hedefinle ilgili
 - Güçlü: İlan senin şehrinde: İzmir (Buca); Haftalık ayırabileceğin süre yetiyor
   - ✗ Akıllı tekstiller (Gerekli, None, 0): Profilinde Akıllı tekstiller ya da ona yakın bir beceri görünmüyor
   - ✗ Arduino (Gerekli, Semantic, 0.09): Profilinde Arduino ya da ona yakın bir beceri görünmüyor
@@ -361,7 +361,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerin hepsi sende: Model öngörülü kontrol (MPC), ROS ve Python
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Mobil robotta yörünge takibi” projen)
+- Güçlü: İlanın konusu “Mobil robotta yörünge takibi” projenle ilgili
   - ✓ Model öngörülü kontrol (MPC) (Gerekli, Exact, 1): “Mobil robotta yörünge takibi” projen içinde geçiyor
   - ✓ ROS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
@@ -374,7 +374,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 
 - Gerekli 6 becerinin 5'i sende (biri kısmen), tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: PLC programlama, Siemens TIA Portal, SCADA ve Kontrol sistemleri (PID ayarı üzerinden); kısmen olanlar: Simülasyon modelleme (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Otomasyon mühendisi deneyimin)
+- Güçlü: İlanın konusu “Otomasyon mühendisi” deneyiminle ilgili
   - ✓ PLC programlama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Siemens TIA Portal (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SCADA (Gerekli, Exact, 1): Profilinde yazılı
@@ -390,7 +390,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **3. Z09 Kamera tabanlı şerit takip yardımcısının gerçek zamanlı uygulaması** — Kısmen uyumlu, puan 46.4 (Gereksinim 6/55 · Profil uyumu 26/30 · Konum 15/15, ceza ×0.33)
 
 - Gerekli 6 becerinin 2'si sende, tercih edilen 3 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Mobil robotta yörünge takibi” projen)
+- Güçlü: İlanın konusu “Mobil robotta yörünge takibi” projenle ilgili
 - Güçlü: İlan senin şehrinde: İstanbul (Sarıyer); Haftalık ayırabileceğin süre yetiyor
   - ✗ ADAS (Gerekli, None, 0): Profilinde ADAS ya da ona yakın bir beceri görünmüyor
   - ✗ Bilgisayarla görü (Gerekli, Semantic, 0.21): Profilinde Bilgisayarla görü ya da ona yakın bir beceri görünmüyor
@@ -408,7 +408,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **4. Z16 Göletlerde su kalitesi izleme için LoRa tabanlı IoT düğümü** — Düşük uyum, puan 30 (Gereksinim 6/55 · Profil uyumu 17/30 · Konum 7/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende (biri kısmen), tercih edilen 3 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Sıvı seviye deney setinde PID ayarı” projen)
+- Güçlü: İlanın konusu “Sıvı seviye deney setinde PID ayarı” projenle ilgili
   - ✗ ESP32 (Gerekli, None, 0): Profilinde ESP32 ya da ona yakın bir beceri görünmüyor
   - ✗ IoT (Gerekli, Semantic, 0.05): Profilinde IoT ya da ona yakın bir beceri görünmüyor
   - ~ Mikrodenetleyici programlama (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt “Mobil robotta yörünge takibi” projen: “Diferansiyel sürüşlü bir robot için model predictive control tabanlı yörünge takip denetleyicisi yazdım;”
@@ -419,10 +419,10 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 - Öneri: IoT eklemek bu ilan için uyumunu artırır.
 - Öneri: PCB tasarımı eklemek bu ilan için uyumunu artırır.
 
-**5. Z07 Elektrikli scooter bataryası için batarya yönetim sistemi kartı** — Düşük uyum, puan 26.6 (Gereksinim 0/55 · Profil uyumu 21/30 · Konum 5/15, ceza ×0)
+**5. Z07 Elektrikli scooter bataryası için batarya yönetim sistemi kartı** — Düşük uyum, puan 22.4 (Gereksinim 0/55 · Profil uyumu 17/30 · Konum 5/15, ceza ×0)
 
 - Gerekli 7 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlanın konusu eğitim alanınla ilgili: Kontrol ve Otomasyon Mühendisliği
+- Güçlü: İlanın konusu “Sıvı seviye deney setinde PID ayarı” projenle ilgili
   - ✗ Batarya yönetim sistemleri (Gerekli, Semantic, 0.33): Profilinde Batarya yönetim sistemleri ya da ona yakın bir beceri görünmüyor
   - ✗ STM32 (Gerekli, Semantic, 0.19): Profilinde STM32 ya da ona yakın bir beceri görünmüyor
   - ✗ C (Gerekli, None, 0): Profilinde C ya da ona yakın bir beceri görünmüyor
@@ -444,7 +444,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Python, Doğal dil işleme ve Hugging Face
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Türkçe haber başlıklarında tık tuzağı tespiti” projen)
+- Güçlü: İlanın konusu “Türkçe haber başlıklarında tık tuzağı tespiti” projenle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Doğal dil işleme (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Hugging Face (Gerekli, Exact, 1): “Türkçe haber başlıklarında tık tuzağı tespiti” projen içinde geçiyor
@@ -508,7 +508,7 @@ Diğerleri: Z02 başvuramaz; Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; 
 **1. Z21 Karbon fiber İHA kol yapısının sonlu elemanlar analizi ve deneysel doğrulama** — Uyumlu, puan 58.4 (Gereksinim 22/55 · Profil uyumu 24/30 · Konum 12/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kompozit braket tasarımı” projen)
+- Güçlü: İlanın konusu “Kompozit braket tasarımı” projenle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Sonlu elemanlar analizi ve Abaqus
   - ✓ Sonlu elemanlar analizi (Gerekli, Exact, 1): “Kompozit braket tasarımı” projen içinde geçiyor
   - ✓ Abaqus (Gerekli, Exact, 1): “Kompozit braket tasarımı” projen içinde geçiyor
@@ -521,7 +521,7 @@ Diğerleri: Z02 başvuramaz; Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; 
 **2. Z23 Gemi direnci için CFD ile tekne formu optimizasyonu** — Düşük uyum, puan 30.8 (Gereksinim 11/55 · Profil uyumu 11/30 · Konum 9/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende (biri kısmen), tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kanatlı ısı değiştiricide sayısal analiz” projen)
+- Güçlü: İlanın konusu “Kanatlı ısı değiştiricide sayısal analiz” projenle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Hesaplamalı akışkanlar dinamiği (CFD) (ANSYS üzerinden); kısmen olanlar: Gemi hidrodinamiği (genel becerinden: Akışkanlar mekaniği)
   - ✓ Hesaplamalı akışkanlar dinamiği (CFD) (Gerekli, Ontology, 0.89): Profilinde ANSYS var; ANSYS, Hesaplamalı akışkanlar dinamiği (CFD) kapsamında bir beceri
   - ✗ OpenFOAM (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: ANSYS (ikisi de Hesaplamalı akışkanlar dinamiği (CFD)); bu beceriyi tek başına karşılamıyor
@@ -547,7 +547,7 @@ Diğerleri: Z02 başvuramaz; Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; 
 **4. Z08 Elektrikli araç batarya paketinin ısıl modeli ve soğutma stratejisi** — Düşük uyum, puan 16.9 (Gereksinim 3/55 · Profil uyumu 10/30 · Konum 4/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yapısal ya da ısıl analiz yapılan bir projede, derslerle…” hedefinle ilgili
   - ✗ MATLAB / Simulink (Gerekli, Semantic, 0.05): Profilinde MATLAB / Simulink ya da ona yakın bir beceri görünmüyor
   - ✗ Elektrikli araçlar (Gerekli, None, 0): Profilinde Elektrikli araçlar ya da ona yakın bir beceri görünmüyor
   - ✓ Isı transferi (Gerekli, Exact, 1): Profilinde yazılı
@@ -577,7 +577,7 @@ Diğerleri: Z19 13; Z16 11; Z32 10; Z01 başvuramaz; Z02 başvuramaz; Z03 başvu
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 3 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: ESP32 ve Mikrodenetleyici programlama; kısmen olanlar: IoT (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“ESP32 ile sera izleme düğümü” projen)
+- Güçlü: İlanın konusu “ESP32 ile sera izleme düğümü” projenle ilgili
   - ✓ ESP32 (Gerekli, Exact, 1): Profilinde yazılı
   - ~ IoT (Gerekli, Semantic, 0.63): Adı geçmiyor; anlamca en yakın kanıt “ESP32 ile sera izleme düğümü” projen: “Sıcaklık ve nem verisini Wi-Fi üzerinden sunucuya gönderen düşük güçlü bir düğüm yaptım”
   - ✓ Mikrodenetleyici programlama (Gerekli, Exact, 1): Profilinde yazılı
@@ -592,7 +592,7 @@ Diğerleri: Z19 13; Z16 11; Z32 10; Z01 başvuramaz; Z02 başvuramaz; Z03 başvu
 
 - Gerekli 7 becerinin 6'sı sende (biri kısmen), tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: STM32, C, PCB tasarımı, KiCad ve Güç elektroniği; kısmen olanlar: Batarya yönetim sistemleri (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Lityum iyon pil için 4 hücreli aktif dengeleyici kart” projen)
+- Güçlü: İlanın konusu “Lityum iyon pil için 4 hücreli aktif dengeleyici kart” projenle ilgili
   - ~ Batarya yönetim sistemleri (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt “Lityum iyon pil için 4 hücreli aktif dengeleyici kart” projen: “Lityum iyon pil için 4 hücreli aktif dengeleyici kart.”
   - ✓ STM32 (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ C (Gerekli, Exact, 1): Profilinde yazılı
@@ -609,7 +609,7 @@ Diğerleri: Z19 13; Z16 11; Z32 10; Z01 başvuramaz; Z02 başvuramaz; Z03 başvu
 **3. Z17 Şişe dolum hattı için PLC ve SCADA tabanlı dijital ikiz** — Düşük uyum, puan 34.5 (Gereksinim 1/55 · Profil uyumu 18/30 · Konum 15/15, ceza ×0.17)
 
 - Gerekli 6 becerinin 1'i sende (biri kısmen), tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve güç elektroniğini birleştiren uygulamalı…” hedefinle ilgili
 - Güçlü: İlan senin şehrinde: Kocaeli (Gebze); Haftalık ayırabileceğin süre yetiyor
   - ✗ PLC programlama (Gerekli, Semantic, 0.24): Profilinde PLC programlama ya da ona yakın bir beceri görünmüyor
   - ✗ Siemens TIA Portal (Gerekli, Semantic, 0.05): Profilinde Siemens TIA Portal ya da ona yakın bir beceri görünmüyor
@@ -627,7 +627,7 @@ Diğerleri: Z19 13; Z16 11; Z32 10; Z01 başvuramaz; Z02 başvuramaz; Z03 başvu
 
 - Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve güç elektroniğini birleştiren uygulamalı…” hedefinle ilgili
   - ✗ Güneş enerjisi sistemleri (Gerekli, None, 0): Profilinde Güneş enerjisi sistemleri ya da ona yakın bir beceri görünmüyor
   - ✗ PVsyst (Gerekli, None, 0): Profilinde PVsyst ya da ona yakın bir beceri görünmüyor
   - ✗ HOMER Pro (Tercih edilen, Semantic, 0.05): Profilinde HOMER Pro ya da ona yakın bir beceri görünmüyor
@@ -649,14 +649,14 @@ Diğerleri: Z19 13; Z16 11; Z32 10; Z01 başvuramaz; Z02 başvuramaz; Z03 başvu
 - Öneri: HFSS eklemek bu ilan için uyumunu artırır.
 - Öneri: CST Studio Suite eklemek bu ilan için uyumunu artırır.
 
-Diğerleri: Z13 22; Z32 19; Z20 18; Z19 17; Z29 5; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; Z06 başvuramaz; Z08 başvuramaz; Z09 başvuramaz; Z10 başvuramaz; Z11 başvuramaz; Z12 başvuramaz; Z14 başvuramaz; Z18 başvuramaz; Z21 başvuramaz; Z22 başvuramaz; Z23 başvuramaz; Z24 başvuramaz; Z25 başvuramaz; Z26 başvuramaz; Z27 başvuramaz; Z28 başvuramaz; Z30 başvuramaz; Z31 başvuramaz
+Diğerleri: Z13 22; Z32 19; Z20 18; Z19 17; Z29 3; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; Z06 başvuramaz; Z08 başvuramaz; Z09 başvuramaz; Z10 başvuramaz; Z11 başvuramaz; Z12 başvuramaz; Z14 başvuramaz; Z18 başvuramaz; Z21 başvuramaz; Z22 başvuramaz; Z23 başvuramaz; Z24 başvuramaz; Z25 başvuramaz; Z26 başvuramaz; Z27 başvuramaz; Z28 başvuramaz; Z30 başvuramaz; Z31 başvuramaz
 
 ## B10 Gizem Akbaş
 
 **1. Z22 Betonarme binalarda ivme kayıtlarıyla deprem sonrası hızlı hasar tahmini** — Uyumlu, puan 74.5 (Gereksinim 29/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.71)
 
 - Gerekli 7 becerinin 5'i sende, tercih edilen 2 becerinin 2'si sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Deprem sonrası hasar tespitini veri ile hızlandıran…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Deprem mühendisliği, Yapı sağlığı izleme, OpenSees, Python ve Betonarme tasarım
   - ✓ Deprem mühendisliği (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Yapı sağlığı izleme (Gerekli, Exact, 1): Profilinde yazılı
@@ -673,7 +673,7 @@ Diğerleri: Z13 22; Z32 19; Z20 18; Z19 17; Z29 5; Z01 başvuramaz; Z02 başvura
 **2. Z02 Mikrotremor ölçümleriyle ilçe ölçeğinde zemin hakim periyodu haritası** — Kısmen uyumlu, puan 50.1 (Gereksinim 8/55 · Profil uyumu 27/30 · Konum 15/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Deprem sonrası hasar tespitini veri ile hızlandıran…” hedefinle ilgili
 - Güçlü: İlan senin şehrinde: İstanbul (Avcılar); Haftalık ayırabileceğin süre yetiyor
   - ✗ Mikrotremor ölçümleri (Gerekli, Semantic, 0.4): Profilinde Mikrotremor ölçümleri ya da ona yakın bir beceri görünmüyor
   - ✗ Jeofizik yöntemler (Gerekli, Semantic, 0.32): Profilinde Jeofizik yöntemler ya da ona yakın bir beceri görünmüyor
@@ -687,7 +687,7 @@ Diğerleri: Z13 22; Z32 19; Z20 18; Z19 17; Z29 5; Z01 başvuramaz; Z02 başvura
 **3. Z16 Göletlerde su kalitesi izleme için LoRa tabanlı IoT düğümü** — Düşük uyum, puan 20.9 (Gereksinim 0/55 · Profil uyumu 14/30 · Konum 7/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Deprem sonrası hasar tespitini veri ile hızlandıran…” hedefinle ilgili
   - ✗ ESP32 (Gerekli, None, 0): Profilinde ESP32 ya da ona yakın bir beceri görünmüyor
   - ✗ IoT (Gerekli, None, 0): Profilinde IoT ya da ona yakın bir beceri görünmüyor
   - ✗ Mikrodenetleyici programlama (Gerekli, None, 0): Profilinde Mikrodenetleyici programlama ya da ona yakın bir beceri görünmüyor
@@ -701,7 +701,7 @@ Diğerleri: Z13 22; Z32 19; Z20 18; Z19 17; Z29 5; Z01 başvuramaz; Z02 başvura
 **4. Z01 Linyit açık ocağında basamak şevlerinin duraylılık analizi** — Düşük uyum, puan 25.7 (Gereksinim 0/55 · Profil uyumu 24/30 · Konum 2/15, ceza ×0)
 
 - Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin 2'si sende (biri kısmen).
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Betonarme çerçevede doğrusal olmayan zaman tanım alanında analiz” projen)
+- Güçlü: İlanın konusu “Betonarme çerçevede doğrusal olmayan zaman tanım alanında analiz” projenle ilgili
   - ✗ Kaya mekaniği (Gerekli, Semantic, 0.32): Profilinde Kaya mekaniği ya da ona yakın bir beceri görünmüyor
   - ✗ Açık ocak madenciliği (Gerekli, Semantic, 0.02): Profilinde Açık ocak madenciliği ya da ona yakın bir beceri görünmüyor
   - ~ Sonlu elemanlar analizi (Tercih edilen, Semantic, 0.56): Adı geçmiyor; anlamca en yakın kanıt “Betonarme çerçevede doğrusal olmayan zaman tanım alanında analiz” projen: “Betonarme çerçevede doğrusal olmayan zaman tanım alanında analiz.”
@@ -714,7 +714,7 @@ Diğerleri: Z13 22; Z32 19; Z20 18; Z19 17; Z29 5; Z01 başvuramaz; Z02 başvura
 **5. Z03 Kuyu logu verisinden makine öğrenmesiyle litoloji tahmini** — Düşük uyum, puan 41.8 (Gereksinim 7/55 · Profil uyumu 20/30 · Konum 15/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Deprem sonrası hasar tespitini veri ile hızlandıran…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Kuyu logu analizi (Gerekli, Semantic, 0.43): Profilinde Kuyu logu analizi ya da ona yakın bir beceri görünmüyor
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
@@ -733,7 +733,7 @@ Diğerleri: Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerin hepsi sende: Mikrotremor ölçümleri, Jeofizik yöntemler ve Python
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“HVSR yöntemiyle zemin hakim periyodu kestirimi” projen)
+- Güçlü: İlanın konusu “HVSR yöntemiyle zemin hakim periyodu kestirimi” projenle ilgili
   - ✓ Mikrotremor ölçümleri (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Jeofizik yöntemler (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
@@ -745,7 +745,7 @@ Diğerleri: Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; 
 **2. Z03 Kuyu logu verisinden makine öğrenmesiyle litoloji tahmini** — Kısmen uyumlu, puan 36.5 (Gereksinim 6/55 · Profil uyumu 15/30 · Konum 15/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yerel zemin etkileri ve sismik tehlike üzerine saha ölçümlü…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Kuyu logu analizi (Gerekli, Semantic, 0.27): Profilinde Kuyu logu analizi ya da ona yakın bir beceri görünmüyor
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
@@ -772,7 +772,7 @@ Diğerleri: Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; 
 **4. Z32 Kapanan maden ocaklarının yerel istihdama etkisi: il ve ilçe düzeyinde panel veri** — Düşük uyum, puan 25.5 (Gereksinim 0/55 · Profil uyumu 14/30 · Konum 11/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yerel zemin etkileri ve sismik tehlike üzerine saha ölçümlü…” hedefinle ilgili
   - ✗ Panel veri analizi (Gerekli, Semantic, 0.29): Profilinde Panel veri analizi ya da ona yakın bir beceri görünmüyor
   - ✗ Stata (Gerekli, None, 0): Profilinde Stata ya da ona yakın bir beceri görünmüyor
   - ✗ Ekonometri (Gerekli, None, 0): Profilinde Ekonometri ya da ona yakın bir beceri görünmüyor
@@ -785,7 +785,7 @@ Diğerleri: Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; 
 **5. Z16 Göletlerde su kalitesi izleme için LoRa tabanlı IoT düğümü** — Düşük uyum, puan 23.2 (Gereksinim 0/55 · Profil uyumu 17/30 · Konum 7/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yerel zemin etkileri ve sismik tehlike üzerine saha ölçümlü…” hedefinle ilgili
   - ✗ ESP32 (Gerekli, None, 0): Profilinde ESP32 ya da ona yakın bir beceri görünmüyor
   - ✗ IoT (Gerekli, None, 0): Profilinde IoT ya da ona yakın bir beceri görünmüyor
   - ✗ Mikrodenetleyici programlama (Gerekli, Semantic, 0.13): Profilinde Mikrodenetleyici programlama ya da ona yakın bir beceri görünmüyor
@@ -804,7 +804,7 @@ Diğerleri: Z01 başvuramaz; Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Elektroeğirme, SEM ve Tekstil testleri
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“PAN nanolif yüzeylerin elektroeğirmeyle üretimi” projen)
+- Güçlü: İlanın konusu “PAN nanolif yüzeylerin elektroeğirmeyle üretimi” projenle ilgili
   - ✓ Elektroeğirme (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SEM (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Tekstil testleri (Gerekli, Exact, 1): Profilinde yazılı
@@ -852,7 +852,7 @@ Diğerleri: Z01 başvuramaz; Z04 başvuramaz; Z05 başvuramaz; Z06 başvuramaz; 
 **5. Z04 Düşük tenörlü bakır cevherinde flotasyon koşullarının optimizasyonu** — Düşük uyum, puan 17.6 (Gereksinim 0/55 · Profil uyumu 17/30 · Konum 0/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Teknik tekstiller ve nanolifler üzerine laboratuvar…” hedefinle ilgili
   - ✗ Cevher hazırlama (Gerekli, Semantic, 0.26): Profilinde Cevher hazırlama ya da ona yakın bir beceri görünmüyor
   - ✗ Flotasyon (Gerekli, None, 0): Profilinde Flotasyon ya da ona yakın bir beceri görünmüyor
   - ✗ Deney tasarımı (Gerekli, Semantic, 0.11): Profilinde Deney tasarımı ya da ona yakın bir beceri görünmüyor
@@ -870,7 +870,7 @@ Diğerleri: Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; Z08 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: qPCR ve Jel elektroforezi; kısmen olanlar: RNA izolasyonu (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Açık veri setinde diferansiyel gen ifadesi analizi” projen)
+- Güçlü: İlanın konusu “Açık veri setinde diferansiyel gen ifadesi analizi” projenle ilgili
   - ✓ qPCR (Gerekli, Exact, 1): Profilinde yazılı
   - ~ RNA izolasyonu (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt “Açık veri setinde diferansiyel gen ifadesi analizi” projen: “GEO'dan aldığım RNA-seq sayım verisini Bioconductor paketlerinden DESeq2 ile analiz edip yolak zenginleştirme…”
   - ✓ Jel elektroforezi (Gerekli, Exact, 1): Profilinde yazılı
@@ -881,7 +881,7 @@ Diğerleri: Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; Z08 başvuramaz; 
 
 - Gerekli 6 becerinin 5'i sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: RNA-seq analizi, R, Bioconductor, Hücre kültürü ve qPCR
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Araştırma asistanı deneyimin)
+- Güçlü: İlanın konusu “Araştırma asistanı” deneyiminle ilgili
   - ✓ RNA-seq analizi (Gerekli, Exact, 1): “Açık veri setinde diferansiyel gen ifadesi analizi” projen içinde geçiyor
   - ✓ R (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Bioconductor (Gerekli, Exact, 1): “Açık veri setinde diferansiyel gen ifadesi analizi” projen içinde geçiyor
@@ -909,7 +909,7 @@ Diğerleri: Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; Z08 başvuramaz; 
 **4. Z16 Göletlerde su kalitesi izleme için LoRa tabanlı IoT düğümü** — Düşük uyum, puan 16.5 (Gereksinim 0/55 · Profil uyumu 15/30 · Konum 1/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Islak laboratuvar deneyimimi biyoinformatik analizlerle…” hedefinle ilgili
   - ✗ ESP32 (Gerekli, None, 0): Profilinde ESP32 ya da ona yakın bir beceri görünmüyor
   - ✗ IoT (Gerekli, None, 0): Profilinde IoT ya da ona yakın bir beceri görünmüyor
   - ✗ Mikrodenetleyici programlama (Gerekli, Semantic, 0.15): Profilinde Mikrodenetleyici programlama ya da ona yakın bir beceri görünmüyor
@@ -923,7 +923,7 @@ Diğerleri: Z05 başvuramaz; Z06 başvuramaz; Z07 başvuramaz; Z08 başvuramaz; 
 **5. Z26 Kıyı sedimanlarında mikroplastiklerin spektroskopik tanımlanması** — Düşük uyum, puan 15.1 (Gereksinim 0/55 · Profil uyumu 15/30 · Konum 0/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Araştırma asistanı deneyimin)
+- Güçlü: İlanın konusu “Araştırma asistanı” deneyiminle ilgili
   - ✗ FTIR (Gerekli, None, 0): Profilinde FTIR ya da ona yakın bir beceri görünmüyor
   - ✗ Raman spektroskopisi (Gerekli, Semantic, 0.01): Profilinde Raman spektroskopisi ya da ona yakın bir beceri görünmüyor
   - ✗ Numune hazırlama (Gerekli, Semantic, 0.46): Profilinde Numune hazırlama ya da ona yakın bir beceri görünmüyor
@@ -941,7 +941,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Anket tasarımı, SPSS ve Epidemiyolojik yöntemler
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Lise öğrencilerinde sigara kullanımı ve ilişkili etmenler” projen)
+- Güçlü: İlanın konusu “Lise öğrencilerinde sigara kullanımı ve ilişkili etmenler” projenle ilgili
   - ✓ Anket tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SPSS (Gerekli, Exact, 1): “Lise öğrencilerinde sigara kullanımı ve ilişkili etmenler” projende kullanmışsın
   - ✓ Epidemiyolojik yöntemler (Gerekli, Exact, 1): Profilinde yazılı
@@ -952,7 +952,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **2. Z31 Sağlık çalışanlarında tükenmişlik için kısa ölçek geliştirme** — Kısmen uyumlu, puan 45.9 (Gereksinim 14/55 · Profil uyumu 17/30 · Konum 15/15, ceza ×0.5)
 
 - Gerekli 4 becerinin 2'si sende (biri kısmen), tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Toplum temelli epidemiyolojik araştırmalarda veri toplama ve…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Ölçek geliştirme (Gerekli, Semantic, 0.43): Profilinde Ölçek geliştirme ya da ona yakın bir beceri görünmüyor
   - ✗ Psikometri (Gerekli, Semantic, 0.29): Profilinde Psikometri ya da ona yakın bir beceri görünmüyor
@@ -967,7 +967,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **3. Z29 Hava kirliliği ile çocuklarda astım acil başvuruları arasındaki ilişki** — Kısmen uyumlu, puan 39.9 (Gereksinim 5/55 · Profil uyumu 20/30 · Konum 15/15, ceza ×0.25)
 
 - Gerekli 4 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Lise öğrencilerinde sigara kullanımı ve ilişkili etmenler” projen)
+- Güçlü: İlanın konusu “Lise öğrencilerinde sigara kullanımı ve ilişkili etmenler” projenle ilgili
 - Güçlü: İlan senin şehrinde: Ankara (Çankaya); Haftalık ayırabileceğin süre yetiyor
   - ✗ Zaman serisi analizi (Gerekli, Semantic, 0.37): Profilinde Zaman serisi analizi ya da ona yakın bir beceri görünmüyor
   - ✗ R (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: SPSS (ikisi de İstatistik yazılımları); bu beceriyi tek başına karşılamıyor
@@ -983,7 +983,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Toplum temelli epidemiyolojik araştırmalarda veri toplama ve…” hedefinle ilgili
   - ✗ Python (Gerekli, Semantic, 0.19): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Doğal dil işleme (Gerekli, Semantic, 0.15): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
   - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
@@ -996,7 +996,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **5. Z32 Kapanan maden ocaklarının yerel istihdama etkisi: il ve ilçe düzeyinde panel veri** — Düşük uyum, puan 29.2 (Gereksinim 5/55 · Profil uyumu 12/30 · Konum 13/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende (biri kısmen), tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Toplum temelli epidemiyolojik araştırmalarda veri toplama ve…” hedefinle ilgili
   - ~ Panel veri analizi (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt “Lise öğrencilerinde sigara kullanımı ve ilişkili etmenler” projen: “Kesitsel bir çalışmada anket formunu hazırladım, örneklem hesabını yaptım, SPSS'te lojistik regresyonla anali…”
   - ✗ Stata (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: SPSS (ikisi de İstatistik yazılımları); bu beceriyi tek başına karşılamıyor
   - ✗ Ekonometri (Gerekli, Semantic, 0.02): Profilinde Ekonometri ya da ona yakın bir beceri görünmüyor
@@ -1014,7 +1014,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerin hepsi sende: Deney tasarımı, PsychoPy ve SPSS
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Bilişsel psikoloji alanında deneysel bir çalışmada veri…” hedefinle ilgili
   - ✓ Deney tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PsychoPy (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SPSS (Gerekli, Exact, 1): Profilinde yazılı
@@ -1026,7 +1026,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 **2. Z28 Üniversite öğrencilerinde uyku kalitesi ve ekran süresi: kesitsel çalışma** — Düşük uyum, puan 33.4 (Gereksinim 5/55 · Profil uyumu 15/30 · Konum 13/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Stroop görevinde uykusuzluğun etkisi” projen)
+- Güçlü: İlanın konusu “Stroop görevinde uykusuzluğun etkisi” projenle ilgili
   - ✗ Anket tasarımı (Gerekli, Semantic, 0.23): Profilinde Anket tasarımı ya da ona yakın bir beceri görünmüyor
   - ✓ SPSS (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Epidemiyolojik yöntemler (Gerekli, None, 0): Profilinde Epidemiyolojik yöntemler ya da ona yakın bir beceri görünmüyor
@@ -1040,7 +1040,7 @@ Diğerleri: Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvuramaz; 
 
 - Gerekli 4 becerinin 3'ü sende (biri kısmen), tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerden sende olanlar: Psikometri ve SPSS; kısmen olanlar: Ölçek geliştirme (genel becerinden: Psikometri)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Bilişsel psikoloji alanında deneysel bir çalışmada veri…” hedefinle ilgili
   - ~ Ölçek geliştirme (Gerekli, Ontology, 0.6): Profilinde daha genel olan Psikometri var
   - ✓ Psikometri (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Faktör analizi (Gerekli, None, 0): Profilinde Faktör analizi ya da ona yakın bir beceri görünmüyor
@@ -1083,7 +1083,7 @@ Diğerleri: Z16 9; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvu
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Panel veri analizi, Stata ve Ekonometri
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“İl düzeyinde göç ve işsizlik” projen)
+- Güçlü: İlanın konusu “İl düzeyinde göç ve işsizlik” projenle ilgili
   - ✓ Panel veri analizi (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Stata (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Ekonometri (Gerekli, Exact, 1): Profilinde yazılı
@@ -1095,7 +1095,7 @@ Diğerleri: Z16 9; Z01 başvuramaz; Z02 başvuramaz; Z03 başvuramaz; Z04 başvu
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Uygulamalı ekonometri alanında uzaktan çalışabileceğim bir…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Doğal dil işleme (Gerekli, None, 0): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
   - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor

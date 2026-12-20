@@ -205,6 +205,96 @@ public static class DemoListings
             ["Bilgisayar Mühendisliği", "İnşaat Mühendisliği", "Jeoloji Mühendisliği"], 10, 6, WorkMode.Remote, 2, "Proje bütçesinden aylık burs", 40),
     ];
 
+    // ---- Bilgisayar mühendisliği, yalnızca lisans: açıklamaları farklı uyum düzeylerinde incelemek için (20.12).
+    // "?" ile başlayan beceri Tercih edilen, diğerleri Gerekli. Her ilan bir akademisyene düşer (sırayla).
+    private static readonly (string Key, string Title, string Description, string[] Skills, int Weeks, int Hours, WorkMode Mode)[] Computer =
+    [
+        ("haber", "Deneme: Türkçe haber başlıklarında yanıltıcı başlık tespiti",
+            "Elde, Türkçe haber sitelerinden toplanmış ve elle “yanıltıcı” ya da “değil” diye etiketlenmiş yaklaşık dört bin başlık vardır. Amaç, başlığın gövde metniyle uyuşup uyuşmadığına bakan basit bir sınıflandırıcı kurmak ve hangi başlık kalıplarının yanıltıcı bulunduğunu göstermektir.\n\nÖnce TF-IDF ile lojistik regresyon taban çizgisi kurulur, ardından hazır bir Türkçe dil modeli ince ayarlanır. Sonuçlar doğruluk ve F1 ile karşılaştırılır, yanlış sınıflanan örneklerden birkaçı notta yorumlanır.\n\nYeni veri toplanmaz. Süre on haftadır, haftada yaklaşık altı saat. Çıktı kod, sonuç tablosu ve kısa rapordur.",
+            ["Python", "Doğal dil işleme", "Makine öğrenmesi", "?Hugging Face"], 10, 6, WorkMode.Remote),
+        ("randevu", "Deneme: ASP.NET Core ile laboratuvar randevu sistemi",
+            "Bölüm laboratuvarındaki cihazlar şu an e-postayla ayrılıyor. Amaç, öğrencinin cihaz ve saat seçip randevu aldığı, sorumlunun onayladığı küçük bir web uygulaması yazmaktır.\n\nUygulama C# ve ASP.NET Core MVC ile yazılır, veriler ilişkisel bir veritabanında tutulur. Çakışan randevu engellenir, iptal edilen saat yeniden açılır. Basit bir yönetim sayfası cihaz ekleyip kapatabilir.\n\nSüre on haftadır, haftada yaklaşık altı saat; haftada bir laboratuvarda görüşülür. Çıktı çalışan uygulama, veritabanı şeması ve kurulum notudur.",
+            ["C#", "ASP.NET Core", "SQL", "?Docker"], 10, 6, WorkMode.Hybrid),
+        ("ozet", "Deneme: Yapay zekâ destekli ders notu özetleyici",
+            "Öğrencilerin paylaştığı ders notları (PDF) uzun ve dağınık. Amaç, bir notu yükleyince bölüm bölüm özet ve beş soruluk kendini sınama listesi üreten bir web servisi yapmaktır.\n\nServis Python ile yazılır ve hazır bir büyük dil modeli API'siyle çalışır. Metin parçalara bölünür, her parça özetlenir, sonra birleştirilir. Özetin nota sadık kalıp kalmadığı yirmi notta elle kontrol edilir.\n\nSüre sekiz haftadır, haftada yaklaşık altı saat. Çıktı servis kodu, basit arayüz ve değerlendirme tablosudur.",
+            ["Python", "Büyük dil modelleri (LLM)", "REST API", "?Prompt mühendisliği"], 8, 6, WorkMode.Remote),
+        ("mqtt", "Deneme: Kampüs IoT sensörleri için uyarı servisi",
+            "Kampüsteki derslik ve laboratuvarlara yerleştirilmiş sıcaklık, nem ve CO2 sensörleri ölçümlerini MQTT ile gönderiyor. Amaç, bu ölçümleri dinleyip eşik aşıldığında uyarı üreten ve son durumu gösteren bir servis yazmaktır.\n\nServis Python ile yazılır; ölçümler bir zaman serisi tablosunda tutulur. Uyarı kuralları bir yapılandırma dosyasından okunur. Basit bir panel her odanın son değerini ve son uyarıyı gösterir.\n\nYeni sensör takılmaz. Süre on haftadır, haftada yaklaşık altı saat.",
+            ["Python", "IoT", "SQL", "?Raspberry Pi"], 10, 6, WorkMode.Remote),
+        ("takvim", "Deneme: React ile kampüs etkinlik takvimi",
+            "Kulüplerin ve bölümlerin etkinlikleri farklı sosyal medya hesaplarında duyuruluyor. Amaç, etkinliklerin tek bir takvimde görüldüğü, bölüme ve türe göre süzülebildiği bir web arayüzü yapmaktır.\n\nArayüz React ile yazılır, veriler hazır bir REST API'den gelir. Takvim, liste ve etkinlik ayrıntısı olmak üzere üç görünüm vardır. Mobil ekranda da kullanılabilir olmalıdır.\n\nSüre sekiz haftadır, haftada yaklaşık beş saat. Çıktı çalışan arayüz ve bileşen belgesidir.",
+            ["JavaScript", "React", "REST API", "?TypeScript"], 8, 5, WorkMode.Remote),
+        ("kutuphane", "Deneme: Flutter ile kütüphane doluluk uygulaması",
+            "Kütüphane girişindeki turnike sayıları anlık olarak bir veritabanına yazılıyor. Amaç, öğrencinin hangi katta ne kadar boş yer olduğunu telefondan gördüğü bir mobil uygulama yapmaktır.\n\nUygulama Flutter ile yazılır, veriler Firebase üzerinden okunur. Kat başına doluluk, gün içindeki yoğunluk grafiği ve “en sakin saat” önerisi gösterilir.\n\nSüre on haftadır, haftada yaklaşık altı saat. Çıktı Android ve iOS için çalışan uygulama ve kısa kullanıcı denemesi notudur.",
+            ["Flutter", "Dart", "Firebase"], 10, 6, WorkMode.Remote),
+        ("anomali", "Deneme: Ağ trafiğinde anomali tespiti",
+            "Açık bir ağ saldırısı veri kümesinde normal trafik ve birkaç saldırı türü etiketli olarak bulunur. Amaç, akış özelliklerinden anormal trafiği ayıran bir model kurmak ve hangi saldırıların kaçtığını göstermektir.\n\nVeri Python ile hazırlanır, gözetimsiz (Isolation Forest) ve gözetimli (gradyan artırma) iki yöntem karşılaştırılır. Saldırı türü başına yakalama oranı tabloyla verilir.\n\nGerçek ağa müdahale edilmez. Süre on haftadır, haftada yaklaşık altı saat.",
+            ["Python", "Siber güvenlik", "Makine öğrenmesi", "?Linux"], 10, 6, WorkMode.Remote),
+        ("otopark", "Deneme: Kamera görüntülerinden otopark doluluk sayımı",
+            "Kampüs otoparkına bakan sabit bir kameradan alınmış, saat başı çekilmiş görüntüler vardır. Amaç, her görüntüde dolu ve boş park yerlerini saymak ve günlük doluluk eğrisini çıkarmaktır.\n\nPark yerleri bir kez elle işaretlenir. Her yer OpenCV ile kırpılır ve küçük bir sınıflandırıcıyla dolu ya da boş diye ayrılır. Gece ve yağmurlu görüntülerdeki hatalar ayrıca raporlanır.\n\nSüre on haftadır, haftada yaklaşık altı saat. Çıktı kod, doğruluk tablosu ve doluluk grafiğidir.",
+            ["Python", "OpenCV", "Görüntü işleme", "?Derin öğrenme"], 10, 6, WorkMode.Remote),
+        ("kulup", "Deneme: Öğrenci kulüpleri için öneri sistemi",
+            "Öğrenci kulüplerine üyelik kayıtları ve öğrencilerin seçtiği ilgi alanları anonim olarak verilmiştir. Amaç, yeni bir öğrenciye katılabileceği üç kulübü öneren basit bir öneri sistemi kurmaktır.\n\nÖnce popülerlik ve ilgi alanı eşleşmesine dayalı iki taban çizgisi kurulur, sonra işbirlikçi süzme denenir. Öneriler geçmiş üyeliklerle sınanır ve isabet oranı karşılaştırılır.\n\nSüre sekiz haftadır, haftada yaklaşık beş saat. Çıktı kod, karşılaştırma tablosu ve kısa nottur.",
+            ["Python", "Öneri sistemleri", "SQL", "?Pandas"], 8, 5, WorkMode.Remote),
+        ("dagitim", "Deneme: Ders projelerinin Docker ve Kubernetes ile dağıtımı",
+            "Bölümde her dönem onlarca öğrenci projesi teslim ediliyor ve çalıştırılması zor oluyor. Amaç, projelerin tek komutla ayağa kalktığı bir dağıtım şablonu ve küçük bir Kubernetes kümesi kurmaktır.\n\nÖrnek üç projeye Dockerfile yazılır, bir CI/CD hattı her teslimde imaj üretir. Kümede her proje kendi ad alanında çalışır, kaynak sınırları konur.\n\nSüre on haftadır, haftada yaklaşık sekiz saat. Çıktı şablon depo, kurulum belgesi ve deneme raporudur.",
+            ["Docker", "Kubernetes", "Linux", "CI/CD"], 10, 8, WorkMode.Hybrid),
+        ("unity", "Deneme: Unity ile fizik deneyi simülasyonu",
+            "Birinci sınıf fizik laboratuvarındaki eğik atış ve sarkaç deneyleri için öğrencilerin evde deneyebileceği bir simülasyon isteniyor. Amaç, parametreleri değiştirilebilen iki etkileşimli sahne yapmaktır.\n\nSahneler Unity ile C# kullanılarak yazılır. Ölçülen değerler tabloya dökülür ve deney föyündeki formüllerle karşılaştırılır. WebGL çıktısıyla tarayıcıda çalışması hedeflenir.\n\nSüre on haftadır, haftada yaklaşık altı saat. Çıktı iki sahne ve kullanım kılavuzudur.",
+            ["Unity", "C#", "Bilgisayar grafiği"], 10, 6, WorkMode.Remote),
+        ("kuyruk-mesaj", "Deneme: Mesaj kuyruklarının gecikme karşılaştırması",
+            "Mikro servis mimarilerinde kullanılan iki mesaj kuyruğu sisteminin (RabbitMQ ve Kafka) yük altında gecikme ve kayıp davranışı ölçülecektir. Amaç, aynı senaryoda iki sistemi karşılaştıran tekrarlanabilir bir deney düzeneği kurmaktır.\n\nÜretici ve tüketiciler Java ile yazılır. Mesaj boyutu ve hızı değiştirilerek gecikme yüzdelikleri ölçülür. Bir düğüm kapatılınca ne olduğu ayrıca gözlenir.\n\nSüre on iki haftadır, haftada yaklaşık sekiz saat. Çıktı deney kodu ve karşılaştırma raporudur.",
+            ["Java", "Dağıtık sistemler", "Linux", "?Docker"], 12, 8, WorkMode.Remote),
+        ("gorsel", "Deneme: Veri yapıları dersi için görsel öğretim aracı",
+            "Veri yapıları dersinde öğrenciler ağaç ve graf algoritmalarını kâğıt üzerinde izlemekte zorlanıyor. Amaç, ikili arama ağacı, yığın ve en kısa yol algoritmalarını adım adım canlandıran bir web aracı yapmaktır.\n\nAraç tarayıcıda JavaScript ile çalışır. Kullanıcı kendi verisini girer, algoritma her adımda hangi düğümü değiştirdiğini renkle gösterir. Ders asistanlarıyla iki oturumda denenir.\n\nSüre sekiz haftadır, haftada yaklaşık beş saat.",
+            ["Veri yapıları", "Algoritmalar", "JavaScript", "?HTML / CSS"], 8, 5, WorkMode.Remote),
+        ("rag", "Deneme: Yönetmelikler için soru-cevap asistanı",
+            "Üniversitenin sınav, staj ve ders kaydı yönetmelikleri uzun PDF'ler hâlinde. Amaç, öğrencinin sorusunu ilgili maddeyi göstererek yanıtlayan bir soru-cevap asistanı yapmaktır.\n\nBelgeler maddelere bölünür, gömme vektörleriyle bir veritabanında aranır ve bulunan maddeler büyük dil modeline verilir (RAG). Yanıtın kaynak maddeyle uyuşması elli soruluk bir kümede kontrol edilir.\n\nSüre on haftadır, haftada yaklaşık altı saat. Çıktı servis, arayüz ve değerlendirme tablosudur.",
+            ["Python", "Büyük dil modelleri (LLM)", "Doğal dil işleme", "?PostgreSQL"], 10, 6, WorkMode.Remote),
+    ];
+
+    private static async Task EnsureComputerAsync(AppDbContext db, IReadOnlyList<(Guid UserId, string City, InstitutionType Type)> mentors)
+    {
+        var today = Clock.Today();
+        var levels = new List<string> { "Undergraduate:Student", "Undergraduate:Graduate" };
+        var departments = Departments(["Bilgisayar Mühendisliği"]);
+        for (var i = 0; i < Computer.Length; i++)
+        {
+            var sample = Computer[i];
+            var mentor = mentors[i % mentors.Count];
+            if (await db.Listings.AnyAsync(l => l.Slug.StartsWith($"deneme-bm-{sample.Key}-"))) continue;
+            var mode = sample.Mode != WorkMode.Remote && !Catalog.IsCity(mentor.City) ? WorkMode.Remote : sample.Mode;
+            var listing = new Listing
+            {
+                MentorId = mentor.UserId,
+                Slug = $"deneme-bm-{sample.Key}-{mentor.UserId.ToString("N")[..8]}",
+                Title = sample.Title,
+                Description = sample.Description.Trim(),
+                CandidateLevels = levels.ToList(),
+                DepartmentIds = departments.ToList(),
+                DurationWeeks = sample.Weeks,
+                HoursPerWeek = sample.Hours,
+                OutputType = OutputType.Data,
+                WorkMode = mode,
+                City = mentor.City,
+                Capacity = 2,
+                Compensation = Compensation.Volunteer,
+                InstitutionType = mentor.Type,
+                ApplyBy = today.AddDays(30 + i),
+                StartsAround = today.AddDays(44 + i),
+                Status = ListingStatus.Published,
+                WizardStep = 6,
+                PublishedAt = DateTimeOffset.UtcNow.AddHours(-i),
+            };
+            listing.Requirements = sample.Skills.Select(s => new ListingRequirement
+            {
+                Skill = s.TrimStart('?'),
+                Importance = s.StartsWith('?') ? Importance.Preferred : Importance.Required,
+            }).ToList();
+            db.Listings.Add(listing);
+        }
+    }
+
     private static async Task EnsureEngineeringAsync(AppDbContext db, IReadOnlyList<(Guid UserId, string City, InstitutionType Type)> mentors, List<string> levels)
     {
         var today = Clock.Today();
@@ -316,6 +406,7 @@ public static class DemoListings
             }
         }
         await EnsureEngineeringAsync(db, mentors.Select(m => (m.UserId, m.City, m.InstitutionType)).ToList(), levels);
+        await EnsureComputerAsync(db, mentors.Select(m => (m.UserId, m.City, m.InstitutionType)).ToList());
         await db.SaveChangesAsync();
     }
 

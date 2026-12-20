@@ -38,3 +38,12 @@
 **Değişen çiftler (2.5 → 2.6, son biçim).** Yakın kümede 9 çift bir kademe düştü, 8'i yargıca yaklaştı (P04/Y289 uzaklaştı). Bölümde 4 çift: M06/E61 yaklaştı; M01/E55 (Spring Boot, kardeş), M05/E63 ve M06/E63 (Abaqus ← Sonlu elemanlar analizi, artık araç = eksik) yargıç 1 iken 0 oldu. Bağımsızda B08/Z23 (OpenFOAM) 1 → 0. Bu dört çift bilinçli bedel: yargıç "kısmen" diyor, motor aracı kanıtsız saymıyor.
 
 Ana küme ayrıca resmi araçla: rapor kappa 0,965 (tam isabet %97), NDCG@10 0,996 (`v26_c4_esik.md`, `v26_c4_degerlendirme.md`). Birim testleri 374/374.
+
+## 2.6.1 ve 2.6.2 (20.12.2026)
+
+- 2.6.1: konu için de iki+ kademe genel beceri en çok 0,4 = eksik (`BroaderFarCap` 0,5 → 0,4); kademeler yalnızca katalog becerileriyle sayılır (`SkillOntology.StepsBelow`). Dört kümede hiçbir puan değişmedi (`v260_*` ile `v26_*` aynı); etkisi gerçek profillerde (Yapay zeka → Derin öğrenme / Görüntü işleme / Öneri sistemleri).
+- 2.6.2: profil uyumunda bölüm ve eğitim alanı yok (`ProfileIncludeEducation` false). Deneme `v26e_*`: dört kümede hiçbir etiket değişmedi, puanlar ortalama −0,3…−0,5; ana küme NDCG@10 0,996 → 0,995, rapor kappa 0,965. Metni olmayan profilde F2 = 0,5. Açıklama: `FitReport.ProfileLine`, ilan sayfası başlık başlık.
+
+## Beceri ağı sürüm 3 (20.12.2026, `v27_*`, karşılaştırma `v262_*`)
+
+21 yeni bağ (308 → 329). Etiket değişimi: yakın 3 (P02–Y979 Kısmen → Uyumlu, yargıç 1; P03–Y781 Düşük → Kısmen; P27–Y781 Kısmen → Uyumlu, ikisi etiketsiz), ana / bağımsız / bölüm 0. Ağırlıklı kappa (başvurabilir etiketli çiftler): yakın 0,914 → 0,913 (n 254), ana 0,958 → 0,958 (n 61), bölüm 0,886 → 0,886 (n 150).

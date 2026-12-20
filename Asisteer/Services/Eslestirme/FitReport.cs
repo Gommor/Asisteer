@@ -61,6 +61,8 @@ public sealed record FitReport
     public IReadOnlyList<string> Weaknesses { get; init; } = [];
     /// <summary>Eksikler için öneri: "Docker eklemek bu ilan için uyumunu artırır."</summary>
     public IReadOnlyList<string> Suggestions { get; init; } = [];
+    /// <summary>Profil uyumu (F2) satırı: ✓ güçlü, ~ orta, ✗ zayıf ve ilanın konusuna en yakın profil metni (2.6.1). Eski raporlarda null.</summary>
+    public FitLine? ProfileLine { get; init; }
     /// <summary>Koşullar: mesafe ve saat cümleleri.</summary>
     public IReadOnlyList<FitLine> Conditions { get; init; } = [];
 

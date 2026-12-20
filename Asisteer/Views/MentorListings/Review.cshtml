@@ -155,6 +155,7 @@
                         <p class="small text-muted mb-2">@rep.Breakdown@(rep.Penalty < 1 ? $" · karşılanmayan gerekli gereksinim nedeniyle ×{rep.Penalty:0.##}" : "")@(rep.HoursFactor < 1 ? $" · haftalık saat yetmediği için ×{rep.HoursFactor:0.##}" : "")@(rep.CapNote is { } cap ? $" · tavan: {cap}" : "")</p>
                         <p class="mb-2">@FitWording.ThirdPerson(rep.Summary)</p>
                         <partial name="_FitRequirements" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
+                        <partial name="_FitProfile" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
                         @if (rep.Strengths.Count > 0)
                         {
                             <p class="small-label mt-3 mb-1">Güçlü yanları</p>

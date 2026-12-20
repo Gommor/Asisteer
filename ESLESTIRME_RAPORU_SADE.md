@@ -1,6 +1,6 @@
 # Asisteer eşleştirme modeli: nasıl çalışıyor
 
-**Kapsam.** Öğrenci profili ile proje ilanının eşleştirilmesi (`eslestirme-v2` dalı, motor 2.6).
+**Kapsam.** Öğrenci profili ile proje ilanının eşleştirilmesi (`eslestirme-v2` dalı, motor 2.6.2).
 
 **Kimin için.** Ekip arkadaşları: modelin bugün ne yaptığını ve neden böyle olduğunu bilmek, sunumda anlatabilmek için. Ayrıntılı geçmiş `ESLESTIRME_RAPORU.md` dosyasındadır; burada yalnızca son hâl ve son kararlar var.
 
@@ -64,8 +64,9 @@ Beceriler iki türe ayrılır (motor 2.6):
 
 | Öğrencide olan | İstenen | Sonuç | Neden |
 |---|---|---|---|
-| Bir üst konu ("Optimizasyon") | Konu ("Doğrusal programlama") | ~ kısmen (0,6) | Alanı bilen alt konuyu kısmen bilir |
-| İki+ kademe üst konu ("Yapay zeka") | Konu ("Görüntü işleme") | ~ en zayıf kısmen (0,5) | Uzak ama aynı alan |
+| Bir üst konu ("Optimizasyon") | Konu ("Doğrusal programlama") | ~ kısmen (0,6) | Alanı bilen alt konuyu kısmen bilir (ağaçtaki görünmeyen ara kavramlar kademe sayılmaz) |
+| Bir üst konu ("Yapay zeka") | Konu ("Makine öğrenmesi") | ~ kısmen (0,6) | Doğrudan alt konusu |
+| İki+ kademe üst konu ("Yapay zeka") | Konu ("Derin öğrenme") | ✗ eksik (0,4) | Çok genel bir alan adı alt konuyu bildiğini göstermez |
 | Genel beceri ("Sonlu elemanlar analizi") | Araç ("Abaqus") | ✗ eksik (0,4) | Alanı bilmek o aracı kullandığını göstermez |
 | Kardeş araç ("React") | Araç ("Angular") | ✗ eksik (0,45) | Benzer aracı bilmek yetmez |
 | Alt beceri ("Keras") | Üst beceri ("Derin öğrenme") | ✓ var | Ters yön sınırsız |
@@ -106,9 +107,15 @@ Yerel model yüklenemezse anlamsal benzerlik ve F2 kapanır. Kalan parçaların 
 ### F2 Profil uyumu nasıl hesaplanır
 
 - İlanın başlığı ve açıklaması tek bir metin olarak alınır.
-- Öğrenci tarafında profilin bütün metinleri ayrı ayrı alınır: hedef, tanıtım yazısı, tez konusu, her proje, her deneyim, eğitim alanı ve bölüm.
+- Öğrenci tarafında profilin metinleri ayrı ayrı alınır: hedef, tanıtım yazısı, tez konusu, her proje ve her deneyim.
+- Bölüm ve eğitim alanı sayılmaz: önerilen ilanlar zaten öğrencinin bölümüne açık. Önceden çoğu ilanda en yakın metin "Bilgisayar Mühendisliği" çıkıyor ve açıklama bir şey söylemiyordu. Çıkarılınca dört test kümesinde hiçbir etiket değişmedi.
+- Bu metinlerin hiçbiri yoksa F2 = 0,5 (orta) sayılır ve "ölçülemedi" yazılır.
 - Model ilan metnini bunların her biriyle karşılaştırır; en yakın olanı sayılır.
 - Benzerlik 0,30'un altındaysa F2 = 0, 0,55'in üstündeyse F2 = 1, arada orantılıdır.
+- Açıklama en yakın metni adıyla söyler ve derecenin nedenini yazar:
+  - ✓ "İlanın konusu “DeepVerify” projenle güçlü biçimde örtüşüyor."
+  - ~ "İlanın konusuna en yakın olan “Routiva” projen, ama konuları yalnızca kısmen benziyor; daha yakın bir proje, deneyim ya da hedef görünmüyor."
+  - ✗ "Projelerinde, deneyimlerinde, tezinde ve hedefinde ilanın konusuna yakın bir şey görünmüyor; en yakın olan …, ama konusu farklı."
 
 ---
 
@@ -151,7 +158,7 @@ Aynı örnekte iki değişiklik:
 
 | Kişi | Ne görür |
 |---|---|
-| **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini, en güçlü iki gerekçeyi, ✓ ~ ✗ satırlarını nedenleriyle (örnek: “Profilinde daha genel olan Derin öğrenme var”), eksikleri ve "Profilini güçlendir" önerisini görür. |
+| **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini ve en güçlü iki gerekçeyi görür. İlan sayfasında açıklama üç başlığa ayrılır: **Beceriler**, **Profil uyumu**, **Süre ve konum**. Her başlığın yanında derecesi (güçlü / orta / zayıf), altında iyi ve zayıf yanları birlikte yazar (örnek: “Profilinde daha genel olan Makine öğrenmesi var”). Uyumu artırma önerileri ve "Profilini güçlendir" ayrı verilir. |
 | **Akademisyen** | Puanı ve dökümünü görür. Örnek: "Gereksinim 30/55 · Profil uyumu 25/30 · Konum 13/15, ceza ×0,67, haftalık saat yetmediği için ×0,74". |
 
 Gemini'nin akademisyene yazdığı "uyum yazısı" eşleştirme değildir. Motorun tablosunu dayanak alır ve yalnızca tamamlar; puan üretmez.
@@ -177,7 +184,8 @@ Kod: `FitReport.cs`, `FitWording.cs`, `Views/MentorListings/Review.cshtml`.
 ## 9. Beceri ağı
 
 - **Yapı.** Alan → beceri grubu → (ara kavram) → beceri. Bir becerinin birden çok üstü olabilir.
-- **Boyut.** 105 bölüm, 870 beceri, 308 alt-üst bağı, 23 ara kavram, 20 alan; ayrıca eş anlamlar.
+- **Boyut.** 105 bölüm, 870 beceri, 329 alt-üst bağı, 23 ara kavram, 20 alan; ayrıca eş anlamlar.
+- **Sürüm 3 (20.12).** Çerçeve ve kütüphaneler diline bağlandı: React, Vue.js, Node.js, TypeScript → JavaScript; Angular → TypeScript; Django, Flask, Pandas, NumPy → Python; ASP.NET Core → C#; Spring Boot → Java; Flutter → Dart; Laravel → PHP. React yazan öğrenci JavaScript isteğini tam karşılar; tersi eksik kalır (dil genel beceri, çerçeve araç). Ayrıca Görüntü işleme → Sinyal işleme (Bilgisayarla görünün yanında), OpenCV → Görüntü işleme, FPGA → Dijital devre tasarımı, IoT → Gömülü sistemler, Ağ güvenliği → Bilgisayar ağları, Optimizasyon / Simülasyon modelleme / Karar analizi → Yöneylem araştırması. Etkisi: yakın kümede 3 etiket değişti, uyum katsayısı 0,914 → 0,913; diğer kümelerde değişmedi.
 - **Kod.** `Data/Katalog/SkillTree.cs`, `SkillCatalog.cs`, `Services/Eslestirme/SkillMatch.cs`.
 
 ---
@@ -208,6 +216,8 @@ Her kararda önce bir gerekçe kondu, sonra seçenekler test kümelerinde karş�
 | Eksik gerekli beceri cezası (C) kalır, sertliği 1 | Tercih edilen beceriler olmazsa olmaz beceriyi kapatmamalı | C kaldırılıp gerekliye fazla ağırlık verilince iki kademelik hata 5 → 20 |
 | "En az X ay deneyim" puana girmez | Sitede bu alan yok | — |
 | Etiket sınırları 35 / 55 / 75 | Literatürdeki başlangıç değerleri | — |
+| Profil uyumunda bölüm sayılmaz (2.6.2) | Önerilen ilanlar zaten bölüme açık; açıklama hep "Bilgisayar Mühendisliği" diyordu | Dört kümede hiçbir etiket değişmedi |
+| İki+ kademe uzak genel beceri eksik (2.6.1) | "Yapay zeka" yazmak derin öğrenme ya da görüntü işleme bildiğini göstermez | Test kümelerinde puan değişmedi; etkisi gerçek profillerde |
 | Araç ve konu ayrımı (2.6) | Adı geçmeyen araç benzer cümleden, alt konu çok genel bir alandan "kısmen" sayılıyordu | Yakın kümede kappa 0,892 → 0,928, iki kademelik hata 4 → 0 |
 
 ## 12. Nasıl test edildi
@@ -216,7 +226,7 @@ Gerçek kullanıcı verisi olmadığı için uydurma test kümeleri hazırlandı
 
 | Küme | Boyut | Sonuç |
 |---|---|---|
-| Ana küme | 20 profil × 20 ilan (400 çift) | NDCG@10 0,996; tam isabet %97 |
+| Ana küme | 20 profil × 20 ilan (400 çift) | NDCG@10 0,995; tam isabet %97 |
 | Yakın çift kümesi (benzer ilanların kontrollü kopyaları) | 267 çift | Etiket uyumu (kappa) 0,918; tam isabet %79; iki kademelik hata yok |
 | Bağımsız küme (ayar için kullanılmadı) | 512 çift | Zor çiftlerde kappa 0,826; iki kademelik hata yok |
 | Mühendislik bölüm kümesi (10 bölüm; yalnızca öğrencinin bölümüne açık ve başvurabildiği ilanlar) | 150 çift | Kappa 0,886; tam isabet %72; iki kademelik hata 1 |
@@ -245,10 +255,11 @@ Sonuçlar motor 2.6 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d26_ka
 
 - Puan değil gerekçe: öğrenci her gereksinim için ✓ / ~ / ✗ ve nedenini görür. Örnekler:
   - ✓ "Profilinde yazılı" / "Sertifikan içinde geçiyor"
-  - ~ "Profilinde daha genel olan Derin öğrenme var" / "Adı geçmiyor; anlamca en yakın kanıt … projen"
+  - ~ "Profilinde daha genel olan Yapay zeka var" (istenen Makine öğrenmesi) / "Adı geçmiyor; anlamca en yakın kanıt … projen"
   - ✗ "Profilinde SQL ya da ona yakın bir beceri görünmüyor" (eksikte alakasız alıntı gösterilmez)
-  - Özet tam ve kısmeni ayırır: "Gerekli becerilerden sende olanlar: Python; kısmen olanlar: PyTorch".
-- Araç ve konu ayrımı: "Yapay zeka" yazan öğrenci "PyTorch" isteyen ilanda kısmen sayılmaz; aracı kullandığını gösteren bir şey yoksa eksik görünür.
+  - Özet tam ve kısmeni ayırır: "Gerekli becerilerden sende olanlar: Python; kısmen olanlar: Makine öğrenmesi".
+- Araç ve konu ayrımı: "Yapay zeka" yazan öğrenci "PyTorch" isteyen ilanda kısmen sayılmaz; aracı kullandığını gösteren bir şey yoksa eksik görünür. Konuda da yalnızca bir kademe aşağısı kısmen sayılır.
+- Profil uyumu öğrencinin hangi projesinin ya da deneyiminin ilana yakın olduğunu söyler; bölümden söz etmez.
 - Olmazsa olmaz beceriler telafi edilemez: tercih edilen beceriler eksik bir gerekli beceriyi kapatamaz.
 - Kesin koşullar yargıçla birebir uyuştu: motorun "başvuramaz" dediği 102 çiftin hepsine yargıç da 0 verdi.
 - Model temkinli: emin olmadığında bir kademe düşük etiket verir; zayıf ilanı göstermemek, uygunsuz ilanı göstermekten daha az zararlı.

@@ -35,6 +35,18 @@ public static partial class FitWording
         (new(@"taşınman gerekir"), "taşınması gerekir"),
         (new(@"gidip gelmen gerekir"), "gidip gelmesi gerekir"),
         (new(@"\bşehrinle\b"), "şehriyle"),
+        (new(@"\bprofilinle\b"), "profiliyle"),
+        (new(@"\bprojenle\b"), "projesiyle"),
+        (new(@"\bdeneyiminle\b"), "deneyimiyle"),
+        (new(@"\bhedefinle\b"), "hedefiyle"),
+        (new(@"\btezinle\b"), "teziyle"),
+        (new(@"\btanıtımınla\b"), "tanıtımıyla"),
+        (new(@"^Projelerinde, deneyimlerinde, tezinde ve hedefinde"), "Adayın projelerinde, deneyimlerinde, tezinde ve hedefinde"),
+        (new(@"Bunları eklersen ilanlar konuna göre de sıralanır"), "Bunları eklerse ilanlar konusuna göre de sıralanır"),
+        (new(@"\btezin\b"), "tezi"),
+        (new(@"\bhedefin\b"), "hedefi"),
+        (new(@"\beğitim alanın\b"), "eğitim alanı"),
+        (new(@"\bbölümün\b"), "bölümü"),
     ];
 
     /// <summary>Öğrenciye yazılmış açıklamayı akademisyen için üçüncü şahsa çevirir.</summary>

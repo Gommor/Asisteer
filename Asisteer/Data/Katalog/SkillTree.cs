@@ -10,7 +10,7 @@ namespace Asisteer.Data;
 /// </summary>
 public static class SkillTree
 {
-    public const string Version = "2"; // 2: genişletme (17.12)
+    public const string Version = "3"; // 2: genişletme (17.12); 3: dil–çerçeve bağları, eksik üst kavramlar (20.12)
 
     /// <summary>Grup anahtarı → alan adı (derinlik 1).</summary>
     public static readonly IReadOnlyDictionary<string, string> DomainOfGroup = new Dictionary<string, string>
@@ -111,6 +111,8 @@ public static class SkillTree
         ("scikit-learn", "Makine öğrenmesi"), ("Pekiştirmeli öğrenme", "Makine öğrenmesi"), ("Öneri sistemleri", "Makine öğrenmesi"),
         ("Bilgisayarla görü", "Yapay zeka"), ("Görüntü işleme", "Bilgisayarla görü"), ("OpenCV", "Bilgisayarla görü"),
         ("Tıbbi görüntü işleme", "Görüntü işleme"),
+        // Görüntü işleme sinyal işlemenin de dalıdır (filtre, dönüşüm); OpenCV görüntü işleme aracıdır (sürüm 3).
+        ("Görüntü işleme", "Sinyal işleme"), ("OpenCV", "Görüntü işleme"),
         ("Doğal dil işleme", "Yapay zeka"), ("Büyük dil modelleri (LLM)", "Doğal dil işleme"), ("Hugging Face", "Doğal dil işleme"),
         ("Üretken yapay zeka", "Yapay zeka"), ("Büyük dil modelleri (LLM)", "Üretken yapay zeka"),
         ("Prompt mühendisliği", "Büyük dil modelleri (LLM)"),
@@ -124,13 +126,17 @@ public static class SkillTree
         ("HTML / CSS", "Ön yüz geliştirme"),
         ("Flutter", "Mobil geliştirme"), ("React Native", "Mobil geliştirme"), ("Android geliştirme", "Mobil geliştirme"),
         ("iOS geliştirme", "Mobil geliştirme"),
+        // Çerçeve ve kütüphane → dili (sürüm 3): React bilen JavaScript bilir; tersi değil (dil genel beceri, çerçeve araç).
+        ("TypeScript", "JavaScript"), ("React", "JavaScript"), ("Angular", "TypeScript"), ("Vue.js", "JavaScript"), ("Node.js", "JavaScript"),
+        ("Django", "Python"), ("Flask", "Python"), ("Pandas", "Python"), ("NumPy", "Python"),
+        ("ASP.NET Core", "C#"), ("Spring Boot", "Java"), ("Flutter", "Dart"), ("Laravel", "PHP"),
         // Veritabanı ve altyapı
         ("PostgreSQL", "SQL"), ("MySQL", "SQL"), ("Microsoft SQL Server", "SQL"), ("SQLite", "SQL"), ("Oracle Database", "SQL"),
         ("Kubernetes", "Docker"), ("AWS", "Bulut bilişim"), ("Microsoft Azure", "Bulut bilişim"), ("Google Cloud", "Bulut bilişim"),
-        ("Ağ güvenliği", "Siber güvenlik"), ("Sızma testi", "Siber güvenlik"), ("CI/CD", "DevOps"),
+        ("Ağ güvenliği", "Siber güvenlik"), ("Ağ güvenliği", "Bilgisayar ağları"), ("Sızma testi", "Siber güvenlik"), ("CI/CD", "DevOps"),
         // Elektronik ve kontrol
         ("Arduino", "Mikrodenetleyici programlama"), ("STM32", "Mikrodenetleyici programlama"),
-        ("Raspberry Pi", "Gömülü Linux"), ("VHDL", "FPGA"), ("Verilog", "FPGA"),
+        ("Raspberry Pi", "Gömülü Linux"), ("VHDL", "FPGA"), ("Verilog", "FPGA"), ("FPGA", "Dijital devre tasarımı"), ("IoT", "Gömülü sistemler"),
         ("PID ayarı", "Kontrol sistemleri"), ("ROS", "Robotik"), ("Otonom sistemler", "Robotik"),
         ("Altium Designer", "PCB tasarımı"), ("KiCad", "PCB tasarımı"),
         // Makine
@@ -180,6 +186,7 @@ public static class SkillTree
         ("Solid Edge", "Bilgisayar destekli tasarım"), ("Mastercam", "CNC programlama"), ("3B yazıcı", "Eklemeli imalat"),
         ("Koordinat ölçüm makinesi (CMM)", "Kalite kontrol"), ("İstatistiksel süreç kontrolü", "Kalite kontrol"), ("Kalite kontrol", "Kalite yönetimi"),
         ("Altı Sigma", "Kalite yönetimi"), ("XFLR5", "Aerodinamik"), ("Roket motoru tasarımı", "İtki sistemleri"),
+        ("Optimizasyon", "Yöneylem araştırması"), ("Simülasyon modelleme", "Yöneylem araştırması"), ("Karar analizi", "Yöneylem araştırması"),
         ("Matematiksel programlama", "Optimizasyon"), ("Doğrusal programlama", "Matematiksel programlama"), ("Tamsayılı programlama", "Matematiksel programlama"),
         ("Metasezgisel algoritmalar", "Optimizasyon"), ("GAMS", "Matematiksel programlama"), ("CPLEX", "Matematiksel programlama"),
         ("Gurobi", "Matematiksel programlama"), ("Excel Solver", "Matematiksel programlama"), ("Çok kriterli karar verme", "Karar analizi"),

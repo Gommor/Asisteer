@@ -1,4 +1,4 @@
-# Etiket sınırları (motor 2.6, model: ytu-ce-cosmos/turkish-e5-large)
+# Etiket sınırları (motor 2.6.2, model: ytu-ce-cosmos/turkish-e5-large)
 
 Etiketli çift: 267 (ayar 151, rapor 116). Doğru cevap: etiket ortalamasının yuvarlanmışı (0–3).
 

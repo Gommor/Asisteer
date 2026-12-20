@@ -88,32 +88,40 @@
                 <ul class="reasons mb-3">@foreach (var r in rep.Strengths) { <li>@r</li> }</ul>
             }
             <p class="small-label mb-1">Uyum başlıkları</p>
-            <p class="small mb-3">
+            <p class="small mb-2">
                 @foreach (var f in rep.Features)
                 {
-                    var name = f.Key switch { "F1" => "Beceriler", "F2" => "Profil uyumu", "F3" => "Düzey ve bölüm", _ => "Konum" };
+                    var name = f.Key switch { "F1" => "Beceriler", "F2" => "Profil uyumu", "F3" => "Düzey ve bölüm", _ => "Süre ve konum" };
                     <span class="me-3">@name: <strong class="@(f.Strength == Strength.Strong ? "text-success" : f.Strength == Strength.Weak ? "text-danger" : "")">@FitReport.StrengthLabel(f.Strength)</strong></span>
                 }
             </p>
+            @* Her başlığın altında o başlığın iyi ve zayıf yanları birlikte (kullanıcı kararı 20.12); öneriler ayrı. *@
+            @{
+                Strength? StrengthOf(string key) => rep.Features.FirstOrDefault(f => f.Key == key)?.Strength;
+                string Css(Strength? s) => s == Strength.Strong ? "text-success" : s == Strength.Weak ? "text-danger" : "";
+            }
             @if (rep.Requirements.Count > 0)
             {
-                <p class="small-label mb-1">Gereksinimler ve kanıtı</p>
+                var s1 = StrengthOf("F1");
+                <p class="small-label mt-3 mb-1">Beceriler @if (s1 is not null) {<text>· <strong class="@Css(s1)">@FitReport.StrengthLabel(s1.Value)</strong></text>}</p>
                 <partial name="_FitRequirements" model="rep" />
             }
-            @if (rep.Weaknesses.Count > 0)
+            @if (rep.ProfileLine is not null)
             {
-                <p class="small-label mt-3 mb-1">Zayıf yanların</p>
-                <ul class="reasons">@foreach (var r in rep.Weaknesses) { <li>@r</li> }</ul>
+                var s2 = StrengthOf("F2");
+                <p class="small-label mt-3 mb-1">Profil uyumu @if (s2 is not null) {<text>· <strong class="@Css(s2)">@FitReport.StrengthLabel(s2.Value)</strong></text>}</p>
+                <partial name="_FitProfile" model="rep" />
+            }
+            @if (rep.Conditions.Count > 0)
+            {
+                var s4 = StrengthOf("F4");
+                <p class="small-label mt-3 mb-1">Süre ve konum @if (s4 is not null) {<text>· <strong class="@Css(s4)">@FitReport.StrengthLabel(s4.Value)</strong></text>}</p>
+                <ul class="fit-lines">@foreach (var c in rep.Conditions) { <li class="@c.Css"><span class="fit-mark" aria-hidden="true">@c.Mark</span><span>@c.Text</span></li> }</ul>
             }
             @if (rep.Suggestions.Count > 0)
             {
                 <p class="small-label mt-3 mb-1">Uyumunu artırmak için</p>
                 <ul class="reasons">@foreach (var r in rep.Suggestions) { <li>@r</li> }</ul>
-            }
-            @if (rep.Conditions.Count > 0)
-            {
-                <p class="small-label mt-3 mb-1">Süre ve konum</p>
-                <ul class="fit-lines">@foreach (var c in rep.Conditions) { <li class="@c.Css"><span class="fit-mark" aria-hidden="true">@c.Mark</span><span>@c.Text</span></li> }</ul>
             }
             <p class="small text-muted mt-3 mb-0">Bu açıklama sıralamayı üreten hesabın kendisidir; yapay zekâ kullanılmaz. Karar akademisyenindir.</p>
         </div>

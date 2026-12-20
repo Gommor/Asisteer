@@ -82,10 +82,17 @@ public static class SkillOntology
         foreach (var p in nn.Paths)
         {
             var i = Array.LastIndexOf(p, nb.Name, p.Length - 2);
-            if (i >= 0 && (best == 0 || p.Length - 1 - i < best)) best = p.Length - 1 - i;
+            if (i < 0) continue;
+            // Katalogda görünmeyen ara kavramlar ("Matematiksel programlama") kademe sayılmaz (2.6.1):
+            // Optimizasyon → Doğrusal programlama bir kademedir.
+            var steps = 1 + p.Skip(i + 1).Take(p.Length - 2 - i).Count(x => CatalogKeys.Value.Contains(SkillMatch.CanonicalKey(x)));
+            if (best == 0 || steps < best) best = steps;
         }
         return best;
     }
+
+    private static readonly Lazy<HashSet<string>> CatalogKeys = new(() =>
+        SkillCatalog.Groups.SelectMany(g => g.Skills).Select(SkillMatch.CanonicalKey).ToHashSet(StringComparer.Ordinal));
 
     private static readonly Lazy<HashSet<string>> ToolKeys = new(() =>
     {

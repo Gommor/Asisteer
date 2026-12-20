@@ -1,4 +1,4 @@
-# Örnek raporlar (motor 2.6, model: ytu-ce-cosmos/turkish-e5-large)
+# Örnek raporlar (motor 2.6.2, model: ytu-ce-cosmos/turkish-e5-large)
 
 ## P01 Deniz Arslan
 
@@ -6,7 +6,7 @@
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 4 becerinin 4'ü sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (Keras üzerinden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Sağlık alanında görüntü işleme ve derin öğrenme üzerine bir…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde Keras var; Keras, Derin öğrenme kapsamında bir beceri
   - ✗ PyTorch (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Keras (ikisi de Derin öğrenme); bu beceriyi tek başına karşılamıyor
@@ -20,7 +20,7 @@
 **2. Y185 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Uyumlu, puan 73.6 (Gereksinim 29/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende (biri kısmen).
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Sağlık alanında görüntü işleme ve derin öğrenme üzerine bir…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (Keras üzerinden)
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde Keras var; Keras, Derin öğrenme kapsamında bir beceri
@@ -33,7 +33,7 @@
 **3. Y154 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Uyumlu, puan 70.5 (Gereksinim 25/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 3 becerinin 2'si sende (biri kısmen).
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Sağlık alanında görüntü işleme ve derin öğrenme üzerine bir…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (Keras üzerinden)
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde Keras var; Keras, Derin öğrenme kapsamında bir beceri
@@ -49,7 +49,7 @@
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (Keras üzerinden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tanıtımın)
+- Güçlü: İlanın konusu “3. sınıf bilgisayar mühendisliği öğrencisiyim; görüntü…” tanıtımınla ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde Keras var; Keras, Derin öğrenme kapsamında bir beceri
   - ✗ PyTorch (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Keras (ikisi de Derin öğrenme); bu beceriyi tek başına karşılamıyor
@@ -61,7 +61,7 @@
 **5. Y437 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Uyumlu, puan 62.2 (Gereksinim 17/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.5)
 
 - Gerekli 4 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende (biri kısmen).
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Sağlık alanında görüntü işleme ve derin öğrenme üzerine bir…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (Keras üzerinden)
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde Keras var; Keras, Derin öğrenme kapsamında bir beceri
@@ -81,7 +81,7 @@ Diğerleri: Y133 57; Y502 56; Y677 55; Y485 53; Y925 45; Y500 41; Y280 41; Y215 
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 4 becerinin 4'ü sende.
 - Güçlü: Gerekli becerilerden sende olanlar: React ve PostgreSQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kulüp üyelik sistemi” projen)
+- Güçlü: İlanın konusu “Kulüp üyelik sistemi” projenle ilgili
   - ✗ ASP.NET Core (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Spring Boot (ikisi de Arka uç geliştirme); bu beceriyi tek başına karşılamıyor
   - ✓ React (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PostgreSQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -95,7 +95,7 @@ Diğerleri: Y133 57; Y502 56; Y677 55; Y485 53; Y925 45; Y500 41; Y280 41; Y215 
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerden sende olanlar: React ve PostgreSQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kulüp üyelik sistemi” projen)
+- Güçlü: İlanın konusu “Kulüp üyelik sistemi” projenle ilgili
   - ✗ ASP.NET Core (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Spring Boot (ikisi de Arka uç geliştirme); bu beceriyi tek başına karşılamıyor
   - ✓ React (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PostgreSQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -106,7 +106,7 @@ Diğerleri: Y133 57; Y502 56; Y677 55; Y485 53; Y925 45; Y500 41; Y280 41; Y215 
 **3. Y477 Öğrenci topluluklarının etkinlik yönetimi için web platformu** — Uyumlu, puan 74.1 (Gereksinim 29/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 3 becerinin 2'si sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kulüp üyelik sistemi” projen)
+- Güçlü: İlanın konusu “Kulüp üyelik sistemi” projenle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: React ve PostgreSQL
   - ✗ ASP.NET Core (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Spring Boot (ikisi de Arka uç geliştirme); bu beceriyi tek başına karşılamıyor
   - ✓ React (Gerekli, Exact, 1): Profilinde yazılı
@@ -121,7 +121,7 @@ Diğerleri: Y133 57; Y502 56; Y677 55; Y485 53; Y925 45; Y500 41; Y280 41; Y215 
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerden sende olanlar: React ve PostgreSQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kulüp üyelik sistemi” projen)
+- Güçlü: İlanın konusu “Kulüp üyelik sistemi” projenle ilgili
   - ✗ ASP.NET Core (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Spring Boot (ikisi de Arka uç geliştirme); bu beceriyi tek başına karşılamıyor
   - ✓ React (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PostgreSQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -132,7 +132,7 @@ Diğerleri: Y133 57; Y502 56; Y677 55; Y485 53; Y925 45; Y500 41; Y280 41; Y215 
 **5. Y901 Öğrenci topluluklarının etkinlik yönetimi için web platformu** — Uyumlu, puan 64.5 (Gereksinim 21/55 · Profil uyumu 29/30 · Konum 15/15, ceza ×0.5)
 
 - Gerekli 4 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kulüp üyelik sistemi” projen)
+- Güçlü: İlanın konusu “Kulüp üyelik sistemi” projenle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: React ve PostgreSQL
   - ✗ ASP.NET Core (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Spring Boot (ikisi de Arka uç geliştirme); bu beceriyi tek başına karşılamıyor
   - ✓ React (Gerekli, Exact, 1): Profilinde yazılı
@@ -143,7 +143,7 @@ Diğerleri: Y133 57; Y502 56; Y677 55; Y485 53; Y925 45; Y500 41; Y280 41; Y215 
 - Öneri: ASP.NET Core eklemek bu ilan için uyumunu artırır.
 - Öneri: TypeScript eklemek bu ilan için uyumunu artırır.
 
-Diğerleri: Y378 62; Y170 60; Y923 56; Y499 56; Y979 48; Y617 47; Y500 39; Y227 35; Y409 35; Y417 35; Y427 35; Y837 35; Y824 33; Y925 31; Y774 31; Y182 30; Y833 30; Y399 29; Y541 29; Y846 29; Y112 28; Y607 28; Y714 28; Y781 27; Y215 26; Y601 25; Y676 25; Y202 25; Y454 25; Y289 24; Y856 24; Y341 24; Y348 24; Y356 24; Y915 24; Y685 24; Y132 23; Y295 23; Y439 23; Y748 22; Y209 22; Y588 22; Y674 17; Y561 17; Y671 16; Y104 başvuramaz; Y114 başvuramaz; Y126 başvuramaz; Y131 başvuramaz; Y133 başvuramaz; Y136 başvuramaz; Y146 başvuramaz; Y152 başvuramaz; Y153 başvuramaz; Y154 başvuramaz; Y166 başvuramaz; Y171 başvuramaz; Y184 başvuramaz; Y185 başvuramaz; Y199 başvuramaz; Y277 başvuramaz; Y280 başvuramaz; Y283 başvuramaz; Y284 başvuramaz; Y288 başvuramaz; Y301 başvuramaz; Y306 başvuramaz; Y322 başvuramaz; Y344 başvuramaz; Y347 başvuramaz; Y364 başvuramaz; Y365 başvuramaz; Y384 başvuramaz; Y386 başvuramaz; Y394 başvuramaz; Y406 başvuramaz; Y430 başvuramaz; Y437 başvuramaz; Y472 başvuramaz; Y481 başvuramaz; Y485 başvuramaz; Y491 başvuramaz; Y502 başvuramaz; Y505 başvuramaz; Y509 başvuramaz; Y511 başvuramaz; Y513 başvuramaz; Y514 başvuramaz; Y537 başvuramaz; Y554 başvuramaz; Y560 başvuramaz; Y580 başvuramaz; Y587 başvuramaz; Y592 başvuramaz; Y603 başvuramaz; Y609 başvuramaz; Y624 başvuramaz; Y638 başvuramaz; Y644 başvuramaz; Y649 başvuramaz; Y653 başvuramaz; Y665 başvuramaz; Y668 başvuramaz; Y677 başvuramaz; Y703 başvuramaz; Y704 başvuramaz; Y705 başvuramaz; Y730 başvuramaz; Y736 başvuramaz; Y738 başvuramaz; Y745 başvuramaz; Y755 başvuramaz; Y770 başvuramaz; Y782 başvuramaz; Y793 başvuramaz; Y806 başvuramaz; Y815 başvuramaz; Y819 başvuramaz; Y825 başvuramaz; Y827 başvuramaz; Y834 başvuramaz; Y848 başvuramaz; Y849 başvuramaz; Y865 başvuramaz; Y869 başvuramaz; Y872 başvuramaz; Y890 başvuramaz; Y895 başvuramaz; Y896 başvuramaz; Y902 başvuramaz; Y904 başvuramaz; Y909 başvuramaz; Y913 başvuramaz; Y927 başvuramaz; Y945 başvuramaz; Y950 başvuramaz; Y963 başvuramaz; Y993 başvuramaz
+Diğerleri: Y378 62; Y170 60; Y923 56; Y499 56; Y979 48; Y617 47; Y500 39; Y227 35; Y409 35; Y417 35; Y427 35; Y837 35; Y824 33; Y925 31; Y774 31; Y182 30; Y399 29; Y541 29; Y833 29; Y112 28; Y607 28; Y714 28; Y846 27; Y781 26; Y215 25; Y601 25; Y202 25; Y454 25; Y289 24; Y856 24; Y341 23; Y348 23; Y356 23; Y915 23; Y132 23; Y295 23; Y439 23; Y685 23; Y209 22; Y588 22; Y676 22; Y748 22; Y674 17; Y561 16; Y671 16; Y104 başvuramaz; Y114 başvuramaz; Y126 başvuramaz; Y131 başvuramaz; Y133 başvuramaz; Y136 başvuramaz; Y146 başvuramaz; Y152 başvuramaz; Y153 başvuramaz; Y154 başvuramaz; Y166 başvuramaz; Y171 başvuramaz; Y184 başvuramaz; Y185 başvuramaz; Y199 başvuramaz; Y277 başvuramaz; Y280 başvuramaz; Y283 başvuramaz; Y284 başvuramaz; Y288 başvuramaz; Y301 başvuramaz; Y306 başvuramaz; Y322 başvuramaz; Y344 başvuramaz; Y347 başvuramaz; Y364 başvuramaz; Y365 başvuramaz; Y384 başvuramaz; Y386 başvuramaz; Y394 başvuramaz; Y406 başvuramaz; Y430 başvuramaz; Y437 başvuramaz; Y472 başvuramaz; Y481 başvuramaz; Y485 başvuramaz; Y491 başvuramaz; Y502 başvuramaz; Y505 başvuramaz; Y509 başvuramaz; Y511 başvuramaz; Y513 başvuramaz; Y514 başvuramaz; Y537 başvuramaz; Y554 başvuramaz; Y560 başvuramaz; Y580 başvuramaz; Y587 başvuramaz; Y592 başvuramaz; Y603 başvuramaz; Y609 başvuramaz; Y624 başvuramaz; Y638 başvuramaz; Y644 başvuramaz; Y649 başvuramaz; Y653 başvuramaz; Y665 başvuramaz; Y668 başvuramaz; Y677 başvuramaz; Y703 başvuramaz; Y704 başvuramaz; Y705 başvuramaz; Y730 başvuramaz; Y736 başvuramaz; Y738 başvuramaz; Y745 başvuramaz; Y755 başvuramaz; Y770 başvuramaz; Y782 başvuramaz; Y793 başvuramaz; Y806 başvuramaz; Y815 başvuramaz; Y819 başvuramaz; Y825 başvuramaz; Y827 başvuramaz; Y834 başvuramaz; Y848 başvuramaz; Y849 başvuramaz; Y865 başvuramaz; Y869 başvuramaz; Y872 başvuramaz; Y890 başvuramaz; Y895 başvuramaz; Y896 başvuramaz; Y902 başvuramaz; Y904 başvuramaz; Y909 başvuramaz; Y913 başvuramaz; Y927 başvuramaz; Y945 başvuramaz; Y950 başvuramaz; Y963 başvuramaz; Y993 başvuramaz
 
 ## P03 Elif Şahin
 
@@ -151,7 +151,7 @@ Diğerleri: Y378 62; Y170 60; Y923 56; Y499 56; Y979 48; Y617 47; Y500 39; Y227 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 2 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Hugging Face; kısmen olanlar: Doğal dil işleme (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Türkçe metinlerle çalışan dil modelleri üzerine araştırma…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Doğal dil işleme (Gerekli, Semantic, 0.63): Adı geçmiyor; anlamca en yakın kanıt “Ders notlarından soru üreten sohbet botu” projen: “Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama”
   - ✓ Hugging Face (Gerekli, Exact, 1): “Türkçe tweetlerde duygu analizi” projen içinde geçiyor
@@ -164,7 +164,7 @@ Diğerleri: Y378 62; Y170 60; Y923 56; Y499 56; Y979 48; Y617 47; Y500 39; Y227 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 2 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Hugging Face; kısmen olanlar: Doğal dil işleme (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Türkçe metinlerle çalışan dil modelleri üzerine araştırma…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Doğal dil işleme (Gerekli, Semantic, 0.63): Adı geçmiyor; anlamca en yakın kanıt “Ders notlarından soru üreten sohbet botu” projen: “Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama”
   - ✓ Hugging Face (Gerekli, Exact, 1): “Türkçe tweetlerde duygu analizi” projen içinde geçiyor
@@ -177,7 +177,7 @@ Diğerleri: Y378 62; Y170 60; Y923 56; Y499 56; Y979 48; Y617 47; Y500 39; Y227 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 3 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Hugging Face; kısmen olanlar: Doğal dil işleme (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Türkçe metinlerle çalışan dil modelleri üzerine araştırma…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Doğal dil işleme (Gerekli, Semantic, 0.63): Adı geçmiyor; anlamca en yakın kanıt “Ders notlarından soru üreten sohbet botu” projen: “Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama”
   - ✓ Hugging Face (Gerekli, Exact, 1): “Türkçe tweetlerde duygu analizi” projen içinde geçiyor
@@ -192,7 +192,7 @@ Diğerleri: Y378 62; Y170 60; Y923 56; Y499 56; Y979 48; Y617 47; Y500 39; Y227 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 2 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Hugging Face; kısmen olanlar: Doğal dil işleme (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Türkçe metinlerle çalışan dil modelleri üzerine araştırma…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Doğal dil işleme (Gerekli, Semantic, 0.63): Adı geçmiyor; anlamca en yakın kanıt “Ders notlarından soru üreten sohbet botu” projen: “Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama”
   - ✓ Hugging Face (Gerekli, Exact, 1): “Türkçe tweetlerde duygu analizi” projen içinde geçiyor
@@ -205,7 +205,7 @@ Diğerleri: Y378 62; Y170 60; Y923 56; Y499 56; Y979 48; Y617 47; Y500 39; Y227 
 
 - Gerekli 4 becerinin 3'ü sende (biri kısmen), tercih edilen 2 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Hugging Face; kısmen olanlar: Doğal dil işleme (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Türkçe metinlerle çalışan dil modelleri üzerine araştırma…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Doğal dil işleme (Gerekli, Semantic, 0.63): Adı geçmiyor; anlamca en yakın kanıt “Ders notlarından soru üreten sohbet botu” projen: “Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama”
   - ✓ Hugging Face (Gerekli, Exact, 1): “Türkçe tweetlerde duygu analizi” projen içinde geçiyor
@@ -216,7 +216,7 @@ Diğerleri: Y378 62; Y170 60; Y923 56; Y499 56; Y979 48; Y617 47; Y500 39; Y227 
 - Öneri: Doğal dil işleme adı profilinde geçmiyor; kullandıysan becerilerine ekle.
 - Öneri: Büyük dil modelleri (LLM) adı profilinde geçmiyor; kullandıysan becerilerine ekle.
 
-Diğerleri: Y356 67; Y341 66; Y846 62; Y500 62; Y561 47; Y289 37; Y295 37; Y209 35; Y781 35; Y454 32; Y541 30; Y685 30; Y202 27; Y132 27; Y409 26; Y748 26; Y227 26; Y417 26; Y427 26; Y837 25; Y979 25; Y601 23; Y671 19; Y399 15; Y588 11; Y104 başvuramaz; Y112 başvuramaz; Y114 başvuramaz; Y126 başvuramaz; Y131 başvuramaz; Y133 başvuramaz; Y136 başvuramaz; Y140 başvuramaz; Y146 başvuramaz; Y152 başvuramaz; Y153 başvuramaz; Y154 başvuramaz; Y166 başvuramaz; Y170 başvuramaz; Y171 başvuramaz; Y182 başvuramaz; Y184 başvuramaz; Y185 başvuramaz; Y199 başvuramaz; Y277 başvuramaz; Y280 başvuramaz; Y283 başvuramaz; Y284 başvuramaz; Y288 başvuramaz; Y301 başvuramaz; Y306 başvuramaz; Y322 başvuramaz; Y344 başvuramaz; Y347 başvuramaz; Y364 başvuramaz; Y365 başvuramaz; Y378 başvuramaz; Y384 başvuramaz; Y386 başvuramaz; Y394 başvuramaz; Y406 başvuramaz; Y430 başvuramaz; Y437 başvuramaz; Y439 başvuramaz; Y472 başvuramaz; Y477 başvuramaz; Y481 başvuramaz; Y485 başvuramaz; Y491 başvuramaz; Y499 başvuramaz; Y502 başvuramaz; Y505 başvuramaz; Y509 başvuramaz; Y511 başvuramaz; Y513 başvuramaz; Y514 başvuramaz; Y537 başvuramaz; Y554 başvuramaz; Y560 başvuramaz; Y580 başvuramaz; Y587 başvuramaz; Y592 başvuramaz; Y603 başvuramaz; Y604 başvuramaz; Y607 başvuramaz; Y609 başvuramaz; Y614 başvuramaz; Y617 başvuramaz; Y624 başvuramaz; Y638 başvuramaz; Y644 başvuramaz; Y649 başvuramaz; Y653 başvuramaz; Y665 başvuramaz; Y668 başvuramaz; Y674 başvuramaz; Y676 başvuramaz; Y677 başvuramaz; Y703 başvuramaz; Y704 başvuramaz; Y705 başvuramaz; Y714 başvuramaz; Y730 başvuramaz; Y736 başvuramaz; Y738 başvuramaz; Y745 başvuramaz; Y755 başvuramaz; Y770 başvuramaz; Y774 başvuramaz; Y782 başvuramaz; Y793 başvuramaz; Y806 başvuramaz; Y815 başvuramaz; Y819 başvuramaz; Y824 başvuramaz; Y825 başvuramaz; Y827 başvuramaz; Y834 başvuramaz; Y848 başvuramaz; Y849 başvuramaz; Y856 başvuramaz; Y865 başvuramaz; Y869 başvuramaz; Y872 başvuramaz; Y890 başvuramaz; Y895 başvuramaz; Y896 başvuramaz; Y901 başvuramaz; Y902 başvuramaz; Y904 başvuramaz; Y909 başvuramaz; Y913 başvuramaz; Y923 başvuramaz; Y927 başvuramaz; Y945 başvuramaz; Y950 başvuramaz; Y963 başvuramaz; Y993 başvuramaz
+Diğerleri: Y356 67; Y341 66; Y846 62; Y500 58; Y561 47; Y289 37; Y295 37; Y209 35; Y781 35; Y454 32; Y685 30; Y541 28; Y132 27; Y748 26; Y202 26; Y417 26; Y427 26; Y837 25; Y227 25; Y979 25; Y409 24; Y601 23; Y671 19; Y399 15; Y588 11; Y104 başvuramaz; Y112 başvuramaz; Y114 başvuramaz; Y126 başvuramaz; Y131 başvuramaz; Y133 başvuramaz; Y136 başvuramaz; Y140 başvuramaz; Y146 başvuramaz; Y152 başvuramaz; Y153 başvuramaz; Y154 başvuramaz; Y166 başvuramaz; Y170 başvuramaz; Y171 başvuramaz; Y182 başvuramaz; Y184 başvuramaz; Y185 başvuramaz; Y199 başvuramaz; Y277 başvuramaz; Y280 başvuramaz; Y283 başvuramaz; Y284 başvuramaz; Y288 başvuramaz; Y301 başvuramaz; Y306 başvuramaz; Y322 başvuramaz; Y344 başvuramaz; Y347 başvuramaz; Y364 başvuramaz; Y365 başvuramaz; Y378 başvuramaz; Y384 başvuramaz; Y386 başvuramaz; Y394 başvuramaz; Y406 başvuramaz; Y430 başvuramaz; Y437 başvuramaz; Y439 başvuramaz; Y472 başvuramaz; Y477 başvuramaz; Y481 başvuramaz; Y485 başvuramaz; Y491 başvuramaz; Y499 başvuramaz; Y502 başvuramaz; Y505 başvuramaz; Y509 başvuramaz; Y511 başvuramaz; Y513 başvuramaz; Y514 başvuramaz; Y537 başvuramaz; Y554 başvuramaz; Y560 başvuramaz; Y580 başvuramaz; Y587 başvuramaz; Y592 başvuramaz; Y603 başvuramaz; Y604 başvuramaz; Y607 başvuramaz; Y609 başvuramaz; Y614 başvuramaz; Y617 başvuramaz; Y624 başvuramaz; Y638 başvuramaz; Y644 başvuramaz; Y649 başvuramaz; Y653 başvuramaz; Y665 başvuramaz; Y668 başvuramaz; Y674 başvuramaz; Y676 başvuramaz; Y677 başvuramaz; Y703 başvuramaz; Y704 başvuramaz; Y705 başvuramaz; Y714 başvuramaz; Y730 başvuramaz; Y736 başvuramaz; Y738 başvuramaz; Y745 başvuramaz; Y755 başvuramaz; Y770 başvuramaz; Y774 başvuramaz; Y782 başvuramaz; Y793 başvuramaz; Y806 başvuramaz; Y815 başvuramaz; Y819 başvuramaz; Y824 başvuramaz; Y825 başvuramaz; Y827 başvuramaz; Y834 başvuramaz; Y848 başvuramaz; Y849 başvuramaz; Y856 başvuramaz; Y865 başvuramaz; Y869 başvuramaz; Y872 başvuramaz; Y890 başvuramaz; Y895 başvuramaz; Y896 başvuramaz; Y901 başvuramaz; Y902 başvuramaz; Y904 başvuramaz; Y909 başvuramaz; Y913 başvuramaz; Y923 başvuramaz; Y927 başvuramaz; Y945 başvuramaz; Y950 başvuramaz; Y963 başvuramaz; Y993 başvuramaz
 
 ## P04 Burak Yıldız
 
@@ -224,7 +224,7 @@ Diğerleri: Y356 67; Y341 66; Y846 62; Y500 62; Y561 47; Y289 37; Y295 37; Y209 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 4 becerinin 3'ü sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Python, Pandas ve SQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri…” tezinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Pandas (Gerekli, Exact, 1): Deneyimin (Araştırma görevlisi yardımcısı, Eskişehir Teknik Üniversitesi) içinde geçiyor
   - ✓ SQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -239,7 +239,7 @@ Diğerleri: Y356 67; Y341 66; Y846 62; Y500 62; Y561 47; Y289 37; Y295 37; Y209 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Python, Pandas ve SQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri…” tezinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Pandas (Gerekli, Exact, 1): Deneyimin (Araştırma görevlisi yardımcısı, Eskişehir Teknik Üniversitesi) içinde geçiyor
   - ✓ SQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -252,7 +252,7 @@ Diğerleri: Y356 67; Y341 66; Y846 62; Y500 62; Y561 47; Y289 37; Y295 37; Y209 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Python, Pandas ve SQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Araştırma görevlisi yardımcısı deneyimin)
+- Güçlü: İlanın konusu “Araştırma görevlisi yardımcısı” deneyiminle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Pandas (Gerekli, Exact, 1): Deneyimin (Araştırma görevlisi yardımcısı, Eskişehir Teknik Üniversitesi) içinde geçiyor
   - ✓ SQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -265,7 +265,7 @@ Diğerleri: Y356 67; Y341 66; Y846 62; Y500 62; Y561 47; Y289 37; Y295 37; Y209 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 3 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Python, Pandas ve SQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Kamu verileriyle uygulamalı istatistik ve ekonometri…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Pandas (Gerekli, Exact, 1): Deneyimin (Araştırma görevlisi yardımcısı, Eskişehir Teknik Üniversitesi) içinde geçiyor
   - ✓ SQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -280,7 +280,7 @@ Diğerleri: Y356 67; Y341 66; Y846 62; Y500 62; Y561 47; Y289 37; Y295 37; Y209 
 
 - Gerekli 4 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Ekonometri (Zaman serisi analizi üzerinden) ve Python; kısmen olanlar: Panel veri analizi (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri…” tezinle ilgili
   - ✓ Ekonometri (Gerekli, Ontology, 0.86): Profilinde Zaman serisi analizi var; Zaman serisi analizi, Ekonometri kapsamında bir beceri
   - ~ Panel veri analizi (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt Tezin: “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri modelleriyle incelenmesi”
   - ✗ Stata (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: R (ikisi de İstatistik yazılımları); bu beceriyi tek başına karşılamıyor
@@ -297,7 +297,7 @@ Diğerleri: Y114 73; Y166 71; Y301 71; Y730 67; Y283 67; Y131 66; Y454 62; Y202 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 3 becerinin 3'ü sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Mikrodenetleyici programlama (Arduino üzerinden) ve C; kısmen olanlar: IoT (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve sahada çalışan sensör cihazları üzerine…” hedefinle ilgili
   - ✓ Mikrodenetleyici programlama (Gerekli, Ontology, 0.89): Profilinde Arduino var; Arduino, Mikrodenetleyici programlama kapsamında bir beceri
   - ✓ C (Gerekli, Exact, 1): Profilinde yazılı
   - ~ IoT (Gerekli, Semantic, 0.65): Adı geçmiyor; anlamca en yakın kanıt “LoRa ile haberleşen hava istasyonu” projen: “verileri LoRa üzerinden ağ geçidine gönderiyor.”
@@ -310,7 +310,7 @@ Diğerleri: Y114 73; Y166 71; Y301 71; Y730 67; Y283 67; Y131 66; Y454 62; Y202 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Mikrodenetleyici programlama (Arduino üzerinden) ve C; kısmen olanlar: IoT (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve sahada çalışan sensör cihazları üzerine…” hedefinle ilgili
   - ✓ Mikrodenetleyici programlama (Gerekli, Ontology, 0.89): Profilinde Arduino var; Arduino, Mikrodenetleyici programlama kapsamında bir beceri
   - ✓ C (Gerekli, Exact, 1): Profilinde yazılı
   - ~ IoT (Gerekli, Semantic, 0.65): Adı geçmiyor; anlamca en yakın kanıt “LoRa ile haberleşen hava istasyonu” projen: “verileri LoRa üzerinden ağ geçidine gönderiyor.”
@@ -321,7 +321,7 @@ Diğerleri: Y114 73; Y166 71; Y301 71; Y730 67; Y283 67; Y131 66; Y454 62; Y202 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Mikrodenetleyici programlama (Arduino üzerinden) ve C; kısmen olanlar: IoT (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve sahada çalışan sensör cihazları üzerine…” hedefinle ilgili
   - ✓ Mikrodenetleyici programlama (Gerekli, Ontology, 0.89): Profilinde Arduino var; Arduino, Mikrodenetleyici programlama kapsamında bir beceri
   - ✓ C (Gerekli, Exact, 1): Profilinde yazılı
   - ~ IoT (Gerekli, Semantic, 0.65): Adı geçmiyor; anlamca en yakın kanıt “LoRa ile haberleşen hava istasyonu” projen: “verileri LoRa üzerinden ağ geçidine gönderiyor.”
@@ -332,7 +332,7 @@ Diğerleri: Y114 73; Y166 71; Y301 71; Y730 67; Y283 67; Y131 66; Y454 62; Y202 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Mikrodenetleyici programlama (Arduino üzerinden) ve C; kısmen olanlar: IoT (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve sahada çalışan sensör cihazları üzerine…” hedefinle ilgili
   - ✓ Mikrodenetleyici programlama (Gerekli, Ontology, 0.89): Profilinde Arduino var; Arduino, Mikrodenetleyici programlama kapsamında bir beceri
   - ✓ C (Gerekli, Exact, 1): Profilinde yazılı
   - ~ IoT (Gerekli, Semantic, 0.65): Adı geçmiyor; anlamca en yakın kanıt “LoRa ile haberleşen hava istasyonu” projen: “verileri LoRa üzerinden ağ geçidine gönderiyor.”
@@ -344,7 +344,7 @@ Diğerleri: Y114 73; Y166 71; Y301 71; Y730 67; Y283 67; Y131 66; Y454 62; Y202 
 **5. Y755 Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı** — Uyumlu, puan 72.8 (Gereksinim 28/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.75)
 
 - Gerekli 4 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve sahada çalışan sensör cihazları üzerine…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Mikrodenetleyici programlama (Arduino üzerinden) ve C; kısmen olanlar: IoT (deneyiminden)
   - ✓ Mikrodenetleyici programlama (Gerekli, Ontology, 0.89): Profilinde Arduino var; Arduino, Mikrodenetleyici programlama kapsamında bir beceri
   - ✓ C (Gerekli, Exact, 1): Profilinde yazılı
@@ -362,7 +362,7 @@ Diğerleri: Y653 73; Y406 71; Y819 66; Y344 63; Y184 52; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ROS, C++ ve Kontrol sistemleri
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Yazılım sorumlusu deneyimin)
+- Güçlü: İlanın konusu “Yazılım sorumlusu” deneyiminle ilgili
   - ✓ ROS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ C++ (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Kontrol sistemleri (Gerekli, Exact, 1): Profilinde yazılı
@@ -373,7 +373,7 @@ Diğerleri: Y653 73; Y406 71; Y819 66; Y344 63; Y184 52; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 4 becerinin 4'ü sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ROS, C++ ve Kontrol sistemleri
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Yazılım sorumlusu deneyimin)
+- Güçlü: İlanın konusu “Yazılım sorumlusu” deneyiminle ilgili
   - ✓ ROS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ C++ (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Kontrol sistemleri (Gerekli, Exact, 1): Profilinde yazılı
@@ -386,7 +386,7 @@ Diğerleri: Y653 73; Y406 71; Y819 66; Y344 63; Y184 52; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ROS, C++ ve Kontrol sistemleri
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Yazılım sorumlusu deneyimin)
+- Güçlü: İlanın konusu “Yazılım sorumlusu” deneyiminle ilgili
   - ✓ ROS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ C++ (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Kontrol sistemleri (Gerekli, Exact, 1): Profilinde yazılı
@@ -397,7 +397,7 @@ Diğerleri: Y653 73; Y406 71; Y819 66; Y344 63; Y184 52; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 3 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ROS, C++ ve Kontrol sistemleri
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Yazılım sorumlusu deneyimin)
+- Güçlü: İlanın konusu “Yazılım sorumlusu” deneyiminle ilgili
   - ✓ ROS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ C++ (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Kontrol sistemleri (Gerekli, Exact, 1): Profilinde yazılı
@@ -410,7 +410,7 @@ Diğerleri: Y653 73; Y406 71; Y819 66; Y344 63; Y184 52; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ROS, C++ ve Kontrol sistemleri
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Yazılım sorumlusu deneyimin)
+- Güçlü: İlanın konusu “Yazılım sorumlusu” deneyiminle ilgili
   - ✓ ROS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ C++ (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Kontrol sistemleri (Gerekli, Exact, 1): Profilinde yazılı
@@ -425,7 +425,7 @@ Diğerleri: Y182 76; Y676 69; Y607 69; Y824 64; Y674 60; Y477 35; Y923 33; Y140 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ANSYS, Sonlu elemanlar analizi ve SolidWorks
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Cam elyaf takviyeli kompozit plakalarda darbe hasarının…” tezinle ilgili
   - ✓ ANSYS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Sonlu elemanlar analizi (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SolidWorks (Gerekli, Exact, 1): Profilinde yazılı
@@ -437,7 +437,7 @@ Diğerleri: Y182 76; Y676 69; Y607 69; Y824 64; Y674 60; Y477 35; Y923 33; Y140 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 3 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ANSYS, Sonlu elemanlar analizi ve SolidWorks
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Cam elyaf takviyeli kompozit plakalarda darbe hasarının…” tezinle ilgili
   - ✓ ANSYS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Sonlu elemanlar analizi (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SolidWorks (Gerekli, Exact, 1): Profilinde yazılı
@@ -450,7 +450,7 @@ Diğerleri: Y182 76; Y676 69; Y607 69; Y824 64; Y674 60; Y477 35; Y923 33; Y140 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ANSYS, Sonlu elemanlar analizi ve SolidWorks
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Cam elyaf takviyeli kompozit plakalarda darbe hasarının…” tezinle ilgili
   - ✓ ANSYS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Sonlu elemanlar analizi (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SolidWorks (Gerekli, Exact, 1): Profilinde yazılı
@@ -462,7 +462,7 @@ Diğerleri: Y182 76; Y676 69; Y607 69; Y824 64; Y674 60; Y477 35; Y923 33; Y140 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 3 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ANSYS, Sonlu elemanlar analizi ve SolidWorks
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Cam elyaf takviyeli kompozit plakalarda darbe hasarının…” tezinle ilgili
   - ✓ ANSYS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Sonlu elemanlar analizi (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SolidWorks (Gerekli, Exact, 1): Profilinde yazılı
@@ -476,7 +476,7 @@ Diğerleri: Y182 76; Y676 69; Y607 69; Y824 64; Y674 60; Y477 35; Y923 33; Y140 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ANSYS, Sonlu elemanlar analizi ve SolidWorks
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Cam elyaf takviyeli kompozit plakalarda darbe hasarının…” tezinle ilgili
   - ✓ ANSYS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Sonlu elemanlar analizi (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SolidWorks (Gerekli, Exact, 1): Profilinde yazılı
@@ -492,7 +492,7 @@ Diğerleri: Y806 39; Y513 39; Y993 37; Y537 34; Y896 34; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 5 becerinin 4'ü sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Deprem mühendisliği ve SAP2000
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Deprem mühendisliği (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SAP2000 (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ ETABS (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -506,7 +506,7 @@ Diğerleri: Y806 39; Y513 39; Y993 37; Y537 34; Y896 34; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 3 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Deprem mühendisliği ve SAP2000
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Deprem mühendisliği (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SAP2000 (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ ETABS (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -518,7 +518,7 @@ Diğerleri: Y806 39; Y513 39; Y993 37; Y537 34; Y896 34; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 4 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Deprem mühendisliği ve SAP2000
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Deprem mühendisliği (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SAP2000 (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ ETABS (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -532,7 +532,7 @@ Diğerleri: Y806 39; Y513 39; Y993 37; Y537 34; Y896 34; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 3 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Deprem mühendisliği ve SAP2000
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Mevcut yapıların deprem performansı üzerine araştırma yapmak…” hedefinle ilgili
   - ✓ Deprem mühendisliği (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SAP2000 (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ ETABS (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -543,7 +543,7 @@ Diğerleri: Y806 39; Y513 39; Y993 37; Y537 34; Y896 34; Y104 başvuramaz; Y112 
 **5. Y736 Deprem sonrası betonarme binalarda hızlı hasar tespiti** — Uyumlu, puan 69.4 (Gereksinim 24/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 3 becerinin 2'si sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Deprem mühendisliği ve SAP2000
   - ✓ Deprem mühendisliği (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SAP2000 (Gerekli, Exact, 1): Profilinde yazılı
@@ -562,7 +562,7 @@ Diğerleri: Y481 68; Y913 61; Y705 60; Y306 59; Y514 48; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 3 becerinin 3'ü sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Hücre kültürü, qPCR ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Lisans araştırma öğrencisi deneyimin)
+- Güçlü: İlanın konusu “Lisans araştırma öğrencisi” deneyiminle ilgili
   - ✓ Hücre kültürü (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ qPCR (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Deneyimin (Lisans araştırma öğrencisi, ODTÜ Moleküler Biyoloji Laboratuvarı) içinde geçiyor
@@ -574,7 +574,7 @@ Diğerleri: Y481 68; Y913 61; Y705 60; Y306 59; Y514 48; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Hücre kültürü, qPCR ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Lisans araştırma öğrencisi deneyimin)
+- Güçlü: İlanın konusu “Lisans araştırma öğrencisi” deneyiminle ilgili
   - ✓ Hücre kültürü (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ qPCR (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Deneyimin (Lisans araştırma öğrencisi, ODTÜ Moleküler Biyoloji Laboratuvarı) içinde geçiyor
@@ -584,7 +584,7 @@ Diğerleri: Y481 68; Y913 61; Y705 60; Y306 59; Y514 48; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Hücre kültürü, qPCR ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Lisans araştırma öğrencisi deneyimin)
+- Güçlü: İlanın konusu “Lisans araştırma öğrencisi” deneyiminle ilgili
   - ✓ Hücre kültürü (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ qPCR (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Deneyimin (Lisans araştırma öğrencisi, ODTÜ Moleküler Biyoloji Laboratuvarı) içinde geçiyor
@@ -596,7 +596,7 @@ Diğerleri: Y481 68; Y913 61; Y705 60; Y306 59; Y514 48; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Hücre kültürü, qPCR ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Lisans araştırma öğrencisi deneyimin)
+- Güçlü: İlanın konusu “Lisans araştırma öğrencisi” deneyiminle ilgili
   - ✓ Hücre kültürü (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ qPCR (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Deneyimin (Lisans araştırma öğrencisi, ODTÜ Moleküler Biyoloji Laboratuvarı) içinde geçiyor
@@ -606,7 +606,7 @@ Diğerleri: Y481 68; Y913 61; Y705 60; Y306 59; Y514 48; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Hücre kültürü, qPCR ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Lisans araştırma öğrencisi deneyimin)
+- Güçlü: İlanın konusu “Lisans araştırma öğrencisi” deneyiminle ilgili
   - ✓ Hücre kültürü (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ qPCR (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Deneyimin (Lisans araştırma öğrencisi, ODTÜ Moleküler Biyoloji Laboratuvarı) içinde geçiyor
@@ -620,7 +620,7 @@ Diğerleri: Y668 78; Y815 76; Y472 74; Y365 67; Y609 67; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 3 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Deney tasarımı, PsychoPy ve SPSS
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Bilişsel psikoloji, özellikle dikkat ve bellek üzerine…” hedefinle ilgili
   - ✓ Deney tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PsychoPy (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SPSS (Gerekli, Exact, 1): Profilinde yazılı
@@ -633,7 +633,7 @@ Diğerleri: Y668 78; Y815 76; Y472 74; Y365 67; Y609 67; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerin hepsi sende: Deney tasarımı, PsychoPy ve SPSS
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Bilişsel psikoloji, özellikle dikkat ve bellek üzerine…” hedefinle ilgili
   - ✓ Deney tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PsychoPy (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SPSS (Gerekli, Exact, 1): Profilinde yazılı
@@ -644,7 +644,7 @@ Diğerleri: Y668 78; Y815 76; Y472 74; Y365 67; Y609 67; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerin hepsi sende: Deney tasarımı, PsychoPy ve SPSS
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Bilişsel psikoloji, özellikle dikkat ve bellek üzerine…” hedefinle ilgili
   - ✓ Deney tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PsychoPy (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SPSS (Gerekli, Exact, 1): Profilinde yazılı
@@ -657,7 +657,7 @@ Diğerleri: Y668 78; Y815 76; Y472 74; Y365 67; Y609 67; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerin hepsi sende: Deney tasarımı, PsychoPy ve SPSS
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Gönüllü araştırma asistanı deneyimin)
+- Güçlü: İlanın konusu “Gönüllü araştırma asistanı” deneyiminle ilgili
   - ✓ Deney tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PsychoPy (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SPSS (Gerekli, Exact, 1): Profilinde yazılı
@@ -667,7 +667,7 @@ Diğerleri: Y668 78; Y815 76; Y472 74; Y365 67; Y609 67; Y104 başvuramaz; Y112 
 **5. Y384 Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması** — Uyumlu, puan 74.1 (Gereksinim 29/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.75)
 
 - Gerekli 4 becerinin 3'ü sende, tercih edilen 1 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Bilişsel psikoloji, özellikle dikkat ve bellek üzerine…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Deney tasarımı, PsychoPy ve SPSS
   - ✓ Deney tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PsychoPy (Gerekli, Exact, 1): Profilinde yazılı
@@ -685,7 +685,7 @@ Diğerleri: Y587 69; Y199 65; Y782 65; Y872 64; Y890 43; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 3 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Ekonometri ve Stata; kısmen olanlar: Panel veri analizi (genel becerinden: Ekonometri)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Emek piyasası ve kamu politikaları üzerine ampirik…” hedefinle ilgili
   - ✓ Ekonometri (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Panel veri analizi (Gerekli, Ontology, 0.6): Profilinde daha genel olan Ekonometri var
   - ✓ Stata (Gerekli, Exact, 1): Profilinde yazılı
@@ -698,7 +698,7 @@ Diğerleri: Y587 69; Y199 65; Y782 65; Y872 64; Y890 43; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerden sende olanlar: Ekonometri ve Stata; kısmen olanlar: Panel veri analizi (genel becerinden: Ekonometri)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Emek piyasası ve kamu politikaları üzerine ampirik…” hedefinle ilgili
   - ✓ Ekonometri (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Panel veri analizi (Gerekli, Ontology, 0.6): Profilinde daha genel olan Ekonometri var
   - ✓ Stata (Gerekli, Exact, 1): Profilinde yazılı
@@ -709,7 +709,7 @@ Diğerleri: Y587 69; Y199 65; Y782 65; Y872 64; Y890 43; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerden sende olanlar: Ekonometri ve Stata; kısmen olanlar: Panel veri analizi (genel becerinden: Ekonometri)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Emek piyasası ve kamu politikaları üzerine ampirik…” hedefinle ilgili
   - ✓ Ekonometri (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Panel veri analizi (Gerekli, Ontology, 0.6): Profilinde daha genel olan Ekonometri var
   - ✓ Stata (Gerekli, Exact, 1): Profilinde yazılı
@@ -722,7 +722,7 @@ Diğerleri: Y587 69; Y199 65; Y782 65; Y872 64; Y890 43; Y104 başvuramaz; Y112 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerden sende olanlar: Ekonometri ve Stata; kısmen olanlar: Panel veri analizi (genel becerinden: Ekonometri)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Enflasyon ve döviz kuru ilişkisi” projen)
+- Güçlü: İlanın konusu “Enflasyon ve döviz kuru ilişkisi” projenle ilgili
   - ✓ Ekonometri (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Panel veri analizi (Gerekli, Ontology, 0.6): Profilinde daha genel olan Ekonometri var
   - ✓ Stata (Gerekli, Exact, 1): Profilinde yazılı
@@ -733,7 +733,7 @@ Diğerleri: Y587 69; Y199 65; Y782 65; Y872 64; Y890 43; Y104 başvuramaz; Y112 
 
 - Gerekli 4 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerden sende olanlar: Ekonometri ve Stata; kısmen olanlar: Panel veri analizi (genel becerinden: Ekonometri)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Emek piyasası ve kamu politikaları üzerine ampirik…” hedefinle ilgili
   - ✓ Ekonometri (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Panel veri analizi (Gerekli, Ontology, 0.6): Profilinde daha genel olan Ekonometri var
   - ✓ Stata (Gerekli, Exact, 1): Profilinde yazılı
@@ -742,7 +742,7 @@ Diğerleri: Y587 69; Y199 65; Y782 65; Y872 64; Y890 43; Y104 başvuramaz; Y112 
 - Öneri: Python eklemek bu ilan için uyumunu artırır.
 - Öneri: R eklemek bu ilan için uyumunu artırır.
 
-Diğerleri: Y166 62; Y131 57; Y704 57; Y283 53; Y126 39; Y748 26; Y202 26; Y925 24; Y500 23; Y781 22; Y289 20; Y685 19; Y209 19; Y295 19; Y454 19; Y215 19; Y846 18; Y341 18; Y348 18; Y915 18; Y833 17; Y541 14; Y499 14; Y356 13; Y227 13; Y409 13; Y417 13; Y427 13; Y601 13; Y837 13; Y979 13; Y477 12; Y132 12; Y170 12; Y901 12; Y923 11; Y604 11; Y140 11; Y614 11; Y561 9; Y378 9; Y671 8; Y399 8; Y617 6; Y588 6; Y104 başvuramaz; Y112 başvuramaz; Y133 başvuramaz; Y136 başvuramaz; Y146 başvuramaz; Y152 başvuramaz; Y153 başvuramaz; Y154 başvuramaz; Y171 başvuramaz; Y182 başvuramaz; Y184 başvuramaz; Y185 başvuramaz; Y199 başvuramaz; Y277 başvuramaz; Y280 başvuramaz; Y284 başvuramaz; Y288 başvuramaz; Y306 başvuramaz; Y322 başvuramaz; Y344 başvuramaz; Y347 başvuramaz; Y364 başvuramaz; Y365 başvuramaz; Y384 başvuramaz; Y386 başvuramaz; Y394 başvuramaz; Y406 başvuramaz; Y430 başvuramaz; Y437 başvuramaz; Y439 başvuramaz; Y472 başvuramaz; Y481 başvuramaz; Y485 başvuramaz; Y491 başvuramaz; Y502 başvuramaz; Y505 başvuramaz; Y509 başvuramaz; Y511 başvuramaz; Y513 başvuramaz; Y514 başvuramaz; Y537 başvuramaz; Y554 başvuramaz; Y560 başvuramaz; Y580 başvuramaz; Y587 başvuramaz; Y592 başvuramaz; Y603 başvuramaz; Y607 başvuramaz; Y609 başvuramaz; Y624 başvuramaz; Y638 başvuramaz; Y644 başvuramaz; Y649 başvuramaz; Y653 başvuramaz; Y665 başvuramaz; Y668 başvuramaz; Y674 başvuramaz; Y676 başvuramaz; Y677 başvuramaz; Y705 başvuramaz; Y714 başvuramaz; Y736 başvuramaz; Y745 başvuramaz; Y755 başvuramaz; Y770 başvuramaz; Y774 başvuramaz; Y782 başvuramaz; Y793 başvuramaz; Y806 başvuramaz; Y815 başvuramaz; Y819 başvuramaz; Y824 başvuramaz; Y825 başvuramaz; Y827 başvuramaz; Y834 başvuramaz; Y848 başvuramaz; Y849 başvuramaz; Y856 başvuramaz; Y865 başvuramaz; Y869 başvuramaz; Y872 başvuramaz; Y890 başvuramaz; Y895 başvuramaz; Y896 başvuramaz; Y902 başvuramaz; Y904 başvuramaz; Y909 başvuramaz; Y913 başvuramaz; Y927 başvuramaz; Y945 başvuramaz; Y950 başvuramaz; Y963 başvuramaz; Y993 başvuramaz
+Diğerleri: Y166 62; Y131 57; Y704 57; Y283 53; Y126 39; Y748 26; Y202 26; Y925 24; Y500 23; Y781 22; Y289 20; Y685 19; Y209 19; Y295 19; Y454 19; Y215 19; Y846 18; Y341 18; Y348 18; Y915 18; Y833 17; Y541 14; Y356 13; Y227 13; Y409 13; Y417 13; Y427 13; Y601 13; Y837 13; Y979 13; Y132 12; Y477 10; Y170 10; Y499 10; Y901 10; Y604 9; Y140 9; Y614 9; Y923 9; Y561 9; Y671 8; Y378 8; Y399 8; Y617 6; Y588 6; Y104 başvuramaz; Y112 başvuramaz; Y133 başvuramaz; Y136 başvuramaz; Y146 başvuramaz; Y152 başvuramaz; Y153 başvuramaz; Y154 başvuramaz; Y171 başvuramaz; Y182 başvuramaz; Y184 başvuramaz; Y185 başvuramaz; Y199 başvuramaz; Y277 başvuramaz; Y280 başvuramaz; Y284 başvuramaz; Y288 başvuramaz; Y306 başvuramaz; Y322 başvuramaz; Y344 başvuramaz; Y347 başvuramaz; Y364 başvuramaz; Y365 başvuramaz; Y384 başvuramaz; Y386 başvuramaz; Y394 başvuramaz; Y406 başvuramaz; Y430 başvuramaz; Y437 başvuramaz; Y439 başvuramaz; Y472 başvuramaz; Y481 başvuramaz; Y485 başvuramaz; Y491 başvuramaz; Y502 başvuramaz; Y505 başvuramaz; Y509 başvuramaz; Y511 başvuramaz; Y513 başvuramaz; Y514 başvuramaz; Y537 başvuramaz; Y554 başvuramaz; Y560 başvuramaz; Y580 başvuramaz; Y587 başvuramaz; Y592 başvuramaz; Y603 başvuramaz; Y607 başvuramaz; Y609 başvuramaz; Y624 başvuramaz; Y638 başvuramaz; Y644 başvuramaz; Y649 başvuramaz; Y653 başvuramaz; Y665 başvuramaz; Y668 başvuramaz; Y674 başvuramaz; Y676 başvuramaz; Y677 başvuramaz; Y705 başvuramaz; Y714 başvuramaz; Y736 başvuramaz; Y745 başvuramaz; Y755 başvuramaz; Y770 başvuramaz; Y774 başvuramaz; Y782 başvuramaz; Y793 başvuramaz; Y806 başvuramaz; Y815 başvuramaz; Y819 başvuramaz; Y824 başvuramaz; Y825 başvuramaz; Y827 başvuramaz; Y834 başvuramaz; Y848 başvuramaz; Y849 başvuramaz; Y856 başvuramaz; Y865 başvuramaz; Y869 başvuramaz; Y872 başvuramaz; Y890 başvuramaz; Y895 başvuramaz; Y896 başvuramaz; Y902 başvuramaz; Y904 başvuramaz; Y909 başvuramaz; Y913 başvuramaz; Y927 başvuramaz; Y945 başvuramaz; Y950 başvuramaz; Y963 başvuramaz; Y993 başvuramaz
 
 ## P19 Yusuf Bulut
 
@@ -750,7 +750,7 @@ Diğerleri: Y166 62; Y131 57; Y704 57; Y283 53; Y126 39; Y748 26; Y202 26; Y925 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Su ve atık su arıtımı, Numune hazırlama ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Atık su arıtımında düşük maliyetli yöntemler üzerine…” hedefinle ilgili
   - ✓ Su ve atık su arıtımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Numune hazırlama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Profilinde yazılı
@@ -761,7 +761,7 @@ Diğerleri: Y166 62; Y131 57; Y704 57; Y283 53; Y126 39; Y748 26; Y202 26; Y925 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 3 becerinin 3'ü sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Su ve atık su arıtımı, Numune hazırlama ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Su ve atık su arıtımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Numune hazırlama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Profilinde yazılı
@@ -774,7 +774,7 @@ Diğerleri: Y166 62; Y131 57; Y704 57; Y283 53; Y126 39; Y748 26; Y202 26; Y925 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Su ve atık su arıtımı, Numune hazırlama ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Su ve atık su arıtımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Numune hazırlama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Profilinde yazılı
@@ -785,7 +785,7 @@ Diğerleri: Y166 62; Y131 57; Y704 57; Y283 53; Y126 39; Y748 26; Y202 26; Y925 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Su ve atık su arıtımı, Numune hazırlama ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Su ve atık su arıtımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Numune hazırlama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Profilinde yazılı
@@ -798,7 +798,7 @@ Diğerleri: Y166 62; Y131 57; Y704 57; Y283 53; Y126 39; Y748 26; Y202 26; Y925 
 
 - Gerekli 4 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Su ve atık su arıtımı, Numune hazırlama ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Su ve atık su arıtımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Numune hazırlama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Profilinde yazılı
@@ -815,7 +815,7 @@ Diğerleri: Y505 72; Y277 71; Y909 64; Y491 62; Y284 51; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 4 becerinin 3'ü sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Flutter ve Dart
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Serbest mobil geliştirici deneyimin)
+- Güçlü: İlanın konusu “Serbest mobil geliştirici” deneyiminle ilgili
   - ✓ Flutter (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Dart (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Firebase (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -828,7 +828,7 @@ Diğerleri: Y505 72; Y277 71; Y909 64; Y491 62; Y284 51; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Flutter ve Dart
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Serbest mobil geliştirici deneyimin)
+- Güçlü: İlanın konusu “Serbest mobil geliştirici” deneyiminle ilgili
   - ✓ Flutter (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Dart (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Firebase (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -839,7 +839,7 @@ Diğerleri: Y505 72; Y277 71; Y909 64; Y491 62; Y284 51; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Flutter ve Dart
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kampüs ring servisi takip uygulaması” projen)
+- Güçlü: İlanın konusu “Kampüs ring servisi takip uygulaması” projenle ilgili
   - ✓ Flutter (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Dart (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Firebase (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -850,7 +850,7 @@ Diğerleri: Y505 72; Y277 71; Y909 64; Y491 62; Y284 51; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 3 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Flutter ve Dart
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Serbest mobil geliştirici deneyimin)
+- Güçlü: İlanın konusu “Serbest mobil geliştirici” deneyiminle ilgili
   - ✓ Flutter (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Dart (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Firebase (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -863,7 +863,7 @@ Diğerleri: Y505 72; Y277 71; Y909 64; Y491 62; Y284 51; Y104 başvuramaz; Y112 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Flutter ve Dart
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Serbest mobil geliştirici deneyimin)
+- Güçlü: İlanın konusu “Serbest mobil geliştirici” deneyiminle ilgili
   - ✓ Flutter (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Dart (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Firebase (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -877,7 +877,7 @@ Diğerleri: Y837 70; Y541 69; Y409 60; Y979 58; Y588 56; Y104 başvuramaz; Y112 
 **1. Y979 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Kısmen uyumlu, puan 44.2 (Gereksinim 12/55 · Profil uyumu 17/30 · Konum 15/15, ceza ×0.5)
 
 - Gerekli 2 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Ön yüz geliştirici olarak Vue.js odaklı projelerde yer…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ React Native (Gerekli, Semantic, 0.1): Profilinde React Native ya da ona yakın bir beceri görünmüyor
   - ✓ JavaScript (Gerekli, Exact, 1): Profilinde yazılı
@@ -890,7 +890,7 @@ Diğerleri: Y837 70; Y541 69; Y409 60; Y979 58; Y588 56; Y104 başvuramaz; Y112 
 **2. Y409 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 34.9 (Gereksinim 0/55 · Profil uyumu 20/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 4 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Ön yüz geliştirici olarak Vue.js odaklı projelerde yer…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Flutter (Gerekli, None, 0): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
   - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
@@ -905,7 +905,7 @@ Diğerleri: Y837 70; Y541 69; Y409 60; Y979 58; Y588 56; Y104 başvuramaz; Y112 
 **3. Y227 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 34 (Gereksinim 0/55 · Profil uyumu 19/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Ön yüz geliştirici olarak Vue.js odaklı projelerde yer…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Flutter (Gerekli, None, 0): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
   - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
@@ -919,7 +919,7 @@ Diğerleri: Y837 70; Y541 69; Y409 60; Y979 58; Y588 56; Y104 başvuramaz; Y112 
 **4. Y837 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 32.2 (Gereksinim 0/55 · Profil uyumu 17/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Ön yüz geliştirici olarak Vue.js odaklı projelerde yer…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Flutter (Gerekli, None, 0): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
   - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
@@ -933,7 +933,7 @@ Diğerleri: Y837 70; Y541 69; Y409 60; Y979 58; Y588 56; Y104 başvuramaz; Y112 
 **5. Y399 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 30.4 (Gereksinim 0/55 · Profil uyumu 15/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Ön yüz geliştirici olarak Vue.js odaklı projelerde yer…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Flutter (Gerekli, None, 0): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
   - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
@@ -982,7 +982,7 @@ Diğerleri: Y417 30; Y427 30; Y541 29; Y588 23; Y649 23; Y601 22; Y509 15; Y104 
 - Öneri: Dart eklemek bu ilan için uyumunu artırır.
 - Öneri: Firebase eklemek bu ilan için uyumunu artırır.
 
-**4. Y112 Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü** — Düşük uyum, puan 8.9 (Gereksinim 0/55 · Profil uyumu 8/30 · Konum 1/15, ceza ×0)
+**4. Y112 Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü** — Düşük uyum, puan 6 (Gereksinim 0/55 · Profil uyumu 5/30 · Konum 1/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
   - ✗ ROS (Gerekli, None, 0): Profilinde ROS ya da ona yakın bir beceri görünmüyor
@@ -1015,7 +1015,7 @@ Diğerleri: Y126 başvuramaz; Y131 başvuramaz; Y132 başvuramaz; Y133 başvuram
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (TensorFlow üzerinden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “TensorFlow kullanarak doğal dil işleme ve tabular veri…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde TensorFlow var; TensorFlow, Derin öğrenme kapsamında bir beceri
   - ✗ PyTorch (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: TensorFlow (ikisi de Derin öğrenme); bu beceriyi tek başına karşılamıyor
@@ -1028,7 +1028,7 @@ Diğerleri: Y126 başvuramaz; Y131 başvuramaz; Y132 başvuramaz; Y133 başvuram
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (TensorFlow üzerinden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tanıtımın)
+- Güçlü: İlanın konusu “3. sınıf Yapay Zeka ve Veri Mühendisliği öğrencisiyim…” tanıtımınla ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde TensorFlow var; TensorFlow, Derin öğrenme kapsamında bir beceri
   - ✗ PyTorch (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: TensorFlow (ikisi de Derin öğrenme); bu beceriyi tek başına karşılamıyor
@@ -1041,7 +1041,7 @@ Diğerleri: Y126 başvuramaz; Y131 başvuramaz; Y132 başvuramaz; Y133 başvuram
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (TensorFlow üzerinden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tanıtımın)
+- Güçlü: İlanın konusu “3. sınıf Yapay Zeka ve Veri Mühendisliği öğrencisiyim…” tanıtımınla ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde TensorFlow var; TensorFlow, Derin öğrenme kapsamında bir beceri
   - ✗ PyTorch (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: TensorFlow (ikisi de Derin öğrenme); bu beceriyi tek başına karşılamıyor
@@ -1054,7 +1054,7 @@ Diğerleri: Y126 başvuramaz; Y131 başvuramaz; Y132 başvuramaz; Y133 başvuram
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 3 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (TensorFlow üzerinden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tanıtımın)
+- Güçlü: İlanın konusu “3. sınıf Yapay Zeka ve Veri Mühendisliği öğrencisiyim…” tanıtımınla ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde TensorFlow var; TensorFlow, Derin öğrenme kapsamında bir beceri
   - ✗ PyTorch (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: TensorFlow (ikisi de Derin öğrenme); bu beceriyi tek başına karşılamıyor
@@ -1065,10 +1065,10 @@ Diğerleri: Y126 başvuramaz; Y131 başvuramaz; Y132 başvuramaz; Y133 başvuram
 - Öneri: Tıbbi görüntü işleme eklemek bu ilan için uyumunu artırır.
 - Öneri: Docker eklemek bu ilan için uyumunu artırır.
 
-**5. Y502 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Uyumlu, puan 57.8 (Gereksinim 21/55 · Profil uyumu 22/30 · Konum 15/15, ceza ×0.6)
+**5. Y502 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Uyumlu, puan 57.5 (Gereksinim 21/55 · Profil uyumu 21/30 · Konum 15/15, ceza ×0.6)
 
 - Gerekli 5 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlanın konusu eğitim alanınla ilgili: Yapay Zeka ve Veri Mühendisliği
+- Güçlü: İlanın konusu “TensorFlow kullanarak doğal dil işleme ve tabular veri…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Python, Derin öğrenme (TensorFlow üzerinden) ve SQL
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde TensorFlow var; TensorFlow, Derin öğrenme kapsamında bir beceri
@@ -1088,7 +1088,7 @@ Diğerleri: Y430 56; Y485 55; Y781 53; Y437 51; Y132 48; Y295 48; Y454 45; Y280 
 **1. Y500 Belediye çağrı merkezi kayıtlarında konu sınıflandırma** — Düşük uyum, puan 32.7 (Gereksinim 0/55 · Profil uyumu 18/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 4 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yenilenebilir enerji ve biyokütle dönüşüm proseslerinin…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Doğal dil işleme (Gerekli, Semantic, 0.09): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
@@ -1103,7 +1103,7 @@ Diğerleri: Y430 56; Y485 55; Y781 53; Y437 51; Y132 48; Y295 48; Y454 45; Y280 
 **2. Y925 Belediye çağrı merkezi kayıtlarında konu sınıflandırma** — Düşük uyum, puan 31 (Gereksinim 0/55 · Profil uyumu 16/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yenilenebilir enerji ve biyokütle dönüşüm proseslerinin…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Doğal dil işleme (Gerekli, Semantic, 0.09): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
@@ -1118,7 +1118,7 @@ Diğerleri: Y430 56; Y485 55; Y781 53; Y437 51; Y132 48; Y295 48; Y454 45; Y280 
 
 - Gerekli 5 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yenilenebilir enerji ve biyokütle dönüşüm proseslerinin…” hedefinle ilgili
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Doğal dil işleme (Gerekli, Semantic, 0.09): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
   - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
@@ -1134,7 +1134,7 @@ Diğerleri: Y430 56; Y485 55; Y781 53; Y437 51; Y132 48; Y295 48; Y454 45; Y280 
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 3 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yenilenebilir enerji ve biyokütle dönüşüm proseslerinin…” hedefinle ilgili
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Doğal dil işleme (Gerekli, Semantic, 0.09): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
   - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
@@ -1166,7 +1166,7 @@ Diğerleri: Y341 28; Y348 28; Y356 28; Y915 28; Y781 25; Y202 24; Y685 24; Y454 
 **1. Y104 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 14.5 (Gereksinim 0/55 · Profil uyumu 14/30 · Konum 0/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve FPGA tabanlı sayısal tasarım…” hedefinle ilgili
   - ✗ Python (Gerekli, Semantic, 0.24): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Doğal dil işleme (Gerekli, Semantic, 0.15): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
   - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor

@@ -9,7 +9,7 @@ namespace Asisteer.Services;
 public sealed record FitWeights
 {
     /// <summary>Saklanan eşleşmenin hangi motor ve ağırlıklarla hesaplandığı.</summary>
-    public string EngineVersion { get; init; } = "2.6"; // 2.1: BroaderCap; 2.2: ceza yalnızca F1'e, 0,75; 2.3: saat çarpanı (17.12); 2.4: kardeş sınırı, oranlı ceza, "hiç gerekli yok" tavanı, metinde eş anlam (18.12); 2.4.1: tireli beceri adları parçalanır (18.12); 2.4.2: tez F3'ten çıktı, F3 adı "Düzey ve bölüm" (19.12); 2.5: F3 yok, F2 profil uyumu, ağırlıklar 0,55/0,30/0,15 (20.12); 2.6: araç adlarında anlamsal en çok 0,45; genel beceriden araç en çok 0,4, iki+ kademe konu 0,5 (20.12)
+    public string EngineVersion { get; init; } = "2.6.2"; // 2.1: BroaderCap; 2.2: ceza yalnızca F1'e, 0,75; 2.3: saat çarpanı (17.12); 2.4: kardeş sınırı, oranlı ceza, "hiç gerekli yok" tavanı, metinde eş anlam (18.12); 2.4.1: tireli beceri adları parçalanır (18.12); 2.4.2: tez F3'ten çıktı, F3 adı "Düzey ve bölüm" (19.12); 2.5: F3 yok, F2 profil uyumu, ağırlıklar 0,55/0,30/0,15 (20.12); 2.6: araç adlarında anlamsal en çok 0,45; genel beceriden araç en çok 0,4, iki+ kademe konu 0,5 (20.12); 2.6.1: profil uyumu satırı; iki+ kademe genel beceri konu için de eksik (0,4), görünmeyen ara kavramlar kademe sayılmaz; 2.6.2: profil uyumunda bölüm/eğitim alanı yok, metni olmayan profilde 0,5, açıklama başlık başlık
 
     // ---- Özellik ağırlıkları (Tablo 8: 0,50 / 0,20 / 0,15 / 0,15; 2.5'ten beri F3 yok: 0,55 / 0,30 / 0,15, kullanıcı kararı 20.12)
     /// <summary>F1 Gereksinim karşılama. Becerinin ana belirleyici olması [1, 28, 29, 55].</summary>
@@ -50,10 +50,12 @@ public sealed record FitWeights
     /// </summary>
     public double BroaderCap { get; init; } = 0.6;
     /// <summary>
-    /// İstenen bir KONU, adaydaki genel beceriden iki ya da daha çok kademe aşağıdaysa (Optimizasyon → Doğrusal programlama,
-    /// Yapay zeka → Görüntü işleme) üst sınır: en zayıf "kısmen" (0,5 = MissingBelow). Kullanıcı kararı 20.12, motor 2.6.
+    /// İstenen bir KONU, adaydaki genel beceriden iki ya da daha çok kademe aşağıdaysa (Yapay zeka → Derin öğrenme) üst sınır:
+    /// 0,4 = eksik. Bir kademe (Yapay zeka → Makine öğrenmesi) <see cref="BroaderCap"/> ile kısmen kalır. Kademeler yalnızca
+    /// katalogdaki becerilerle sayılır (Optimizasyon → Doğrusal programlama bir kademe). Kullanıcı kararı 20.12, motor 2.6.1
+    /// (2.6'da 0,5 = en zayıf kısmen idi).
     /// </summary>
-    public double BroaderFarCap { get; init; } = 0.5;
+    public double BroaderFarCap { get; init; } = 0.4;
     /// <summary>
     /// İstenen bir ARAÇ (<see cref="SkillOntology.IsNamedTool"/>: PyTorch, OpenFOAM, Gurobi) adaydaki genel beceriden geliyorsa,
     /// kademe ne olursa olsun üst sınır 0,4 = eksik: alanı bilmek aracı kullandığını göstermez (kullanıcı kararı 20.12, motor 2.6).
@@ -137,8 +139,11 @@ public sealed record FitWeights
     public int ProfileTopK { get; init; } = 1;
     /// <summary>İlan metni: başlık ve açıklamanın ilk N cümlesi (0 = bütün açıklama).</summary>
     public int ProfileListingSentences { get; init; } = 0;
-    /// <summary>Eğitim alanı ve bölüm de profil metinlerine katılsın mı.</summary>
-    public bool ProfileIncludeEducation { get; init; } = true;
+    /// <summary>
+    /// Eğitim alanı ve bölüm de profil metinlerine katılsın mı. 2.6.2'den beri hayır: önerilen ilanlar zaten bölüme açık,
+    /// bölüm en yakın metin çıkıp açıklamayı boşaltıyordu; dört kümede hiçbir etiket değişmedi (kullanıcı kararı 20.12).
+    /// </summary>
+    public bool ProfileIncludeEducation { get; init; } = false;
     /// <summary>Profil uyumu kosinüs eşikleri; boşsa konu eşikleri. Modele özgü (turkish-e5: 0,30 / 0,55).</summary>
     public double? ProfileLow { get; init; }
     public double? ProfileHigh { get; init; }

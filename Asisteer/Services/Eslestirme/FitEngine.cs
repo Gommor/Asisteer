@@ -182,8 +182,8 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             weaknesses.Add($"Gerekli beceri profilinde görünmüyor: {line.Skill}");
         foreach (var cond in conditions.Where(x => x.Kind != FitKind.Yes))
             weaknesses.Add(cond.Text);
-        if (f2 is double t && StrengthOf(t) == Strength.Weak)
-            weaknesses.Add("Profilindeki ilgi alanları ilanın konusundan uzak görünüyor");
+        FitLine? profileLine = f2 is double t && topicEvidence is not null ? ProfileLineOf(StrengthOf(t), topicEvidence) : null;
+        if (topicEvidence == "") topicEvidence = null;   // ölçülemedi: güçlü yan olarak yazılmaz
 
         var suggestions = new List<string>();
         foreach (var line in lines.Where(x => x.Mark == FitKind.No).OrderBy(x => x.Importance))
@@ -213,6 +213,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             Weaknesses = weaknesses,
             Suggestions = suggestions.Take(3).ToList(),
             Conditions = conditions,
+            ProfileLine = profileLine,
             NotRecommendedReason = notRecommended,
         };
     }
@@ -402,7 +403,8 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             if (!string.IsNullOrWhiteSpace(c.Department) && units.All(u => u.Text != c.Department))
                 units.Add(new(c.Department, $"bölümün ({c.Department})"));
         }
-        if (units.Count == 0) return (null, null);
+        // Konu metni (hedef, tanıtım, tez, proje, deneyim) yoksa ölçülemez: nötr 0,5, açıklamada "ölçülemedi" (2.6.2).
+        if (units.Count == 0) return (0.5, "");
         var desc = l.Description ?? "";
         if (w.ProfileListingSentences > 0)
             desc = string.Join(". ", desc.Split(['.', '!', '?'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -527,7 +529,32 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         foreach (var (prefix, phrase) in new[] { ("eğitimin (", "eğitim alanınla"), ("bölümün (", "bölümünle") })
             if (evidence.StartsWith(prefix, StringComparison.Ordinal) && evidence.EndsWith(')'))
                 return $"İlanın konusu {phrase} ilgili: {evidence[prefix.Length..^1]}";
-        return $"İlgi alanın ilanın konusuyla örtüşüyor ({evidence})";
+        return $"İlanın konusu {With(evidence)} ilgili";
+    }
+
+    /// <summary>"“X” projen" → "“X” projenle"; hedef, tez, tanıtım ve deneyim etiketleri için de.</summary>
+    private static string With(string label)
+    {
+        foreach (var (end, with) in new[] { ("projen", "projenle"), ("deneyimin", "deneyiminle"), ("hedefin", "hedefinle"), ("tezin", "tezinle"), ("tanıtımın", "tanıtımınla") })
+            if (label.EndsWith(end, StringComparison.Ordinal)) return label[..^end.Length] + with;
+        return label;
+    }
+
+    /// <summary>
+    /// Profil uyumu satırı (2.6.1): F2'nin gücü ve ilanın konusuna en yakın profil metni.
+    /// "eğitimin (X)" etiketi "eğitim alanın (X)" olarak yazılır.
+    /// </summary>
+    internal static FitLine ProfileLineOf(Strength strength, string evidence)
+    {
+        if (evidence.Length == 0)
+            return new(FitKind.Partial, "Profilinde hedef, tanıtım, tez, proje ya da deneyim yazılı olmadığı için konu uyumu ölçülemedi ve orta sayıldı. Bunları eklersen ilanlar konuna göre de sıralanır.");
+        var near = evidence.StartsWith("eğitimin (", StringComparison.Ordinal) ? "eğitim alanın" + evidence["eğitimin".Length..] : evidence;
+        return strength switch
+        {
+            Strength.Strong => new(FitKind.Yes, $"İlanın konusu {With(near)} güçlü biçimde örtüşüyor."),
+            Strength.Medium => new(FitKind.Partial, $"İlanın konusuna en yakın olan {near}, ama konuları yalnızca kısmen benziyor; daha yakın bir proje, deneyim ya da hedef görünmüyor."),
+            _ => new(FitKind.No, $"Projelerinde, deneyimlerinde, tezinde ve hedefinde ilanın konusuna yakın bir şey görünmüyor; en yakın olan {near}, ama konusu farklı."),
+        };
     }
 
     private static string Named(RequirementLine x) => x.Kind switch
@@ -633,15 +660,24 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             foreach (var s in e.ExplicitSkills.Where(s => !SkillOntology.Knows(s.Name)).DistinctBy(s => s.Name))
                 e.SemanticUnits.Add(new(s.Name, s.Label + $" ({s.Name})"));
 
-            if (!string.IsNullOrWhiteSpace(c.Goal)) e.InterestUnits.Add(new(c.Goal, "hedefin"));
-            if (!string.IsNullOrWhiteSpace(c.Bio)) e.InterestUnits.Add(new(c.Bio!, "tanıtımın"));
+            if (!string.IsNullOrWhiteSpace(c.Goal)) e.InterestUnits.Add(new(c.Goal, $"“{Snip(c.Goal)}” hedefin"));
+            if (!string.IsNullOrWhiteSpace(c.Bio)) e.InterestUnits.Add(new(c.Bio!, $"“{Snip(c.Bio!)}” tanıtımın"));
             foreach (var ed in c.Education.Where(x => !string.IsNullOrWhiteSpace(x.Thesis)))
-                e.InterestUnits.Add(new(ed.Thesis!, "tezin"));
+                e.InterestUnits.Add(new(ed.Thesis!, $"“{Snip(ed.Thesis!)}” tezin"));
             foreach (var p in c.Projects)
                 e.InterestUnits.Add(new($"{p.Title}. {p.Summary}", $"“{p.Title}” projen"));
             foreach (var x in c.Experience)
-                e.InterestUnits.Add(new($"{x.Title}. {x.Summary}", $"{x.Title} deneyimin"));
+                e.InterestUnits.Add(new($"{x.Title}. {x.Summary}", $"“{x.Title}” deneyimin"));
             return e;
+        }
+
+        /// <summary>Açıklamada gösterilecek kısa alıntı: ilk 60 karakter, sözcük sınırında.</summary>
+        private static string Snip(string s)
+        {
+            s = s.Trim();
+            if (s.Length <= 60) return s.TrimEnd('.');
+            var cut = s.LastIndexOf(' ', 60);
+            return s[..(cut > 30 ? cut : 60)].TrimEnd(',', ';', '.') + "…";
         }
 
         private void AddText(string text, string label)

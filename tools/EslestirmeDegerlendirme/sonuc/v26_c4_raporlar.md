@@ -1,11 +1,11 @@
-# Örnek raporlar (motor 2.6, model: ytu-ce-cosmos/turkish-e5-large)
+# Örnek raporlar (motor 2.6.2, model: ytu-ce-cosmos/turkish-e5-large)
 
 ## P01 Deniz Arslan
 
 **1. I01 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Uyumlu, puan 73.6 (Gereksinim 29/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende (biri kısmen).
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Sağlık alanında görüntü işleme ve derin öğrenme üzerine bir…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Derin öğrenme (Keras üzerinden)
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derin öğrenme (Gerekli, Ontology, 0.91): Profilinde Keras var; Keras, Derin öğrenme kapsamında bir beceri
@@ -45,7 +45,7 @@
 **4. I17 İklim haberlerinin veri gazeteciliğiyle anlatılması** — Düşük uyum, puan 30.9 (Gereksinim 0/55 · Profil uyumu 16/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 1 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Sağlık alanında görüntü işleme ve derin öğrenme üzerine bir…” hedefinle ilgili
 - Güçlü: İlan senin şehrinde: İstanbul (Kadıköy); Haftalık ayırabileceğin süre yetiyor
   - ✗ Veri gazeteciliği (Gerekli, None, 0): Profilinde Veri gazeteciliği ya da ona yakın bir beceri görünmüyor
   - ✗ Haber yazımı (Gerekli, None, 0): Profilinde Haber yazımı ya da ona yakın bir beceri görünmüyor
@@ -76,7 +76,7 @@ Diğerleri: I04 24; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başv
 
 - Gerekli 3 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerden sende olanlar: React ve PostgreSQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kulüp üyelik sistemi” projen)
+- Güçlü: İlanın konusu “Kulüp üyelik sistemi” projenle ilgili
   - ✗ ASP.NET Core (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: Spring Boot (ikisi de Arka uç geliştirme); bu beceriyi tek başına karşılamıyor
   - ✓ React (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PostgreSQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -87,7 +87,7 @@ Diğerleri: I04 24; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başv
 **2. I04 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 35 (Gereksinim 0/55 · Profil uyumu 21/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gerçek kullanıcısı olan bir web uygulamasında arka uç…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Flutter (Gerekli, Semantic, 0.19): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
   - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
@@ -100,7 +100,7 @@ Diğerleri: I04 24; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başv
 **3. I07 Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü** — Düşük uyum, puan 27.9 (Gereksinim 0/55 · Profil uyumu 14/30 · Konum 14/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gerçek kullanıcısı olan bir web uygulamasında arka uç…” hedefinle ilgili
   - ✗ ROS (Gerekli, None, 0): Profilinde ROS ya da ona yakın bir beceri görünmüyor
   - ✗ C++ (Gerekli, None, 0): Profilinde C++ ya da ona yakın bir beceri görünmüyor
   - ✗ Kontrol sistemleri (Gerekli, None, 0): Profilinde Kontrol sistemleri ya da ona yakın bir beceri görünmüyor
@@ -110,20 +110,7 @@ Diğerleri: I04 24; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başv
 - Öneri: C++ eklemek bu ilan için uyumunu artırır.
 - Öneri: Kontrol sistemleri eklemek bu ilan için uyumunu artırır.
 
-**4. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 23.8 (Gereksinim 0/55 · Profil uyumu 9/30 · Konum 15/15, ceza ×0)
-
-- Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-  - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
-  - ✗ Doğal dil işleme (Gerekli, None, 0): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
-  - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
-  - ✗ Büyük dil modelleri (LLM) (Tercih edilen, None, 0): Profilinde Büyük dil modelleri (LLM) ya da ona yakın bir beceri görünmüyor
-  - ✓ Git (Tercih edilen, Exact, 1): Profilinde yazılı
-- Öneri: Python eklemek bu ilan için uyumunu artırır.
-- Öneri: Doğal dil işleme eklemek bu ilan için uyumunu artırır.
-- Öneri: Hugging Face eklemek bu ilan için uyumunu artırır.
-
-**5. I12 Antibiyotik direnci genlerinin metagenomik verilerde taranması** — Düşük uyum, puan 23.5 (Gereksinim 0/55 · Profil uyumu 8/30 · Konum 15/15, ceza ×0)
+**4. I12 Antibiyotik direnci genlerinin metagenomik verilerde taranması** — Düşük uyum, puan 23.5 (Gereksinim 0/55 · Profil uyumu 8/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
@@ -136,6 +123,19 @@ Diğerleri: I04 24; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başv
 - Öneri: Genomik veri analizi eklemek bu ilan için uyumunu artırır.
 - Öneri: Linux eklemek bu ilan için uyumunu artırır.
 
+**5. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 23.4 (Gereksinim 0/55 · Profil uyumu 8/30 · Konum 15/15, ceza ×0)
+
+- Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
+- Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
+  - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
+  - ✗ Doğal dil işleme (Gerekli, None, 0): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
+  - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
+  - ✗ Büyük dil modelleri (LLM) (Tercih edilen, None, 0): Profilinde Büyük dil modelleri (LLM) ya da ona yakın bir beceri görünmüyor
+  - ✓ Git (Tercih edilen, Exact, 1): Profilinde yazılı
+- Öneri: Python eklemek bu ilan için uyumunu artırır.
+- Öneri: Doğal dil işleme eklemek bu ilan için uyumunu artırır.
+- Öneri: Hugging Face eklemek bu ilan için uyumunu artırır.
+
 Diğerleri: I05 23; I01 başvuramaz; I06 başvuramaz; I08 başvuramaz; I09 başvuramaz; I10 başvuramaz; I11 başvuramaz; I13 başvuramaz; I14 başvuramaz; I15 başvuramaz; I16 başvuramaz; I17 başvuramaz; I18 başvuramaz; I19 başvuramaz; I20 başvuramaz
 
 ## P03 Elif Şahin
@@ -144,7 +144,7 @@ Diğerleri: I05 23; I01 başvuramaz; I06 başvuramaz; I08 başvuramaz; I09 başv
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 2 becerinin 2'si sende (biri kısmen).
 - Güçlü: Gerekli becerilerden sende olanlar: Python ve Hugging Face; kısmen olanlar: Doğal dil işleme (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Türkçe metinlerle çalışan dil modelleri üzerine araştırma…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Doğal dil işleme (Gerekli, Semantic, 0.63): Adı geçmiyor; anlamca en yakın kanıt “Ders notlarından soru üreten sohbet botu” projen: “Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama”
   - ✓ Hugging Face (Gerekli, Exact, 1): “Türkçe tweetlerde duygu analizi” projen içinde geçiyor
@@ -157,7 +157,7 @@ Diğerleri: I05 23; I01 başvuramaz; I06 başvuramaz; I08 başvuramaz; I09 başv
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin 1'i sende (biri kısmen).
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Türkçe tweetlerde duygu analizi” projen)
+- Güçlü: İlanın konusu “Türkçe tweetlerde duygu analizi” projenle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Pandas (Gerekli, None, 0): Profilinde Pandas ya da ona yakın bir beceri görünmüyor
   - ✗ SQL (Gerekli, Semantic, 0.11): Profilinde SQL ya da ona yakın bir beceri görünmüyor
@@ -195,7 +195,7 @@ Diğerleri: I05 23; I01 başvuramaz; I06 başvuramaz; I08 başvuramaz; I09 başv
 **5. I01 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Düşük uyum, puan 22.8 (Gereksinim 7/55 · Profil uyumu 14/30 · Konum 1/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Türkçe metinlerle çalışan dil modelleri üzerine araştırma…” hedefinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Python
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Derin öğrenme (Gerekli, Semantic, 0.14): Profilinde Derin öğrenme ya da ona yakın bir beceri görünmüyor
@@ -214,7 +214,7 @@ Diğerleri: I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Python, Pandas ve SQL
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri…” tezinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Pandas (Gerekli, Exact, 1): Deneyimin (Araştırma görevlisi yardımcısı, Eskişehir Teknik Üniversitesi) içinde geçiyor
   - ✓ SQL (Gerekli, Exact, 1): Profilinde yazılı
@@ -226,7 +226,7 @@ Diğerleri: I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 **2. I15 Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi** — Uyumlu, puan 71.3 (Gereksinim 26/55 · Profil uyumu 30/30 · Konum 15/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende (biri kısmen), tercih edilen 1 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri…” tezinle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Ekonometri (Zaman serisi analizi üzerinden); kısmen olanlar: Panel veri analizi (deneyiminden)
   - ✓ Ekonometri (Gerekli, Ontology, 0.86): Profilinde Zaman serisi analizi var; Zaman serisi analizi, Ekonometri kapsamında bir beceri
   - ~ Panel veri analizi (Gerekli, Semantic, 0.7): Adı geçmiyor; anlamca en yakın kanıt Tezin: “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri modelleriyle incelenmesi”
@@ -253,7 +253,7 @@ Diğerleri: I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri…” tezinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Doğal dil işleme (Gerekli, Semantic, 0.08): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
   - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
@@ -266,7 +266,7 @@ Diğerleri: I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 **5. I01 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Düşük uyum, puan 25.5 (Gereksinim 6/55 · Profil uyumu 16/30 · Konum 4/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Türkiye'de il düzeyinde işsizliğin mekânsal panel veri…” tezinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Derin öğrenme (Gerekli, None, 0): Profilinde Derin öğrenme ya da ona yakın bir beceri görünmüyor
   - ✗ PyTorch (Gerekli, None, 0): Profilinde PyTorch ya da ona yakın bir beceri görünmüyor
@@ -284,7 +284,7 @@ Diğerleri: I03 başvuramaz; I04 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerden sende olanlar: Mikrodenetleyici programlama (Arduino üzerinden) ve C; kısmen olanlar: IoT (deneyiminden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve sahada çalışan sensör cihazları üzerine…” hedefinle ilgili
   - ✓ Mikrodenetleyici programlama (Gerekli, Ontology, 0.89): Profilinde Arduino var; Arduino, Mikrodenetleyici programlama kapsamında bir beceri
   - ✓ C (Gerekli, Exact, 1): Profilinde yazılı
   - ~ IoT (Gerekli, Semantic, 0.65): Adı geçmiyor; anlamca en yakın kanıt “LoRa ile haberleşen hava istasyonu” projen: “verileri LoRa üzerinden ağ geçidine gönderiyor.”
@@ -319,7 +319,7 @@ Diğerleri: I03 başvuramaz; I04 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 **4. I03 Öğrenci topluluklarının etkinlik yönetimi için web platformu** — Düşük uyum, puan 13.8 (Gereksinim 0/55 · Profil uyumu 13/30 · Konum 0/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve sahada çalışan sensör cihazları üzerine…” hedefinle ilgili
   - ✗ ASP.NET Core (Gerekli, Semantic, 0.11): Profilinde ASP.NET Core ya da ona yakın bir beceri görünmüyor
   - ✗ React (Gerekli, None, 0): Profilinde React ya da ona yakın bir beceri görünmüyor
   - ✗ PostgreSQL (Gerekli, None, 0): Profilinde PostgreSQL ya da ona yakın bir beceri görünmüyor
@@ -332,7 +332,7 @@ Diğerleri: I03 başvuramaz; I04 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 **5. I04 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 33.9 (Gereksinim 0/55 · Profil uyumu 19/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Gömülü sistemler ve sahada çalışan sensör cihazları üzerine…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Flutter (Gerekli, Semantic, 0.06): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
   - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
@@ -350,7 +350,7 @@ Diğerleri: I05 başvuramaz; I07 başvuramaz; I08 başvuramaz; I09 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ROS, C++ ve Kontrol sistemleri
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Yazılım sorumlusu deneyimin)
+- Güçlü: İlanın konusu “Yazılım sorumlusu” deneyiminle ilgili
   - ✓ ROS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ C++ (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Kontrol sistemleri (Gerekli, Exact, 1): Profilinde yazılı
@@ -360,7 +360,7 @@ Diğerleri: I05 başvuramaz; I07 başvuramaz; I08 başvuramaz; I09 başvuramaz; 
 **2. I03 Öğrenci topluluklarının etkinlik yönetimi için web platformu** — Düşük uyum, puan 33.3 (Gereksinim 0/55 · Profil uyumu 18/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Yazılım sorumlusu deneyimin)
+- Güçlü: İlanın konusu “Yazılım sorumlusu” deneyiminle ilgili
 - Güçlü: İlan senin şehrinde: Ankara (Çankaya); Haftalık ayırabileceğin süre yetiyor
   - ✗ ASP.NET Core (Gerekli, Semantic, 0.04): Profilinde ASP.NET Core ya da ona yakın bir beceri görünmüyor
   - ✗ React (Gerekli, None, 0): Profilinde React ya da ona yakın bir beceri görünmüyor
@@ -399,7 +399,7 @@ Diğerleri: I05 başvuramaz; I07 başvuramaz; I08 başvuramaz; I09 başvuramaz; 
 **5. I04 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 30.4 (Gereksinim 0/55 · Profil uyumu 15/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Otonom robotlar ve insansız araçlar için kontrol…” hedefinle ilgili
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
   - ✗ Flutter (Gerekli, None, 0): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
   - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
@@ -417,7 +417,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I08 başvuramaz; I09 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: ANSYS, Sonlu elemanlar analizi ve SolidWorks
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Cam elyaf takviyeli kompozit plakalarda darbe hasarının…” tezinle ilgili
   - ✓ ANSYS (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Sonlu elemanlar analizi (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SolidWorks (Gerekli, Exact, 1): Profilinde yazılı
@@ -428,7 +428,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I08 başvuramaz; I09 başvuramaz; 
 **2. I01 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Düşük uyum, puan 14.2 (Gereksinim 0/55 · Profil uyumu 12/30 · Konum 3/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Cam elyaf takviyeli kompozit plakalarda darbe hasarının…” tezinle ilgili
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Derin öğrenme (Gerekli, None, 0): Profilinde Derin öğrenme ya da ona yakın bir beceri görünmüyor
   - ✗ PyTorch (Gerekli, None, 0): Profilinde PyTorch ya da ona yakın bir beceri görünmüyor
@@ -481,7 +481,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I09 başvuramaz; 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 3 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Deprem mühendisliği ve SAP2000
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Deprem mühendisliği (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SAP2000 (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ ETABS (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -546,7 +546,7 @@ Diğerleri: I04 başvuramaz; I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Hücre kültürü, qPCR ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Lisans araştırma öğrencisi deneyimin)
+- Güçlü: İlanın konusu “Lisans araştırma öğrencisi” deneyiminle ilgili
   - ✓ Hücre kültürü (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ qPCR (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Deneyimin (Lisans araştırma öğrencisi, ODTÜ Moleküler Biyoloji Laboratuvarı) içinde geçiyor
@@ -564,7 +564,7 @@ Diğerleri: I04 başvuramaz; I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 - Öneri: Derin öğrenme eklemek bu ilan için uyumunu artırır.
 - Öneri: PyTorch eklemek bu ilan için uyumunu artırır.
 
-**3. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 20.6 (Gereksinim 0/55 · Profil uyumu 6/30 · Konum 15/15, ceza ×0)
+**3. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 15.2 (Gereksinim 0/55 · Profil uyumu 0/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
@@ -610,7 +610,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Hasta verisi toplama, Ölçek uygulama ve SPSS
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yoğun bakım hemşireliği alanında klinik araştırmalara…” hedefinle ilgili
   - ✓ Hasta verisi toplama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Ölçek uygulama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SPSS (Gerekli, Exact, 1): Profilinde yazılı
@@ -619,7 +619,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 **2. I01 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Düşük uyum, puan 15.6 (Gereksinim 0/55 · Profil uyumu 14/30 · Konum 2/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Yoğun bakım hemşireliği alanında klinik araştırmalara…” hedefinle ilgili
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Derin öğrenme (Gerekli, Semantic, 0.31): Profilinde Derin öğrenme ya da ona yakın bir beceri görünmüyor
   - ✗ PyTorch (Gerekli, None, 0): Profilinde PyTorch ya da ona yakın bir beceri görünmüyor
@@ -674,7 +674,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: R, Genomik veri analizi (Bioconductor üzerinden) ve Linux
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Toprak bakterilerinin tüm genom dizileme verileriyle…” tezinle ilgili
   - ✓ R (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Genomik veri analizi (Gerekli, Ontology, 0.86): Profilinde Bioconductor var; Bioconductor, Genomik veri analizi kapsamında bir beceri
   - ✓ Linux (Gerekli, Exact, 1): Profilinde yazılı
@@ -684,7 +684,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 **2. I01 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Düşük uyum, puan 18.4 (Gereksinim 6/55 · Profil uyumu 12/30 · Konum 0/15, ceza ×0.33)
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin 1'i sende.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Toprak bakterilerinin tüm genom dizileme verileriyle…” tezinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Derin öğrenme (Gerekli, None, 0): Profilinde Derin öğrenme ya da ona yakın bir beceri görünmüyor
   - ✗ PyTorch (Gerekli, None, 0): Profilinde PyTorch ya da ona yakın bir beceri görünmüyor
@@ -698,7 +698,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 
 - Gerekli 3 becerinin 1'i sende, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Mikrobiyal genomik ve biyoinformatik üzerine uzaktan…” hedefinle ilgili
   - ✓ Python (Gerekli, Exact, 1): Profilinde yazılı
   - ✗ Doğal dil işleme (Gerekli, None, 0): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
   - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
@@ -740,7 +740,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Nitel araştırma ve Derinlemesine görüşme
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (tezin)
+- Güçlü: İlanın konusu “Kayıt dışı istihdamda göçmen kadınların gündelik deneyimleri” tezinle ilgili
   - ✓ Nitel araştırma (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Derinlemesine görüşme (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ NVivo (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -805,7 +805,7 @@ Diğerleri: I03 başvuramaz; I04 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerin hepsi sende: Deney tasarımı, PsychoPy ve SPSS
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Bilişsel psikoloji, özellikle dikkat ve bellek üzerine…” hedefinle ilgili
   - ✓ Deney tasarımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ PsychoPy (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ SPSS (Gerekli, Exact, 1): Profilinde yazılı
@@ -868,7 +868,7 @@ Diğerleri: I04 başvuramaz; I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende (biri kısmen), tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerden sende olanlar: Ekonometri ve Stata; kısmen olanlar: Panel veri analizi (genel becerinden: Ekonometri)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Emek piyasası ve kamu politikaları üzerine ampirik…” hedefinle ilgili
   - ✓ Ekonometri (Gerekli, Exact, 1): Profilinde yazılı
   - ~ Panel veri analizi (Gerekli, Ontology, 0.6): Profilinde daha genel olan Ekonometri var
   - ✓ Stata (Gerekli, Exact, 1): Profilinde yazılı
@@ -923,7 +923,7 @@ Diğerleri: I04 başvuramaz; I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 - Öneri: Genomik veri analizi eklemek bu ilan için uyumunu artırır.
 - Öneri: Linux eklemek bu ilan için uyumunu artırır.
 
-Diğerleri: I03 11; I01 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; I09 başvuramaz; I10 başvuramaz; I11 başvuramaz; I13 başvuramaz; I14 başvuramaz; I16 başvuramaz; I17 başvuramaz; I18 başvuramaz; I19 başvuramaz; I20 başvuramaz
+Diğerleri: I03 9; I01 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; I09 başvuramaz; I10 başvuramaz; I11 başvuramaz; I13 başvuramaz; I14 başvuramaz; I16 başvuramaz; I17 başvuramaz; I18 başvuramaz; I19 başvuramaz; I20 başvuramaz
 
 ## P15 İrem Kurt
 
@@ -931,27 +931,14 @@ Diğerleri: I03 11; I01 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başv
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: Gerekli becerilerin hepsi sende: Hukuki araştırma, KVKK ve İngilizce
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Hukuki araştırma (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ KVKK (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ İngilizce (Gerekli, Exact, 1): Dil: İngilizce C1
   - ✗ Karşılaştırmalı hukuk (Tercih edilen, Semantic, 0.31): Profilinde Karşılaştırmalı hukuk ya da ona yakın bir beceri görünmüyor
 - Öneri: Karşılaştırmalı hukuk eklemek bu ilan için uyumunu artırır.
 
-**2. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 24.4 (Gereksinim 0/55 · Profil uyumu 12/30 · Konum 13/15, ceza ×0)
-
-- Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlanın konusu eğitim alanınla ilgili: Hukuk
-  - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
-  - ✗ Doğal dil işleme (Gerekli, None, 0): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
-  - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
-  - ✗ Büyük dil modelleri (LLM) (Tercih edilen, None, 0): Profilinde Büyük dil modelleri (LLM) ya da ona yakın bir beceri görünmüyor
-  - ✗ Git (Tercih edilen, None, 0): Profilinde Git ya da ona yakın bir beceri görünmüyor
-- Öneri: Python eklemek bu ilan için uyumunu artırır.
-- Öneri: Doğal dil işleme eklemek bu ilan için uyumunu artırır.
-- Öneri: Hugging Face eklemek bu ilan için uyumunu artırır.
-
-**3. I17 İklim haberlerinin veri gazeteciliğiyle anlatılması** — Düşük uyum, puan 24.1 (Gereksinim 0/55 · Profil uyumu 9/30 · Konum 15/15, ceza ×0)
+**2. I17 İklim haberlerinin veri gazeteciliğiyle anlatılması** — Düşük uyum, puan 24.1 (Gereksinim 0/55 · Profil uyumu 9/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 1 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan senin şehrinde: İstanbul (Kadıköy); Haftalık ayırabileceğin süre yetiyor
@@ -962,6 +949,18 @@ Diğerleri: I03 11; I01 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başv
 - Öneri: Veri gazeteciliği eklemek bu ilan için uyumunu artırır.
 - Öneri: Haber yazımı eklemek bu ilan için uyumunu artırır.
 - Öneri: Veri görselleştirme eklemek bu ilan için uyumunu artırır.
+
+**3. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 22.9 (Gereksinim 0/55 · Profil uyumu 10/30 · Konum 13/15, ceza ×0)
+
+- Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
+  - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
+  - ✗ Doğal dil işleme (Gerekli, None, 0): Profilinde Doğal dil işleme ya da ona yakın bir beceri görünmüyor
+  - ✗ Hugging Face (Gerekli, None, 0): Profilinde Hugging Face ya da ona yakın bir beceri görünmüyor
+  - ✗ Büyük dil modelleri (LLM) (Tercih edilen, None, 0): Profilinde Büyük dil modelleri (LLM) ya da ona yakın bir beceri görünmüyor
+  - ✗ Git (Tercih edilen, None, 0): Profilinde Git ya da ona yakın bir beceri görünmüyor
+- Öneri: Python eklemek bu ilan için uyumunu artırır.
+- Öneri: Doğal dil işleme eklemek bu ilan için uyumunu artırır.
+- Öneri: Hugging Face eklemek bu ilan için uyumunu artırır.
 
 **4. I04 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 15.2 (Gereksinim 0/55 · Profil uyumu 2/30 · Konum 13/15, ceza ×0)
 
@@ -994,7 +993,7 @@ Diğerleri: I12 13; I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başv
 **1. I17 İklim haberlerinin veri gazeteciliğiyle anlatılması** — Uyumlu, puan 62.4 (Gereksinim 21/55 · Profil uyumu 27/30 · Konum 15/15, ceza ×0.67)
 
 - Gerekli 3 becerinin 2'si sende (biri kısmen), tercih edilen 1 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Muhabir deneyimin)
+- Güçlü: İlanın konusu “Muhabir” deneyiminle ilgili
 - Güçlü: Gerekli becerilerden sende olanlar: Haber yazımı; kısmen olanlar: Veri görselleştirme (deneyiminden)
   - ✗ Veri gazeteciliği (Gerekli, Semantic, 0.33): Profilinde Veri gazeteciliği ya da ona yakın bir beceri görünmüyor
   - ✓ Haber yazımı (Gerekli, Exact, 1): Profilinde yazılı
@@ -1017,7 +1016,19 @@ Diğerleri: I12 13; I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başv
 - Öneri: Pandas eklemek bu ilan için uyumunu artırır.
 - Öneri: SQL eklemek bu ilan için uyumunu artırır.
 
-**3. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 23.1 (Gereksinim 0/55 · Profil uyumu 8/30 · Konum 15/15, ceza ×0)
+**3. I04 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 17 (Gereksinim 0/55 · Profil uyumu 2/30 · Konum 15/15, ceza ×0)
+
+- Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
+- Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
+  - ✗ Flutter (Gerekli, None, 0): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
+  - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
+  - ✗ Firebase (Tercih edilen, None, 0): Profilinde Firebase ya da ona yakın bir beceri görünmüyor
+  - ✗ UX tasarımı (Tercih edilen, None, 0): Profilinde UX tasarımı ya da ona yakın bir beceri görünmüyor
+- Öneri: Flutter eklemek bu ilan için uyumunu artırır.
+- Öneri: Dart eklemek bu ilan için uyumunu artırır.
+- Öneri: Firebase eklemek bu ilan için uyumunu artırır.
+
+**4. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 16.1 (Gereksinim 0/55 · Profil uyumu 1/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
@@ -1029,18 +1040,6 @@ Diğerleri: I12 13; I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başv
 - Öneri: Python eklemek bu ilan için uyumunu artırır.
 - Öneri: Doğal dil işleme eklemek bu ilan için uyumunu artırır.
 - Öneri: Hugging Face eklemek bu ilan için uyumunu artırır.
-
-**4. I04 Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması** — Düşük uyum, puan 17 (Gereksinim 0/55 · Profil uyumu 2/30 · Konum 15/15, ceza ×0)
-
-- Gerekli 2 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
-  - ✗ Flutter (Gerekli, None, 0): Profilinde Flutter ya da ona yakın bir beceri görünmüyor
-  - ✗ Dart (Gerekli, None, 0): Profilinde Dart ya da ona yakın bir beceri görünmüyor
-  - ✗ Firebase (Tercih edilen, None, 0): Profilinde Firebase ya da ona yakın bir beceri görünmüyor
-  - ✗ UX tasarımı (Tercih edilen, None, 0): Profilinde UX tasarımı ya da ona yakın bir beceri görünmüyor
-- Öneri: Flutter eklemek bu ilan için uyumunu artırır.
-- Öneri: Dart eklemek bu ilan için uyumunu artırır.
-- Öneri: Firebase eklemek bu ilan için uyumunu artırır.
 
 **5. I12 Antibiyotik direnci genlerinin metagenomik verilerde taranması** — Düşük uyum, puan 15.2 (Gereksinim 0/55 · Profil uyumu 0/30 · Konum 15/15, ceza ×0)
 
@@ -1063,7 +1062,7 @@ Diğerleri: I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Rölöve, AutoCAD ve Restorasyon
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Tarihi yapıların belgelenmesi ve korunması üzerine çalışmak…” hedefinle ilgili
   - ✓ Rölöve (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ AutoCAD (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Restorasyon (Gerekli, Exact, 1): Profilinde yazılı
@@ -1080,7 +1079,7 @@ Diğerleri: I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 - Öneri: Haber yazımı eklemek bu ilan için uyumunu artırır.
 - Öneri: Veri görselleştirme eklemek bu ilan için uyumunu artırır.
 
-**3. I01 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Düşük uyum, puan 13.7 (Gereksinim 0/55 · Profil uyumu 6/30 · Konum 8/15, ceza ×0)
+**3. I01 Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli** — Düşük uyum, puan 11.6 (Gereksinim 0/55 · Profil uyumu 3/30 · Konum 8/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
@@ -1092,7 +1091,7 @@ Diğerleri: I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 - Öneri: Derin öğrenme eklemek bu ilan için uyumunu artırır.
 - Öneri: PyTorch eklemek bu ilan için uyumunu artırır.
 
-**4. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 19.2 (Gereksinim 0/55 · Profil uyumu 4/30 · Konum 15/15, ceza ×0)
+**4. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 16.1 (Gereksinim 0/55 · Profil uyumu 1/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
@@ -1125,7 +1124,7 @@ Diğerleri: I04 başvuramaz; I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 2 becerinin 2'si sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Materyal geliştirme ve Öğretim tasarımı (Materyal geliştirme üzerinden)
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Çocukların matematiği sevmesini sağlayacak dijital…” hedefinle ilgili
   - ✓ Materyal geliştirme (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Öğretim tasarımı (Gerekli, Ontology, 0.86): Profilinde Materyal geliştirme var; Materyal geliştirme, Öğretim tasarımı kapsamında bir beceri
   - ✓ Eğitim teknolojileri (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -1186,7 +1185,7 @@ Diğerleri: I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 
 - Gerekli 3 becerinin 3'ü sende, tercih edilen 1 becerinin 1'i sende (biri kısmen).
 - Güçlü: Gerekli becerilerin hepsi sende: Su ve atık su arıtımı, Numune hazırlama ve Laboratuvar güvenliği
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Stajyer deneyimin)
+- Güçlü: İlanın konusu “Stajyer” deneyiminle ilgili
   - ✓ Su ve atık su arıtımı (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Numune hazırlama (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Laboratuvar güvenliği (Gerekli, Exact, 1): Profilinde yazılı
@@ -1205,7 +1204,7 @@ Diğerleri: I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 - Öneri: Derin öğrenme eklemek bu ilan için uyumunu artırır.
 - Öneri: PyTorch eklemek bu ilan için uyumunu artırır.
 
-**3. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 21 (Gereksinim 0/55 · Profil uyumu 6/30 · Konum 15/15, ceza ×0)
+**3. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 17 (Gereksinim 0/55 · Profil uyumu 2/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
@@ -1218,7 +1217,7 @@ Diğerleri: I01 başvuramaz; I03 başvuramaz; I06 başvuramaz; I07 başvuramaz; 
 - Öneri: Doğal dil işleme eklemek bu ilan için uyumunu artırır.
 - Öneri: Hugging Face eklemek bu ilan için uyumunu artırır.
 
-**4. I03 Öğrenci topluluklarının etkinlik yönetimi için web platformu** — Düşük uyum, puan 6.6 (Gereksinim 0/55 · Profil uyumu 4/30 · Konum 3/15, ceza ×0)
+**4. I03 Öğrenci topluluklarının etkinlik yönetimi için web platformu** — Düşük uyum, puan 4.8 (Gereksinim 0/55 · Profil uyumu 2/30 · Konum 3/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
   - ✗ ASP.NET Core (Gerekli, None, 0): Profilinde ASP.NET Core ya da ona yakın bir beceri görünmüyor
@@ -1250,7 +1249,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 
 - Gerekli 2 becerinin 2'si sende, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: Gerekli becerilerin hepsi sende: Flutter ve Dart
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (Serbest mobil geliştirici deneyimin)
+- Güçlü: İlanın konusu “Serbest mobil geliştirici” deneyiminle ilgili
   - ✓ Flutter (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Dart (Gerekli, Exact, 1): Profilinde yazılı
   - ✓ Firebase (Tercih edilen, Exact, 1): Profilinde yazılı
@@ -1261,7 +1260,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin 1'i sende.
 - Güçlü: İlan senin şehrinde: İstanbul (Fatih); Haftalık ayırabileceğin süre yetiyor
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (hedefin)
+- Güçlü: İlanın konusu “Mobil uygulama geliştirme alanında portfolyomu güçlendirip…” hedefinle ilgili
   - ✗ Python (Gerekli, None, 0): Profilinde Python ya da ona yakın bir beceri görünmüyor
   - ✗ Derin öğrenme (Gerekli, None, 0): Profilinde Derin öğrenme ya da ona yakın bir beceri görünmüyor
   - ✗ PyTorch (Gerekli, Semantic, 0.02): Profilinde PyTorch ya da ona yakın bir beceri görünmüyor
@@ -1271,7 +1270,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 - Öneri: Derin öğrenme eklemek bu ilan için uyumunu artırır.
 - Öneri: PyTorch eklemek bu ilan için uyumunu artırır.
 
-**3. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 25.3 (Gereksinim 0/55 · Profil uyumu 10/30 · Konum 15/15, ceza ×0)
+**3. I02 Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)** — Düşük uyum, puan 21.6 (Gereksinim 0/55 · Profil uyumu 7/30 · Konum 15/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
 - Güçlü: İlan uzaktan, şehir sorun değil; Haftalık ayırabileceğin süre yetiyor
@@ -1287,7 +1286,7 @@ Diğerleri: I05 başvuramaz; I06 başvuramaz; I07 başvuramaz; I08 başvuramaz; 
 **4. I03 Öğrenci topluluklarının etkinlik yönetimi için web platformu** — Düşük uyum, puan 26.2 (Gereksinim 0/55 · Profil uyumu 25/30 · Konum 1/15, ceza ×0)
 
 - Gerekli 3 becerinin hiçbiri sende görünmüyor, tercih edilen 2 becerinin hiçbiri sende görünmüyor.
-- Güçlü: İlgi alanın ilanın konusuyla örtüşüyor (“Kampüs ring servisi takip uygulaması” projen)
+- Güçlü: İlanın konusu “Kampüs ring servisi takip uygulaması” projenle ilgili
   - ✗ ASP.NET Core (Gerekli, Semantic, 0.15): Profilinde ASP.NET Core ya da ona yakın bir beceri görünmüyor
   - ✗ React (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: HTML / CSS (ikisi de Ön yüz geliştirme); bu beceriyi tek başına karşılamıyor
   - ✗ PostgreSQL (Gerekli, Ontology, 0.45): Profilinde yakın bir beceri var: MySQL (ikisi de SQL); bu beceriyi tek başına karşılamıyor

@@ -1,0 +1,11 @@
+@model FitReport
+@* Profil uyumu (F2) satırı: ilanın konusu profile ne kadar yakın ve en yakın profil metni hangisi. Eski raporlarda yok. *@
+@if (Model.ProfileLine is { } p)
+{
+    var mentor = ViewData["Mentor"] is true;
+    <ul class="fit-lines">
+        <li class="@p.Css"><span class="fit-mark" aria-hidden="true">@p.Mark</span><span>@(mentor ? FitWording.ThirdPerson(p.Text) : p.Text)<br /><span class="small text-muted">@(mentor
+            ? "Nasıl ölçülür: ilanın başlığı ve açıklaması, adayın hedefi, tanıtımı, tezi, projeleri ve deneyimleriyle yerel bir dil modeliyle anlamca karşılaştırılır; en yakın metnin benzerliği derecesini (güçlü, orta, zayıf) belirler. Bölüm sayılmaz, çünkü ilan zaten adayın bölümüne açık."
+            : "Nasıl ölçülür: ilanın başlığı ve açıklaması; hedefin, tanıtımın, tezin, projelerin ve deneyimlerinle yerel bir dil modeliyle anlamca karşılaştırılır. En yakın metnin benzerliği derecesini (güçlü, orta, zayıf) belirler. Bölümün sayılmaz, çünkü önerilen ilanlar zaten bölümüne açık.")</span></span></li>
+    </ul>
+}
