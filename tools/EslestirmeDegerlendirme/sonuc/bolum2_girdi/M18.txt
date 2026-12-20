@@ -1,0 +1,48 @@
+ÖĞRENCİ PROFİLİ
+Melis Tunalı — Yüksek lisans öğrencisi, Metalurji ve Malzeme Mühendisliği (İstanbul Teknik Üniversitesi)
+Şehir: İstanbul · Haftada 15 saat · Çalışma şekli: Uzaktan, Hibrit, Yerinde
+Beceriler: Korozyon, Potansiyodinamik polarizasyon, Elektrokimyasal empedans spektroskopisi, SEM, XRD, Kaplama teknolojileri
+Diller: İngilizce C1
+Hedef: Korozyon ve yüzey kaplamaları alanında tez çalışmamı tamamlayacak deneysel bir projede yer almak istiyorum.
+Tanıtım: Metalurji ve malzeme mühendisliği yüksek lisans öğrencisiyim; korozyon laboratuvarında çalışıyorum.
+Eğitim: Lisans, Metalurji ve Malzeme Mühendisliği, İstanbul Teknik Üniversitesi (2019 – 2024)
+Eğitim: Yüksek lisans, Metalurji ve Malzeme Mühendisliği, İstanbul Teknik Üniversitesi (2024 – devam); tez: Magnezyum alaşımlarında mikro ark oksidasyon kaplamalarının korozyon davranışı
+Deneyim: Araştırma asistanı, Korozyon ve yüzey işlemleri laboratuvarı (10/2024 – halen): Kaplamalı numunelerde potansiyodinamik polarizasyon ve EIS ölçümleri yapıyor, eşdeğer devre modellemesiyle sonuçları yorumluyorum.
+Deneyim: Ar-Ge stajyeri, Bir galvaniz kaplama tesisi (7/2023 – 8/2023): Tuz püskürtme testlerini yürüttüm, kaplama kalınlığı ölçümlerini raporladım.
+Proje: Paslanmaz çelikte çukurcuk korozyonu (2025): 316L numunelerde klorür derişiminin çukurcuk potansiyeline etkisini inceledim, SEM ile çukur morfolojisini analiz ettim.
+Proje: Sol-jel silika kaplamalar (2024): Alüminyum alaşımına sol-jel kaplama uygulayıp XRD ve EIS ile karakterize ettim.
+Sertifika: NACE CIP Level 1 (Kaplama Müfettişi), AMPP (2025)
+
+İLANLAR
+
+[E87]
+Isıl işlemin östenitik paslanmaz çeliklerde hassasiyet korozyonuna etkisi
+Çalışma şekli: Hibrit · Konum: İstanbul (Sarıyer) · Haftada 16 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Metalurji ve Malzeme Mühendisliği
+Gereksinimler: DL-EPR testi (Gerekli); EBSD (Gerekli); Gamry Echem Analyst (Tercih edilen); ImageJ (Tercih edilen)
+Açıklama: Kaynak ve ısıl işlem sonrasında tane sınırlarında oluşan krom karbürlerin taneler arası korozyona etkisini inceliyoruz. Ölçümler DL-EPR yöntemiyle yapılmakta, tane sınırı karakteri EBSD ile belirlenmektedir. Öğrenci numune hazırlama, ölçüm ve analizlerde görev alacak.
+
+[E86]
+Soğuk iş takım çeliklerinde kriyojenik işlemin aşınma direncine etkisi
+Çalışma şekli: Hibrit · Konum: Sakarya (Serdivan) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Metalurji ve Malzeme Mühendisliği
+Gereksinimler: Isıl işlem (Gerekli); Aşınma testleri (Gerekli); Mikrosertlik ölçümü (Gerekli); Metalografi (Tercih edilen)
+Açıklama: Takım çeliklerinde derin kriyojenik işlemin karbür çökelmesine ve aşınma direncine etkisini araştırıyoruz. Öğrenci numunelere ısıl işlem uygulayacak, aşınma testlerini yürütecek ve mikrosertlik ölçümleri yapacak. Haftada iki gün laboratuvarda çalışılır.
+
+[E85]
+Biyomedikal titanyum alaşımlarında anodik oksit kaplamaların korozyon davranışı
+Çalışma şekli: Uzaktan · Konum: İstanbul (Maslak) · Haftada 12 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Metalurji ve Malzeme Mühendisliği
+Gereksinimler: Kaplama teknolojileri (Gerekli); Elektrokimyasal empedans spektroskopisi (Gerekli); Biyouyumluluk testleri (Gerekli); Temas açısı ölçümü (Tercih edilen)
+Açıklama: Ortopedik implantlarda kullanılan Ti6Al4V alaşımına uygulanan anodik oksit kaplamaların simüle vücut sıvısındaki davranışını inceliyoruz. Öğrenci mevcut elektrokimyasal ölçüm verilerini eşdeğer devre modelleriyle yorumlayacak ve kaplama parametreleriyle ilişkilendirecek. Veri analizi uzaktan yapılır.
+
+[E88]
+Atık lityum iyon pillerden hidrometalurjik metal geri kazanımı
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Metalurji ve Malzeme Mühendisliği
+Gereksinimler: Hidrometalurji (Gerekli); ICP-OES (Gerekli); XRD (Tercih edilen); SEM (Tercih edilen)
+Açıklama: Atık pillerin katot tozlarından kobalt, nikel ve lityumun liç ve çöktürme yöntemleriyle geri kazanılmasını araştırıyoruz. Öğrenci deney verilerinden liç kinetiğini modelleyecek, analiz sonuçlarını değerlendirecek ve literatür taraması yapacak. Veri analizi ağırlıklı olduğu için uzaktan yürütülür.

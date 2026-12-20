@@ -373,3 +373,10 @@ secrets.json
 
 # Gercek Gemini deneme araci: her calistirmada degisen sonuc dosyalari (arsiv klasorleri depoda kalir)
 tools/GercekGeminiDeneme/sonuc/sonuc.*
+
+# Eslestirme modelleri (buyuk dosyalar, repoya girmez)
+# Gömme modelleri (ONNX, GB boyutunda): depo kökündeki modeller/ klasöründe, git ve Docker dışında.
+/modeller/
+
+# Google gomme onbellegi (16 MB, yeniden uretilebilir)
+tools/EslestirmeDegerlendirme/sonuc/google_gomme_onbellek.jsonl

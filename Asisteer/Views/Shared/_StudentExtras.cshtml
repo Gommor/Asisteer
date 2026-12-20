@@ -1,0 +1,193 @@
+@model StudentProfileVm
+@*
+    Öğrencinin projeleri, sertifikaları ve dilleri. _CareerEditor ile aynı satır düzeni ve betiği kullanılır.
+    Bunlar eşleştirmede kanıt sayılır: projede kullanılan beceri ve sertifikanın becerisi ilanın gereksinimiyle karşılaştırılır.
+*@
+@{
+    string Err(string key) => ViewData.ModelState.TryGetValue(key, out var entry) ? entry.Errors.FirstOrDefault()?.ErrorMessage ?? "" : "";
+}
+<datalist id="dil-listesi">
+    @foreach (var d in new[] { "Türkçe", "İngilizce", "Almanca", "Fransızca", "İspanyolca", "İtalyanca", "Rusça", "Arapça", "Farsça", "Kürtçe", "Japonca", "Çince", "Korece" }) { <option value="@d"></option> }
+</datalist>
+
+<div class="career-block mt-4" data-career>
+    <h3 class="h5 mb-1">Projeler</h3>
+    <p class="text-muted small mb-3">Ders, kişisel ya da yarışma projeleri. Kullandığın becerileri yazarsan ilanlarla eşleşirken kanıt olarak gösterilir.</p>
+    <div data-career-list>
+        @for (var i = 0; i < Model.Projects.Count; i++)
+        {
+            var r = Model.Projects[i];
+        <div class="career-row" data-career-row>
+            <input type="hidden" name="Projects.index" value="@i" />
+            <div class="row g-2">
+                <div class="col-md-8">
+                    <label class="form-label small">Proje adı</label>
+                    <input class="form-control" name="Projects[@i].Title" value="@(r?.Title)" maxlength="@ProjectEntry.MaxTitle" placeholder="Akciğer röntgeninde zatürre sınıflandırması" />
+                    <span class="field-validation-error">@Err($"Projects[{i}].Title")</span>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Yıl (isteğe bağlı)</label>
+                    <input class="form-control" type="number" name="Projects[@i].Year" value="@(r?.Year)" min="@CareerForm.MinYear" max="@DateTime.UtcNow.Year" />
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small">Ne yaptın? (isteğe bağlı)</label>
+                    <textarea class="form-control" name="Projects[@i].Summary" rows="2" maxlength="@ProjectEntry.MaxSummary" placeholder="Keras ile transfer öğrenme kullanarak açık veri setinde sınıflandırma yaptım.">@(r?.Summary)</textarea>
+                </div>
+                <div class="col-md-7">
+                    <label class="form-label small">Kullandığın beceriler (virgülle)</label>
+                    <input class="form-control" name="Projects[@i].SkillsText" value="@(r?.SkillsText)" placeholder="Python, Keras" />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small">Bağlantı (isteğe bağlı)</label>
+                    <input class="form-control" name="Projects[@i].Url" value="@(r?.Url)" placeholder="https://github.com/…" />
+                    <span class="field-validation-error">@Err($"Projects[{i}].Url")</span>
+                </div>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+        </div>
+        }
+    </div>
+    <template data-career-template>
+        <div class="career-row" data-career-row>
+            <input type="hidden" name="Projects.index" value="__i__" />
+            <div class="row g-2">
+                <div class="col-md-8">
+                    <label class="form-label small">Proje adı</label>
+                    <input class="form-control" name="Projects[__i__].Title" value="" maxlength="@ProjectEntry.MaxTitle" placeholder="Akciğer röntgeninde zatürre sınıflandırması" />
+                    
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Yıl (isteğe bağlı)</label>
+                    <input class="form-control" type="number" name="Projects[__i__].Year" value="" min="@CareerForm.MinYear" max="@DateTime.UtcNow.Year" />
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small">Ne yaptın? (isteğe bağlı)</label>
+                    <textarea class="form-control" name="Projects[__i__].Summary" rows="2" maxlength="@ProjectEntry.MaxSummary" placeholder="Keras ile transfer öğrenme kullanarak açık veri setinde sınıflandırma yaptım."></textarea>
+                </div>
+                <div class="col-md-7">
+                    <label class="form-label small">Kullandığın beceriler (virgülle)</label>
+                    <input class="form-control" name="Projects[__i__].SkillsText" value="" placeholder="Python, Keras" />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small">Bağlantı (isteğe bağlı)</label>
+                    <input class="form-control" name="Projects[__i__].Url" value="" placeholder="https://github.com/…" />
+                    
+                </div>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+        </div>
+    </template>
+    <button type="button" class="btn btn-line btn-sm" data-career-add>+ Proje ekle</button>
+</div>
+
+<div class="career-block mt-4" data-career>
+    <h3 class="h5 mb-1">Sertifikalar</h3>
+    <p class="text-muted small mb-3">Kurs ve eğitim belgeleri. Bir beceriyi kanıtlıyorsa onu da yaz.</p>
+    <div data-career-list>
+        @for (var i = 0; i < Model.Certifications.Count; i++)
+        {
+            var r = Model.Certifications[i];
+        <div class="career-row" data-career-row>
+            <input type="hidden" name="Certifications.index" value="@i" />
+            <div class="row g-2">
+                <div class="col-md-5">
+                    <label class="form-label small">Belge adı</label>
+                    <input class="form-control" name="Certifications[@i].Name" value="@(r?.Name)" maxlength="@CertificationEntry.MaxText" placeholder="İyi Klinik Uygulamalar eğitimi" />
+                    <span class="field-validation-error">@Err($"Certifications[{i}].Name")</span>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Veren kurum (isteğe bağlı)</label>
+                    <input class="form-control" name="Certifications[@i].Issuer" value="@(r?.Issuer)" maxlength="@CertificationEntry.MaxText" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Yıl (isteğe bağlı)</label>
+                    <input class="form-control" type="number" name="Certifications[@i].Year" value="@(r?.Year)" min="@CareerForm.MinYear" max="@DateTime.UtcNow.Year" />
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small">Kanıtladığı beceri (isteğe bağlı)</label>
+                    <input class="form-control" name="Certifications[@i].Skill" value="@(r?.Skill)" maxlength="@CertificationEntry.MaxText" placeholder="Hücre kültürü" />
+                </div>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+        </div>
+        }
+    </div>
+    <template data-career-template>
+        <div class="career-row" data-career-row>
+            <input type="hidden" name="Certifications.index" value="__i__" />
+            <div class="row g-2">
+                <div class="col-md-5">
+                    <label class="form-label small">Belge adı</label>
+                    <input class="form-control" name="Certifications[__i__].Name" value="" maxlength="@CertificationEntry.MaxText" placeholder="İyi Klinik Uygulamalar eğitimi" />
+                    
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Veren kurum (isteğe bağlı)</label>
+                    <input class="form-control" name="Certifications[__i__].Issuer" value="" maxlength="@CertificationEntry.MaxText" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Yıl (isteğe bağlı)</label>
+                    <input class="form-control" type="number" name="Certifications[__i__].Year" value="" min="@CareerForm.MinYear" max="@DateTime.UtcNow.Year" />
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small">Kanıtladığı beceri (isteğe bağlı)</label>
+                    <input class="form-control" name="Certifications[__i__].Skill" value="" maxlength="@CertificationEntry.MaxText" placeholder="Hücre kültürü" />
+                </div>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+        </div>
+    </template>
+    <button type="button" class="btn btn-line btn-sm" data-career-add>+ Sertifika ekle</button>
+</div>
+
+<div class="career-block mt-4" data-career>
+    <h3 class="h5 mb-1">Diller</h3>
+    <p class="text-muted small mb-3">Yabancı dillerin ve düzeyin (A1–C2).</p>
+    <div data-career-list>
+        @for (var i = 0; i < Model.Languages.Count; i++)
+        {
+            var r = Model.Languages[i];
+        <div class="career-row" data-career-row>
+            <input type="hidden" name="Languages.index" value="@i" />
+            <div class="row g-2">
+                <div class="col-md-7">
+                    <label class="form-label small">Dil</label>
+                    <input class="form-control" name="Languages[@i].Name" value="@(r?.Name)" maxlength="40" list="dil-listesi" placeholder="İngilizce" />
+                    <span class="field-validation-error">@Err($"Languages[{i}].Name")</span>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small">Düzey</label>
+                    <select class="form-select" name="Languages[@i].Level">
+                        <option value="">Seç…</option>
+                        @foreach (var lv in LanguageEntry.Levels) { <option value="@lv" selected="@(r?.Level == lv)">@lv</option> }
+                    </select>
+                    <span class="field-validation-error">@Err($"Languages[{i}].Level")</span>
+                </div>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+        </div>
+        }
+    </div>
+    <template data-career-template>
+        <div class="career-row" data-career-row>
+            <input type="hidden" name="Languages.index" value="__i__" />
+            <div class="row g-2">
+                <div class="col-md-7">
+                    <label class="form-label small">Dil</label>
+                    <input class="form-control" name="Languages[__i__].Name" value="" maxlength="40" list="dil-listesi" placeholder="İngilizce" />
+                    
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small">Düzey</label>
+                    <select class="form-select" name="Languages[__i__].Level">
+                        <option value="">Seç…</option>
+                        @foreach (var lv in LanguageEntry.Levels) { <option value="@lv" >@lv</option> }
+                    </select>
+                    
+                </div>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm career-remove" data-career-remove>Kaldır</button>
+        </div>
+    </template>
+    <button type="button" class="btn btn-line btn-sm" data-career-add>+ Dil ekle</button>
+</div>

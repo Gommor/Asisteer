@@ -1,0 +1,93 @@
+ÖĞRENCİ PROFİLİ
+Burak Tezcan — Lisans mezunu, Elektrik-Elektronik Mühendisliği (Dokuz Eylül Üniversitesi)
+Şehir: İzmir (taşınmaya açık) · Haftada 20 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: Güç elektroniği, MATLAB, LTspice, PCB tasarımı, Elektrik motorları
+Diller: İngilizce B2
+Hedef: Güç elektroniği ve elektrikli araç şarj sistemleri alanında yüksek lisansa başlamadan önce araştırma deneyimi kazanmak istiyorum.
+Tanıtım: 2026 yılında elektrik-elektronik mühendisliğinden mezun oldum. Güç dönüştürücüleri ve motor sürücüleri üzerine çalışıyorum.
+Eğitim: Lisans, Elektrik-Elektronik Mühendisliği, Dokuz Eylül Üniversitesi (2022 – 2026)
+Deneyim: Ar-Ge stajyeri, Bir UPS ve invertör üreticisi (7/2025 – 9/2025): Boost dönüştürücü kartının test ölçümlerini yaptım, Simulink modelinde verim kayıplarını hesapladım.
+Proje: 3 kW çift aktif köprü DC-DC dönüştürücü (2026): Bitirme projesinde faz kaydırmalı kontrolle çalışan dönüştürücüyü Simulink'te modelledim, düşük güçlü prototipini kurup PCB'sini tasarladım.
+Proje: BLDC motor için alan yönlendirmeli kontrol simülasyonu (2025): Elektrik makineleri dersi kapsamında FOC algoritmasını MATLAB'da uyguladım ve hız tepkisini karşılaştırdım.
+
+İLANLAR
+
+[E41]
+Elektrikli araç tahrik sistemleri için motor sürücü test düzeneği
+Çalışma şekli: Hibrit · Konum: Bursa (Nilüfer) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Makine Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Elektrik motorları (Gerekli); MATLAB/Simulink (Gerekli); Güç elektroniği (Tercih edilen); LabVIEW (Tercih edilen); SolidWorks (Tercih edilen)
+Açıklama: Elektrikli hafif ticari araçlar için geliştirilen sürekli mıknatıslı senkron motorun sürücüsünü test edecek bir dinamometre düzeneği kuruyoruz. Öğrenci düzeneğin mekanik tasarımı, motor ve sürücü modellemesi ya da veri toplama yazılımı alanlarından birinde görev alacak. Test çalışmaları Bursa'da yerinde, modelleme uzaktan yapılabilir.
+
+[E51]
+Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi
+Çalışma şekli: Uzaktan · Haftada 6 saat · 8 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Pazar araştırması (Gerekli); Sunum hazırlama (Gerekli); Proje yönetimi (Tercih edilen); İş modeli kanvası (Tercih edilen)
+Açıklama: Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.
+
+[E43]
+Giyilebilir EKG cihazı için analog ön uç ve sinyal işleme
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Analog devre tasarımı (Gerekli); Biyosinyal işleme (Gerekli); PCB tasarımı (Tercih edilen); MATLAB (Tercih edilen); Gömülü C (Tercih edilen)
+Açıklama: Uzun süreli ritim takibi için düşük güçlü, giyilebilir bir EKG kayıt cihazı geliştiriyoruz. Öğrenci enstrümantasyon yükselteci ve filtre katlarının tasarımı, PCB üretimi ve kayıtlarda gürültü giderme algoritmalarının geliştirilmesinde görev alacak. Donanım çalışmaları laboratuvarda yapılır.
+
+[E06]
+Düşük güçlü mikrodenetleyici ile titreşim izleme düğümü
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği
+Gereksinimler: Gömülü C (Gerekli); STM32 (Gerekli); Sayısal sinyal işleme (Tercih edilen); I2C/SPI haberleşme (Tercih edilen)
+Açıklama: Endüstriyel motorlarda kestirimci bakım için pille çalışan bir titreşim izleme düğümü geliştiriyoruz. Öğrenci STM32 tabanlı kartta ivmeölçerden veri okuma, sayısal filtreleme ve düşük güç modlarının yazılımını geliştirecek. Geliştirme kartları öğrenciye gönderilir, çalışma tamamen uzaktan yürütülür.
+
+[E52]
+Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama
+Çalışma şekli: Uzaktan · Haftada 6 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Teknik yazım (Gerekli); İngilizce (Gerekli); LaTeX (Tercih edilen); Kaynak yönetimi (Zotero) (Tercih edilen)
+Açıklama: Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.
+
+[E49]
+Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Veri analizi (Gerekli); Power BI (Tercih edilen); İstatistik (Tercih edilen)
+Açıklama: Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E50]
+Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Yaşam döngüsü değerlendirmesi (Gerekli); Excel (Gerekli); SimaPro (Tercih edilen); Sürdürülebilirlik raporlama (Tercih edilen)
+Açıklama: Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.
+
+[E08]
+Mikrodalga frekanslarında metayüzey tabanlı anten tasarımı
+Çalışma şekli: Hibrit · Konum: İstanbul (Sarıyer) · Haftada 18 saat · 24 hafta
+Aday düzeyi: Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği
+Gereksinimler: Elektromanyetik teori (Gerekli); CST Studio Suite (Gerekli); Anten tasarımı (Gerekli); MATLAB (Gerekli); HFSS (Tercih edilen); Vektör ağ analizörü (Tercih edilen)
+Açıklama: 5G ve uydu haberleşmesi için kazancı artırılmış, düşük profilli metayüzey antenler tasarlıyoruz. Öğrenci elektromanyetik benzetimler, parametrik optimizasyon ve üretilen prototiplerin yansımasız odada ölçümlerinde görev alacak. Ölçüm günleri laboratuvarda, benzetimler uzaktan yürütülür.
+
+[E05]
+Elektrikli araç şarj istasyonları için çift yönlü DC-DC dönüştürücü tasarımı
+Çalışma şekli: Hibrit · Konum: İzmir (Buca) · Haftada 15 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Elektrik-Elektronik Mühendisliği
+Gereksinimler: Güç elektroniği (Gerekli); MATLAB/Simulink (Gerekli); PCB tasarımı (Tercih edilen); LTspice (Tercih edilen)
+Açıklama: Araçtan şebekeye enerji aktarımını destekleyen, yüksek verimli çift yönlü bir DC-DC dönüştürücü topolojisi üzerinde çalışıyoruz. Öğrenci devrenin Simulink modelini kuracak, kontrol algoritmasını doğrulayacak ve düşük güçlü prototipin PCB tasarımına katkı verecek. Prototip testleri laboratuvarda, simülasyonlar uzaktan yapılabilir.
+
+[E07]
+Yüksek gerilim yalıtkanlarında kısmi boşalma ölçümü ve sınıflandırılması
+Çalışma şekli: Yerinde · Konum: Ankara (Etimesgut) · Haftada 12 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği
+Gereksinimler: Yüksek gerilim tekniği (Gerekli); Kısmi boşalma ölçümü (Gerekli); Osiloskop kullanımı (Tercih edilen)
+Açıklama: Kompozit yalıtkanlarda yaşlanmanın kısmi boşalma örüntülerine etkisini inceleyeceğiz. Öğrenci yüksek gerilim laboratuvarında ölçüm düzeneğinin kurulmasına, IEC 60270'e uygun ölçümlerin alınmasına ve verilerin raporlanmasına katılacak. Laboratuvar güvenliği nedeniyle çalışma yerinde yapılır.

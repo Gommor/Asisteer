@@ -155,6 +155,7 @@ public sealed class AccountDataService(AppDbContext db, TimeProvider time, ILogg
         await db.StudentCvs.Where(c => c.UserId == userId).ExecuteDeleteAsync(ct);
         await db.ListingSummaries.Where(x => x.StudentId == userId).ExecuteDeleteAsync(ct);
         await db.MatchResults.Where(x => x.StudentId == userId).ExecuteDeleteAsync(ct);
+        await db.MatchEvents.Where(x => x.StudentId == userId).ExecuteDeleteAsync(ct);
         await db.EmailVerifications.Where(x => x.UserId == userId).ExecuteDeleteAsync(ct);
         await db.VerificationRequests.Where(x => x.UserId == userId).ExecuteDeleteAsync(ct);
 

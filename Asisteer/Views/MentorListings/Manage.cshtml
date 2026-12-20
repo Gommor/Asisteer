@@ -73,13 +73,13 @@
                         var sp = a.Student.StudentProfile;
                         var fit = Model.Fits.TryGetValue(a.Id, out var f) ? f : ApplicantFit.None;
                         <tr>
-                            <td><a href="/akademisyen/basvurular/@a.Id">@(sp?.FullName ?? a.Student.Username)</a></td>
+                            <td><a href="/akademisyen/basvurular/@a.Id">@BlindReview.Name(l.BlindReview, a, sp?.FullName, a.Student.Username)</a></td>
                             <td>
                                 @if (sp is null) { <span>-</span> }
                                 else
                                 {
-                                    <span class="fit-name @FitScale.Css(fit.Band)">@FitScale.Label(fit.Band)</span>
-                                    <div class="small text-muted">@fit.SkillText</div>
+                                    <span class="fit-name @FitScale.Css(fit.Band)">@FitScale.Label(fit.Band)</span> <span class="small">@fit.Score.ToString("0")</span>
+                                    <div class="small text-muted">@fit.CountsText</div>
                                 }
                             </td>
                             <td>@(sp is null ? "-" : Labels.LevelLabel(sp.Stage, sp.Status))</td>

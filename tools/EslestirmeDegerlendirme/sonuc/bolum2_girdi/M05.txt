@@ -1,0 +1,46 @@
+ÖĞRENCİ PROFİLİ
+Kaan Yurdakul — Lisans öğrencisi, Makine Mühendisliği (Bursa Uludağ Üniversitesi)
+Şehir: Bursa · Haftada 10 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: ANSYS Fluent, Isı transferi, Akışkanlar mekaniği, SolidWorks, MATLAB
+Diller: İngilizce B2
+Hedef: Isı transferi ve hesaplamalı akışkanlar dinamiği konularında bir araştırma projesinde sayısal analiz yapmak istiyorum.
+Tanıtım: Makine mühendisliği 4. sınıf öğrencisiyim; termodinamik ve akışkanlar laboratuvarında öğrenci asistanıyım.
+Eğitim: Lisans, Makine Mühendisliği, Bursa Uludağ Üniversitesi (2023 – devam)
+Deneyim: Laboratuvar öğrenci asistanı, Termodinamik ve akışkanlar laboratuvarı (10/2025 – halen): Isı değiştirici ve boru akışı deney setlerinde ölçüm alınmasına yardım ediyor, deney föylerini güncelliyorum.
+Deneyim: Yaz stajyeri, Bir otomotiv yan sanayi firması (7/2025 – 8/2025): Radyatör prototiplerinin hava tarafı basınç düşümü testlerine katıldım.
+Proje: Kanatçıklı ısı alıcıda doğal taşınım analizi (2026): ANSYS Fluent ile farklı kanatçık aralıklarında sıcaklık dağılımını hesapladım, sonuçları korelasyonlarla karşılaştırdım.
+Proje: Boru içi akışta basınç kaybı deneyi (2025): Akışkanlar mekaniği dersinde deney verilerini MATLAB ile işleyip Moody diyagramıyla karşılaştırdım.
+
+İLANLAR
+
+[E64]
+Rüzgâr türbini dişli kutularında titreşim tabanlı arıza teşhisi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Makine Mühendisliği
+Gereksinimler: MATLAB (Gerekli); Mekanik titreşimler (Gerekli); Sinyal işleme (Tercih edilen); SolidWorks (Tercih edilen)
+Açıklama: Saha türbinlerinden toplanan ivmeölçer verilerinde dişli ve rulman arızalarının erken belirtilerini araştırıyoruz. Öğrenci titreşim sinyallerinden öznitelik çıkaracak, zarf analizi uygulayacak ve arıza sınıflarını karşılaştıracak. Dişli kutusu modeli için temel CAD bilgisi işe yarar.
+
+[E63]
+Eklemeli imalatla üretilecek kompakt ısı değiştiricinin çok disiplinli tasarımı
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Makine Mühendisliği
+Gereksinimler: STAR-CCM+ (Gerekli); Abaqus (Gerekli); CATIA (Tercih edilen); Parametrik tasarım (Tercih edilen)
+Açıklama: Gyroid yüzeyli kompakt bir ısı değiştiricinin hem termal-hidrolik performansını hem de basınç altındaki dayanımını birlikte inceliyoruz. Akış analizleri STAR-CCM+, yapısal analizler Abaqus ile yürütülmekte, geometri CATIA'da parametrik olarak üretilmektedir. Öğrenci analiz zincirinin otomasyonuna ve tasarım taramasına katkı verecek.
+
+[E62]
+Eklemeli imalat parçalarında yorulma odaklı topoloji optimizasyonu
+Çalışma şekli: Uzaktan · Haftada 16 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Makine Mühendisliği
+Gereksinimler: Altair OptiStruct (Gerekli); Yorulma analizi (Gerekli); Eklemeli imalat (Gerekli); SolidWorks (Tercih edilen); Topoloji optimizasyonu (Tercih edilen)
+Açıklama: Havacılık braketlerinin yalnızca statik değil yorulma yüklerini de hesaba katan topoloji optimizasyonuyla yeniden tasarlanmasını inceliyoruz. Öğrenci Altair OptiStruct ile optimizasyon çalışmalarını kuracak, sonuç geometrileri eklemeli imalata uygun hale getirecek ve yorulma ömrü tahminlerini karşılaştıracak. Çalışma uzaktan yürütülür.
+
+[E61]
+Elektrikli araç batarya paketinde hava soğutmanın CFD analizi
+Çalışma şekli: Uzaktan · Konum: Bursa (Nilüfer) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Makine Mühendisliği
+Gereksinimler: ANSYS Fluent (Gerekli); Isı transferi (Gerekli); Ağ oluşturma (meshing) (Gerekli); Python (Tercih edilen)
+Açıklama: Hafif ticari araç batarya modülünde hücreler arası sıcaklık farkını azaltacak kanal geometrilerini araştırıyoruz. Öğrenci farklı kanal tasarımları için ağ oluşturacak, ANSYS Fluent ile eşlenik ısı transferi analizlerini yürütecek ve sonuçları raporlayacak. Hesaplamalar üniversitenin uzak sunucusunda yapılır.

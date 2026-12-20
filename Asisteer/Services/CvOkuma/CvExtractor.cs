@@ -25,8 +25,13 @@ public sealed record CvLocalExtraction(
     /// <summary>Staj, iş ve görevler, zaman aralıklarıyla.</summary>
     public IReadOnlyList<ExperienceEntry> Experience { get; init; } = [];
 
+    public IReadOnlyList<ProjectEntry> Projects { get; init; } = [];
+    public IReadOnlyList<CertificationEntry> Certifications { get; init; } = [];
+    public IReadOnlyList<LanguageEntry> Languages { get; init; } = [];
+
     public bool HasAnyData =>
         Education.Count > 0
+        || Projects.Count > 0 || Certifications.Count > 0 || Languages.Count > 0
         || Experience.Count > 0
         ||
         !string.IsNullOrWhiteSpace(FullName)
@@ -348,6 +353,9 @@ public static partial class CvExtractor
         {
             Education = education,
             Experience = career.Experience,
+            Projects = ExtractProjects(sanitized),
+            Certifications = ExtractCertifications(sanitized),
+            Languages = ExtractLanguages(sanitized),
         };
     }
 

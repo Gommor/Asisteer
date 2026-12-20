@@ -1,0 +1,27 @@
+ÖĞRENCİ PROFİLİ
+Emre Çelik — Lisans mezunu, Makine Mühendisliği (Kocaeli Sanayi Üniversitesi)
+Şehir: Kocaeli (taşınmaya açık) · Haftada 25 saat · Çalışma şekli: Yerinde, Hibrit
+Beceriler: SolidWorks, ANSYS, CAD/CAM
+Diller: İngilizce B1
+Hedef: Otomotiv veya imalat sektöründe mekanik tasarım mühendisi olarak rol almak.
+Tanıtım: Makine mühendisliği mezunuyum. Sonlu elemanlar analizi ve katı modelleme konularında deneyimliyim.
+Eğitim: Lisans, Makine Mühendisliği, Kocaeli Sanayi Üniversitesi (2021 – 2025)
+Deneyim: Tasarım Mühendisi Adayı, OtoParça İmalat A.Ş. (2/2025 – 9/2025): SolidWorks ile mekanik aksam çizimleri yaptım, ANSYS ile gerilme analizleri gerçekleştirdim.
+
+İLANLAR
+
+[Y104]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Yerinde · Konum: Kars · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y509]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Yerinde · Konum: Erzurum · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.

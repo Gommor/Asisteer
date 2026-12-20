@@ -1,0 +1,98 @@
+ÖĞRENCİ PROFİLİ
+Can Öztürk — Lisans öğrencisi, Elektrik-Elektronik Mühendisliği (Dokuz Eylül Üniversitesi)
+Şehir: İzmir · Haftada 12 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: Arduino, STM32, C, PCB tasarımı, Altium Designer, Osiloskop kullanımı
+Diller: İngilizce B1
+Hedef: Gömülü sistemler ve sahada çalışan sensör cihazları üzerine uygulamalı bir proje arıyorum.
+Eğitim: Lisans, Elektrik-Elektronik Mühendisliği, Dokuz Eylül Üniversitesi (2023 – devam)
+Proje: LoRa ile haberleşen hava istasyonu (2026): STM32 tabanlı, güneş paneliyle beslenen bir istasyon tasarladım; verileri LoRa üzerinden ağ geçidine gönderiyor. Kartı Altium'da çizdim.
+
+İLANLAR
+
+[Y511]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen); Arduino (Tercih edilen); STM32 (Tercih edilen)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek.
+
+[Y653]
+Akıllı ev için enerji tüketimi ölçen priz
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen); FPGA (Gerekli)
+Açıklama: Ev aletlerinin anlık güç tüketimini ölçüp telefona gönderen bir akıllı priz prototipi geliştirilecek. Öğrenci gömülü yazılım ve devre denemelerinde çalışacak. Projede ayrıca FPGA bilgisi gerekecek.
+
+[Y406]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 17 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek.
+
+[Y793]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Yerinde · Konum: Trabzon · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek.
+
+[Y755]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen); FPGA (Gerekli)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek. Projede ayrıca FPGA bilgisi gerekecek.
+
+[Y344]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen); FPGA (Gerekli); Sinyal işleme (Gerekli)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek. Projede ayrıca FPGA ve Sinyal işleme bilgisi gerekecek.
+
+[Y869]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen); FPGA (Tercih edilen)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek. FPGA bilen adaylar tercih edilir.
+
+[Y184]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 26 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek.
+
+[Y644]
+Akıllı ev için enerji tüketimi ölçen priz
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen)
+Açıklama: Ev aletlerinin anlık güç tüketimini ölçüp telefona gönderen bir akıllı priz prototipi geliştirilecek. Öğrenci gömülü yazılım ve devre denemelerinde çalışacak.
+
+[Y819]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C++ (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek.
+
+[Y560]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek.

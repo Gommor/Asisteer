@@ -588,7 +588,7 @@ function initAccountMenu() {
 }
 
 function initSkillPicker(root) {
-    var catalogEl = root.querySelector("[data-skill-catalog]");
+    var catalogEl = root.querySelector("[data-skill-catalog]") || document.querySelector("[data-skill-catalog]");
     var valueInput = root.querySelector("[data-skill-value]");
     var deptSelect = document.querySelector(root.getAttribute("data-dept-select"));
     if (!catalogEl || !valueInput) return;

@@ -1,0 +1,339 @@
+ÖĞRENCİ PROFİLİ
+Mert Kaya — Lisans öğrencisi, Bilgisayar Mühendisliği (Hacettepe Üniversitesi)
+Şehir: Ankara · Haftada 15 saat · Çalışma şekli: Uzaktan, Hibrit, Yerinde
+Beceriler: Java, Spring Boot, React, PostgreSQL, REST API, Git, Docker
+Diller: İngilizce B1
+Hedef: Gerçek kullanıcısı olan bir web uygulamasında arka uç geliştirme tecrübemi artırmak istiyorum.
+Eğitim: Lisans, Bilgisayar Mühendisliği, Hacettepe Üniversitesi (2023 – devam)
+Deneyim: Yazılım stajyeri, Bir bankanın yazılım birimi (6/2026 – 9/2026): Spring Boot ile kredi başvuru servisine REST uç noktaları ekledim, birim testleri yazdım.
+Proje: Kulüp üyelik sistemi (2025): React ön yüz ve Spring Boot arka uçla üyelik ve aidat takibi yapan bir uygulama.
+
+İLANLAR
+
+[Y901]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); TypeScript (Gerekli)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var. Projede ayrıca TypeScript bilgisi gerekecek.
+
+[Y714]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); Python (Tercih edilen); PID ayarı (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y499]
+Kütüphane için ödünç alma ve rezervasyon sistemi
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); TypeScript (Gerekli)
+Açıklama: Üniversite kütüphanesinin kitap ödünç alma, rezervasyon ve gecikme bildirimlerini yöneten bir web uygulaması yazılacak. Öğrenci arka uç uç noktaları ve yönetim ekranlarını geliştirecek. Projede ayrıca TypeScript bilgisi gerekecek.
+
+[Y607]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y774]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); PLC programlama (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart. PLC programlama bilen adaylar tercih edilir.
+
+[Y837]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Projede ayrıca Kotlin bilgisi gerekecek.
+
+[Y348]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y170]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); TypeScript (Gerekli); GraphQL (Gerekli)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var. Projede ayrıca TypeScript ve GraphQL bilgisi gerekecek.
+
+[Y856]
+Depo içinde raf sayımı yapan mobil robot
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Bir lojistik deposunda rafları dolaşıp ürün sayan tekerlekli bir robotun yazılımı geliştirilecek. Öğrenci yol planlama ve sensör entegrasyonunda çalışacak.
+
+[Y112]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y227]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Kotlin bilen adaylar tercih edilir.
+
+[Y833]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Projede ayrıca Docker bilgisi gerekecek.
+
+[Y500]
+Belediye çağrı merkezi kayıtlarında konu sınıflandırma
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli)
+Açıklama: Belediyeye gelen vatandaş başvuru metinlerini konularına göre ayıran bir sistem kurulacak. Öğrenci veri hazırlama ve model denemelerinde çalışacak. Projede ayrıca Docker bilgisi gerekecek.
+
+[Y915]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y561]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 24 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y676]
+Depo içinde raf sayımı yapan mobil robot
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); PLC programlama (Gerekli)
+Açıklama: Bir lojistik deposunda rafları dolaşıp ürün sayan tekerlekli bir robotun yazılımı geliştirilecek. Öğrenci yol planlama ve sensör entegrasyonunda çalışacak. Projede ayrıca PLC programlama bilgisi gerekecek.
+
+[Y604]
+Kütüphane için ödünç alma ve rezervasyon sistemi
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversite kütüphanesinin kitap ödünç alma, rezervasyon ve gecikme bildirimlerini yöneten bir web uygulaması yazılacak. Öğrenci arka uç uç noktaları ve yönetim ekranlarını geliştirecek.
+
+[Y439]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 21 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y824]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); PLC programlama (Gerekli); Derin öğrenme (Gerekli)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart. Projede ayrıca PLC programlama ve Derin öğrenme bilgisi gerekecek.
+
+[Y649]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Yerinde · Konum: Van · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y182]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); PLC programlama (Gerekli)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart. Projede ayrıca PLC programlama bilgisi gerekecek.
+
+[Y417]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); HTML / CSS (Tercih edilen); JavaScript (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y399]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 20 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y846]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli); PyTorch (Gerekli)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Projede ayrıca Docker ve PyTorch bilgisi gerekecek.
+
+[Y674]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 30 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y215]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Docker bilen adaylar tercih edilir.
+
+[Y601]
+Kampüs içi kayıp eşya bildirme uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Öğrencilerin kampüste kaybettikleri ve buldukları eşyaları bildirebileceği bir mobil uygulama yazılacak. Öğrenci arayüz ve veri tabanı bağlantısını geliştirecek.
+
+[Y979]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: React Native (Gerekli); JavaScript (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama React Native ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y409]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli); Node.js (Gerekli)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Projede ayrıca Kotlin ve Node.js bilgisi gerekecek.
+
+[Y378]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 20 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y427]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y477]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); TypeScript (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var. TypeScript bilen adaylar tercih edilir.
+
+[Y541]
+Kampüs içi kayıp eşya bildirme uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli)
+Açıklama: Öğrencilerin kampüste kaybettikleri ve buldukları eşyaları bildirebileceği bir mobil uygulama yazılacak. Öğrenci arayüz ve veri tabanı bağlantısını geliştirecek. Projede ayrıca Kotlin bilgisi gerekecek.
+
+[Y140]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y341]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: R (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y925]
+Belediye çağrı merkezi kayıtlarında konu sınıflandırma
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Belediyeye gelen vatandaş başvuru metinlerini konularına göre ayıran bir sistem kurulacak. Öğrenci veri hazırlama ve model denemelerinde çalışacak.
+
+[Y614]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); Java (Tercih edilen); Spring Boot (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y923]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); Angular (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz Angular ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y356]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 15 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y588]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 29 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y617]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 29 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.

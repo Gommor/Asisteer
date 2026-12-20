@@ -79,6 +79,39 @@ public class ModerationController(AppDbContext db, NotificationService notes, Do
         public string? ProfileLink { get; init; }
     }
 
+    public sealed class MatchMetricsVm
+    {
+        public string Version { get; set; } = "";
+        public bool AllVersions { get; set; }
+        public MatchMetrics.Result Result { get; set; } = null!;
+        public int PublishedStudents { get; set; }
+        public int PublishedListings { get; set; }
+        public int MatchRows { get; set; }
+        public Dictionary<int, int> RowsByBand { get; set; } = [];
+    }
+
+    /// <summary>Eşleştirmenin çevrim içi göstergeleri: etikete göre huni, sıraya göre açılma, açık geri bildirim.</summary>
+    [Authorize(Roles = AdminRole), HttpGet("/yonetim/eslestirme")]
+    public async Task<IActionResult> MatchMetricsPage([FromServices] MatchService matches, bool tum = false)
+    {
+        var version = matches.CurrentVersion;
+        var q = db.MatchEvents.AsNoTracking();
+        if (!tum) q = q.Where(e => e.EngineVersion == version);
+        var events = await q.ToListAsync();
+        var rows = await db.MatchResults.AsNoTracking().Where(m => m.EngineVersion == version)
+            .GroupBy(m => m.Band).Select(g => new { g.Key, Count = g.Count() }).ToListAsync();
+        return View("MatchMetrics", new MatchMetricsVm
+        {
+            Version = version,
+            AllVersions = tum,
+            Result = MatchMetrics.Compute(events),
+            PublishedStudents = await db.StudentProfiles.CountAsync(p => p.PublishedAt != null),
+            PublishedListings = await db.Listings.CountAsync(l => l.Status == ListingStatus.Published),
+            MatchRows = rows.Sum(r => r.Count),
+            RowsByBand = rows.ToDictionary(r => r.Key, r => r.Count),
+        });
+    }
+
     [Authorize(Roles = AdminRole), HttpGet("/yonetim")]
     public async Task<IActionResult> Panel(string? q)
     {

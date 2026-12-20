@@ -13,7 +13,6 @@ public enum OutputReject
     DecisionLanguage,
     UngroundedSkill,
     PromptLeak,
-    NoValidIds,
 }
 
 /// <summary>Çıktı doğrulamasında yapılan düzeltmelerin ve reddin sayıları. Metin içeriği tutulmaz.</summary>
@@ -24,14 +23,13 @@ public sealed class OutputReport
     public int MarkupRemoved { get; set; }
     public int PlaceholdersRemoved { get; set; }
     public int UngroundedItems { get; set; }
-    public int InvalidIds { get; set; }
     public int TruncatedChars { get; set; }
     public bool GroundingSkipped { get; set; }
     public OutputReject Reject { get; set; }
 
     /// <summary>Günlüğe yazılacak, yalnızca sayılardan oluşan satır.</summary>
     public string ToLogString()
-        => $"reject={Reject} pii={Pii.Total} markup={MarkupRemoved} placeholders={PlaceholdersRemoved} guard={Guard.Total} ungrounded={UngroundedItems} invalidIds={InvalidIds} groundingSkipped={GroundingSkipped}";
+        => $"reject={Reject} pii={Pii.Total} markup={MarkupRemoved} placeholders={PlaceholdersRemoved} guard={Guard.Total} ungrounded={UngroundedItems} groundingSkipped={GroundingSkipped}";
 }
 
 public sealed record Validated<T>(T? Value, OutputReport Report) where T : class
@@ -78,7 +76,7 @@ public sealed class Grounding
 
 /// <summary>
 /// Model çıktısını ekrana ve profile gitmeden önce doğrular: JSON/şema, uzunluk, kişisel veri sızıntısı,
-/// HTML ve bağlantı, karar dili, uydurma beceri ve sıralamada yabancı kimlik. Başarısız çıktı reddedilir.
+/// HTML ve bağlantı, karar dili, uydurma beceri. Başarısız çıktı reddedilir.
 /// </summary>
 public static class LlmOutputGuard
 {
@@ -531,6 +529,105 @@ public static class LlmOutputGuard
         return list;
     }
 
+    /// <summary>CV'nin projeleri, sertifikaları ve dilleri (ikinci çağrı). Her öğe belgede geçmeli.</summary>
+    public static Validated<CvSuggestion> ValidateCvExtras(string? raw, string? cvText, string? nonce = null)
+    {
+        var report = new OutputReport();
+        using var doc = ParseObject(raw);
+        if (doc is null) return Fail<CvSuggestion>(report, OutputReject.NotJson);
+        var root = doc.RootElement;
+        if (LeaksPrompt(root.GetRawText(), nonce)) return Fail<CvSuggestion>(report, OutputReject.PromptLeak);
+        var grounding = cvText is null ? null : new Grounding([cvText]);
+        if (grounding is null) report.GroundingSkipped = true;
+        return new Validated<CvSuggestion>(new CvSuggestion("", "", "", [], "")
+        {
+            Projects = ValidateProjects(root, grounding, report),
+            Certifications = ValidateCertifications(root, grounding, report),
+            Languages = ValidateLanguages(root, grounding, report),
+        }, report);
+    }
+
+    /// <summary>Projeler: ad belgede geçmeli; beceriler tek tek belgede geçmeli (uydurma beceri atılır).</summary>
+    private static List<ProjectEntry> ValidateProjects(JsonElement root, Grounding? grounding, OutputReport report)
+    {
+        var list = new List<ProjectEntry>();
+        if (!root.TryGetProperty("projects", out var arr) || arr.ValueKind != JsonValueKind.Array) return list;
+        foreach (var item in arr.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object) continue;
+            var title = GroundedField(Str(item, "title"), ProjectEntry.MaxTitle, grounding, report);
+            if (title.Length < 2) continue;
+            var summary = CleanOutput(Str(item, "summary"), report, known: null, ProjectEntry.MaxSummary);
+            if (HasDecisionLanguage(summary)) summary = "";
+            var skills = new List<string>();
+            if (item.TryGetProperty("skills", out var sk) && sk.ValueKind == JsonValueKind.Array)
+                foreach (var s in sk.EnumerateArray())
+                {
+                    var v = s.ValueKind == JsonValueKind.String ? CleanField(s.GetString() ?? "", 40, report, known: null) : "";
+                    if (v.Length < 1) continue;
+                    if (grounding is not null && !grounding.Supports(v)) { report.UngroundedItems++; continue; }
+                    if (!skills.Contains(v, StringComparer.OrdinalIgnoreCase)) skills.Add(v);
+                    if (skills.Count >= ProjectEntry.MaxSkills) break;
+                }
+            list.Add(new ProjectEntry { Title = title, Summary = summary.Length == 0 ? null : summary, Skills = skills, Year = Year(item, "year", grounding, report) });
+            if (list.Count >= ProjectEntry.MaxEntries) break;
+        }
+        return list;
+    }
+
+    private static List<CertificationEntry> ValidateCertifications(JsonElement root, Grounding? grounding, OutputReport report)
+    {
+        var list = new List<CertificationEntry>();
+        if (!root.TryGetProperty("certifications", out var arr) || arr.ValueKind != JsonValueKind.Array) return list;
+        foreach (var item in arr.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object) continue;
+            var name = GroundedField(Str(item, "name"), CertificationEntry.MaxText, grounding, report);
+            if (name.Length < 2) continue;
+            var issuer = GroundedField(Str(item, "issuer"), CertificationEntry.MaxText, grounding, report);
+            var skill = GroundedField(Str(item, "skill"), CertificationEntry.MaxText, grounding, report);
+            list.Add(new CertificationEntry
+            {
+                Name = name,
+                Issuer = issuer.Length == 0 ? null : issuer,
+                Year = Year(item, "year", grounding, report),
+                Skill = skill.Length == 0 ? null : skill,
+            });
+            if (list.Count >= CertificationEntry.MaxEntries) break;
+        }
+        return list;
+    }
+
+    // Dil adı Türkçe döner; CV İngilizce olabilir. Belgede Türkçe ya da İngilizce adı geçmeli.
+    private static readonly Dictionary<string, string[]> LanguageNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Türkçe"] = ["turkce", "turkish"], ["İngilizce"] = ["ingilizce", "english"], ["Almanca"] = ["almanca", "german", "deutsch"],
+        ["Fransızca"] = ["fransizca", "french"], ["İspanyolca"] = ["ispanyolca", "spanish"], ["İtalyanca"] = ["italyanca", "italian"],
+        ["Rusça"] = ["rusca", "russian"], ["Arapça"] = ["arapca", "arabic"], ["Farsça"] = ["farsca", "persian", "farsi"],
+        ["Kürtçe"] = ["kurtce", "kurdish"], ["Japonca"] = ["japonca", "japanese"], ["Çince"] = ["cince", "chinese", "mandarin"],
+        ["Korece"] = ["korece", "korean"], ["Yunanca"] = ["yunanca", "greek"], ["Bulgarca"] = ["bulgarca", "bulgarian"],
+    };
+
+    private static List<LanguageEntry> ValidateLanguages(JsonElement root, Grounding? grounding, OutputReport report)
+    {
+        var list = new List<LanguageEntry>();
+        if (!root.TryGetProperty("languages", out var arr) || arr.ValueKind != JsonValueKind.Array) return list;
+        foreach (var item in arr.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object) continue;
+            var raw = Str(item, "name").Trim();
+            var name = LanguageNames.Keys.FirstOrDefault(k => string.Equals(k, raw, StringComparison.OrdinalIgnoreCase));
+            if (name is null) { report.UngroundedItems++; continue; }
+            if (grounding is not null && !LanguageNames[name].Any(w => HasWord(grounding.Corpus, w))) { report.UngroundedItems++; continue; }
+            var levelRaw = Str(item, "level").Trim();
+            var level = LanguageEntry.Levels.FirstOrDefault(l => string.Equals(l, levelRaw, StringComparison.OrdinalIgnoreCase)) ?? "";
+            if (list.Any(x => x.Name == name)) continue;
+            list.Add(new LanguageEntry { Name = name, Level = level });
+            if (list.Count >= LanguageEntry.MaxEntries) break;
+        }
+        return list;
+    }
+
     /// <summary>Yıl 1950 ile gelecek 7 yıl arasında olmalı ve belgede yazılı olmalı; değilse boş.</summary>
     private static int? Year(JsonElement item, string name, Grounding? grounding, OutputReport report)
     {
@@ -558,9 +655,21 @@ public static class LlmOutputGuard
         static string Key(string v) => new(PromptGuard.Fold(v).Where(char.IsLetter).ToArray());
         var known = Catalog.AcademicTitles.FirstOrDefault(t => Key(t) == Key(s));
         // Unvan kısaltmalardan oluştuğu için kelime kökü eşleşmesi yetmez: harfleri belgede bitişik geçmeli ("Prof.Dr." = "Prof. Dr.").
-        if (grounding is not null && !Key(grounding.Corpus).Contains(Key(s), StringComparison.Ordinal)) { report.UngroundedItems++; return ""; }
+        // İngilizce CV'de anlamı kesin olan unvanın Türkçe karşılığı da kabul edilir ("Assistant Professor" → "Dr. Öğr. Üyesi").
+        // "Lecturer" gibi ülkeye göre anlamı değişen unvanların karşılığı yoktur; hoca listeden kendisi seçer.
+        if (grounding is not null && !Key(grounding.Corpus).Contains(Key(s), StringComparison.Ordinal)
+            && !(known is not null && EnglishTitles.TryGetValue(known, out var en) && en.IsMatch(grounding.Corpus)))
+        { report.UngroundedItems++; return ""; }
         return known ?? s;
     }
+
+    private static readonly Dictionary<string, Regex> EnglishTitles = new()
+    {
+        ["Prof. Dr."] = new(@"(?<!(?:assistant|associate|adjunct|visiting|asst\.|assoc\.)\s+)\b(?:full\s+)?professor\b", RegexOptions.CultureInvariant, Timeout),
+        ["Doç. Dr."] = new(@"\bassociate\s+professor\b|\bassoc\.?\s*prof\b", RegexOptions.CultureInvariant, Timeout),
+        ["Dr. Öğr. Üyesi"] = new(@"\bassistant\s+professor\b|\basst\.?\s*prof\b", RegexOptions.CultureInvariant, Timeout),
+        ["Arş. Gör."] = new(@"\bresearch\s+assistant\b", RegexOptions.CultureInvariant, Timeout),
+    };
 
     /// <summary>İl listede olmalı ve belgede geçmeli.</summary>
     private static string ResolveCity(string raw, Grounding? grounding, OutputReport report)
@@ -703,33 +812,6 @@ public static class LlmOutputGuard
 
     private static int Int(JsonElement root, string name)
         => root.TryGetProperty(name, out var el) && el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out var n) ? n : 0;
-
-    // ---------------------------------------------------------------- sıralama
-
-    /// <summary>Yalnızca gönderilen ilan kimliklerinden oluşan sıra döner; yabancı ve tekrar eden kimlikler atılır.</summary>
-    public static Validated<IReadOnlyList<Guid>> ValidateRank(string? raw, IReadOnlyCollection<Guid> allowed)
-    {
-        var report = new OutputReport();
-        using var doc = ParseObject(raw);
-        if (doc is null) return Fail<IReadOnlyList<Guid>>(report, OutputReject.NotJson);
-        if (!doc.RootElement.TryGetProperty("order", out var arr) || arr.ValueKind != JsonValueKind.Array)
-            return Fail<IReadOnlyList<Guid>>(report, OutputReject.Schema);
-
-        var allowedSet = allowed.ToHashSet();
-        var seen = new HashSet<Guid>();
-        var ordered = new List<Guid>();
-        foreach (var item in arr.EnumerateArray())
-        {
-            if (item.ValueKind != JsonValueKind.String || !Guid.TryParse(item.GetString(), out var id) || !allowedSet.Contains(id) || !seen.Add(id))
-            {
-                report.InvalidIds++;
-                continue;
-            }
-            ordered.Add(id);
-        }
-        if (ordered.Count == 0) return Fail<IReadOnlyList<Guid>>(report, OutputReject.NoValidIds);
-        return new Validated<IReadOnlyList<Guid>>(ordered, report);
-    }
 
     // ---------------------------------------------------------------- yardımcılar
 

@@ -53,6 +53,11 @@ public class StudentProfileVm : ICareerForm
 
     /// <summary>Deneyim satırları: staj, iş ve görevler, zaman aralıklarıyla. Boş satırlar kaydedilmez.</summary>
     public List<ExperienceRowVm> Experiences { get; set; } = [];
+
+    /// <summary>Projeler, sertifikalar ve diller: yalnızca öğrenci; eşleştirmede kanıt olarak kullanılır.</summary>
+    public List<ProjectRowVm> Projects { get; set; } = [];
+    public List<CertificationRowVm> Certifications { get; set; } = [];
+    public List<LanguageRowVm> Languages { get; set; } = [];
 }
 
 public class MentorProfileVm : ICareerForm
@@ -147,15 +152,54 @@ public class ExperienceRowVm
     };
 }
 
+public class ProjectRowVm
+{
+    public string? Title { get; set; }
+    public string? Summary { get; set; }
+    /// <summary>Virgülle ayrılmış beceriler.</summary>
+    public string? SkillsText { get; set; }
+    public string? Url { get; set; }
+    public int? Year { get; set; }
+
+    public bool IsBlank => string.IsNullOrWhiteSpace(Title) && string.IsNullOrWhiteSpace(Summary) && string.IsNullOrWhiteSpace(SkillsText)
+        && string.IsNullOrWhiteSpace(Url) && Year is null;
+
+    public static ProjectRowVm From(ProjectEntry p) => new()
+    {
+        Title = p.Title, Summary = p.Summary, SkillsText = string.Join(", ", p.Skills), Url = p.Url, Year = p.Year,
+    };
+}
+
+public class CertificationRowVm
+{
+    public string? Name { get; set; }
+    public string? Issuer { get; set; }
+    public int? Year { get; set; }
+    public string? Skill { get; set; }
+
+    public bool IsBlank => string.IsNullOrWhiteSpace(Name) && string.IsNullOrWhiteSpace(Issuer) && Year is null && string.IsNullOrWhiteSpace(Skill);
+
+    public static CertificationRowVm From(CertificationEntry c) => new() { Name = c.Name, Issuer = c.Issuer, Year = c.Year, Skill = c.Skill };
+}
+
+public class LanguageRowVm
+{
+    public string? Name { get; set; }
+    public string? Level { get; set; }
+
+    public bool IsBlank => string.IsNullOrWhiteSpace(Name) && string.IsNullOrWhiteSpace(Level);
+
+    public static LanguageRowVm From(LanguageEntry l) => new() { Name = l.Name, Level = l.Level };
+}
+
 public class MatchCardVm
 {
     public Listing Listing { get; set; } = null!;
-    public List<string> Reasons { get; set; } = [];
 
-    /// <summary>Ölçüt başına açıklama satırları. Boşsa Reasons gösterilir.</summary>
-    public IReadOnlyList<FitLine> FitLines { get; set; } = [];
+    /// <summary>Eşleştirme raporu: etiket, özet ve gerekçeler.</summary>
+    public FitReport Report { get; set; } = null!;
 
-    /// <summary>0 çok uyumlu, 4 çok uyumsuz. Sıradaki yerine göre.</summary>
+    /// <summary>Uyum etiketi (<see cref="FitScale"/>).</summary>
     public int Fit { get; set; }
 }
 
@@ -164,18 +208,23 @@ public class StudentApplicationsVm
     public List<Application> Applications { get; set; } = [];
     public Dictionary<Guid, int> Unread { get; set; } = [];
     public Dictionary<Guid, DateTimeOffset> LastMessage { get; set; } = [];
+    /// <summary>Kabul edilmiş ve projesi başlamamış başvurular: "Katılmıyorum" gösterilir.</summary>
+    public HashSet<Guid> Declinable { get; set; } = [];
 }
 
 public class StudentDashboardVm
 {
     public StudentProfile Profile { get; set; } = null!;
     public List<MatchCardVm> Matches { get; set; } = [];
+    /// <summary>"Profilini güçlendir": başvurulabilir ilanlarda en sık eksik ya da kısmen kalan beceriler.</summary>
+    public IReadOnlyList<SkillGap> Gaps { get; set; } = [];
+    /// <summary>Öğrencinin önerilere verdiği güncel geri bildirim (Liked / Disliked).</summary>
+    public Dictionary<Guid, MatchEventKind> Feedback { get; set; } = [];
+    /// <summary>"Bana uygun değil" denip öneriden çıkarılan ilan sayısı.</summary>
+    public int HiddenCount { get; set; }
     public int Page { get; set; } = 1;
     public int TotalPages { get; set; } = 1;
     public int TotalCount { get; set; }
-
-    /// <summary>İstenen becerilerden hiçbiri öğrencide olmayan ilanlar: öneri sayılmaz, altta katlanmış gösterilir.</summary>
-    public List<MatchCardVm> Unmatched { get; set; } = [];
 
     /// <summary>Öğrenci beceri girmemişse uyum hesaplanamaz; sayfada beceri ekleme uyarısı çıkar.</summary>
     public bool HasSkills { get; set; } = true;

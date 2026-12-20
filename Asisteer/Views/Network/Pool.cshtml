@@ -11,6 +11,20 @@
         </div>
     </div>
     <form method="get" action="/akademisyen/aday-havuzu" class="panel row g-2 align-items-end">
+        @if (Model.MyListings.Count > 0)
+        {
+            <div class="col-12">
+                <label class="form-label" for="ilan">İlanıma göre sırala</label>
+                <select class="form-select" id="ilan" name="ilan">
+                    <option value="">İlan seçme (en son güncellenenler önce)</option>
+                    @foreach (var l in Model.MyListings)
+                    {
+                        <option value="@l.Id" selected="@(Model.ListingId == l.Id)">@l.Title</option>
+                    }
+                </select>
+                <p class="form-text mb-0">İlan seçersen yalnızca o ilana başvurabilecek adaylar, uyum puanına göre sıralanır ve kısa gerekçesi gösterilir.</p>
+            </div>
+        }
         <div class="col-md-4">
             <label class="form-label" for="beceri">Beceri ya da konu</label>
             <input class="form-control" id="beceri" name="beceri" value="@Model.Skill" placeholder="python, makine öğrenmesi" />
@@ -53,7 +67,7 @@
     {
         <div class="empty">
             <p class="mb-1"><strong>Bu ölçütlere uyan aday yok.</strong></p>
-            <p class="mb-0">Havuzda yalnızca kendi isteğiyle “Projelere açığım” diyen öğrenciler görünür. Filtreleri gevşetmeyi dene.</p>
+            <p class="mb-0">Havuzda yalnızca kendi isteğiyle “Projelere açığım” diyen öğrenciler görünür.@(Model.ListingId is not null ? " İlan seçiliyken yalnızca ilanın koşullarını (seviye, bölüm, şehir, çalışma şekli) karşılayanlar listelenir; kontenjanı dolan ilan için öneri hesaplanmaz." : "") Filtreleri gevşetmeyi dene.</p>
         </div>
     }
     else
@@ -63,10 +77,18 @@
             {
                 <div class="col-md-6 col-lg-4">
                     <article class="panel h-100 mb-0">
+                        @if (c.Band is int band)
+                        {
+                            <p class="mb-2"><span class="fit-name @FitScale.Css(band)">@FitScale.Label(band)</span> <strong class="ms-1">@c.Score?.ToString("0")</strong> <span class="small text-muted">/ 100</span></p>
+                        }
                         <p class="small-label mb-1">@c.Level@if (c.Verified) { <span class="verified-tick ms-1" title="Doğrulanmış hesap">✓ Doğrulanmış</span> }</p>
                         <h2 class="h6 mb-1">@c.Department</h2>
                         <p class="small text-muted mb-2">@c.University · @c.City · haftada @c.HoursPerWeek saat</p>
                         <div class="mb-2">@foreach (var s in c.Skills.Take(8)) { <span class="chip">@s</span> }</div>
+                        @if (c.FitLines.Count > 0)
+                        {
+                            <ul class="reasons small mb-2">@foreach (var r in c.FitLines) { <li>@r</li> }</ul>
+                        }
                         <p class="small pre-line">@c.Goal</p>
                         @if (c.Invited)
                         {
@@ -84,7 +106,7 @@
                                     <select class="form-select form-select-sm" id="ilan-@c.StudentId" name="ilan" required>
                                         @foreach (var l in Model.MyListings)
                                         {
-                                            <option value="@l.Id">@l.Title</option>
+                                            <option value="@l.Id" selected="@(Model.ListingId == l.Id)">@l.Title</option>
                                         }
                                     </select>
                                     <label class="form-label small mt-2" for="not-@c.StudentId">Kısa not (isteğe bağlı)</label>
@@ -102,7 +124,7 @@
             <nav class="d-flex justify-content-center gap-2 mt-4" aria-label="Sayfalar">
                 @for (var i = 1; i <= Model.TotalPages; i++)
                 {
-                    var url = $"/akademisyen/aday-havuzu?beceri={Uri.EscapeDataString(Model.Skill ?? "")}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}{(Model.VerifiedOnly ? "&dogrulanmis=true" : "")}&sayfa={i}";
+                    var url = $"/akademisyen/aday-havuzu?beceri={Uri.EscapeDataString(Model.Skill ?? "")}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&ilan={Model.ListingId}{(Model.VerifiedOnly ? "&dogrulanmis=true" : "")}&sayfa={i}";
                     <a class="btn btn-sm @(i == Model.Page ? "btn-brand" : "btn-quiet")" href="@url" aria-current="@(i == Model.Page ? "page" : null)">@i</a>
                 }
             </nav>

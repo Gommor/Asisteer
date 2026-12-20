@@ -1,0 +1,75 @@
+@model Asisteer.Controllers.ModerationController.MatchMetricsVm
+@{
+    ViewData["Title"] = "Eşleştirme göstergeleri";
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    string Pct(int part, int whole) => whole == 0 ? "–" : "%" + (100.0 * part / whole).ToString("0.#", tr);
+}
+<div class="container page">
+    <div class="page-head">
+        <div>
+            <h1 class="h2 mb-0">Eşleştirme göstergeleri</h1>
+            <p>Öneri listesinde gösterilen ilanların uyum etiketine göre ne kadar açıldığı, kaydedildiği, başvurulduğu ve kabul edildiği. Yalnızca sayılar; kişisel veri yok.</p>
+        </div>
+        <a class="btn btn-quiet" href="/yonetim">← Yönetim</a>
+    </div>
+
+    <div class="kpi-row">
+        <div class="kpi"><span class="kpi-num">@Model.PublishedStudents</span><span class="kpi-label">yayındaki öğrenci profili</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.PublishedListings</span><span class="kpi-label">yayındaki ilan</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.MatchRows</span><span class="kpi-label">başvurulabilir eşleşme</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.Result.Pairs</span><span class="kpi-label">gösterilen öneri (öğrenci–ilan)</span></div>
+        <div class="kpi"><span class="kpi-num">@Model.Result.Events</span><span class="kpi-label">olay</span></div>
+    </div>
+
+    <p class="small text-muted">
+        Motor sürümü <code>@Model.Version</code>.
+        @if (Model.AllVersions) { <a href="/yonetim/eslestirme">Yalnızca bu sürüm</a> } else { <a href="/yonetim/eslestirme?tum=true">Bütün sürümler</a> }
+        · Eşleşmelerin etiket dağılımı: @string.Join(", ", MatchMetrics.AllBands.Select(b => $"{FitScale.Label(b)} {Model.RowsByBand.GetValueOrDefault(b)}"))
+    </p>
+
+    <section class="panel">
+        <h2 class="h5 mb-2">Etikete göre huni</h2>
+        <p class="small text-muted">Oranlar o etiketle gösterilen çiftlere göre. Etiketler doğruysa “Çok uyumlu” satırının başvuru oranı “Kısmen uyumlu”dan yüksek olmalı.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>Etiket</th><th>Gösterilen</th><th>Açılan</th><th>Kaydedilen</th><th>Başvurulan</th><th>Kabul edilen</th><th>👍</th><th>👎</th></tr></thead>
+                <tbody>
+                    @foreach (var r in Model.Result.Funnel)
+                    {
+                        <tr>
+                            <td><span class="fit-name @FitScale.Css(r.Band)">@FitScale.Label(r.Band)</span></td>
+                            <td>@r.Shown</td>
+                            <td>@r.Opened <span class="small text-muted">(@Pct(r.Opened, r.Shown))</span></td>
+                            <td>@r.Saved <span class="small text-muted">(@Pct(r.Saved, r.Shown))</span></td>
+                            <td>@r.Applied <span class="small text-muted">(@Pct(r.Applied, r.Shown))</span></td>
+                            <td>@r.Accepted <span class="small text-muted">(@Pct(r.Accepted, r.Shown))</span></td>
+                            <td>@r.Liked</td>
+                            <td>@r.Disliked</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="h5 mb-2">Sıraya göre açılma</h2>
+        <p class="small text-muted">Öneri listesindeki konum. Üstteki öneriler daha çok açılıyorsa sıralama kullanıcıya göre de anlamlı.</p>
+        @if (Model.Result.Ranks.Count == 0)
+        {
+            <p class="text-muted mb-0">Henüz gösterilen öneri yok.</p>
+        }
+        else
+        {
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Sıra</th><th>Gösterilen</th><th>Açılan</th></tr></thead>
+                <tbody>
+                    @foreach (var r in Model.Result.Ranks)
+                    {
+                        <tr><td>@r.Rank</td><td>@r.Shown</td><td>@r.Opened <span class="small text-muted">(@Pct(r.Opened, r.Shown))</span></td></tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+</div>

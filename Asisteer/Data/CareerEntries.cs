@@ -134,3 +134,42 @@ public static class StudyLevel
         _ => Stage.Undergraduate,
     };
 }
+
+/// <summary>Öğrencinin projesi (ders, kişisel, yarışma). Profilde JSON olarak saklanır; eşleştirmede kanıt olarak kullanılır.</summary>
+public sealed class ProjectEntry
+{
+    public const int MaxEntries = 10;
+    public const int MaxTitle = 160;
+    public const int MaxSummary = 400;
+    public const int MaxSkills = 10;
+
+    public string Title { get; set; } = "";
+    public string? Summary { get; set; }
+    /// <summary>Projede kullanılan beceriler (katalogdan ya da serbest).</summary>
+    public List<string> Skills { get; set; } = [];
+    public string? Url { get; set; }
+    public int? Year { get; set; }
+}
+
+/// <summary>Sertifika ya da kurs belgesi. İsteğe bağlı olarak bir beceriye bağlanır.</summary>
+public sealed class CertificationEntry
+{
+    public const int MaxEntries = 10;
+    public const int MaxText = 160;
+
+    public string Name { get; set; } = "";
+    public string? Issuer { get; set; }
+    public int? Year { get; set; }
+    /// <summary>Belgenin kanıtladığı beceri (ör. "İyi klinik uygulamalar"). Boş olabilir.</summary>
+    public string? Skill { get; set; }
+}
+
+/// <summary>Yabancı dil ve düzeyi: A1–C2 ya da "Anadil".</summary>
+public sealed class LanguageEntry
+{
+    public const int MaxEntries = 8;
+    public static readonly string[] Levels = ["A1", "A2", "B1", "B2", "C1", "C2", "Anadil"];
+
+    public string Name { get; set; } = "";
+    public string Level { get; set; } = "";
+}

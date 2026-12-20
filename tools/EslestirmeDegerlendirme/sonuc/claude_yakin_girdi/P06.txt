@@ -1,0 +1,179 @@
+ÖĞRENCİ PROFİLİ
+Zeynep Aydın — Lisans öğrencisi, Mekatronik Mühendisliği (Atılım Üniversitesi)
+Şehir: Ankara · Haftada 16 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: ROS, C++, Python, Kontrol sistemleri, MATLAB / Simulink, OpenCV, PID ayarı
+Diller: İngilizce B2
+Hedef: Otonom robotlar ve insansız araçlar için kontrol algoritmaları geliştirmek istiyorum.
+Tanıtım: Üniversitenin İHA takımında yazılım sorumlusuyum.
+Eğitim: Lisans, Mekatronik Mühendisliği, Atılım Üniversitesi (2023 – devam)
+Deneyim: Yazılım sorumlusu, Üniversite İHA takımı (10/2024 – halen): Teknofest yarışması için ROS üzerinde görev planlama ve görüntüyle hedef tespiti yazılımı geliştiriyoruz.
+
+İLANLAR
+
+[Y499]
+Kütüphane için ödünç alma ve rezervasyon sistemi
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); TypeScript (Gerekli)
+Açıklama: Üniversite kütüphanesinin kitap ödünç alma, rezervasyon ve gecikme bildirimlerini yöneten bir web uygulaması yazılacak. Öğrenci arka uç uç noktaları ve yönetim ekranlarını geliştirecek. Projede ayrıca TypeScript bilgisi gerekecek.
+
+[Y714]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); Python (Tercih edilen); PID ayarı (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y674]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 30 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y607]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y182]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); PLC programlama (Gerekli)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart. Projede ayrıca PLC programlama bilgisi gerekecek.
+
+[Y112]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y774]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); PLC programlama (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart. PLC programlama bilen adaylar tercih edilir.
+
+[Y378]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 20 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y604]
+Kütüphane için ödünç alma ve rezervasyon sistemi
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversite kütüphanesinin kitap ödünç alma, rezervasyon ve gecikme bildirimlerini yöneten bir web uygulaması yazılacak. Öğrenci arka uç uç noktaları ve yönetim ekranlarını geliştirecek.
+
+[Y614]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); Java (Tercih edilen); Spring Boot (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y923]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); Angular (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz Angular ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y477]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); TypeScript (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var. TypeScript bilen adaylar tercih edilir.
+
+[Y439]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 21 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y849]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Diyarbakır · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[Y824]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); PLC programlama (Gerekli); Derin öğrenme (Gerekli)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart. Projede ayrıca PLC programlama ve Derin öğrenme bilgisi gerekecek.
+
+[Y901]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); TypeScript (Gerekli)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var. Projede ayrıca TypeScript bilgisi gerekecek.
+
+[Y676]
+Depo içinde raf sayımı yapan mobil robot
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen); PLC programlama (Gerekli)
+Açıklama: Bir lojistik deposunda rafları dolaşıp ürün sayan tekerlekli bir robotun yazılımı geliştirilecek. Öğrenci yol planlama ve sensör entegrasyonunda çalışacak. Projede ayrıca PLC programlama bilgisi gerekecek.
+
+[Y617]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 29 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y856]
+Depo içinde raf sayımı yapan mobil robot
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Bir lojistik deposunda rafları dolaşıp ürün sayan tekerlekli bir robotun yazılımı geliştirilecek. Öğrenci yol planlama ve sensör entegrasyonunda çalışacak.
+
+[Y170]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen); TypeScript (Gerekli); GraphQL (Gerekli)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var. Projede ayrıca TypeScript ve GraphQL bilgisi gerekecek.
+
+[Y140]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.

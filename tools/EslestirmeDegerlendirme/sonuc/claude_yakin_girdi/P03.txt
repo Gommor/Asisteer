@@ -1,0 +1,180 @@
+ÖĞRENCİ PROFİLİ
+Elif Şahin — Lisans öğrencisi, Yazılım Mühendisliği (Ege Üniversitesi)
+Şehir: İzmir · Haftada 10 saat · Çalışma şekli: Uzaktan
+Beceriler: Python, Git
+Diller: İngilizce C1
+Hedef: Türkçe metinlerle çalışan dil modelleri üzerine araştırma yapmak, ileride yüksek lisansa devam etmek istiyorum.
+Tanıtım: Son sınıf öğrencisiyim. Bitirme projem Türkçe duygu analizi.
+Eğitim: Lisans, Yazılım Mühendisliği, Ege Üniversitesi (2023 – devam)
+Proje: Türkçe tweetlerde duygu analizi (2026): BERTurk modelini transformers kütüphanesiyle ince ayarladım; veri setini kendim etiketledim ve sonuçları F1 ile raporladım.
+Proje: Ders notlarından soru üreten sohbet botu (2026): Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama.
+
+İLANLAR
+
+[Y348]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y601]
+Kampüs içi kayıp eşya bildirme uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Öğrencilerin kampüste kaybettikleri ve buldukları eşyaları bildirebileceği bir mobil uygulama yazılacak. Öğrenci arayüz ve veri tabanı bağlantısını geliştirecek.
+
+[Y417]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); HTML / CSS (Tercih edilen); JavaScript (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y356]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 15 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y979]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: React Native (Gerekli); JavaScript (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama React Native ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y215]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Docker bilen adaylar tercih edilir.
+
+[Y427]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y561]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 24 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y500]
+Belediye çağrı merkezi kayıtlarında konu sınıflandırma
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli)
+Açıklama: Belediyeye gelen vatandaş başvuru metinlerini konularına göre ayıran bir sistem kurulacak. Öğrenci veri hazırlama ve model denemelerinde çalışacak. Projede ayrıca Docker bilgisi gerekecek.
+
+[Y588]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 29 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y399]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 20 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y833]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Projede ayrıca Docker bilgisi gerekecek.
+
+[Y837]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Projede ayrıca Kotlin bilgisi gerekecek.
+
+[Y541]
+Kampüs içi kayıp eşya bildirme uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli)
+Açıklama: Öğrencilerin kampüste kaybettikleri ve buldukları eşyaları bildirebileceği bir mobil uygulama yazılacak. Öğrenci arayüz ve veri tabanı bağlantısını geliştirecek. Projede ayrıca Kotlin bilgisi gerekecek.
+
+[Y409]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli); Node.js (Gerekli)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Projede ayrıca Kotlin ve Node.js bilgisi gerekecek.
+
+[Y341]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: R (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y925]
+Belediye çağrı merkezi kayıtlarında konu sınıflandırma
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Belediyeye gelen vatandaş başvuru metinlerini konularına göre ayıran bir sistem kurulacak. Öğrenci veri hazırlama ve model denemelerinde çalışacak.
+
+[Y104]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Yerinde · Konum: Kars · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y915]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y227]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Kotlin bilen adaylar tercih edilir.
+
+[Y846]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli); PyTorch (Gerekli)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Projede ayrıca Docker ve PyTorch bilgisi gerekecek.

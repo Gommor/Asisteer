@@ -1,0 +1,144 @@
+kaynak_profil,ilan,tur,degisiklik
+P01,Y133,saat_az,haftalık saat 12 → 17 (öğrenci 12)
+P01,Y154,eksik_tercih,+ Tercih edilen Docker (öğrencide yok)
+P01,Y185,aynisi,"temel ilan, değişiklik yok"
+P01,Y280,saat,haftalık saat 12 → 26 (öğrenci 12)
+P01,Y394,konu,"başka konu, aynı beceriler"
+P01,Y430,tercih_ekstra,"Tercih edilen olarak eklendi: Keras, OpenCV"
+P01,Y437,eksik_1,+ Gerekli Docker (öğrencide yok)
+P01,Y485,konu_eksik,başka konu + Gerekli Docker
+P01,Y502,eksik_2,"+ Gerekli Docker, SQL (öğrencide yok)"
+P01,Y677,yakin_beceri,"Python → R (yakın beceri, öğrencide yok)"
+P01,Y865,uzak,"yerinde, Erzurum (öğrenci İstanbul, taşınmaz)"
+P02,Y140,aynisi,"temel ilan, değişiklik yok"
+P02,Y170,eksik_2,"+ Gerekli TypeScript, GraphQL (öğrencide yok)"
+P02,Y378,saat_az,haftalık saat 15 → 20 (öğrenci 15)
+P02,Y477,eksik_tercih,+ Tercih edilen TypeScript (öğrencide yok)
+P02,Y499,konu_eksik,başka konu + Gerekli TypeScript
+P02,Y604,konu,"başka konu, aynı beceriler"
+P02,Y614,tercih_ekstra,"Tercih edilen olarak eklendi: Java, Spring Boot"
+P02,Y617,saat,haftalık saat 15 → 29 (öğrenci 15)
+P02,Y649,uzak,"yerinde, Van (öğrenci Ankara, taşınmaz)"
+P02,Y901,eksik_1,+ Gerekli TypeScript (öğrencide yok)
+P02,Y923,yakin_beceri,"React → Angular (yakın beceri, öğrencide yok)"
+P03,Y104,uzak,"yerinde, Kars (öğrenci İzmir, taşınmaz)"
+P03,Y215,eksik_tercih,+ Tercih edilen Docker (öğrencide yok)
+P03,Y341,yakin_beceri,"Python → R (yakın beceri, öğrencide yok)"
+P03,Y348,tercih_ekstra,Tercih edilen olarak eklendi: 
+P03,Y356,saat_az,haftalık saat 10 → 15 (öğrenci 10)
+P03,Y500,konu_eksik,başka konu + Gerekli Docker
+P03,Y561,saat,haftalık saat 10 → 24 (öğrenci 10)
+P03,Y833,eksik_1,+ Gerekli Docker (öğrencide yok)
+P03,Y846,eksik_2,"+ Gerekli Docker, PyTorch (öğrencide yok)"
+P03,Y915,aynisi,"temel ilan, değişiklik yok"
+P03,Y925,konu,"başka konu, aynı beceriler"
+P04,Y132,saat_az,haftalık saat 8 → 15 (öğrenci 10)
+P04,Y202,konu_eksik,başka konu + Gerekli Power BI
+P04,Y209,tercih_ekstra,"Tercih edilen olarak eklendi: R, SPSS"
+P04,Y289,yakin_beceri,"SQL → PostgreSQL (yakın beceri, öğrencide yok)"
+P04,Y295,aynisi,"temel ilan, değişiklik yok"
+P04,Y347,uzak,"yerinde, Hakkari (öğrenci Eskişehir, taşınmaz)"
+P04,Y454,eksik_1,+ Gerekli Power BI (öğrencide yok)
+P04,Y671,saat,haftalık saat 8 → 24 (öğrenci 10)
+P04,Y685,eksik_2,"+ Gerekli Power BI, ArcGIS (öğrencide yok)"
+P04,Y748,konu,"başka konu, aynı beceriler"
+P04,Y781,eksik_tercih,+ Tercih edilen Power BI (öğrencide yok)
+P05,Y184,saat,haftalık saat 12 → 26 (öğrenci 12)
+P05,Y344,eksik_2,"+ Gerekli FPGA, Sinyal işleme (öğrencide yok)"
+P05,Y406,saat_az,haftalık saat 12 → 17 (öğrenci 12)
+P05,Y511,tercih_ekstra,"Tercih edilen olarak eklendi: Arduino, STM32"
+P05,Y560,aynisi,"temel ilan, değişiklik yok"
+P05,Y644,konu,"başka konu, aynı beceriler"
+P05,Y653,konu_eksik,başka konu + Gerekli FPGA
+P05,Y755,eksik_1,+ Gerekli FPGA (öğrencide yok)
+P05,Y793,uzak,"yerinde, Trabzon (öğrenci İzmir, taşınmaz)"
+P05,Y819,yakin_beceri,"C → C++ (yakın beceri, öğrencide yok)"
+P05,Y869,eksik_tercih,+ Tercih edilen FPGA (öğrencide yok)
+P06,Y112,aynisi,"temel ilan, değişiklik yok"
+P06,Y182,eksik_1,+ Gerekli PLC programlama (öğrencide yok)
+P06,Y439,saat_az,haftalık saat 16 → 21 (öğrenci 16)
+P06,Y607,yakin_beceri,"C++ → C (yakın beceri, öğrencide yok)"
+P06,Y674,saat,haftalık saat 16 → 30 (öğrenci 16)
+P06,Y676,konu_eksik,başka konu + Gerekli PLC programlama
+P06,Y714,tercih_ekstra,"Tercih edilen olarak eklendi: Python, PID ayarı"
+P06,Y774,eksik_tercih,+ Tercih edilen PLC programlama (öğrencide yok)
+P06,Y824,eksik_2,"+ Gerekli PLC programlama, Derin öğrenme (öğrencide yok)"
+P06,Y849,uzak,"yerinde, Diyarbakır (öğrenci Ankara, taşınmaz)"
+P06,Y856,konu,"başka konu, aynı beceriler"
+P07,Y153,konu,"başka konu, aynı beceriler"
+P07,Y513,saat,haftalık saat 15 → 20 (öğrenci 6)
+P07,Y537,konu_eksik,başka konu + Gerekli CNC programlama
+P07,Y603,uzak,"yerinde, Samsun (öğrenci Eskişehir, taşınmaz)"
+P07,Y624,eksik_tercih,+ Tercih edilen CNC programlama (öğrencide yok)
+P07,Y806,eksik_1,+ Gerekli CNC programlama (öğrencide yok)
+P07,Y825,aynisi,"temel ilan, değişiklik yok"
+P07,Y895,tercih_ekstra,Tercih edilen olarak eklendi: MATLAB
+P07,Y896,eksik_2,"+ Gerekli CNC programlama, Python (öğrencide yok)"
+P07,Y927,saat_az,haftalık saat 15 → 11 (öğrenci 6)
+P07,Y993,yakin_beceri,"SolidWorks → CATIA (yakın beceri, öğrencide yok)"
+P08,Y136,eksik_tercih,+ Tercih edilen Geoteknik (öğrencide yok)
+P08,Y306,konu_eksik,başka konu + Gerekli Geoteknik
+P08,Y481,saat_az,haftalık saat 10 → 15 (öğrenci 10)
+P08,Y514,saat,haftalık saat 10 → 24 (öğrenci 10)
+P08,Y580,konu,"başka konu, aynı beceriler"
+P08,Y638,tercih_ekstra,"Tercih edilen olarak eklendi: AutoCAD, Betonarme tasarım"
+P08,Y705,eksik_2,"+ Gerekli Geoteknik, Fotogrametri (öğrencide yok)"
+P08,Y736,eksik_1,+ Gerekli Geoteknik (öğrencide yok)
+P08,Y834,uzak,"yerinde, Antalya (öğrenci Kocaeli, taşınmaz)"
+P08,Y904,aynisi,"temel ilan, değişiklik yok"
+P08,Y913,yakin_beceri,"SAP2000 → Tekla Structures (yakın beceri, öğrencide yok)"
+P09,Y152,tercih_ekstra,"Tercih edilen olarak eklendi: PCR, Jel elektroforezi"
+P09,Y322,uzak,"yerinde, Edirne (öğrenci Ankara, taşınmaz)"
+P09,Y364,aynisi,"temel ilan, değişiklik yok"
+P09,Y365,eksik_2,"+ Gerekli Akış sitometrisi, Biyoistatistik (öğrencide yok)"
+P09,Y472,konu_eksik,başka konu + Gerekli Akış sitometrisi
+P09,Y592,konu,"başka konu, aynı beceriler"
+P09,Y609,saat,haftalık saat 16 → 34 (öğrenci 20)
+P09,Y665,saat_az,haftalık saat 16 → 25 (öğrenci 20)
+P09,Y668,eksik_1,+ Gerekli Akış sitometrisi (öğrencide yok)
+P09,Y815,yakin_beceri,"qPCR → Dijital PCR (yakın beceri, öğrencide yok)"
+P09,Y848,eksik_tercih,+ Tercih edilen Akış sitometrisi (öğrencide yok)
+P13,Y171,konu,"başka konu, aynı beceriler"
+P13,Y199,konu_eksik,başka konu + Gerekli EEG
+P13,Y288,aynisi,"temel ilan, değişiklik yok"
+P13,Y384,eksik_1,+ Gerekli EEG (öğrencide yok)
+P13,Y554,tercih_ekstra,"Tercih edilen olarak eklendi: Anket tasarımı, R"
+P13,Y587,yakin_beceri,"PsychoPy → E-Prime (yakın beceri, öğrencide yok)"
+P13,Y745,eksik_tercih,+ Tercih edilen EEG (öğrencide yok)
+P13,Y782,eksik_2,"+ Gerekli EEG, Python (öğrencide yok)"
+P13,Y872,saat_az,haftalık saat 8 → 13 (öğrenci 8)
+P13,Y890,saat,haftalık saat 8 → 22 (öğrenci 8)
+P13,Y902,uzak,"yerinde, Van (öğrenci İstanbul, taşınmaz)"
+P14,Y114,eksik_tercih,+ Tercih edilen Python (öğrencide yok)
+P14,Y126,saat,haftalık saat 8 → 22 (öğrenci 8)
+P14,Y131,eksik_2,"+ Gerekli Python, Makine öğrenmesi (öğrencide yok)"
+P14,Y146,uzak,"yerinde, Hakkari (öğrenci Ankara, taşınmaz)"
+P14,Y166,yakin_beceri,"Stata → SAS (yakın beceri, öğrencide yok)"
+P14,Y283,konu_eksik,başka konu + Gerekli Python
+P14,Y301,aynisi,"temel ilan, değişiklik yok"
+P14,Y703,konu,"başka konu, aynı beceriler"
+P14,Y704,saat_az,haftalık saat 8 → 13 (öğrenci 8)
+P14,Y730,tercih_ekstra,"Tercih edilen olarak eklendi: EViews, Excel"
+P14,Y738,eksik_1,+ Gerekli Python (öğrencide yok)
+P19,Y277,saat_az,haftalık saat 12 → 17 (öğrenci 12)
+P19,Y284,saat,haftalık saat 12 → 26 (öğrenci 12)
+P19,Y386,eksik_tercih,+ Tercih edilen HPLC (öğrencide yok)
+P19,Y491,eksik_2,"+ Gerekli HPLC, Mikrobiyoloji (öğrencide yok)"
+P19,Y505,konu_eksik,başka konu + Gerekli HPLC
+P19,Y770,konu,"başka konu, aynı beceriler"
+P19,Y827,aynisi,"temel ilan, değişiklik yok"
+P19,Y909,yakin_beceri,"Numune hazırlama → Numune alma (yakın beceri, öğrencide yok)"
+P19,Y945,eksik_1,+ Gerekli HPLC (öğrencide yok)
+P19,Y950,uzak,"yerinde, Rize (öğrenci Konya, taşınmaz)"
+P19,Y963,tercih_ekstra,"Tercih edilen olarak eklendi: Titrasyon, Atık yönetimi"
+P20,Y227,eksik_tercih,+ Tercih edilen Kotlin (öğrencide yok)
+P20,Y399,saat_az,haftalık saat 10 → 20 (öğrenci 15)
+P20,Y409,eksik_2,"+ Gerekli Kotlin, Node.js (öğrencide yok)"
+P20,Y417,tercih_ekstra,"Tercih edilen olarak eklendi: HTML / CSS, JavaScript"
+P20,Y427,aynisi,"temel ilan, değişiklik yok"
+P20,Y509,uzak,"yerinde, Erzurum (öğrenci İstanbul, taşınmaz)"
+P20,Y541,konu_eksik,başka konu + Gerekli Kotlin
+P20,Y588,saat,haftalık saat 10 → 29 (öğrenci 15)
+P20,Y601,konu,"başka konu, aynı beceriler"
+P20,Y837,eksik_1,+ Gerekli Kotlin (öğrencide yok)
+P20,Y979,yakin_beceri,"Flutter → React Native (yakın beceri, öğrencide yok); Dart → JavaScript"

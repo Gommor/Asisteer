@@ -1,0 +1,27 @@
+ÖĞRENCİ PROFİLİ
+Mert Aydoğdu — Lisans öğrencisi, İnşaat Mühendisliği (Konya Teknik Üniversitesi)
+Şehir: Konya · Haftada 10 saat · Çalışma şekli: Yerinde, Hibrit
+Beceriler: SAP2000, AutoCAD
+Diller: İngilizce A2
+Hedef: Deprem mühendisliği alanında çalışmak istiyorum.
+Tanıtım: İnşaat mühendisliği 4. sınıf öğrencisiyim.
+Eğitim: Lisans, İnşaat Mühendisliği, Konya Teknik Üniversitesi (2023 – devam)
+Proje: Altı katlı betonarme konut binasının tasarımı (2026): Betonarme dersi projesinde binayı SAP2000'de modelleyip Türkiye Bina Deprem Yönetmeliği'ne göre deprem yüklerini hesapladım ve kolon-kiriş donatılarını boyutlandırdım.
+
+İLANLAR
+
+[E67]
+Depremde toprak dolgu barajların ve su iletim yapılarının davranışı
+Çalışma şekli: Hibrit · Konum: Konya (Meram) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: OpenSees (Gerekli); MIDAS GTS NX (Gerekli); QGIS (Tercih edilen); Python (Tercih edilen)
+Açıklama: Küçük ölçekli sulama barajlarının ve iletim kanallarının deprem yükleri altındaki davranışını doğrusal olmayan analizlerle inceliyoruz. Modeller OpenSees ve MIDAS GTS NX ile kurulmakta, haritalama QGIS ile yapılmaktadır. Öğrenci model kurulumu ve sonuçların derlenmesinde görev alacak.
+
+[E66]
+Çelik endüstri yapılarında deprem sonrası hasar tespiti ve güçlendirme
+Çalışma şekli: Hibrit · Konum: Konya (Selçuklu) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: SAP2000 (Gerekli); ETABS (Gerekli); Çelik yapılar (Gerekli); AutoCAD (Tercih edilen)
+Açıklama: Bölgedeki hafif çelik sanayi yapılarının deprem davranışını değerlendirip tipik güçlendirme çözümleri öneriyoruz. Öğrenci yapı modellerini kuracak, çelik birleşim detaylarını kontrol edecek ve çizimleri hazırlayacak. Ayda iki saha ziyareti yapılır.

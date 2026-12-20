@@ -1,0 +1,21 @@
+ÖĞRENCİ PROFİLİ
+Hakan Severcan — Yüksek lisans öğrencisi, Mekatronik Mühendisliği (Kocaeli Üniversitesi)
+Şehir: Kocaeli · Haftada 12 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: Kontrol teorisi, MATLAB/Simulink
+Diller: İngilizce B2
+Hedef: Endüstriyel otomasyon ve kontrol sistemleri alanında tezime katkı sağlayacak bir projede çalışmak istiyorum.
+Tanıtım: Mekatronik yüksek lisans öğrencisiyim; aynı zamanda bir otomasyon firmasında yarı zamanlı çalışıyorum.
+Eğitim: Lisans, Mekatronik Mühendisliği, Kocaeli Üniversitesi (2018 – 2023)
+Eğitim: Yüksek lisans, Mekatronik Mühendisliği, Kocaeli Üniversitesi (2024 – devam); tez: Elektro-pnömatik konumlandırma sistemlerinde kayan kipli kontrol
+Deneyim: Otomasyon mühendisi (yarı zamanlı), Bir endüstriyel otomasyon firması (9/2023 – halen): Siemens S7-1500 PLC'ler için TIA Portal'da program yazıyor, WinCC ile SCADA ekranları hazırlıyor ve pnömatik dolum hatlarını devreye alıyorum.
+Proje: Pnömatik silindirde konum kontrolü (2025): Oransal valfli düzenekte PID ve kayan kipli kontrolcüleri Simulink'te tasarlayıp deney düzeneğinde karşılaştırdım.
+
+İLANLAR
+
+[E82]
+Elektro-hidrolik servo eyleyicide konum kontrolü
+Çalışma şekli: Hibrit · Konum: Kocaeli (İzmit) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: Kontrol teorisi (Gerekli); MATLAB/Simulink (Gerekli); Hidrolik sistemler (Gerekli); Sistem tanılama (Tercih edilen)
+Açıklama: Bir elektro-hidrolik servo eyleyicinin konum kontrolü için doğrusal olmayan kontrolcüler tasarlıyoruz. Öğrenci sistem modelini çıkaracak, kontrolcüleri Simulink'te tasarlayacak ve deney düzeneğinde doğrulayacak. Haftada bir gün laboratuvarda çalışılır.

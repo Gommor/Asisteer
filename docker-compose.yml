@@ -30,6 +30,9 @@ services:
       Auth__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
       Auth__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
       Yonetim__Kullanicilar: ${ADMIN_USERNAMES:-}
+    # Eşleştirme modeli imaja girmez; depo kökündeki modeller/ klasörü salt okunur bağlanır (README, "Eşleştirme modeli").
+    volumes:
+      - ./modeller:/modeller:ro
 
 volumes:
   pgdata:

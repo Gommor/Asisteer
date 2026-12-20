@@ -1,0 +1,31 @@
+ÖĞRENCİ PROFİLİ
+Deniz Akbulut — Lisans mezunu, Biyomedikal Mühendisliği (Yeditepe Üniversitesi)
+Şehir: İstanbul (taşınmaya açık) · Haftada 18 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: Hücre kültürü, Biyomalzemeler, MTT testi, Floresan mikroskopi
+Diller: İngilizce C1
+Hedef: Doku mühendisliği ve biyomalzemeler alanında yüksek lisansa hazırlanırken laboratuvar deneyimimi artırmak istiyorum.
+Tanıtım: Biyomedikal mühendisliği mezunuyum; doku iskeleleri ve hücre-malzeme etkileşimi konularında çalıştım.
+Eğitim: Lisans, Biyomedikal Mühendisliği, Yeditepe Üniversitesi (2021 – 2025)
+Deneyim: Laboratuvar asistanı, Rejeneratif tıp araştırma merkezi (9/2025 – halen): Fibroblast ve osteoblast hücre hatlarının kültürünü yürütüyor, iskelelerde hücre canlılığı ve tutunma deneyleri yapıyorum.
+Deneyim: Yaz stajyeri, Bir ortopedik implant üreticisi (7/2024 – 8/2024): Titanyum implant yüzeylerinin pürüzlülük ölçümlerine ve steril paketleme süreç dokümantasyonuna katıldım.
+Proje: Elektroeğirme ile PCL/jelatin nanolif iskeleler (2025): Bitirme projesinde nanolif iskeleler üretip SEM ile lif çaplarını ölçtüm, MTT testiyle hücre canlılığını değerlendirdim.
+Proje: Hidrojel bazlı yara örtüsü (2024): Aljinat hidrojellerin şişme davranışını ve ilaç salımını inceledim.
+Sertifika: Hücre kültürü teknikleri kursu, Bir üniversite hastanesi araştırma merkezi (2024)
+
+İLANLAR
+
+[E79]
+Kardiyomiyosit kültürlerinde mikroelektrot dizisiyle elektriksel aktivite ölçümü
+Çalışma şekli: Hibrit · Konum: Ankara (Etimesgut) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: Mikroelektrot dizisi (MEA) (Gerekli); LabVIEW (Gerekli); ImageJ (Tercih edilen); Patch clamp (Tercih edilen)
+Açıklama: Biyomalzeme yüzeylerinde kültürlenen kalp kası hücrelerinin elektriksel aktivitesini mikroelektrot dizileriyle kaydediyoruz. Ölçüm düzeneği LabVIEW ile kontrol edilmekte, görüntüler ImageJ ile işlenmektedir. Öğrenci kayıt protokolünü yürütecek ve aksiyon potansiyeli parametrelerini çıkaracak.
+
+[E78]
+Hidrojel iskelelerde mezenkimal kök hücrelerin osteojenik farklılaşması
+Çalışma şekli: Hibrit · Konum: İstanbul (Ataşehir) · Haftada 14 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: Hücre kültürü (Gerekli); Floresan mikroskopi (Gerekli); qPCR (Gerekli); Reoloji (Tercih edilen); Biyomalzemeler (Tercih edilen)
+Açıklama: Farklı sertlikteki hidrojel iskelelerin kök hücre farklılaşmasına etkisini inceliyoruz. Öğrenci hücre kültürünü yürütecek, immünofloresan boyama ve gen ifadesi analizleri yapacak. Laboratuvarda haftada üç gün bulunmak gerekir.

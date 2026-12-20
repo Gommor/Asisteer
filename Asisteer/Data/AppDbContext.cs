@@ -12,6 +12,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Listing> Listings => Set<Listing>();
     public DbSet<Application> Applications => Set<Application>();
     public DbSet<MatchResult> MatchResults => Set<MatchResult>();
+    public DbSet<MatchEvent> MatchEvents => Set<MatchEvent>();
     public DbSet<ListingSummary> ListingSummaries => Set<ListingSummary>();
     public DbSet<Project> Projects => Set<Project>();
     public DbSet<CheckIn> CheckIns => Set<CheckIn>();
@@ -90,6 +91,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Ignore(x => x.Experience);
             e.Property(x => x.EducationJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
             e.Property(x => x.ExperienceJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
+            e.Ignore(x => x.Projects);
+            e.Ignore(x => x.Certifications);
+            e.Ignore(x => x.Languages);
+            e.Property(x => x.ProjectsJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
+            e.Property(x => x.CertificationsJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
+            e.Property(x => x.LanguagesJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
         });
 
         b.Entity<MentorProfile>(e =>
@@ -114,6 +121,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Ignore(x => x.IsOpenForApplications);
             e.HasOne(x => x.Mentor).WithMany().HasForeignKey(x => x.MentorId).OnDelete(DeleteBehavior.Restrict);
             e.Property(x => x.QuestionsJson).HasColumnType("jsonb");
+            e.Ignore(x => x.Requirements);
+            e.Ignore(x => x.Locations);
+            e.Ignore(x => x.LocationLabel);
+            e.Property(x => x.RequirementsJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
+            e.Property(x => x.LocationsJson).HasColumnType("jsonb").HasDefaultValueSql("'[]'::jsonb");
         });
 
         b.Entity<Application>(e =>
@@ -129,6 +141,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.HasKey(x => new { x.StudentId, x.ListingId });
             e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId);
+            e.Ignore(x => x.Report);
+            e.Property(x => x.ReportJson).HasColumnType("jsonb").HasDefaultValueSql("'{}'::jsonb");
+            e.Property(x => x.EngineVersion).HasMaxLength(20).HasDefaultValue("");
+            e.Property(x => x.Band).HasDefaultValue(Services.FitScale.None);
+        });
+
+        b.Entity<MatchEvent>(e =>
+        {
+            e.HasIndex(x => new { x.StudentId, x.At });
+            e.HasIndex(x => new { x.ListingId, x.Kind });
+            e.Property(x => x.EngineVersion).HasMaxLength(20);
         });
 
         b.Entity<ListingSummary>(e =>

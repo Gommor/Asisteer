@@ -25,7 +25,7 @@ public static class ListingSearch
     public static string LikePattern(string term) =>
         $"%{term.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_")}%";
 
-    public static IQueryable<Listing> Apply(IQueryable<Listing> query, string? q, string? city, WorkMode? mode, string? level, Compensation? pay)
+    public static IQueryable<Listing> Apply(IQueryable<Listing> query, string? q, string? city, WorkMode? mode, string? level, Compensation? pay, int? department = null)
     {
         var terms = Terms(q);
         if (terms.Count > 0)
@@ -44,16 +44,23 @@ public static class ListingSearch
                     .Matches(EF.Functions.PlainToTsQuery("turkish", text)));
             query = like.Union(fullText);
         }
-        if (!string.IsNullOrWhiteSpace(city)) query = query.Where(l => l.City == city);
+        // Birden çok şehirli ilan: ana şehir ya da konum listesindeki herhangi bir şehir.
+        if (!string.IsNullOrWhiteSpace(city))
+        {
+            var needle = System.Text.Json.JsonSerializer.Serialize(new[] { new { city } });
+            query = query.Where(l => l.City == city || EF.Functions.JsonContains(l.LocationsJson, needle));
+        }
         if (mode is not null) query = query.Where(l => l.WorkMode == mode);
         if (!string.IsNullOrWhiteSpace(level) && Labels.AllLevelKeys.Contains(level))
             query = query.Where(l => l.CandidateLevels.Contains(level));
         if (pay is not null) query = query.Where(l => l.Compensation == pay);
+        // Bölüm seçmeyen ilan her bölüme açıktır.
+        if (department is int d) query = query.Where(l => l.DepartmentIds.Count == 0 || l.DepartmentIds.Contains(d));
         return query;
     }
 
-    public static bool HasAnyFilter(string? q, string? city, WorkMode? mode, string? level, Compensation? pay) =>
-        Terms(q).Count > 0 || !string.IsNullOrWhiteSpace(city) || mode is not null || !string.IsNullOrWhiteSpace(level) || pay is not null;
+    public static bool HasAnyFilter(string? q, string? city, WorkMode? mode, string? level, Compensation? pay, int? department = null) =>
+        Terms(q).Count > 0 || !string.IsNullOrWhiteSpace(city) || mode is not null || !string.IsNullOrWhiteSpace(level) || pay is not null || department is not null;
 
     /// <summary>Kayıtlı aramanın okunur özeti: "python veri · İzmir · Uzaktan".</summary>
     public static string Describe(SavedSearch s)
@@ -64,6 +71,7 @@ public static class ListingSearch
         if (s.Mode is WorkMode m) parts.Add(m.Label());
         if (!string.IsNullOrWhiteSpace(s.Level)) parts.Add(Labels.LevelLabel(s.Level));
         if (s.Pay is Compensation c) parts.Add(c.Label());
+        if (s.DepartmentId is int d && Catalog.Departments.FirstOrDefault(x => x.Id == d) is { } dep) parts.Add(dep.Name);
         return parts.Count == 0 ? "Tüm ilanlar" : string.Join(" · ", parts);
     }
 }

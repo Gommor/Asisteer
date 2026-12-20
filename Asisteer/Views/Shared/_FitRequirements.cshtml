@@ -1,0 +1,16 @@
+@model FitReport
+@* Gereksinim satırları: ✓ tam, ~ kısmen, ✗ yok; her birinin kanıtı. Öğrenci ve akademisyen aynı tabloyu görür. *@
+@if (Model.Requirements.Count > 0)
+{
+    <ul class="fit-lines fit-reqs">
+        @foreach (var r in Model.Requirements.OrderBy(x => x.Importance))
+        {
+            var css = r.Mark switch { FitKind.Yes => "fit-yes", FitKind.Partial => "fit-partial", _ => "fit-no" };
+            var mark = r.Mark switch { FitKind.Yes => "✓", FitKind.Partial => "~", _ => "✗" };
+            <li class="@css">
+                <span class="fit-mark" aria-hidden="true">@mark</span>
+                <span><strong>@r.Skill</strong> <span class="small text-muted">· @r.ImportanceLabel</span><br /><span class="small">@(ViewData["Mentor"] is true ? FitWording.ThirdPerson(r.Evidence) : r.Evidence)</span></span>
+            </li>
+        }
+    </ul>
+}

@@ -8,42 +8,82 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class ListingsController(AppDbContext db, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs, NotificationService notes) : AppController
+public class ListingsController(AppDbContext db, ApplicationService applications, MatchService matches, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs, NotificationService notes) : AppController
 {
     private const int PageSize = 6;
 
     [HttpGet("/ilanlar")]
-    public async Task<IActionResult> Index(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, bool dogrulanmis = false, int sayfa = 1)
+    public async Task<IActionResult> Index(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, int? bolum, string? sira, bool dogrulanmis = false, int sayfa = 1)
     {
+        if (bolum is int b && !Catalog.Departments.Any(d => d.Id == b)) bolum = null;
         var query = ListingSearch.Apply(
             db.Listings.AsNoTracking().Where(l => l.Status == ListingStatus.Published || l.Status == ListingStatus.Full),
-            q, sehir, mod, seviye, ucret);
+            q, sehir, mod, seviye, ucret, bolum);
         if (dogrulanmis) query = query.Where(l => ((l.Mentor.EmailVerifiedAt != null && l.Mentor.VerifiedEmail != null) || l.Mentor.DocumentVerifiedAt != null));
+
+        StudentProfile? profile = null;
+        var stored = new Dictionary<Guid, MatchResult>();
+        if (IsStudent)
+        {
+            var uid = CurrentUserId;
+            profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).FirstOrDefaultAsync(p => p.UserId == uid);
+            if (profile?.PublishedAt is null) profile = null;
+            else stored = await matches.StoredAsync(uid);
+        }
+        // Sıra: yeni (varsayılan), uyum (yalnızca profili yayında öğrenci), son başvuru tarihi yakın olan önce.
+        sira = sira switch { "uyum" when profile is not null => "uyum", "son-tarih" => "son-tarih", _ => "yeni" };
 
         var total = await query.CountAsync();
         var pages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));
         sayfa = Math.Clamp(sayfa, 1, pages);
-        var items = await query
-            .OrderBy(l => l.Status == ListingStatus.Published ? 0 : 1).ThenByDescending(l => l.PublishedAt)
-            .Skip((sayfa - 1) * PageSize).Take(PageSize)
-            .Include(l => l.Mentor).ThenInclude(u => u.MentorProfile)
-            .ToListAsync();
+        List<Listing> items;
+        if (sira == "uyum")
+        {
+            // Saklanan puanlar başvurulabilir ilanlar içindir; satırı olmayan (başvurulamayan, dolu) ilanlar sona.
+            var all = await query.Select(l => new { l.Id, l.Status, l.PublishedAt }).ToListAsync();
+            var pageIds = all
+                .OrderBy(x => x.Status == ListingStatus.Published ? 0 : 1)
+                .ThenByDescending(x => stored.TryGetValue(x.Id, out var m) ? m.Score : -1)
+                .ThenByDescending(x => x.PublishedAt)
+                .Skip((sayfa - 1) * PageSize).Take(PageSize).Select(x => x.Id).ToList();
+            var byId = await db.Listings.AsNoTracking().Where(l => pageIds.Contains(l.Id))
+                .Include(l => l.Mentor).ThenInclude(u => u.MentorProfile).ToDictionaryAsync(l => l.Id);
+            items = pageIds.Where(byId.ContainsKey).Select(id => byId[id]).ToList();
+        }
+        else
+        {
+            var ordered = query.OrderBy(l => l.Status == ListingStatus.Published ? 0 : 1);
+            ordered = sira == "son-tarih"
+                ? ordered.ThenBy(l => l.ApplyBy == null).ThenBy(l => l.ApplyBy).ThenByDescending(l => l.PublishedAt)
+                : ordered.ThenByDescending(l => l.PublishedAt);
+            items = await ordered.Skip((sayfa - 1) * PageSize).Take(PageSize)
+                .Include(l => l.Mentor).ThenInclude(u => u.MentorProfile)
+                .ToListAsync();
+        }
 
         var saved = new HashSet<Guid>();
+        var reports = new Dictionary<Guid, FitReport>();
         if (IsStudent)
         {
             var uid = CurrentUserId;
             var ids = items.Select(i => i.Id).ToList();
             saved = (await db.SavedListings.AsNoTracking().Where(s => s.StudentId == uid && ids.Contains(s.ListingId))
                 .Select(s => s.ListingId).ToListAsync()).ToHashSet();
+            // Tüm ilanlar sayfası: her ilan görünür; uymayanda "Başvuramazsın" ya da "Düşük uyum" satırı.
+            // Saklanan rapor okunur (profil/ilan değişince yenilenir); yalnızca satırı olmayan ilan anında hesaplanır.
+            if (profile is not null)
+                foreach (var l in items)
+                    reports[l.Id] = matches.ReportOrStored(profile, l, stored);
         }
 
         return View(new ListingIndexVm
         {
-            Q = q, City = sehir, Mode = mod, Level = seviye, Pay = ucret, VerifiedOnly = dogrulanmis,
+            Q = q, City = sehir, Mode = mod, Level = seviye, Pay = ucret, Department = bolum, Sort = sira, VerifiedOnly = dogrulanmis,
+            CanSortByFit = profile is not null,
             Page = sayfa, TotalPages = pages, TotalCount = total, Items = items,
             SavedIds = saved,
-            CanSaveSearch = IsStudent && ListingSearch.HasAnyFilter(q, sehir, mod, seviye, ucret),
+            Reports = reports,
+            CanSaveSearch = IsStudent && ListingSearch.HasAnyFilter(q, sehir, mod, seviye, ucret, bolum),
         });
     }
 
@@ -80,7 +120,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
         if (IsStudent)
         {
             var uid = CurrentUserId;
-            var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == uid);
+            var profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).FirstOrDefaultAsync(p => p.UserId == uid);
             vm.StudentProfileReady = profile?.PublishedAt is not null;
             vm.Existing = await db.Applications.AsNoTracking().FirstOrDefaultAsync(a => a.ListingId == listing.Id && a.StudentId == uid);
             vm.IsSaved = await db.SavedListings.AsNoTracking().AnyAsync(s => s.StudentId == uid && s.ListingId == listing.Id);
@@ -90,12 +130,14 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             vm.StudentSkills = profile?.Skills ?? [];
             if (profile?.PublishedAt is not null)
             {
-                var ev = MatchService.Evaluate(profile, listing);
-                vm.Eligible = ev.Eligible;
-                vm.BlockReason = ev.BlockReason;
-                vm.Reasons = ev.Reasons;
-                vm.FitLines = MatchService.Explain(profile, listing);
-                if (ev.PassesFilters) vm.Fit = MatchService.FitBand(profile, listing);
+                var report = matches.Report(profile, listing);
+                vm.Report = report;
+                vm.Eligible = report.Eligible;
+                vm.BlockReason = report.BlockReason;
+                vm.Reasons = report.Strengths.ToList();
+                if (report.Eligible) vm.Fit = report.Band;
+                await matches.LogAsync(uid, listing.Id, MatchEventKind.Opened);
+                if (report.Eligible && (await matches.FeedbackAsync(uid)).TryGetValue(listing.Id, out var fb)) vm.Feedback = fb;
                 vm.HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == uid);
                 vm.LlmConsent = await LlmConsent.HasAsync(db, uid);
                 vm.Summary = await db.ListingSummaries.AsNoTracking()
@@ -105,6 +147,22 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             }
         }
         return View(vm);
+    }
+
+    /// <summary>"Bu ilan sana neden uyuyor?" bölümünün bilgisi, Gemini'ye verilecek düz metin olarak (puan yok).</summary>
+    internal static string StudentMatchText(FitReport rep)
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"genel: {rep.BandLabel}. {rep.Summary}");
+        if (rep.BlockReason is not null) sb.AppendLine($"koşul: {rep.BlockReason}");
+        foreach (var r in rep.Requirements)
+        {
+            var mark = r.Mark switch { FitKind.Yes => "var", FitKind.Partial => "kısmen", _ => "yok" };
+            sb.AppendLine($"- {r.Skill} ({r.ImportanceLabel}): {mark}; {r.Evidence}");
+        }
+        foreach (var x in rep.Strengths) sb.AppendLine($"güçlü yan: {x}");
+        foreach (var x in rep.Weaknesses) sb.AppendLine($"zayıf yan: {x}");
+        return sb.ToString().TrimEnd();
     }
 
     [Authorize(Roles = nameof(UserRole.Student)), HttpPost("/ilan/{slug}/ozet")]
@@ -144,15 +202,12 @@ public class ListingsController(AppDbContext db, ApplicationService applications
         {
             var result = await gemini.SummarizeListingAsync(
                 pdf,
-                new StudentBrief(
-                    Labels.LevelLabel(profile.Stage, profile.Status),
-                    profile.DepartmentLabel,
-                    string.Join(", ", profile.Skills),
-                    profile.Goal),
+                StudentBrief.From(profile),
                 listing.Title,
                 listing.Description,
                 string.Join(", ", listing.Skills),
-                known: KnownPersonalData.ForStudent(profile));
+                known: KnownPersonalData.ForStudent(profile),
+                matchReport: StudentMatchText(matches.Report(profile, listing)));
             var text = result.Value;
             FlashNotice(result.Info.Notice());
 
@@ -222,6 +277,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
         if (row is null)
         {
             db.SavedListings.Add(new SavedListing { StudentId = uid, ListingId = listing.Id });
+            db.MatchEvents.Add(await matches.NewEventAsync(uid, listing.Id, MatchEventKind.Saved));
             Flash("İlan kaydedildi. Kaydettiklerim sayfasından ulaşabilirsin.");
         }
         else
@@ -235,9 +291,10 @@ public class ListingsController(AppDbContext db, ApplicationService applications
 
     /// <summary>İlan listesindeki filtreleri kayıtlı arama olarak saklar.</summary>
     [Authorize(Roles = nameof(UserRole.Student)), HttpPost("/ilanlar/aramayi-kaydet")]
-    public async Task<IActionResult> SaveSearch(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, bool haftalik)
+    public async Task<IActionResult> SaveSearch(string? q, string? sehir, WorkMode? mod, string? seviye, Compensation? ucret, int? bolum, bool haftalik)
     {
-        if (!ListingSearch.HasAnyFilter(q, sehir, mod, seviye, ucret))
+        if (bolum is int b && !Catalog.Departments.Any(d => d.Id == b)) bolum = null;
+        if (!ListingSearch.HasAnyFilter(q, sehir, mod, seviye, ucret, bolum))
         {
             FlashError("Kaydetmek için önce en az bir filtre seç.");
             return Redirect("/ilanlar");
@@ -256,6 +313,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
             Mode = mod is WorkMode m && Enum.IsDefined(m) ? m : null,
             Level = !string.IsNullOrWhiteSpace(seviye) && Labels.AllLevelKeys.Contains(seviye) ? seviye : null,
             Pay = ucret is Compensation c && Enum.IsDefined(c) ? c : null,
+            DepartmentId = bolum,
         });
         if (haftalik)
             await db.Users.Where(u => u.Id == uid).ExecuteUpdateAsync(s => s.SetProperty(u => u.WeeklyDigest, true));

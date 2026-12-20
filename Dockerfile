@@ -17,6 +17,9 @@ ENV ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
 # Küçük (512 MB) makinelerde daha az bellek: sunucu modu çöp toplayıcı kapalı.
 ENV DOTNET_gcServer=0
 ENV PORT=8080
+# Gömme modeli imaja girmez (~2 GB). Sunucuda /modeller/turkish-e5 klasörüne bağlanır (volume);
+# yoksa eşleştirme anlamsal katman olmadan çalışır ve günlüğe uyarı yazılır.
+ENV Matching__ModelPath=/modeller/turkish-e5
 EXPOSE 8080
 # Servis PORT değişkeni verirse o portta dinler.
 ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://+:${PORT} exec dotnet Asisteer.dll"]

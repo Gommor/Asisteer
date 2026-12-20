@@ -1,0 +1,172 @@
+ÖĞRENCİ PROFİLİ
+Elif Şahin — Lisans öğrencisi, Yazılım Mühendisliği (Ege Üniversitesi)
+Şehir: İzmir · Haftada 10 saat · Çalışma şekli: Uzaktan
+Beceriler: Python, Git
+Diller: İngilizce C1
+Hedef: Türkçe metinlerle çalışan dil modelleri üzerine araştırma yapmak, ileride yüksek lisansa devam etmek istiyorum.
+Tanıtım: Son sınıf öğrencisiyim. Bitirme projem Türkçe duygu analizi.
+Eğitim: Lisans, Yazılım Mühendisliği, Ege Üniversitesi (2023 – devam)
+Proje: Türkçe tweetlerde duygu analizi (2026): BERTurk modelini transformers kütüphanesiyle ince ayarladım; veri setini kendim etiketledim ve sonuçları F1 ile raporladım.
+Proje: Ders notlarından soru üreten sohbet botu (2026): Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama.
+
+İLANLAR
+
+[I05]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak.
+
+[I15]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir.
+
+[I09]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak.
+
+[I06]
+Seralarda toprak nemi ve sıcaklık izleme için düşük güçlü sensör ağı
+Çalışma şekli: Hibrit · Konum: İzmir (Menemen) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektrik-Elektronik Mühendisliği, Mekatronik Mühendisliği, Bilgisayar Mühendisliği, Ziraat Mühendisliği
+Gereksinimler: Mikrodenetleyici programlama (Gerekli); C (Gerekli); IoT (Gerekli); PCB tasarımı (Tercih edilen)
+Açıklama: Menemen'deki deneme seralarına yerleştirilecek pille çalışan sensör düğümleri tasarlayacağız. Mikrodenetleyici yazılımı, kablosuz iletişim (LoRa) ve basit bir devre kartı tasarımı öğrencinin işi olacak. Sahada kurulum ve ölçüm için ayda birkaç kez seraya gidilecek.
+
+[I02]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[I10]
+Meme kanseri hücre hatlarında yeni bir bileşiğin gen ifadesine etkisi
+Çalışma şekli: Yerinde · Konum: Ankara (Sıhhiye) · Haftada 16 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Moleküler Biyoloji ve Genetik, Biyoloji, Eczacılık, Tıp
+Gereksinimler: Hücre kültürü (Gerekli); qPCR (Gerekli); Laboratuvar güvenliği (Gerekli); Western blot (Tercih edilen)
+Açıklama: Laboratuvarımızda sentezlenen bir bileşiğin MCF-7 ve MDA-MB-231 hücre hatlarındaki etkisini inceleyeceğiz. Hücre kültürü, RNA izolasyonu ve qPCR ile gen ifadesi ölçümü yapılacak; bulgular Western blot ile doğrulanacak. Laboratuvar çalışması olduğu için yerinde.
+
+[I13]
+Suriyeli kadınların çalışma hayatına katılımı: nitel bir alan araştırması
+Çalışma şekli: Hibrit · Konum: Gaziantep (Şahinbey), Hatay (Antakya) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Sosyoloji, Sosyal Hizmet, Antropoloji, Siyaset Bilimi ve Kamu Yönetimi, Psikoloji, Uluslararası İlişkiler
+Gereksinimler: Nitel araştırma (Gerekli); Derinlemesine görüşme (Gerekli); NVivo (Tercih edilen); Arapça (Tercih edilen)
+Açıklama: Gaziantep ve Hatay'da yaşayan Suriyeli kadınlarla derinlemesine görüşmeler yaparak çalışma hayatına katılımın önündeki engelleri inceleyeceğiz. Görüşme yapma, deşifre, NVivo ile kodlama ve rapor yazımında görev alınacak. Arapça bilmek görüşmelerde büyük kolaylık sağlar.
+
+[I11]
+Yoğun bakım hastalarında deliryum taraması: çok merkezli gözlemsel çalışma
+Çalışma şekli: Yerinde · Konum: İzmir (Bornova), İzmir (Karabağlar) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Hemşirelik, Tıp, Halk Sağlığı, Psikoloji
+Gereksinimler: Hasta verisi toplama (Gerekli); Ölçek uygulama (Gerekli); SPSS (Gerekli); İyi klinik uygulamalar (Tercih edilen)
+Açıklama: İzmir'deki iki hastanenin yoğun bakım ünitelerinde deliryum tarama ölçeğinin uygulanması ve verilerin toplanması için yardımcı araştırmacı arıyoruz. Hasta dosyalarından veri çıkarma, ölçek uygulama ve SPSS ile ön analiz yapılacak. Etik kurul onayı alınmıştır.
+
+[I14]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek.
+
+[I07]
+Küçük insansız hava aracı için görüntü tabanlı iniş kontrolü
+Çalışma şekli: Yerinde · Konum: Ankara (Yenimahalle) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: ROS (Gerekli); C++ (Gerekli); Kontrol sistemleri (Gerekli); OpenCV (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: Laboratuvardaki dört pervaneli araç için, yerdeki işareti kamerayla bulup otonom iniş yapan bir kontrol sistemi geliştireceğiz. ROS üzerinde çalışılacak, önce simülasyonda (Gazebo) sonra gerçek araçla deneme yapılacak. Uçuş denemeleri nedeniyle yerinde çalışma şart.
+
+[I16]
+Yapay zekâ sistemlerinde kişisel verilerin korunması: KVKK ve AB düzenlemeleri karşılaştırması
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Hukuk
+Gereksinimler: Hukuki araştırma (Gerekli); KVKK (Gerekli); İngilizce (Gerekli); Karşılaştırmalı hukuk (Tercih edilen)
+Açıklama: Türkiye'deki KVKK ile AB'nin GDPR ve Yapay Zekâ Yasası'nı otomatik karar verme ve profilleme açısından karşılaştıran bir kitap bölümü hazırlıyoruz. Mevzuat ve içtihat taraması, İngilizce kaynakların incelenmesi ve taslak metin yazımı yapılacak.
+
+[I17]
+İklim haberlerinin veri gazeteciliğiyle anlatılması
+Çalışma şekli: Hibrit · Konum: İstanbul (Kadıköy) · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Veri gazeteciliği (Gerekli); Haber yazımı (Gerekli); Veri görselleştirme (Gerekli); Excel (Tercih edilen)
+Açıklama: Türkiye'deki kuraklık ve aşırı sıcak verilerini kullanarak etkileşimli haber dosyaları hazırlayacağız. Veri bulma ve temizleme, grafik ve harita hazırlama, haber metni yazımı işin parçaları. Haftada bir gün fakültede ekiple çalışma var.
+
+[I12]
+Antibiyotik direnci genlerinin metagenomik verilerde taranması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: R (Gerekli); Genomik veri analizi (Gerekli); Linux (Gerekli); Bioconductor (Tercih edilen); Python (Tercih edilen)
+Açıklama: Atık su örneklerinden elde edilmiş açık erişimli metagenomik verilerde antibiyotik direnç genlerini tarayacağız. Analizler sunucuda Linux üzerinde, R/Bioconductor ve komut satırı araçlarıyla yapılacak. Tamamen uzaktan yürütülebilir.
+
+[I08]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak.
+
+[I04]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[I20]
+Tekstil atık sularında boyar madde gideriminde yeni bir adsorban
+Çalışma şekli: Yerinde · Konum: Konya (Selçuklu) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Çevre Mühendisliği, Kimya Mühendisliği, Kimya
+Gereksinimler: Su ve atık su arıtımı (Gerekli); Numune hazırlama (Gerekli); Laboratuvar güvenliği (Gerekli); UV-Vis spektroskopisi (Tercih edilen)
+Açıklama: Tarımsal atıklardan üretilen bir adsorbanla tekstil atık sularından boyar madde giderimini laboratuvar ölçeğinde deneyeceğiz. Numune hazırlama, kesikli adsorpsiyon deneyleri ve UV-Vis ile ölçüm yapılacak. Laboratuvar Konya'da, yerinde çalışılacak.
+
+[I01]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor.
+
+[I19]
+İlkokul matematiği için oyunlaştırılmış dijital materyal geliştirme
+Çalışma şekli: Uzaktan · Haftada 6 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Sınıf Öğretmenliği, Matematik Öğretmenliği, Eğitim Bilimleri, Okul Öncesi Öğretmenliği
+Gereksinimler: Materyal geliştirme (Gerekli); Öğretim tasarımı (Gerekli); Eğitim teknolojileri (Tercih edilen); Canva (Tercih edilen)
+Açıklama: İlkokul 3. ve 4. sınıf kesirler konusu için oyunlaştırılmış dijital etkinlikler tasarlayıp iki okulda uygulayacağız. Öğretim tasarımı, materyal hazırlama ve öğretmenlerle birlikte uygulama yapılacak. Toplantılar çevrim içi.
+
+[I03]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[I18]
+Bursa Hanlar Bölgesi'ndeki tarihi bir hanın rölöve ve restorasyon önerisi
+Çalışma şekli: Yerinde · Konum: Bursa (Osmangazi) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mimarlık, İç Mimarlık, Harita Mühendisliği
+Gereksinimler: Rölöve (Gerekli); AutoCAD (Gerekli); Restorasyon (Gerekli); Fotogrametri (Tercih edilen)
+Açıklama: Hanlar Bölgesi'ndeki bir yapının ölçümünü yapıp rölöve çizimlerini hazırlayacağız; malzeme ve bozulma analizinin ardından restorasyon önerisi geliştireceğiz. Ölçüm için fotogrametri kullanılacak, çizimler AutoCAD'de yapılacak. Saha çalışması nedeniyle yerinde.

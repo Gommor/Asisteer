@@ -1,0 +1,37 @@
+ÖĞRENCİ PROFİLİ
+Ece Yıldırım — Lisans öğrencisi, Biyomedikal Mühendisliği (Başkent Üniversitesi)
+Şehir: Ankara · Haftada 10 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: MATLAB, Biyosinyal işleme, EEG, Python
+Diller: İngilizce B2
+Hedef: Biyosinyal işleme ve makine öğrenmesi ile nörolojik verilerin analizi üzerine bir projede çalışmak istiyorum.
+Tanıtım: Biyomedikal mühendisliği 3. sınıf öğrencisiyim.
+Eğitim: Lisans, Biyomedikal Mühendisliği, Başkent Üniversitesi (2024 – devam)
+Deneyim: Gönüllü araştırma öğrencisi, Nörofizyoloji laboratuvarı (2/2026 – halen): EEG kayıtlarında artefakt temizleme ve bant gücü hesaplama betikleri yazıyorum.
+Proje: EKG'de aritmi tespiti (2026): Sinyal işleme dersinde MIT-BIH verilerinde R tepe tespiti yapıp basit bir sınıflandırıcı eğittim.
+Proje: EMG ile el hareketi tanıma (2025): Kol EMG sinyallerinden öznitelik çıkarıp scikit-learn ile hareket sınıflandırdım.
+
+İLANLAR
+
+[E79]
+Kardiyomiyosit kültürlerinde mikroelektrot dizisiyle elektriksel aktivite ölçümü
+Çalışma şekli: Hibrit · Konum: Ankara (Etimesgut) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: Mikroelektrot dizisi (MEA) (Gerekli); LabVIEW (Gerekli); ImageJ (Tercih edilen); Patch clamp (Tercih edilen)
+Açıklama: Biyomalzeme yüzeylerinde kültürlenen kalp kası hücrelerinin elektriksel aktivitesini mikroelektrot dizileriyle kaydediyoruz. Ölçüm düzeneği LabVIEW ile kontrol edilmekte, görüntüler ImageJ ile işlenmektedir. Öğrenci kayıt protokolünü yürütecek ve aksiyon potansiyeli parametrelerini çıkaracak.
+
+[E80]
+Alt ekstremite protez soketlerinde basınç dağılımının incelenmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: Biyomekanik (Gerekli); SolidWorks (Gerekli); MATLAB (Gerekli); Python (Tercih edilen)
+Açıklama: Diz altı amputelerin protez soketlerinde oluşan arayüz basınçlarını ölçüp soket geometrisi önerileri geliştiriyoruz. Öğrenci basınç sensörü verilerini işleyecek ve soket modellerinde basit sonlu eleman analizleri yapacak. Çalışma uzaktan yürütülür.
+
+[E77]
+Epilepsi hastalarında EEG ile nöbet öncesi dönemin tespiti
+Çalışma şekli: Uzaktan · Konum: Ankara · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: EEG (Gerekli); Python (Gerekli); Derin öğrenme (Gerekli); EEGLAB (Tercih edilen)
+Açıklama: Uzun süreli EEG kayıtlarında nöbet öncesi dönemi ayırt eden derin öğrenme modelleri geliştiriyoruz. Öğrenci kayıtların ön işlenmesi, öznitelik çıkarımı ve model eğitiminde görev alacak. Nöroloji kliniğiyle haftalık çevrim içi toplantı yapılır.

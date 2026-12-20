@@ -1,0 +1,98 @@
+ÖĞRENCİ PROFİLİ
+Ece Demir — Lisans öğrencisi, Psikoloji (Boğaziçi Üniversitesi)
+Şehir: İstanbul · Haftada 8 saat · Çalışma şekli: Yerinde, Hibrit
+Beceriler: Deney tasarımı, SPSS, PsychoPy, Anket tasarımı, R
+Diller: İngilizce C1
+Hedef: Bilişsel psikoloji, özellikle dikkat ve bellek üzerine deneysel çalışmalarda yer almak istiyorum.
+Eğitim: Lisans, Psikoloji, Boğaziçi Üniversitesi (2024 – devam)
+Deneyim: Gönüllü araştırma asistanı, Bir üniversitenin bilişsel bilim laboratuvarı (2/2026 – 6/2026): Katılımcı toplama ve deney oturumlarını yürütme; Stroop görevinin PsychoPy sürümünü hazırlama.
+
+İLANLAR
+
+[Y199]
+Uyku yoksunluğunun karar vermeye etkisi
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen); EEG (Gerekli)
+Açıklama: Bir gece uykusuz kalan katılımcıların risk alma kararları bilgisayarlı bir görevle ölçülecek. Öğrenci deney oturumlarını yürütecek ve verileri analiz edecek. Projede ayrıca EEG bilgisi gerekecek.
+
+[Y872]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 13 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek.
+
+[Y554]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen); Anket tasarımı (Tercih edilen); R (Tercih edilen)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek.
+
+[Y902]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: Van · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek.
+
+[Y782]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen); EEG (Gerekli); Python (Gerekli)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek. Projede ayrıca EEG ve Python bilgisi gerekecek.
+
+[Y384]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen); EEG (Gerekli)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek. Projede ayrıca EEG bilgisi gerekecek.
+
+[Y745]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen); EEG (Tercih edilen)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek. EEG bilen adaylar tercih edilir.
+
+[Y587]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); E-Prime (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney E-Prime ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek.
+
+[Y890]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 22 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek.
+
+[Y288]
+Sosyal medya kullanımı ve dikkat: bilgisayarlı deney çalışması
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen)
+Açıklama: Kısa video kullanım alışkanlıklarının sürekli dikkat performansıyla ilişkisini laboratuvar deneyiyle inceleyeceğiz. Deney PsychoPy ile programlanacak, katılımcılar laboratuvarda test edilecek, veriler SPSS ya da R ile analiz edilecek.
+
+[Y171]
+Uyku yoksunluğunun karar vermeye etkisi
+Çalışma şekli: Yerinde · Konum: İstanbul (Beşiktaş) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Psikoloji
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); Psikometri (Tercih edilen)
+Açıklama: Bir gece uykusuz kalan katılımcıların risk alma kararları bilgisayarlı bir görevle ölçülecek. Öğrenci deney oturumlarını yürütecek ve verileri analiz edecek.

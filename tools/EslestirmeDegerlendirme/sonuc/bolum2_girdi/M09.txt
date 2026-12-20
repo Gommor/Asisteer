@@ -1,0 +1,47 @@
+ÖĞRENCİ PROFİLİ
+Can Erdemli — Lisans mezunu, Endüstri Mühendisliği (İstanbul Teknik Üniversitesi)
+Şehir: İstanbul (taşınmaya açık) · Haftada 18 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: Doğrusal programlama, Python, Gurobi, GAMS, Tedarik zinciri yönetimi, SQL
+Diller: İngilizce C1
+Hedef: Yöneylem araştırması ve lojistik optimizasyonu alanında yüksek lisans öncesinde akademik yayına dönüşebilecek bir projede yer almak istiyorum.
+Tanıtım: Endüstri mühendisliği mezunuyum; matematiksel modelleme ve sezgisel algoritmalar üzerine çalışıyorum.
+Eğitim: Lisans, Endüstri Mühendisliği, İstanbul Teknik Üniversitesi (2021 – 2025)
+Deneyim: Tedarik zinciri analisti, Bir hızlı tüketim ürünleri dağıtım şirketi (9/2025 – halen): Depo-bayi dağıtım planlaması için Python ve Gurobi ile karışık tamsayılı modeller geliştiriyorum.
+Deneyim: Yöneylem araştırması stajyeri, Bir lojistik firması (7/2024 – 8/2024): Kargo araçlarının rotalarını tasarruf algoritmasıyla iyileştirdim.
+Proje: Kapasiteli araç rotalama için tabu arama (2025): Bitirme projesinde CVRP için tabu arama algoritması geliştirip literatürdeki test problemlerinde sonuçları karşılaştırdım.
+Proje: Hastane hemşire çizelgeleme modeli (2024): GAMS ile vardiya kısıtlarını içeren tamsayılı programlama modeli kurdum.
+Sertifika: Supply Chain Analytics, edX (2024)
+
+İLANLAR
+
+[E71]
+Ergonomik risk kısıtlı montaj hattı dengeleme
+Çalışma şekli: Hibrit · Konum: Kayseri (Talas) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: IBM CPLEX (Gerekli); Java (Gerekli); Montaj hattı dengeleme (Gerekli); OWAS (Tercih edilen)
+Açıklama: Montaj hatlarında yalnızca çevrim süresini değil operatörlerin ergonomik yükünü de dengeleyen bir model geliştiriyoruz. Model IBM CPLEX ile çözülmekte, sezgisel yöntemler Java ile kodlanmaktadır. Öğrenci hat verilerini toplayacak, ergonomik puanlamayı modele aktaracak ve çözümleri karşılaştıracak.
+
+[E69]
+Afet lojistiğinde geçici depo yer seçimi ve stok konumlandırma
+Çalışma şekli: Uzaktan · Konum: İstanbul (Maçka) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: Karışık tamsayılı programlama (Gerekli); Python (Gerekli); Gurobi (Tercih edilen); CBS (Tercih edilen)
+Açıklama: Olası bir deprem sonrasında yardım malzemelerinin dağıtımı için geçici depoların yerini ve stok miktarlarını belirleyen modeller geliştiriyoruz. Öğrenci karışık tamsayılı modeli kuracak, senaryo verilerini hazırlayacak ve çözümleri haritalarla sunacak. Çalışma yayına dönüştürülmesi hedeflenen bir projenin parçasıdır.
+
+[E70]
+Depo sipariş toplama operatörlerinde fiziksel iş yükünün değerlendirilmesi
+Çalışma şekli: Hibrit · Konum: Kayseri (Melikgazi) · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: Ergonomi (Gerekli); Minitab (Gerekli); NIOSH kaldırma denklemi (Gerekli); Excel (Tercih edilen)
+Açıklama: Bir lojistik merkezinde sipariş toplama işlerinin operatörler üzerindeki fiziksel yükünü ölçüp raf düzeni önerileri geliştiriyoruz. Öğrenci duruş ve kaldırma analizlerini yapacak, ölçüm verilerini istatistiksel olarak değerlendirecek. Haftada bir gün depoda saha çalışması yapılır.
+
+[E72]
+Poliklinik randevularında hasta gelmeme olasılığının tahmini
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: Python (Gerekli); Lojistik regresyon (Gerekli); SQL (Tercih edilen); Excel (Tercih edilen)
+Açıklama: Bir eğitim ve araştırma hastanesinin anonimleştirilmiş randevu kayıtlarıyla hastanın randevuya gelmeme olasılığını tahmin eden modeller kuruyoruz. Öğrenci veriyi temizleyecek, lojistik regresyon ve ağaç tabanlı modelleri karşılaştıracak ve fazla randevu politikası önerecek. Tamamen uzaktan yürütülür.

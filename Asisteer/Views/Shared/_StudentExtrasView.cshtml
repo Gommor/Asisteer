@@ -1,0 +1,58 @@
+@model (IReadOnlyList<ProjectEntry> Projects, IReadOnlyList<CertificationEntry> Certifications, IReadOnlyList<LanguageEntry> Languages)
+@* Öğrencinin kendi projeleri, sertifikaları ve dilleri (profil, önizleme, başvuru incelemesi). Boşsa hiçbir şey çizmez. *@
+@if (Model.Projects.Count > 0)
+{
+    <div class="panel">
+        <h2 class="h5">Kişisel ve ders projeleri</h2>
+        <ol class="career-timeline">
+            @foreach (var x in Model.Projects.OrderByDescending(x => x.Year ?? 0))
+            {
+                <li>
+                    <div class="career-when">@(x.Year?.ToString() ?? "")</div>
+                    <div class="career-what">
+                        <strong>@x.Title</strong>
+                        @if (!string.IsNullOrWhiteSpace(x.Url))
+                        {
+                            <a class="small ms-1" href="@x.Url" rel="nofollow noopener" target="_blank">bağlantı</a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(x.Summary))
+                        {
+                            <div class="small text-muted mt-1">@x.Summary</div>
+                        }
+                        @if (x.Skills.Count > 0)
+                        {
+                            <div class="mt-1">@foreach (var s in x.Skills) { <span class="chip">@s</span> }</div>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+    </div>
+}
+@if (Model.Certifications.Count > 0)
+{
+    <div class="panel">
+        <h2 class="h5">Sertifikalar</h2>
+        <ul class="list-unstyled mb-0">
+            @foreach (var c in Model.Certifications.OrderByDescending(x => x.Year ?? 0))
+            {
+                <li class="mb-1">
+                    <strong>@c.Name</strong>@(string.IsNullOrWhiteSpace(c.Issuer) ? "" : " · " + c.Issuer)@(c.Year is null ? "" : " · " + c.Year)
+                    @if (!string.IsNullOrWhiteSpace(c.Skill)) { <span class="chip ms-1">@c.Skill</span> }
+                </li>
+            }
+        </ul>
+    </div>
+}
+@if (Model.Languages.Count > 0)
+{
+    <div class="panel">
+        <h2 class="h5">Diller</h2>
+        <div>
+            @foreach (var l in Model.Languages)
+            {
+                <span class="chip">@l.Name@(string.IsNullOrWhiteSpace(l.Level) ? "" : " · " + l.Level)</span>
+            }
+        </div>
+    </div>
+}

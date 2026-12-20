@@ -1,0 +1,98 @@
+ÖĞRENCİ PROFİLİ
+Ozan Güneş — Lisans öğrencisi, İktisat (Ankara Üniversitesi)
+Şehir: Ankara · Haftada 8 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: Ekonometri, Stata, EViews, Excel, Zaman serisi analizi
+Diller: İngilizce B2
+Hedef: Emek piyasası ve kamu politikaları üzerine ampirik çalışmalarda araştırma asistanlığı yapmak istiyorum.
+Eğitim: Lisans, İktisat, Ankara Üniversitesi (2023 – devam)
+Proje: Enflasyon ve döviz kuru ilişkisi (2026): Ekonometri dersi için VAR modeliyle döviz kurunun enflasyona geçişini EViews'te tahmin ettim.
+
+İLANLAR
+
+[Y166]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); SAS (Gerekli); R (Tercih edilen)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve SAS ile tahmin yapılacak. Uzaktan çalışılabilir.
+
+[Y703]
+Kredi kartı faiz düzenlemesinin hane harcamalarına etkisi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen)
+Açıklama: Hane bütçe anketleriyle kredi kartı faiz tavanı değişikliğinin harcamalara etkisi tahmin edilecek. Öğrenci veri hazırlama ve ekonometrik modellerde çalışacak.
+
+[Y730]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen); EViews (Tercih edilen); Excel (Tercih edilen)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir.
+
+[Y301]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir.
+
+[Y738]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen); Python (Gerekli)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir. Projede ayrıca Python bilgisi gerekecek.
+
+[Y126]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 22 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir.
+
+[Y704]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 13 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir.
+
+[Y114]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen); Python (Tercih edilen)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir. Python bilen adaylar tercih edilir.
+
+[Y131]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen); Python (Gerekli); Makine öğrenmesi (Gerekli)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir. Projede ayrıca Python ve Makine öğrenmesi bilgisi gerekecek.
+
+[Y283]
+Kredi kartı faiz düzenlemesinin hane harcamalarına etkisi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen); Python (Gerekli)
+Açıklama: Hane bütçe anketleriyle kredi kartı faiz tavanı değişikliğinin harcamalara etkisi tahmin edilecek. Öğrenci veri hazırlama ve ekonometrik modellerde çalışacak. Projede ayrıca Python bilgisi gerekecek.
+
+[Y146]
+Asgari ücret artışlarının bölgesel istihdama etkisi: panel veri analizi
+Çalışma şekli: Yerinde · Konum: Hakkari · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İktisat, Ekonometri, Maliye, İstatistik
+Gereksinimler: Ekonometri (Gerekli); Panel veri analizi (Gerekli); Stata (Gerekli); R (Tercih edilen)
+Açıklama: TÜİK ve SGK verilerinden il düzeyinde bir panel veri seti oluşturup asgari ücret artışlarının kayıtlı istihdama etkisini ekonometrik yöntemlerle tahmin edeceğiz. Veri derleme, temizleme ve Stata ile tahmin yapılacak. Uzaktan çalışılabilir.

@@ -10,7 +10,7 @@ namespace Asisteer.Controllers;
 /// Aday havuzu (yalnızca "Projelere açığım" diyen öğrenciler; ad ve iletişim gösterilmez), ilana davet ve
 /// akademisyen dizini.
 /// </summary>
-public class NetworkController(AppDbContext db, NotificationService notes) : AppController
+public class NetworkController(AppDbContext db, NotificationService notes, MatchService matches) : AppController
 {
     public const int PoolPageSize = 12;
     public const int GoalPreview = 280;
@@ -27,6 +27,10 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
         public string Goal { get; init; } = "";
         public bool Invited { get; init; }
         public bool Verified { get; init; }
+        /// <summary>İlan seçildiyse: uyum etiketi, puan ve kısa gerekçe (üçüncü şahıs, kişisel bilgi gizli).</summary>
+        public int? Band { get; init; }
+        public double? Score { get; init; }
+        public List<string> FitLines { get; init; } = [];
     }
 
     public sealed class PoolVm
@@ -35,6 +39,8 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
         public string? Level { get; set; }
         public string? City { get; set; }
         public bool VerifiedOnly { get; set; }
+        /// <summary>Seçilen ilan: adaylar bu ilana uyuma göre sıralanır (iki yönlü eşleştirme).</summary>
+        public Guid? ListingId { get; set; }
         public List<PoolCard> Cards { get; set; } = [];
         public List<Listing> MyListings { get; set; } = [];
         public int Page { get; set; } = 1;
@@ -42,9 +48,17 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
     }
 
     [Authorize(Roles = nameof(UserRole.Mentor)), HttpGet("/akademisyen/aday-havuzu")]
-    public async Task<IActionResult> Pool(string? beceri, string? seviye, string? sehir, bool dogrulanmis = false, int sayfa = 1)
+    public async Task<IActionResult> Pool(string? beceri, string? seviye, string? sehir, Guid? ilan, bool dogrulanmis = false, int sayfa = 1)
     {
         var me = CurrentUserId;
+        var myListings = await db.Listings.AsNoTracking()
+            .Where(l => l.MentorId == me && (l.Status == ListingStatus.Published || l.Status == ListingStatus.Full))
+            .OrderByDescending(l => l.PublishedAt).ToListAsync();
+        // Yalnızca kendi yayındaki ilanı seçilebilir; saklanan eşleşmeler yalnızca başvurabilecek adaylar içindir.
+        if (ilan is Guid lid && !myListings.Any(l => l.Id == lid)) ilan = null;
+        var fit = ilan is Guid sel
+            ? await db.MatchResults.AsNoTracking().Where(m => m.ListingId == sel && m.EngineVersion == matches.CurrentVersion).ToDictionaryAsync(m => m.StudentId)
+            : null;
         var q = db.StudentProfiles.AsNoTracking()
             .Where(p => p.OpenToProjects && p.PublishedAt != null && p.User.DeletedAt == null && p.User.SuspendedAt == null);
         if (dogrulanmis) q = q.Where(p => ((p.User.EmailVerifiedAt != null && p.User.VerifiedEmail != null) || p.User.DocumentVerifiedAt != null));
@@ -54,8 +68,14 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
             q = q.Where(p => EF.Functions.ILike(string.Join(" ", p.Skills), pattern) || EF.Functions.ILike(p.Goal, pattern));
         }
         if (!string.IsNullOrWhiteSpace(sehir)) q = q.Where(p => p.City == sehir);
+        if (fit is not null)
+        {
+            var fitIds = fit.Keys.ToList();
+            q = q.Where(p => fitIds.Contains(p.UserId));
+        }
         var rows = await q.Include(p => p.Department).Include(p => p.User).OrderByDescending(p => p.UpdatedAt).ToListAsync();
         if (!string.IsNullOrWhiteSpace(seviye) && Labels.AllLevelKeys.Contains(seviye)) rows = rows.Where(p => p.LevelKey == seviye).ToList();
+        if (fit is not null) rows = rows.OrderByDescending(p => fit[p.UserId].Score).ToList();
 
         var pages = Math.Max(1, (int)Math.Ceiling(rows.Count / (double)PoolPageSize));
         sayfa = Math.Clamp(sayfa, 1, pages);
@@ -66,12 +86,13 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
 
         return View(new PoolVm
         {
-            Skill = beceri, Level = seviye, City = sehir, VerifiedOnly = dogrulanmis, Page = sayfa, TotalPages = pages,
-            MyListings = await db.Listings.AsNoTracking()
-                .Where(l => l.MentorId == me && (l.Status == ListingStatus.Published || l.Status == ListingStatus.Full))
-                .OrderByDescending(l => l.PublishedAt).ToListAsync(),
+            Skill = beceri, Level = seviye, City = sehir, VerifiedOnly = dogrulanmis, Page = sayfa, TotalPages = pages, ListingId = ilan,
+            MyListings = myListings,
             Cards = pageRows.Select(p => new PoolCard
             {
+                Band = fit?[p.UserId].Band,
+                Score = fit?[p.UserId].Score,
+                FitLines = fit?[p.UserId].Report is { } rep ? PoolFitLines(rep, p) : [],
                 StudentId = p.UserId,
                 Level = Labels.LevelLabel(p.Stage, p.Status),
                 Department = p.DepartmentLabel,
@@ -84,6 +105,17 @@ public class NetworkController(AppDbContext db, NotificationService notes) : App
                 Verified = ((p.User.EmailVerifiedAt != null && p.User.VerifiedEmail != null) || p.User.DocumentVerifiedAt != null),
             }).ToList(),
         });
+    }
+
+    /// <summary>Havuz kartındaki gerekçe: en çok iki güçlü yan ve karşılanmayan Gerekli gereksinim; kişisel bilgiler gizli.</summary>
+    public static List<string> PoolFitLines(FitReport rep, StudentProfile p)
+    {
+        var known = KnownPersonalData.ForStudent(p);
+        string Clean(string s) => PiiMasker.Mask(FitWording.ThirdPerson(s), known).Text.Trim();
+        var lines = rep.Strengths.Take(2).Select(Clean).ToList();
+        var missing = rep.Requirements.Where(r => r.Importance == Importance.Required && r.Mark == FitKind.No).Select(r => r.Skill).ToList();
+        if (missing.Count > 0) lines.Add("Eksik gerekli: " + string.Join(", ", missing));
+        return lines;
     }
 
     /// <summary>Havuzda gösterilen hedef: kişisel bilgiler (ad, e-posta, telefon, bağlantılar) gizlenir, kısaltılır.</summary>

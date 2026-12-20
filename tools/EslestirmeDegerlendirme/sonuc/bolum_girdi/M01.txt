@@ -1,0 +1,93 @@
+ÖĞRENCİ PROFİLİ
+Emir Kaplanoğlu — Lisans öğrencisi, Bilgisayar Mühendisliği (Yıldız Teknik Üniversitesi)
+Şehir: İstanbul · Haftada 12 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: C#, ASP.NET Core, SQL, REST API, Git
+Diller: İngilizce B2
+Hedef: Web arka uç geliştirme ve veritabanı tasarımı üzerine, gerçek kullanıcısı olan bir akademik yazılım projesinde çalışmak istiyorum.
+Tanıtım: 3. sınıf bilgisayar mühendisliği öğrencisiyim; arka uç geliştirme ve veritabanlarıyla ilgileniyorum.
+Eğitim: Lisans, Bilgisayar Mühendisliği, Yıldız Teknik Üniversitesi (2024 – devam)
+Deneyim: Yazılım stajyeri, Bir e-ticaret yazılım firması (7/2026 – 8/2026): Sipariş servisinin ASP.NET Core ile yazılmış uç noktalarına yeni filtreler ekledim, PostgreSQL sorgularını iyileştirdim ve servisleri Docker konteynerinde çalıştırmayı öğrendim.
+Proje: Kampüs kulüp etkinlik yönetim sistemi (2026): Kulüplerin etkinlik açıp üyelerin kayıt olabildiği bir web uygulaması geliştirdim; arka uçta ASP.NET Core Web API ve Entity Framework, veri tabanında SQL Server kullandım.
+Proje: Kütüphane ödünç takip API'si (2025): Veritabanı dersi projesinde ilişkisel şema tasarlayıp REST uç noktaları yazdım, JWT ile kimlik doğrulama ekledim.
+
+İLANLAR
+
+[E42]
+Üretim hattı sensör verilerinden makine öğrenmesiyle arıza tahmini
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Endüstri Mühendisliği
+Gereksinimler: Python (Gerekli); Makine öğrenmesi (Gerekli); SQL (Tercih edilen); Zaman serisi analizi (Tercih edilen)
+Açıklama: Bir otomotiv yan sanayi firmasının pres hattından toplanan sensör verileriyle arıza öncesi örüntüleri tespit eden modeller geliştireceğiz. Öğrenci veri temizleme, öznitelik mühendisliği ve modellerin bakım planlamasına etkisinin değerlendirilmesinde görev alacak. Çalışma uzaktan yürütülür.
+
+[E04]
+Türkçe büyük dil modellerinin alan uyarlaması ve değerlendirilmesi
+Çalışma şekli: Uzaktan · Haftada 20 saat · 24 hafta
+Aday düzeyi: Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: Doğal dil işleme (Gerekli); PyTorch (Gerekli); Hugging Face Transformers (Gerekli); Derin öğrenme (Gerekli); Linux (Gerekli); Dağıtık model eğitimi (Tercih edilen)
+Açıklama: Açık kaynak büyük dil modellerini hukuk ve sağlık metinleri üzerinde parametre verimli ince ayar yöntemleriyle Türkçeye uyarlayacağız. Öğrenci veri kümesi hazırlama, çok GPU'lu eğitim betikleri ve otomatik değerlendirme düzeneğinden sorumlu olacak. Projenin sonunda uluslararası bir konferansa bildiri hazırlanması hedeflenmektedir.
+
+[E47]
+Akciğer BT görüntülerinde nodül tespiti için derin öğrenme
+Çalışma şekli: Uzaktan · Haftada 15 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Biyomedikal Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); Tıbbi görüntü işleme (Gerekli); PyTorch (Tercih edilen); DICOM (Tercih edilen)
+Açıklama: Göğüs hastalıkları kliniğiyle birlikte düşük doz BT taramalarında akciğer nodüllerini tespit eden üç boyutlu derin öğrenme modelleri geliştireceğiz. Öğrenci DICOM verilerinin ön işlenmesi, model eğitimi ve radyolog değerlendirmesiyle karşılaştırmada görev alacak. Çalışma uzaktan yürütülür.
+
+[E52]
+Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama
+Çalışma şekli: Uzaktan · Haftada 6 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Teknik yazım (Gerekli); İngilizce (Gerekli); LaTeX (Tercih edilen); Kaynak yönetimi (Zotero) (Tercih edilen)
+Açıklama: Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.
+
+[E49]
+Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Veri analizi (Gerekli); Power BI (Tercih edilen); İstatistik (Tercih edilen)
+Açıklama: Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E03]
+Kablosuz sensör ağlarında enerji verimli yönlendirme protokolü simülasyonu
+Çalışma şekli: Yerinde · Konum: Trabzon (Ortahisar) · Haftada 10 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: C++ (Gerekli); Bilgisayar ağları (Gerekli); NS-3 (Tercih edilen)
+Açıklama: Tarımsal izleme senaryosunda kullanılan kablosuz sensör ağları için kümeleme tabanlı bir yönlendirme protokolü öneriyoruz. Öğrenci protokolü NS-3 ortamında C++ ile gerçekleyecek ve ağ ömrü ile paket iletim oranını mevcut protokollerle karşılaştıracak. Çalışma bölüm ağ laboratuvarında yürütülecektir.
+
+[E02]
+Histopatoloji görüntülerinde derin öğrenme ile hücre çekirdeği bölütleme
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: Python (Gerekli); PyTorch (Gerekli); Görüntü işleme (Gerekli); OpenCV (Tercih edilen)
+Açıklama: Patoloji bölümüyle ortak yürüttüğümüz projede boyalı doku kesiti görüntülerinde hücre çekirdeklerini otomatik bölütleyen modeller geliştireceğiz. Öğrenci veri ön işleme, PyTorch ile model eğitimi ve sonuçların uzman etiketleriyle karşılaştırılmasında görev alacak. Haftada bir gün laboratuvarda, kalan çalışma uzaktan yürütülür.
+
+[E50]
+Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Yaşam döngüsü değerlendirmesi (Gerekli); Excel (Gerekli); SimaPro (Tercih edilen); Sürdürülebilirlik raporlama (Tercih edilen)
+Açıklama: Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.
+
+[E01]
+Laboratuvar cihaz rezervasyon sistemi için REST API ve veritabanı geliştirme
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: C# (Gerekli); ASP.NET Core (Gerekli); SQL (Gerekli); Docker (Tercih edilen); Git (Tercih edilen)
+Açıklama: Fakültemizdeki ortak araştırma cihazlarının rezervasyonu ve kullanım takibi için bir web platformu geliştiriyoruz. Öğrenci ASP.NET Core ile REST uç noktalarını yazacak, ilişkisel veritabanı şemasını tasarlayacak ve birim testlerini hazırlayacak. Haftalık çevrim içi kod gözden geçirme toplantısı yapılır.
+
+[E51]
+Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi
+Çalışma şekli: Uzaktan · Haftada 6 saat · 8 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Pazar araştırması (Gerekli); Sunum hazırlama (Gerekli); Proje yönetimi (Tercih edilen); İş modeli kanvası (Tercih edilen)
+Açıklama: Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.

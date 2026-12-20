@@ -1,0 +1,48 @@
+ÖĞRENCİ PROFİLİ
+Ayşe Karadeniz — Yüksek lisans öğrencisi, İnşaat Mühendisliği (Karadeniz Teknik Üniversitesi)
+Şehir: Trabzon (taşınmaya açık) · Haftada 14 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: HEC-RAS, CBS, Hidroloji, ArcGIS, Python, Hidrolik
+Diller: İngilizce B2
+Hedef: Taşkın modellemesi ve su kaynakları yönetimi konularında tezimi destekleyecek uygulamalı bir projede çalışmak istiyorum.
+Tanıtım: İnşaat mühendisliği hidrolik anabilim dalında yüksek lisans yapıyorum; Doğu Karadeniz havzalarında taşkın riski üzerine çalışıyorum.
+Eğitim: Lisans, İnşaat Mühendisliği, Karadeniz Teknik Üniversitesi (2019 – 2024)
+Eğitim: Yüksek lisans, İnşaat Mühendisliği, Karadeniz Teknik Üniversitesi (2024 – devam); tez: Değişen yağış rejimi altında Doğu Karadeniz dere havzalarında taşkın tehlike haritalaması
+Deneyim: Proje bursiyeri, Hidrolik laboratuvarı (11/2024 – halen): Havza sayısal yükseklik modellerinin hazırlanması ve HEC-RAS 2B modellerinin kalibrasyonunda çalışıyorum.
+Deneyim: Stajyer, DSİ bölge müdürlüğü (7/2023 – 8/2023): Regülatör projelerinin hidrolik hesaplarının kontrolüne yardımcı oldum.
+Proje: Değirmendere havzası taşkın simülasyonu (2025): HEC-HMS ile yağış-akış modeli kurup HEC-RAS'ta taşkın yayılımını hesapladım, sonuçları ArcGIS'te haritaladım.
+Proje: Yağış verilerinin trend analizi (2025): Meteoroloji istasyonu verilerinde Mann-Kendall testini Python ile uyguladım.
+Sertifika: ArcGIS Pro temel eğitimi, Esri Türkiye (2024)
+
+İLANLAR
+
+[E65]
+Karadeniz derelerinde köprü ayaklarında oyulma riskinin değerlendirilmesi
+Çalışma şekli: Uzaktan · Konum: Trabzon · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: Hidrolik (Gerekli); HEC-RAS (Gerekli); Sediment taşınımı (Gerekli); ArcGIS (Tercih edilen)
+Açıklama: Taşkın dönemlerinde köprü ayakları çevresinde oluşan yerel oyulmayı sayısal modeller ve saha verileriyle inceliyoruz. Öğrenci HEC-RAS ile sediment taşınımı modellerini kuracak, mevcut köprü envanterini haritalayacak ve risk sınıflandırmasına katkı verecek. Çalışmanın büyük kısmı uzaktan yürütülür.
+
+[E67]
+Depremde toprak dolgu barajların ve su iletim yapılarının davranışı
+Çalışma şekli: Hibrit · Konum: Konya (Meram) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: OpenSees (Gerekli); MIDAS GTS NX (Gerekli); QGIS (Tercih edilen); Python (Tercih edilen)
+Açıklama: Küçük ölçekli sulama barajlarının ve iletim kanallarının deprem yükleri altındaki davranışını doğrusal olmayan analizlerle inceliyoruz. Modeller OpenSees ve MIDAS GTS NX ile kurulmakta, haritalama QGIS ile yapılmaktadır. Öğrenci model kurulumu ve sonuçların derlenmesinde görev alacak.
+
+[E66]
+Çelik endüstri yapılarında deprem sonrası hasar tespiti ve güçlendirme
+Çalışma şekli: Hibrit · Konum: Konya (Selçuklu) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: SAP2000 (Gerekli); ETABS (Gerekli); Çelik yapılar (Gerekli); AutoCAD (Tercih edilen)
+Açıklama: Bölgedeki hafif çelik sanayi yapılarının deprem davranışını değerlendirip tipik güçlendirme çözümleri öneriyoruz. Öğrenci yapı modellerini kuracak, çelik birleşim detaylarını kontrol edecek ve çizimleri hazırlayacak. Ayda iki saha ziyareti yapılır.
+
+[E68]
+Sinyalize kavşaklarda trafik akışının mikrosimülasyonu
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: PTV Vissim (Gerekli); Trafik mühendisliği (Gerekli); Python (Tercih edilen); AutoCAD (Tercih edilen)
+Açıklama: Şehir içi kritik kavşaklarda sinyal sürelerinin yeniden düzenlenmesinin gecikmelere etkisini mikrosimülasyonla değerlendiriyoruz. Öğrenci sayım verilerini işleyecek, PTV Vissim modellerini kuracak ve senaryoları karşılaştıracak. Kavşak geometrileri için temel çizim bilgisi faydalıdır.

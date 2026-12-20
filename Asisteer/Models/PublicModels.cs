@@ -10,6 +10,11 @@ public class ListingIndexVm
     public WorkMode? Mode { get; set; }
     public string? Level { get; set; }
     public Compensation? Pay { get; set; }
+    public int? Department { get; set; }
+    /// <summary>"yeni", "uyum" ya da "son-tarih".</summary>
+    public string Sort { get; set; } = "yeni";
+    /// <summary>Uyuma göre sıralama yalnızca profili yayında olan öğrenciye açılır.</summary>
+    public bool CanSortByFit { get; set; }
     public int Page { get; set; } = 1;
     public int TotalPages { get; set; } = 1;
     public int TotalCount { get; set; }
@@ -17,6 +22,9 @@ public class ListingIndexVm
 
     /// <summary>Öğrencinin kaydettiği ilanlar; kartta dolu yer imi.</summary>
     public HashSet<Guid> SavedIds { get; set; } = [];
+
+    /// <summary>Öğrenci için ilan başına uyum: etiket ve önerilmeme nedeni ("Başvuramazsın: …", "Düşük uyum: …").</summary>
+    public Dictionary<Guid, FitReport> Reports { get; set; } = [];
     public bool VerifiedOnly { get; set; }
     public bool CanSaveSearch { get; set; }
 }
@@ -45,8 +53,14 @@ public class ListingDetailVm
     /// <summary>Ölçüt başına açıklama satırları. Boşsa Reasons gösterilir.</summary>
     public IReadOnlyList<FitLine> FitLines { get; set; } = [];
 
-    /// <summary>Öğrencinin sıralamasındaki yer. Yoksa bu ilan sıralamada değildir.</summary>
+    /// <summary>Uyum etiketi (<see cref="FitScale"/>). Başvuramıyorsa boş.</summary>
     public int? Fit { get; set; }
+
+    /// <summary>Öğrenci için eşleştirme raporu: "Bu ilan sana neden uyuyor?" bölümü buradan çizilir.</summary>
+    public FitReport? Report { get; set; }
+
+    /// <summary>Öğrencinin bu öneriye son geri bildirimi (👍 Liked / 👎 Disliked); yoksa boş.</summary>
+    public MatchEventKind? Feedback { get; set; }
 
     public bool HasCv { get; set; }
     public string? Summary { get; set; }

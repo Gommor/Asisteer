@@ -10,7 +10,7 @@ public readonly record struct ConsentDecision(bool Allowed, bool ShouldStore);
 
 /// <summary>
 /// Öğrencinin yapay zekâ ile işleme için açık rızası tek yerden yönetilir. Onay yoksa CV okuma, ilan özeti,
-/// akademisyenin uyum yazısı ve öneri sıralaması modele gitmez; kural tabanlı eşleşme çalışmaya devam eder.
+/// akademisyenin uyum yazısı modele gitmez; eşleştirme zaten yapay zekâ kullanmaz.
 /// </summary>
 public static class LlmConsent
 {

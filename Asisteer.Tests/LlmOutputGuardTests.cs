@@ -399,26 +399,33 @@ public class LlmOutputGuardTests
         Assert.False(LlmOutputGuard.ValidateCv("{\"fullName\": \"A B\", \"skills\": \"python\"}", null, null).Ok);
     }
 
-    // -------------------------------------------------------------- sıralama
+    // -------------------------------------------------------------- CV: projeler, sertifikalar, diller
+
+    private static string CvWith(object projects, object certifications, object languages) => Json(new { projects, certifications, languages });
 
     [Fact]
-    public void Rank_keeps_only_known_unique_ids_in_model_order()
+    public void Cv_project_keeps_only_skills_written_in_the_document()
     {
-        var a = Guid.NewGuid(); var b = Guid.NewGuid(); var c = Guid.NewGuid();
-        var foreign = Guid.NewGuid();
-        var raw = Json(new { order = new[] { b.ToString(), foreign.ToString(), a.ToString(), b.ToString(), "not-a-guid" } });
-        var r = LlmOutputGuard.ValidateRank(raw, [a, b, c]);
+        const string cv = "Projects: Pneumonia classifier (2024) built with Python and Keras on chest X-rays.";
+        var raw = CvWith(new[] { new { title = "Pneumonia classifier", summary = "Chest X-ray classification.", skills = new[] { "Python", "Keras", "PyTorch" }, year = 2024 } },
+            Array.Empty<object>(), Array.Empty<object>());
+        var r = LlmOutputGuard.ValidateCvExtras(raw, cv);
         Assert.True(r.Ok);
-        Assert.Equal([b, a], r.Value!);
-        Assert.Equal(3, r.Report.InvalidIds);
+        var p = Assert.Single(r.Value!.Projects);
+        Assert.Equal(["Python", "Keras"], p.Skills);
+        Assert.Equal(2024, p.Year);
     }
 
     [Fact]
-    public void Rank_with_no_valid_ids_or_wrong_schema_is_rejected()
+    public void Cv_languages_are_turkish_names_found_in_the_document_with_valid_levels()
     {
-        var a = Guid.NewGuid();
-        Assert.Equal(OutputReject.NoValidIds, LlmOutputGuard.ValidateRank(Json(new { order = new[] { Guid.NewGuid().ToString() } }), [a]).Report.Reject);
-        Assert.Equal(OutputReject.Schema, LlmOutputGuard.ValidateRank("{\"items\": []}", [a]).Report.Reject);
-        Assert.Equal(OutputReject.NotJson, LlmOutputGuard.ValidateRank("bozuk", [a]).Report.Reject);
+        const string cv = "Languages: English (C1), Turkish (native).";
+        var raw = CvWith(Array.Empty<object>(), Array.Empty<object>(), new object[]
+        {
+            new { name = "İngilizce", level = "C1" }, new { name = "Türkçe", level = "Anadil" },
+            new { name = "Almanca", level = "B2" }, new { name = "Klingonca", level = "A1" },
+        });
+        var r = LlmOutputGuard.ValidateCvExtras(raw, cv);
+        Assert.Equal(["İngilizce:C1", "Türkçe:Anadil"], r.Value!.Languages.Select(l => $"{l.Name}:{l.Level}"));
     }
 }

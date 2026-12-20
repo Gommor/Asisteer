@@ -1,0 +1,35 @@
+ÖĞRENCİ PROFİLİ
+Elif Şahinler — Lisans öğrencisi, Elektrik-Elektronik Mühendisliği (Kocaeli Üniversitesi)
+Şehir: Kocaeli · Haftada 8 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: C, Arduino
+Diller: İngilizce B1
+Hedef: Gömülü sistemler alanında bir projede çalışmak istiyorum.
+Tanıtım: Elektrik-elektronik mühendisliği 2. sınıf öğrencisiyim.
+Eğitim: Lisans, Elektrik-Elektronik Mühendisliği, Kocaeli Üniversitesi (2025 – devam)
+Proje: Sıcaklık ve nem izleme istasyonu (2026): Mikroişlemciler dersi projesinde STM32 kartıyla I2C sensörlerden veri okuyup FFT ile basit bir gürültü filtresi uyguladım, verileri seri port üzerinden bilgisayara aktardım.
+
+İLANLAR
+
+[E58]
+LoRaWAN tabanlı tarımsal toprak nemi sensör düğümü
+Çalışma şekli: Uzaktan · Konum: Kocaeli · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Elektrik-Elektronik Mühendisliği
+Gereksinimler: C (Gerekli); Arduino (Gerekli); LoRaWAN (Gerekli); ESP32 (Tercih edilen)
+Açıklama: Seralarda toprak nemi ve sıcaklığını ölçüp uzun menzilli kablosuz ağ üzerinden ileten düşük maliyetli bir sensör düğümü geliştiriyoruz. Öğrenci mikrodenetleyici yazılımını geliştirecek, haberleşme modülünü entegre edecek ve pil ömrü testlerini yürütecek. Geliştirme kitleri öğrenciye kargoyla gönderilecektir.
+
+[E59]
+Fırçasız DC motor sürücü kartı için gömülü kontrol yazılımı
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Elektrik-Elektronik Mühendisliği
+Gereksinimler: TI C2000 (Gerekli); Code Composer Studio (Gerekli); Altium Designer (Gerekli); PSIM (Tercih edilen)
+Açıklama: Hafif elektrikli araçlarda kullanılacak bir BLDC motor sürücü kartının yazılımını ve kart revizyonunu yapıyoruz. Öğrenci TI C2000 mikrodenetleyicisinde akım döngüsünü yazacak ve kart tasarımını Altium Designer üzerinde güncelleyecek. Donanım testleri ekibin laboratuvarında yapılır, öğrenci uzaktan katkı verir.
+
+[E60]
+Otomotiv radar sinyallerinde hedef ayrıştırma algoritmaları
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Elektrik-Elektronik Mühendisliği
+Gereksinimler: MATLAB (Gerekli); Sayısal sinyal işleme (Gerekli); Radar sistemleri (Gerekli); Python (Tercih edilen); C (Tercih edilen)
+Açıklama: 77 GHz otomotiv radarından alınan ham verilerde yakın hedeflerin ayrıştırılması için algoritmalar geliştiriyoruz. Öğrenci açık radar veri kümeleri üzerinde menzil-Doppler işleme zincirini kuracak ve farklı yöntemleri karşılaştıracak. Tamamen uzaktan yürütülür.

@@ -1,0 +1,107 @@
+ÖĞRENCİ PROFİLİ
+Mehmet Demir — Ön lisans öğrencisi, Bilişim Sistemleri Mühendisliği (Bursa Teknik Meslek Yüksekokulu)
+Şehir: Bursa (taşınmaya açık) · Haftada 20 saat · Çalışma şekli: Uzaktan, Yerinde
+Beceriler: HTML, CSS, JavaScript, Vue.js
+Diller: İngilizce A2
+Hedef: Ön yüz geliştirici olarak Vue.js odaklı projelerde yer almak.
+Tanıtım: Ön lisans son sınıf öğrencisiyim, modern web teknolojileriyle ilgileniyorum.
+Eğitim: Ön lisans, Bilişim Sistemleri Mühendisliği, Bursa Teknik Meslek Yüksekokulu (2024 – devam)
+Deneyim: Web Arayüz Stajyeri, Bursa Dijital Ajans (6/2025 – 8/2025): Vue.js bileşenleri üreterek müşteri web sitelerinin ön yüzünü geliştirdim.
+
+İLANLAR
+
+[Y427]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y979]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: React Native (Gerekli); JavaScript (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama React Native ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y227]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Kotlin bilen adaylar tercih edilir.
+
+[Y541]
+Kampüs içi kayıp eşya bildirme uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli)
+Açıklama: Öğrencilerin kampüste kaybettikleri ve buldukları eşyaları bildirebileceği bir mobil uygulama yazılacak. Öğrenci arayüz ve veri tabanı bağlantısını geliştirecek. Projede ayrıca Kotlin bilgisi gerekecek.
+
+[Y649]
+Öğrenci topluluklarının etkinlik yönetimi için web platformu
+Çalışma şekli: Yerinde · Konum: Van · Haftada 15 saat · 12 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ASP.NET Core (Gerekli); React (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Git (Tercih edilen)
+Açıklama: Üniversitedeki öğrenci topluluklarının etkinlik duyurusu, kayıt ve yoklama işlerini yürüteceği bir web uygulaması geliştireceğiz. Arka uç ASP.NET Core ile, ön yüz React ile yazılacak; veriler PostgreSQL'de tutulacak. Kullanıcı testleri kampüste yapılacağı için haftada bir gün yüz yüze çalışma var.
+
+[Y601]
+Kampüs içi kayıp eşya bildirme uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Öğrencilerin kampüste kaybettikleri ve buldukları eşyaları bildirebileceği bir mobil uygulama yazılacak. Öğrenci arayüz ve veri tabanı bağlantısını geliştirecek.
+
+[Y509]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Yerinde · Konum: Erzurum · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y588]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 29 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y409]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli); Node.js (Gerekli)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Projede ayrıca Kotlin ve Node.js bilgisi gerekecek.
+
+[Y417]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); HTML / CSS (Tercih edilen); JavaScript (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y837]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Projede ayrıca Kotlin bilgisi gerekecek.
+
+[Y399]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 20 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.

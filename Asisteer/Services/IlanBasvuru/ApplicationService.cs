@@ -22,11 +22,10 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         if (listing is null || !listing.IsOpenForApplications) return new(false, "Bu ilan başvuruya açık değil.");
         if (Deadline.IsPast(listing.ApplyBy, Clock.Today())) return new(false, "Bu ilanın son başvuru tarihi geçti.");
 
-        var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(s => s.UserId == studentId);
+        var profile = await db.StudentProfiles.AsNoTracking().Include(s => s.Department).FirstOrDefaultAsync(s => s.UserId == studentId);
         if (profile?.PublishedAt is null) return new(false, "Başvurmadan önce profilini tamamla.");
 
-        var ev = MatchService.Evaluate(profile, listing);
-        if (!ev.Eligible) return new(false, ev.BlockReason ?? "Bu ilana başvuramazsın.");
+        if (MatchService.Block(profile, listing) is string block) return new(false, block);
 
         motivation = motivation?.Trim() ?? "";
         if (motivation.Length < MinMotivation) return new(false, $"Gerekçeni en az {MinMotivation} karakterle yaz.");
@@ -82,10 +81,12 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
             existing.CreatedAt = DateTimeOffset.UtcNow;
             existing.DecidedAt = null;
         }
+        // Eşleştirmenin yinelemeli iyileştirmesi için kullanım olayı (kişisel veri içermez).
+        db.MatchEvents.Add(await matches.NewEventAsync(studentId, listingId, MatchEventKind.Applied));
         await db.SaveChangesAsync();
 
         await notes.AddAsync(listing.MentorId, NotificationKind.ApplicationReceived,
-            $"“{listing.Title}” ilanına {profile.FullName} başvurdu.",
+            listing.BlindReview ? $"“{listing.Title}” ilanına yeni bir başvuru geldi (isimsiz inceleme)." : $"“{listing.Title}” ilanına {profile.FullName} başvurdu.",
             $"/akademisyen/ilanlar/{listing.Id}", "Yeni başvuru: " + listing.Title);
         await db.SaveChangesAsync();
         return new(true);
@@ -124,7 +125,17 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         }
     }
 
-    public async Task<ServiceResult> DecideAsync(Guid mentorId, Guid applicationId, bool accept)
+    /// <summary>Ret gerekçesi seçenekleri. Serbest metin yok: öğrenciye giden metin denetimli kalsın.</summary>
+    public static readonly IReadOnlyList<string> RejectReasons =
+    [
+        "Kontenjan doldu",
+        "Gerekli becerilerden bazıları eksik",
+        "Haftalık saat ya da dönem uymuyor",
+        "Konuya ilgi ya da deneyim yeterince örtüşmüyor",
+        "Başka bir adayla devam edildi",
+    ];
+
+    public async Task<ServiceResult> DecideAsync(Guid mentorId, Guid applicationId, bool accept, string? rejectReason = null)
     {
         var app = await db.Applications
             .Include(a => a.Listing).ThenInclude(l => l.Mentor)
@@ -146,6 +157,7 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
             listing.AcceptedCount++;
             await listings.SyncCapacityStatusAsync(listing);
             db.Projects.Add(new Project { ApplicationId = app.Id });
+            db.MatchEvents.Add(await matches.NewEventAsync(app.StudentId, listing.Id, MatchEventKind.Accepted));
         }
         else
         {
@@ -153,6 +165,7 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
                 return new(false, "Bu başvuru için karar zaten verilmiş.");
             app.Status = ApplicationStatus.Rejected;
             app.DecidedAt = DateTimeOffset.UtcNow;
+            app.RejectReason = rejectReason is not null && RejectReasons.Contains(rejectReason) ? rejectReason : null;
         }
 
         try
@@ -169,7 +182,7 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         var subject = accept ? "Başvurun kabul edildi" : "Başvurun hakkında karar verildi";
         var text = accept
             ? $"“{listing.Title}” ilanına başvurun kabul edildi. Akademisyenle iletişim bilgilerini proje sayfandan görebilirsin."
-            : $"“{listing.Title}” ilanı için başvurun bu kez olumlu sonuçlanmadı. Sana uyan başka ilanlara göz atabilirsin.";
+            : $"“{listing.Title}” ilanı için başvurun bu kez olumlu sonuçlanmadı.{(app.RejectReason is null ? "" : $" Hocanın belirttiği neden: {app.RejectReason}.")} Sana uyan başka ilanlara göz atabilirsin.";
         await notes.AddAsync(app.StudentId, NotificationKind.ApplicationDecided, text,
             accept ? "/projeler" : "/ogrenci/basvurular", subject);
         await db.SaveChangesAsync();
@@ -187,6 +200,47 @@ public class ApplicationService(AppDbContext db, MatchService matches, ListingSe
         await db.SaveChangesAsync();
         return new(true);
     }
+
+    /// <summary>
+    /// Kabul edilen öğrenci, proje başlamadan (görüşme, aşama, değerlendirme, mektup yokken) katılmayacağını bildirir:
+    /// başvuru geri çekilmiş sayılır, proje kaydı silinir, kontenjandaki yer boşalır ve akademisyene bildirim gider.
+    /// </summary>
+    public async Task<ServiceResult> DeclineAcceptedAsync(Guid studentId, Guid applicationId)
+    {
+        var app = await db.Applications.Include(a => a.Listing).Include(a => a.Project)
+            .FirstOrDefaultAsync(a => a.Id == applicationId && a.StudentId == studentId);
+        if (app is null) return new(false, "Başvuru bulunamadı.");
+        if (app.Status != ApplicationStatus.Accepted) return new(false, "Yalnızca kabul edilen başvuru için katılmadığını bildirebilirsin.");
+        if (app.Project is { } p && !await ProjectNotStartedAsync(p.Id))
+            return new(false, "Proje başladı (görüşme, aşama ya da değerlendirme var). Ayrılmak için hocana mesaj yaz.");
+
+        var listing = app.Listing;
+        app.Status = ApplicationStatus.Withdrawn;
+        app.DeclinedAt = DateTimeOffset.UtcNow;
+        if (app.Project is not null) db.Projects.Remove(app.Project);
+        listing.AcceptedCount = Math.Max(0, listing.AcceptedCount - 1);
+        await listings.SyncCapacityStatusAsync(listing);
+        await notes.AddAsync(listing.MentorId, NotificationKind.ApplicationDecided,
+            $"Kabul ettiğin aday “{listing.Title}” projesine katılmayacağını bildirdi; kontenjanda bir yer boşaldı.",
+            $"/akademisyen/ilanlar/{listing.Id}", "Kabul ettiğin aday katılmayacak");
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return new(false, "İlan aynı anda güncellendi. Sayfayı yenileyip yeniden dene.");
+        }
+        await matches.RecomputeForListingAsync(listing.Id);
+        return new(true);
+    }
+
+    /// <summary>Projede henüz hiçbir kayıt yoksa (görüşme, aşama, değerlendirme, mektup) başlamamış sayılır.</summary>
+    public async Task<bool> ProjectNotStartedAsync(Guid projectId) =>
+        !await db.CheckIns.AnyAsync(c => c.ProjectId == projectId)
+        && !await db.Milestones.AnyAsync(m => m.ProjectId == projectId)
+        && !await db.Evaluations.AnyAsync(e => e.ProjectId == projectId)
+        && !await db.ReferenceLetters.AnyAsync(r => r.ProjectId == projectId);
 
     public async Task<ServiceResult> CloseListingAsync(Guid mentorId, Guid listingId)
     {

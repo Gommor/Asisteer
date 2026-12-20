@@ -39,12 +39,21 @@ namespace Asisteer.Data.Migrations
                     b.Property<DateTimeOffset?>("DecidedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTimeOffset?>("DeclinedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<Guid>("ListingId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Motivation")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<string>("RejectReason")
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("RevealedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("Status")
                         .HasColumnType("integer");
@@ -534,6 +543,126 @@ namespace Asisteer.Data.Migrations
                         {
                             Id = 81,
                             Name = "Turizm İşletmeciliği"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            Name = "Elektrik Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 83,
+                            Name = "Elektronik ve Haberleşme Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 84,
+                            Name = "Kontrol ve Otomasyon Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 85,
+                            Name = "Enerji Sistemleri Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 86,
+                            Name = "Metalurji ve Malzeme Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 87,
+                            Name = "Maden Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 88,
+                            Name = "Petrol ve Doğal Gaz Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 89,
+                            Name = "Jeofizik Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 90,
+                            Name = "Fizik Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 91,
+                            Name = "Biyomühendislik"
+                        },
+                        new
+                        {
+                            Id = 92,
+                            Name = "Tekstil Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 93,
+                            Name = "Otomotiv Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 94,
+                            Name = "Gemi İnşaatı ve Gemi Makineleri Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 95,
+                            Name = "İmalat Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 96,
+                            Name = "Biyosistem Mühendisliği"
+                        },
+                        new
+                        {
+                            Id = 97,
+                            Name = "Bilgisayar ve Öğretim Teknolojileri Eğitimi"
+                        },
+                        new
+                        {
+                            Id = 98,
+                            Name = "İngilizce Öğretmenliği"
+                        },
+                        new
+                        {
+                            Id = 99,
+                            Name = "Türkçe Öğretmenliği"
+                        },
+                        new
+                        {
+                            Id = 100,
+                            Name = "Sosyal Bilgiler Öğretmenliği"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            Name = "Özel Eğitim Öğretmenliği"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Name = "Ebelik"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Name = "Gastronomi ve Mutfak Sanatları"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Name = "Sanat Tarihi"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Name = "Çalışma Ekonomisi ve Endüstri İlişkileri"
                         });
                 });
 
@@ -669,6 +798,9 @@ namespace Asisteer.Data.Migrations
                     b.Property<DateOnly?>("ApplyBy")
                         .HasColumnType("date");
 
+                    b.Property<bool>("BlindReview")
+                        .HasColumnType("boolean");
+
                     b.PrimitiveCollection<List<string>>("CandidateLevels")
                         .IsRequired()
                         .HasColumnType("text[]");
@@ -706,6 +838,12 @@ namespace Asisteer.Data.Migrations
                     b.Property<int>("InstitutionType")
                         .HasColumnType("integer");
 
+                    b.Property<string>("LocationsJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
                     b.Property<Guid>("MentorId")
                         .HasColumnType("uuid");
 
@@ -718,6 +856,12 @@ namespace Asisteer.Data.Migrations
                     b.Property<string>("QuestionsJson")
                         .IsRequired()
                         .HasColumnType("jsonb");
+
+                    b.Property<string>("RequirementsJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'[]'::jsonb");
 
                     b.PrimitiveCollection<List<string>>("Skills")
                         .IsRequired()
@@ -855,6 +999,46 @@ namespace Asisteer.Data.Migrations
                     b.ToTable("LlmCalls");
                 });
 
+            modelBuilder.Entity("Asisteer.Data.MatchEvent", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTimeOffset>("At")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("Band")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("EngineVersion")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ListingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("Rank")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ListingId", "Kind");
+
+                    b.HasIndex("StudentId", "At");
+
+                    b.ToTable("MatchEvents");
+                });
+
             modelBuilder.Entity("Asisteer.Data.MatchResult", b =>
                 {
                     b.Property<Guid>("StudentId")
@@ -863,12 +1047,30 @@ namespace Asisteer.Data.Migrations
                     b.Property<Guid>("ListingId")
                         .HasColumnType("uuid");
 
+                    b.Property<int>("Band")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(4);
+
                     b.Property<DateTimeOffset>("ComputedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EngineVersion")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("");
 
                     b.PrimitiveCollection<List<string>>("Reasons")
                         .IsRequired()
                         .HasColumnType("text[]");
+
+                    b.Property<string>("ReportJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'{}'::jsonb");
 
                     b.Property<double>("Score")
                         .HasColumnType("double precision");
@@ -1219,6 +1421,9 @@ namespace Asisteer.Data.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int?>("DepartmentId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTimeOffset>("LastSentAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -1282,6 +1487,12 @@ namespace Asisteer.Data.Migrations
                     b.Property<bool>("CanRelocate")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("CertificationsJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
                     b.Property<string>("City")
                         .IsRequired()
                         .HasColumnType("text");
@@ -1323,6 +1534,12 @@ namespace Asisteer.Data.Migrations
                     b.Property<int>("HoursPerWeek")
                         .HasColumnType("integer");
 
+                    b.Property<string>("LanguagesJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
                     b.Property<bool>("OpenToProjects")
                         .HasColumnType("boolean");
 
@@ -1335,6 +1552,12 @@ namespace Asisteer.Data.Migrations
                     b.Property<string>("OtherLinks")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("ProjectsJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'[]'::jsonb");
 
                     b.Property<DateTimeOffset?>("PublishedAt")
                         .HasColumnType("timestamp with time zone");
@@ -1399,6 +1622,12 @@ namespace Asisteer.Data.Migrations
 
                     b.Property<int>("FailedLogins")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("FitDigest")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("FitDigestSentAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("GoogleSubject")
                         .HasMaxLength(128)

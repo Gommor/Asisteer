@@ -40,7 +40,7 @@ public class MessagesController(AppDbContext db, NotificationService notes) : Ap
             Application = app,
             IAmMentor = iAmMentor,
             OtherName = iAmMentor
-                ? app.Student.StudentProfile?.FullName ?? app.Student.Username
+                ? BlindReview.Name(app.Listing.BlindReview, app, app.Student.StudentProfile?.FullName, app.Student.Username)
                 : FullMentorName(app.Listing.Mentor.MentorProfile) ?? app.Listing.Mentor.Username,
             CanWrite = MessageRules.CanWrite(app.Status),
             Messages = await db.Messages.AsNoTracking().Where(m => m.ApplicationId == id).OrderBy(m => m.CreatedAt).ToListAsync(),
@@ -68,7 +68,7 @@ public class MessagesController(AppDbContext db, NotificationService notes) : Ap
         db.Messages.Add(new Message { ApplicationId = id, SenderId = me, Text = metin!.Trim() });
         var toMentor = app.StudentId == me;
         var recipient = toMentor ? app.Listing.MentorId : app.StudentId;
-        var from = toMentor ? app.Student.StudentProfile?.FullName ?? "Aday" : FullMentorName(app.Listing.Mentor.MentorProfile) ?? "Akademisyen";
+        var from = toMentor ? BlindReview.Name(app.Listing.BlindReview, app, app.Student.StudentProfile?.FullName, "Aday") : FullMentorName(app.Listing.Mentor.MentorProfile) ?? "Akademisyen";
         await notes.AddAsync(recipient, NotificationKind.Message,
             $"{from}, “{app.Listing.Title}” başvurusu hakkında mesaj yazdı.", $"/basvurular/{id}/mesajlar",
             "Yeni mesaj: " + app.Listing.Title);

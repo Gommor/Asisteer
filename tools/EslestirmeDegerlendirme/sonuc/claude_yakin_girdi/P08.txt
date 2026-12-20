@@ -1,0 +1,99 @@
+ÖĞRENCİ PROFİLİ
+Selin Doğan — Lisans öğrencisi, İnşaat Mühendisliği (Kocaeli Üniversitesi)
+Şehir: Kocaeli · Haftada 10 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: SAP2000, ETABS, Deprem mühendisliği, AutoCAD, Betonarme tasarım
+Diller: İngilizce B1
+Hedef: Mevcut yapıların deprem performansı üzerine araştırma yapmak istiyorum.
+Eğitim: Lisans, İnşaat Mühendisliği, Kocaeli Üniversitesi (2023 – devam)
+Deneyim: Stajyer, Bir yapı denetim firması (7/2026 – 8/2026): Mevcut binaların performans analizi raporlarında ETABS modellerinin hazırlanmasına yardım ettim; sahada hasar fotoğraflarını düzenledim.
+Proje: Python ile kesit hesap aracı (2026): Betonarme kesitlerin moment-eğrilik ilişkisini hesaplayan küçük bir Python betiği yazdım.
+
+İLANLAR
+
+[Y736]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen); Geoteknik (Gerekli)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak. Projede ayrıca Geoteknik bilgisi gerekecek.
+
+[Y580]
+Çelik endüstri yapılarında rüzgâr yükü değerlendirmesi
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen)
+Açıklama: Organize sanayi bölgesindeki çelik fabrika binalarının rüzgâr yüklerine göre davranışı incelenecek. Öğrenci yapısal modelleme ve rapor hazırlamada çalışacak.
+
+[Y136]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen); Geoteknik (Tercih edilen)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak. Geoteknik bilen adaylar tercih edilir.
+
+[Y481]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 15 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak.
+
+[Y638]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen); AutoCAD (Tercih edilen); Betonarme tasarım (Tercih edilen)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak.
+
+[Y705]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen); Geoteknik (Gerekli); Fotogrametri (Gerekli)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak. Projede ayrıca Geoteknik ve Fotogrametri bilgisi gerekecek.
+
+[Y306]
+Çelik endüstri yapılarında rüzgâr yükü değerlendirmesi
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen); Geoteknik (Gerekli)
+Açıklama: Organize sanayi bölgesindeki çelik fabrika binalarının rüzgâr yüklerine göre davranışı incelenecek. Öğrenci yapısal modelleme ve rapor hazırlamada çalışacak. Projede ayrıca Geoteknik bilgisi gerekecek.
+
+[Y834]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Yerinde · Konum: Antalya · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak.
+
+[Y514]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 24 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak.
+
+[Y913]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); Tekla Structures (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların Tekla Structures/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak.
+
+[Y904]
+Deprem sonrası betonarme binalarda hızlı hasar tespiti
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar), Kocaeli (İzmit) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Harita Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); SAP2000 (Gerekli); ETABS (Tercih edilen); Uzaktan algılama (Tercih edilen); Python (Tercih edilen)
+Açıklama: Marmara Bölgesi'ndeki örnek betonarme binaların SAP2000/ETABS modelleri üzerinden hasar senaryoları üreteceğiz; uydu ve İHA görüntüleriyle elde edilen ön değerlendirme sonuçlarıyla karşılaştıracağız. Saha ziyaretleri İstanbul ve Kocaeli'de yapılacak.

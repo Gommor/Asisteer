@@ -1,0 +1,49 @@
+ÖĞRENCİ PROFİLİ
+Selin Demirkol — Yüksek lisans öğrencisi, Makine Mühendisliği (Eskişehir Teknik Üniversitesi)
+Şehir: Eskişehir · Haftada 15 saat · Çalışma şekli: Hibrit, Yerinde, Uzaktan
+Beceriler: SolidWorks, Eklemeli imalat, CNC programlama, Siemens NX, Topoloji optimizasyonu, Sonlu elemanlar analizi
+Diller: İngilizce C1, Almanca A2
+Hedef: Eklemeli imalat ve tasarım optimizasyonu alanında, tez konumla bağlantılı deneysel ve sayısal bir projede yer almak istiyorum.
+Tanıtım: Makine mühendisliği yüksek lisans öğrencisiyim; imalat ve bilgisayar destekli tasarım üzerine çalışıyorum.
+Eğitim: Lisans, Makine Mühendisliği, Eskişehir Osmangazi Üniversitesi (2019 – 2024)
+Eğitim: Yüksek lisans, Makine Mühendisliği, Eskişehir Teknik Üniversitesi (2024 – devam); tez: Lazer toz yatağı füzyonu ile üretilen Ti6Al4V kafes yapıların topoloji optimizasyonu ve mekanik karakterizasyonu
+Deneyim: İmalat mühendisi stajyeri, Bir havacılık parçası üreticisi (6/2023 – 9/2023): 5 eksenli CNC tezgahları için takım yolu hazırlanmasına ve fikstür tasarımına destek verdim.
+Deneyim: Proje bursiyeri, Eklemeli imalat laboratuvarı (2/2025 – halen): Metal 3B yazıcıda numune üretim planlaması ve basma testlerini yürütüyorum.
+Proje: Gyroid kafes yapılarda enerji sönümleme (2026): Farklı birim hücre boyutlarında numuneleri SolidWorks ile tasarlayıp ürettim, basma testleri ve sonlu elemanlar sonuçlarını karşılaştırdım.
+Proje: Hafifletilmiş braket tasarımı (2024): Topoloji optimizasyonu ile kütlesi %35 azaltılmış braketi Siemens NX'te modelledim.
+Proje: Freze tezgahında yüzey pürüzlülüğü deneyi (2023): Kesme parametrelerinin yüzey kalitesine etkisini Taguchi yöntemiyle inceledim.
+Sertifika: CSWP – Certified SolidWorks Professional, Dassault Systèmes (2023)
+
+İLANLAR
+
+[E64]
+Rüzgâr türbini dişli kutularında titreşim tabanlı arıza teşhisi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Makine Mühendisliği
+Gereksinimler: MATLAB (Gerekli); Mekanik titreşimler (Gerekli); Sinyal işleme (Tercih edilen); SolidWorks (Tercih edilen)
+Açıklama: Saha türbinlerinden toplanan ivmeölçer verilerinde dişli ve rulman arızalarının erken belirtilerini araştırıyoruz. Öğrenci titreşim sinyallerinden öznitelik çıkaracak, zarf analizi uygulayacak ve arıza sınıflarını karşılaştıracak. Dişli kutusu modeli için temel CAD bilgisi işe yarar.
+
+[E61]
+Elektrikli araç batarya paketinde hava soğutmanın CFD analizi
+Çalışma şekli: Uzaktan · Konum: Bursa (Nilüfer) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Makine Mühendisliği
+Gereksinimler: ANSYS Fluent (Gerekli); Isı transferi (Gerekli); Ağ oluşturma (meshing) (Gerekli); Python (Tercih edilen)
+Açıklama: Hafif ticari araç batarya modülünde hücreler arası sıcaklık farkını azaltacak kanal geometrilerini araştırıyoruz. Öğrenci farklı kanal tasarımları için ağ oluşturacak, ANSYS Fluent ile eşlenik ısı transferi analizlerini yürütecek ve sonuçları raporlayacak. Hesaplamalar üniversitenin uzak sunucusunda yapılır.
+
+[E63]
+Eklemeli imalatla üretilecek kompakt ısı değiştiricinin çok disiplinli tasarımı
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Makine Mühendisliği
+Gereksinimler: STAR-CCM+ (Gerekli); Abaqus (Gerekli); CATIA (Tercih edilen); Parametrik tasarım (Tercih edilen)
+Açıklama: Gyroid yüzeyli kompakt bir ısı değiştiricinin hem termal-hidrolik performansını hem de basınç altındaki dayanımını birlikte inceliyoruz. Akış analizleri STAR-CCM+, yapısal analizler Abaqus ile yürütülmekte, geometri CATIA'da parametrik olarak üretilmektedir. Öğrenci analiz zincirinin otomasyonuna ve tasarım taramasına katkı verecek.
+
+[E62]
+Eklemeli imalat parçalarında yorulma odaklı topoloji optimizasyonu
+Çalışma şekli: Uzaktan · Haftada 16 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Makine Mühendisliği
+Gereksinimler: Altair OptiStruct (Gerekli); Yorulma analizi (Gerekli); Eklemeli imalat (Gerekli); SolidWorks (Tercih edilen); Topoloji optimizasyonu (Tercih edilen)
+Açıklama: Havacılık braketlerinin yalnızca statik değil yorulma yüklerini de hesaba katan topoloji optimizasyonuyla yeniden tasarlanmasını inceliyoruz. Öğrenci Altair OptiStruct ile optimizasyon çalışmalarını kuracak, sonuç geometrileri eklemeli imalata uygun hale getirecek ve yorulma ömrü tahminlerini karşılaştıracak. Çalışma uzaktan yürütülür.

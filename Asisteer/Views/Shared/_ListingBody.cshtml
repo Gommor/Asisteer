@@ -45,30 +45,84 @@
             <div><dt>Tahmini başlangıç</dt><dd>@starts.ToString("dd.MM.yyyy")</dd></div>
         }
     </dl>
-    @if (l.Skills.Count > 0)
+    @{ var reqs = l.Requirements; }
+    @if (reqs.Count > 0)
     {
         <h3 class="h6 mt-4">Aranan beceriler</h3>
-        @if (Model.IsStudent && Model.StudentProfileReady)
+        @if (Model.Report is { } rr && rr.Requirements.Count > 0)
         {
             <div>
-                @foreach (var s in l.Skills)
+                @foreach (var r in rr.Requirements.OrderBy(x => x.Importance))
                 {
-                    var have = Model.StudentSkills.Any(ss => MatchService.SkillsMatch(ss, s));
-                    <span class="chip @(have ? "chip-have" : "chip-miss")" title="@(have ? "Profilinde var" : "Profilinde yok")">@(have ? "✓ " : "✗ ")@s</span>
+                    var cls = r.Mark switch { FitKind.Yes => "chip-have", FitKind.Partial => "chip-partial", _ => "chip-miss" };
+                    var mk = r.Mark switch { FitKind.Yes => "✓ ", FitKind.Partial => "~ ", _ => "✗ " };
+                    <span class="chip @cls" title="@r.ImportanceLabel · @r.Evidence">@mk@r.Skill@(r.Importance == Importance.Preferred ? " (tercih)" : "")</span>
                 }
             </div>
-            <p class="small text-muted mt-2 mb-0">✓ profilinde var, ✗ profilinde yok. Eksik beceriyi öğrendiysen profiline ekle.</p>
+            <p class="small text-muted mt-2 mb-0">✓ profilinde var, ~ kısmen ya da dolaylı, ✗ profilinde görünmüyor. “(tercih)” olanlar şart değil.</p>
         }
         else
         {
-            <div>@foreach (var s in l.Skills) { <span class="chip">@s</span> }</div>
+            var required = reqs.Where(r => r.Importance == Importance.Required).ToList();
+            var preferred = reqs.Where(r => r.Importance == Importance.Preferred).ToList();
+            @if (required.Count > 0)
+            {
+                <div class="small-label mb-1">Gerekli</div>
+                <div class="mb-2">@foreach (var r in required) { <span class="chip">@r.Skill</span> }</div>
+            }
+            @if (preferred.Count > 0)
+            {
+                <div class="small-label mb-1">Tercih edilen</div>
+                <div>@foreach (var r in preferred) { <span class="chip">@r.Skill</span> }</div>
+            }
         }
+    }
+    @if (Model.Report is { Eligible: true } rep)
+    {
+        <div class="mt-4 pt-3" style="border-top: 1px solid var(--line);" id="uyum">
+            <h3 class="h6">Bu ilan sana neden uyuyor?</h3>
+            <p class="mb-2"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <span class="ms-1">@rep.Summary</span></p>
+            @if (rep.Strengths.Count > 0)
+            {
+                <p class="small-label mb-1">En güçlü yanların</p>
+                <ul class="reasons mb-3">@foreach (var r in rep.Strengths) { <li>@r</li> }</ul>
+            }
+            <p class="small-label mb-1">Uyum başlıkları</p>
+            <p class="small mb-3">
+                @foreach (var f in rep.Features)
+                {
+                    var name = f.Key switch { "F1" => "Beceriler", "F2" => "Profil uyumu", "F3" => "Düzey ve bölüm", _ => "Konum" };
+                    <span class="me-3">@name: <strong class="@(f.Strength == Strength.Strong ? "text-success" : f.Strength == Strength.Weak ? "text-danger" : "")">@FitReport.StrengthLabel(f.Strength)</strong></span>
+                }
+            </p>
+            @if (rep.Requirements.Count > 0)
+            {
+                <p class="small-label mb-1">Gereksinimler ve kanıtı</p>
+                <partial name="_FitRequirements" model="rep" />
+            }
+            @if (rep.Weaknesses.Count > 0)
+            {
+                <p class="small-label mt-3 mb-1">Zayıf yanların</p>
+                <ul class="reasons">@foreach (var r in rep.Weaknesses) { <li>@r</li> }</ul>
+            }
+            @if (rep.Suggestions.Count > 0)
+            {
+                <p class="small-label mt-3 mb-1">Uyumunu artırmak için</p>
+                <ul class="reasons">@foreach (var r in rep.Suggestions) { <li>@r</li> }</ul>
+            }
+            @if (rep.Conditions.Count > 0)
+            {
+                <p class="small-label mt-3 mb-1">Süre ve konum</p>
+                <ul class="fit-lines">@foreach (var c in rep.Conditions) { <li class="@c.Css"><span class="fit-mark" aria-hidden="true">@c.Mark</span><span>@c.Text</span></li> }</ul>
+            }
+            <p class="small text-muted mt-3 mb-0">Bu açıklama sıralamayı üreten hesabın kendisidir; yapay zekâ kullanılmaz. Karar akademisyenindir.</p>
+        </div>
     }
     @if (Model.IsStudent && Model.StudentProfileReady)
     {
         <div class="mt-4 pt-3" style="border-top: 1px solid var(--line);">
             <h3 class="h6">Sana göre özet</h3>
-            <p class="text-muted small">Profilin@(Model.HasCv ? " ve CV'n" : "") ile ilan birlikte okunur. İkisinde de yazmayan bir deneyim eklenmez.</p>
+            <p class="text-muted small">Önce proje özetlenir, sonra profilin@(Model.HasCv ? ", CV'n" : "") ve yukarıdaki uyum açıklamasıyla bu ilan arasındaki ilişki anlatılır. Bunlarda yazmayan bir deneyim eklenmez.</p>
             @if (!string.IsNullOrWhiteSpace(Model.Summary))
             {
                 <div class="pre-line mb-3">@Model.Summary</div>
@@ -95,7 +149,7 @@
     <h2 class="h5">Ayrıntılar</h2>
     <dl class="kv">
         <dt>Süre</dt><dd>@l.DurationWeeks hafta, haftada @l.HoursPerWeek saat</dd>
-        <dt>Çalışma şekli</dt><dd>@l.WorkMode.Label()@(string.IsNullOrEmpty(l.City) ? "" : " · " + l.City)</dd>
+        <dt>Çalışma şekli</dt><dd>@l.WorkMode.Label()@(l.WorkMode == WorkMode.Remote ? "" : l.Locations.Count > 0 ? " · " + l.LocationLabel : string.IsNullOrEmpty(l.City) ? "" : " · " + l.City)</dd>
         <dt>Çıktı</dt><dd>@l.OutputType.Label()</dd>
         <dt>Kontenjan</dt>
         <dd>

@@ -1,0 +1,84 @@
+ÖĞRENCİ PROFİLİ
+Onur Başaran — Lisans öğrencisi, Kimya Mühendisliği (Ankara Üniversitesi)
+Şehir: Ankara · Haftada 12 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: Kütle ve enerji denklikleri, Excel, MATLAB
+Diller: İngilizce B2
+Hedef: Kimyasal proses tasarımı ve simülasyonu konusunda bir araştırma projesinde deneyim kazanmak istiyorum.
+Tanıtım: Kimya mühendisliği 4. sınıf öğrencisiyim; proses tasarımı ve enerji verimliliğiyle ilgileniyorum.
+Eğitim: Lisans, Kimya Mühendisliği, Ankara Üniversitesi (2023 – devam)
+Deneyim: Proses stajyeri, Bir rafineri (7/2026 – 8/2026): Damıtma kolonunun Aspen Plus modelinde besleme koşullarına duyarlılık analizi yaptım ve ısı değiştirici ağının enerji tüketimini inceledim.
+Proje: Metanol üretim tesisi ön tasarımı (2026): Tasarım dersi projesinde reaktör ve ayırma birimlerinin kütle-enerji denkliklerini çıkardım, ekipman boyutlandırmasını yaptım.
+
+İLANLAR
+
+[E52]
+Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama
+Çalışma şekli: Uzaktan · Haftada 6 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Teknik yazım (Gerekli); İngilizce (Gerekli); LaTeX (Tercih edilen); Kaynak yönetimi (Zotero) (Tercih edilen)
+Açıklama: Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.
+
+[E49]
+Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Veri analizi (Gerekli); Power BI (Tercih edilen); İstatistik (Tercih edilen)
+Açıklama: Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E24]
+Lityum iyon pil katot malzemelerinde bozunma mekanizmalarının incelenmesi
+Çalışma şekli: Hibrit · Konum: İstanbul (Tuzla) · Haftada 20 saat · 24 hafta
+Aday düzeyi: Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Kimya Mühendisliği
+Gereksinimler: Elektrokimyasal empedans spektroskopisi (Gerekli); Pil teknolojileri (Gerekli); Döngüsel voltametri (Gerekli); XRD (Gerekli); Eldivenli kabin (glove box) çalışması (Tercih edilen); Python (Tercih edilen)
+Açıklama: Nikelce zengin katot malzemelerinde uzun çevrim sırasında oluşan kapasite kaybının mekanizmalarını elektrokimyasal ve yapısal yöntemlerle inceleyeceğiz. Öğrenci hücre hazırlama, çevrim testleri, EIS ve CV ölçümleri ile XRD analizlerinden sorumlu olacak. Çalışmanın büyük kısmı eldivenli kabin bulunan laboratuvarda yürütülür.
+
+[E23]
+Elektrokimyasal CO2 indirgeme için bakır esaslı katalizör sentezi
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 15 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Kimya Mühendisliği
+Gereksinimler: Katalizör sentezi (Gerekli); Elektrokimya (Gerekli); XRD (Tercih edilen)
+Açıklama: Karbondioksitin elektrokimyasal yolla değerli ürünlere dönüştürülmesi için bakır esaslı nanoyapılı katalizörler sentezleyeceğiz. Öğrenci katalizör sentezi, XRD karakterizasyonu ve elektrokimyasal testlere katılacak. Deneyler laboratuvarda, raporlama uzaktan yürütülür.
+
+[E22]
+Gaz ayırma için karışık matrisli polimer membranların hazırlanması
+Çalışma şekli: Hibrit · Konum: İzmir (Urla) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Kimya Mühendisliği
+Gereksinimler: Polimer kimyası (Gerekli); Membran hazırlama (Gerekli); FTIR (Tercih edilen); SEM (Tercih edilen)
+Açıklama: Metal-organik kafes katkılı polimer membranların CO2/N2 ayırma performansını inceleyeceğiz. Öğrenci membran hazırlama, FTIR ve SEM karakterizasyonu ile gaz geçirgenlik ölçümlerine katılacak. Deneysel çalışmalar laboratuvarda, veri analizi uzaktan yapılabilir.
+
+[E51]
+Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi
+Çalışma şekli: Uzaktan · Haftada 6 saat · 8 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Pazar araştırması (Gerekli); Sunum hazırlama (Gerekli); Proje yönetimi (Tercih edilen); İş modeli kanvası (Tercih edilen)
+Açıklama: Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.
+
+[E44]
+Tarımsal atıklardan aktif karbon üretimi ve boya giderimi
+Çalışma şekli: Hibrit · Konum: Kayseri (Talas) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Kimya Mühendisliği, Çevre Mühendisliği
+Gereksinimler: Adsorpsiyon (Gerekli); Laboratuvar analizleri (Gerekli); UV-Vis spektrofotometri (Tercih edilen); Atık su arıtma (Tercih edilen)
+Açıklama: Ceviz kabuğu ve kayısı çekirdeği gibi tarımsal atıklardan kimyasal aktivasyonla aktif karbon üretip tekstil atık sularındaki boyaların adsorpsiyonla giderimini inceleyeceğiz. Öğrenci adsorban hazırlama, kesikli adsorpsiyon deneyleri ve izoterm modellemesinde görev alacak. Deneyler laboratuvarda, veri analizi uzaktan yapılabilir.
+
+[E50]
+Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Yaşam döngüsü değerlendirmesi (Gerekli); Excel (Gerekli); SimaPro (Tercih edilen); Sürdürülebilirlik raporlama (Tercih edilen)
+Açıklama: Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.
+
+[E21]
+Biyodizel üretim prosesinin Aspen Plus ile simülasyonu ve enerji entegrasyonu
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Kimya Mühendisliği
+Gereksinimler: Aspen Plus (Gerekli); Kütle ve enerji denklikleri (Gerekli); Isı değiştirici tasarımı (Tercih edilen); Pinch analizi (Tercih edilen)
+Açıklama: Atık yağlardan biyodizel üretimi için alternatif proses akış şemalarını Aspen Plus'ta modelleyip enerji entegrasyonu ile işletme maliyetlerini karşılaştıracağız. Öğrenci proses benzetimi, duyarlılık analizleri ve pinch analizini yürütecek. Çalışma uzaktan yapılır.

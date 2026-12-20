@@ -15,6 +15,7 @@ public class StudentHubController(AppDbContext db) : AppController
         public List<Listing> Listings { get; set; } = [];
         public List<SavedSearch> Searches { get; set; } = [];
         public bool WeeklyDigest { get; set; }
+        public bool FitDigest { get; set; }
         public DateOnly Today { get; set; }
     }
 
@@ -30,6 +31,7 @@ public class StudentHubController(AppDbContext db) : AppController
                 .Select(s => s.Listing).ToList(),
             Searches = await db.SavedSearches.AsNoTracking().Where(s => s.StudentId == me).OrderByDescending(s => s.CreatedAt).ToListAsync(),
             WeeklyDigest = await db.Users.AsNoTracking().Where(u => u.Id == me).Select(u => u.WeeklyDigest).FirstAsync(),
+            FitDigest = await db.Users.AsNoTracking().Where(u => u.Id == me).Select(u => u.FitDigest).FirstAsync(),
             Today = Clock.Today(),
         });
     }
@@ -50,6 +52,21 @@ public class StudentHubController(AppDbContext db) : AppController
         await db.Users.Where(u => u.Id == me).ExecuteUpdateAsync(s => s.SetProperty(u => u.WeeklyDigest, acik));
         Flash(acik ? "Haftalık özet açıldı: kayıtlı aramalarına uyan yeni ilanlar haftada bir e-postayla gelir." : "Haftalık özet kapatıldı.");
         return Redirect("/ogrenci/kaydettiklerim");
+    }
+
+    /// <summary>Uygun ilan özeti: eşleştirmenin "Çok uyumlu" bulduğu yeni ilanlar haftada bir e-postayla.</summary>
+    [HttpPost("/ogrenci/uygun-ilan-ozeti")]
+    public async Task<IActionResult> FitDigest(bool acik, string? donus)
+    {
+        var me = CurrentUserId;
+        // Açılınca ilk özet bir hafta sonra; o ana kadar yayınlanan ilanlar zaten panelde görünüyor.
+        DateTimeOffset? start = DateTimeOffset.UtcNow;
+        if (acik)
+            await db.Users.Where(u => u.Id == me).ExecuteUpdateAsync(s => s.SetProperty(u => u.FitDigest, true).SetProperty(u => u.FitDigestSentAt, start));
+        else
+            await db.Users.Where(u => u.Id == me).ExecuteUpdateAsync(s => s.SetProperty(u => u.FitDigest, false));
+        Flash(acik ? "Uygun ilan özeti açıldı: sana çok uyumlu yeni ilanlar haftada bir e-postayla gelir." : "Uygun ilan özeti kapatıldı.");
+        return LocalRedirect(donus is "/ogrenci" ? donus : "/ogrenci/kaydettiklerim");
     }
 
     /// <summary>"Projelere açığım": akademisyenler aday havuzunda görür. Ad ve iletişim bilgileri havuzda gösterilmez.</summary>

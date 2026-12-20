@@ -1,13 +1,19 @@
 @using System.Security.Claims
 @inject Asisteer.Services.VerificationState VerifyState
 @inject Microsoft.Extensions.Configuration.IConfiguration Config
+@inject Asisteer.Data.AppDbContext LayoutDb
 @{
     var path = Context.Request.Path.Value ?? "/";
     bool Active(string p) => path.StartsWith(p, StringComparison.OrdinalIgnoreCase);
     var signedIn = User.Identity?.IsAuthenticated == true;
     var isStudent = User.IsInRole("Student");
     var isMentor = User.IsInRole("Mentor");
-    var accountLabel = User.FindFirstValue(ClaimTypes.Email);
+    // Menüde e-posta değil ad gösterilir (ekran paylaşımında kişisel bilgi görünmesin); profil yoksa kullanıcı adı.
+    string? accountLabel = null;
+    if (signedIn && Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var layoutUid))
+        accountLabel = isMentor
+            ? await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(LayoutDb.MentorProfiles.Where(p => p.UserId == layoutUid).Select(p => p.FullName))
+            : await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(LayoutDb.StudentProfiles.Where(p => p.UserId == layoutUid).Select(p => p.FullName));
     if (string.IsNullOrWhiteSpace(accountLabel)) accountLabel = User.Identity?.Name;
     var selfId = User.FindFirstValue(ClaimTypes.NameIdentifier);
     var profileHref = isMentor ? $"/akademisyenler/{selfId}" : $"/ogrenciler/{selfId}";
@@ -74,6 +80,7 @@
     @await RenderSectionAsync("Head", required: false)
 </head>
 <body>
+    <a class="skip-link" href="#icerik">İçeriğe atla</a>
     <header class="site-header">
         <nav class="navbar navbar-expand-xl">
             <div class="container">
@@ -162,7 +169,7 @@
         </nav>
     </header>
 
-    <main role="main">
+    <main role="main" id="icerik" tabindex="-1">
         @if (TempData["Ok"] is string ok)
         {
             <div class="container pt-3"><div class="flash flash-ok" role="status">@ok</div></div>

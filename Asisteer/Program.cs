@@ -34,6 +34,7 @@ builder.Services.AddHttpClient<GeminiClient>(c => c.Timeout = TimeSpan.FromSecon
 builder.Services.AddSingleton<ILlmCallStore, DbLlmCallStore>();
 builder.Services.AddSingleton(sp => new LlmThrottle(sp.GetRequiredService<ILlmCallStore>()));
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddSingleton<EmbeddingHost>();
 builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<ListingService>();
 builder.Services.AddScoped<ApplicationService>();
@@ -254,6 +255,9 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+// Eşleştirme modeli (~1-2 GB) ilk istekte değil, açılışta arka planda yüklensin: ilk profil yayını beklemesin.
+app.Lifetime.ApplicationStarted.Register(() => _ = Task.Run(() => app.Services.GetRequiredService<EmbeddingHost>().Embedder));
 
 app.Run();
 public partial class Program;

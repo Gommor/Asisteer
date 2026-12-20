@@ -1,0 +1,45 @@
+ÖĞRENCİ PROFİLİ
+Emir Kaplanoğlu — Lisans öğrencisi, Bilgisayar Mühendisliği (Yıldız Teknik Üniversitesi)
+Şehir: İstanbul · Haftada 12 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: C#, ASP.NET Core, SQL, REST API, Git
+Diller: İngilizce B2
+Hedef: Web arka uç geliştirme ve veritabanı tasarımı üzerine, gerçek kullanıcısı olan bir akademik yazılım projesinde çalışmak istiyorum.
+Tanıtım: 3. sınıf bilgisayar mühendisliği öğrencisiyim; arka uç geliştirme ve veritabanlarıyla ilgileniyorum.
+Eğitim: Lisans, Bilgisayar Mühendisliği, Yıldız Teknik Üniversitesi (2024 – devam)
+Deneyim: Yazılım stajyeri, Bir e-ticaret yazılım firması (7/2026 – 8/2026): Sipariş servisinin ASP.NET Core ile yazılmış uç noktalarına yeni filtreler ekledim, PostgreSQL sorgularını iyileştirdim ve servisleri Docker konteynerinde çalıştırmayı öğrendim.
+Proje: Kampüs kulüp etkinlik yönetim sistemi (2026): Kulüplerin etkinlik açıp üyelerin kayıt olabildiği bir web uygulaması geliştirdim; arka uçta ASP.NET Core Web API ve Entity Framework, veri tabanında SQL Server kullandım.
+Proje: Kütüphane ödünç takip API'si (2025): Veritabanı dersi projesinde ilişkisel şema tasarlayıp REST uç noktaları yazdım, JWT ile kimlik doğrulama ekledim.
+
+İLANLAR
+
+[E56]
+Akıllı sözleşmelerde güvenlik açıklarının statik analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: Solidity (Gerekli); Statik program analizi (Gerekli); Python (Tercih edilen); Git (Tercih edilen)
+Açıklama: Ethereum akıllı sözleşmelerinde yeniden giriş ve tamsayı taşması gibi açıkları tespit eden bir statik analiz aracının kural kümesini genişletiyoruz. Öğrenci açık veri kümelerinden sözleşmeleri toplayacak, aracın tespitlerini doğrulayacak ve sonuçları raporlayacak. Haftalık çevrim içi toplantı yapılır.
+
+[E55]
+Tıbbi görüntü etiketleme için web tabanlı açıklama aracı
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: Angular (Gerekli); Java (Gerekli); Spring Boot (Gerekli); MongoDB (Tercih edilen); TensorFlow (Tercih edilen)
+Açıklama: Radyologların BT ve MR kesitleri üzerinde bölge işaretleyebileceği, işaretlemelerin bir derin öğrenme modeline önerilerle geri beslendiği bir web aracı geliştiriyoruz. Ön yüz Angular, arka uç Java Spring Boot ile yazılmaktadır. Öğrenci etiketleme ekranlarını ve model öneri servisini bağlayan uç noktaları geliştirecek.
+
+[E54]
+Uydu ve drone görüntülerinde bitki hastalığı tespiti
+Çalışma şekli: Uzaktan · Konum: Ankara · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: Python (Gerekli); Görüntü işleme (Gerekli); Uzaktan algılama (Gerekli); GDAL (Gerekli); PyTorch (Tercih edilen)
+Açıklama: Ziraat fakültesiyle ortak projede buğday tarlalarından toplanan çok bantlı drone görüntülerinde hastalıklı bölgeleri tespit eden modeller geliştireceğiz. Öğrenci görüntü karolarının hazırlanması, model eğitimi ve sonuçların tarla ölçümleriyle karşılaştırılmasında görev alacak. Uzaktan algılama verisiyle çalışma deneyimi beklenmektedir.
+
+[E53]
+Öğrenci gönüllülük eşleştirme platformunun arka uç geliştirmesi
+Çalışma şekli: Uzaktan · Konum: İstanbul (Esenler) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: ASP.NET Core (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Docker (Tercih edilen)
+Açıklama: Üniversitemizin topluluk hizmetleri koordinatörlüğüyle birlikte gönüllü öğrencileri sivil toplum kuruluşlarının ihtiyaçlarıyla buluşturan bir platform geliştiriyoruz. Öğrenci ASP.NET Core ile yeni uç noktalar yazacak, PostgreSQL şemasını genişletecek ve mevcut servisleri konteynerleştirecek. Çalışma uzaktan yürütülür, iki haftada bir sprint değerlendirmesi yapılır.

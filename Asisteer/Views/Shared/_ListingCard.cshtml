@@ -1,8 +1,9 @@
 @model Listing
 @{
-    var reasons = ViewData["Reasons"] as List<string>;
-    var fitLines = ViewData["FitLines"] as IReadOnlyList<FitLine>;
-    var fit = ViewData["Fit"] as int?;
+    // Öğrenci için eşleştirme raporu. Compact: tüm ilanlar sayfası (tek satır); değilse önerilenler (özet + iki gerekçe).
+    var report = ViewData["Report"] as FitReport;
+    var compact = ViewData["Compact"] as bool? == true;
+    var fit = report is { Eligible: true } ? report.Band : (int?)null;
     var mentor = Model.Mentor?.MentorProfile;
     var extraSkills = Math.Max(0, Model.Skills.Count - 5);
     var deadline = Deadline.Badge(Model.ApplyBy, Clock.Today());
@@ -40,7 +41,7 @@
         }
         <div class="meta-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>@(string.IsNullOrEmpty(Model.City) ? "Uzaktan" : Model.City) · @Model.DurationWeeks hafta · haftada @Model.HoursPerWeek saat</span>
+            <span>@(Model.WorkMode == WorkMode.Remote || string.IsNullOrEmpty(Model.LocationLabel) ? "Uzaktan" : Model.LocationLabel) · @Model.DurationWeeks hafta · haftada @Model.HoursPerWeek saat</span>
         </div>
         <div class="meta-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11h5M18.5 8.5v5"/></svg>
@@ -60,24 +61,25 @@
             }
         </div>
     }
-    @if (fitLines is { Count: > 0 })
+    @if (report is not null)
     {
-        <p class="small-label mt-3 mb-1">Neden uyuyor</p>
-        <ul class="fit-lines">
-            @foreach (var line in fitLines.Take(5))
+        @if (report.NotRecommendedReason is string why)
+        {
+            <p class="small text-muted mt-3 mb-0 fit-why">@why</p>
+        }
+        else
+        {
+            <p class="small mt-3 mb-1">@report.Summary</p>
+            @if (!compact && report.Strengths.Count > 0)
             {
-                <li class="@line.Css"><span class="fit-mark" aria-hidden="true">@line.Mark</span><span>@line.Text</span></li>
+                <p class="small-label mt-2 mb-1">Neden uyuyor</p>
+                <ul class="reasons">
+                    @foreach (var r in report.Strengths)
+                    {
+                        <li>@r</li>
+                    }
+                </ul>
             }
-        </ul>
-    }
-    else if (reasons is { Count: > 0 })
-    {
-        <p class="small-label mt-3 mb-1">Neden uyuyor</p>
-        <ul class="reasons">
-            @foreach (var r in reasons.Take(4))
-            {
-                <li>@r</li>
-            }
-        </ul>
+        }
     }
 </a>

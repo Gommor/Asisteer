@@ -1,0 +1,92 @@
+ÖĞRENCİ PROFİLİ
+Derya Polat — Lisans öğrencisi, Endüstri Mühendisliği (Erciyes Üniversitesi)
+Şehir: Kayseri · Haftada 10 saat · Çalışma şekli: Yerinde, Hibrit
+Beceriler: Excel, Ergonomi
+Diller: İngilizce B1
+Hedef: Üretim ortamında ergonomi ve süreç iyileştirme üzerine saha çalışması yapmak istiyorum.
+Tanıtım: Endüstri mühendisliği 3. sınıf öğrencisiyim; yalın üretim ve iş güvenliğine ilgi duyuyorum.
+Eğitim: Lisans, Endüstri Mühendisliği, Erciyes Üniversitesi (2024 – devam)
+Deneyim: Gönüllü stajyer, Bir mobilya fabrikası (7/2026 – 8/2026): Montaj hattında zaman etüdü yaptım, operatör duruşlarını REBA yöntemiyle puanlayıp 5S uygulamasına katıldım.
+Proje: Kafeterya servis hattında iş etüdü (2025): İş etüdü dersinde servis süreçlerini kronometreyle ölçüp darboğazları belirledim, Minitab ile süre dağılımlarını analiz ettim.
+
+İLANLAR
+
+[E20]
+Stokastik talep altında çok aşamalı tedarik zinciri ağ tasarımı
+Çalışma şekli: Uzaktan · Haftada 16 saat · 24 hafta
+Aday düzeyi: Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: Stokastik programlama (Gerekli); Karışık tamsayılı programlama (Gerekli); GAMS (Gerekli); Python (Gerekli); Ayrıştırma algoritmaları (Tercih edilen); İngilizce akademik yazım (Tercih edilen)
+Açıklama: Talep belirsizliği ve tesis kesintileri altında tedarik zinciri ağ tasarımı için iki aşamalı stokastik programlama modelleri ve Benders ayrıştırması tabanlı çözüm yöntemleri geliştireceğiz. Öğrenci model kodlama, hesaplamalı deneyler ve makale taslağının hazırlanmasında görev alacak.
+
+[E50]
+Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Yaşam döngüsü değerlendirmesi (Gerekli); Excel (Gerekli); SimaPro (Tercih edilen); Sürdürülebilirlik raporlama (Tercih edilen)
+Açıklama: Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.
+
+[E18]
+Montaj hatlarında ergonomik risk değerlendirmesi ve iş istasyonu iyileştirme
+Çalışma şekli: Yerinde · Konum: Kayseri (Melikgazi) · Haftada 10 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: Ergonomi (Gerekli); İş etüdü (Gerekli); REBA/RULA (Tercih edilen); Yalın üretim (Tercih edilen)
+Açıklama: Beyaz eşya montaj hattındaki iş istasyonlarında kas-iskelet sistemi risklerini değerlendirip yeniden tasarım önerileri geliştireceğiz. Öğrenci video kayıtları ve gözlemle duruş analizi yapacak, iş etüdü verilerini toplayacak. Çalışma fabrika sahasında yerinde yürütülür.
+
+[E48]
+KOBİ'lerde yalın üretim ve ekipman etkinliği iyileştirme saha çalışması
+Çalışma şekli: Hibrit · Konum: Kocaeli (Gebze) · Haftada 10 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Endüstri Mühendisliği, Makine Mühendisliği
+Gereksinimler: Yalın üretim (Gerekli); Değer akış haritalama (Gerekli); Excel (Tercih edilen); Minitab (Tercih edilen)
+Açıklama: Metal işleme sektöründeki KOBİ'lerde toplam ekipman etkinliğini artırmaya yönelik yalın üretim uygulamalarını saha çalışmasıyla değerlendireceğiz. Öğrenci değer akış haritalama, duruş verilerinin toplanması ve iyileştirme önerilerinin hazırlanmasında görev alacak. Saha günleri Kocaeli'de, raporlama uzaktan yapılır.
+
+[E42]
+Üretim hattı sensör verilerinden makine öğrenmesiyle arıza tahmini
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Endüstri Mühendisliği
+Gereksinimler: Python (Gerekli); Makine öğrenmesi (Gerekli); SQL (Tercih edilen); Zaman serisi analizi (Tercih edilen)
+Açıklama: Bir otomotiv yan sanayi firmasının pres hattından toplanan sensör verileriyle arıza öncesi örüntüleri tespit eden modeller geliştireceğiz. Öğrenci veri temizleme, öznitelik mühendisliği ve modellerin bakım planlamasına etkisinin değerlendirilmesinde görev alacak. Çalışma uzaktan yürütülür.
+
+[E17]
+Son kilometre dağıtımında araç rotalama için sezgisel algoritmalar
+Çalışma şekli: Uzaktan · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: Doğrusal programlama (Gerekli); Python (Gerekli); Araç rotalama problemi (Tercih edilen); Gurobi (Tercih edilen)
+Açıklama: Zaman pencereli ve heterojen filolu son kilometre dağıtım problemleri için matematiksel modeller ve büyük komşuluk arama tabanlı sezgiseller geliştireceğiz. Öğrenci modelleri Python ve Gurobi ile kodlayacak, gerçek dağıtım verisi üzerinde deneyler yapacak. Haftalık çevrim içi toplantılar yapılır.
+
+[E49]
+Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Veri analizi (Gerekli); Power BI (Tercih edilen); İstatistik (Tercih edilen)
+Açıklama: Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E52]
+Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama
+Çalışma şekli: Uzaktan · Haftada 6 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Teknik yazım (Gerekli); İngilizce (Gerekli); LaTeX (Tercih edilen); Kaynak yönetimi (Zotero) (Tercih edilen)
+Açıklama: Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.
+
+[E19]
+Hastane acil servis süreçlerinin kesikli olay benzetimi
+Çalışma şekli: Hibrit · Konum: Ankara (Altındağ) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: Benzetim (simülasyon) (Gerekli); Arena (Gerekli); İstatistik (Tercih edilen)
+Açıklama: Bir eğitim araştırma hastanesinin acil servisinde hasta akışını modelleyerek bekleme sürelerini azaltacak kaynak planlama senaryolarını değerlendireceğiz. Öğrenci süreç verilerini analiz edip Arena'da benzetim modeli kuracak. Veri toplama günleri hastanede, modelleme uzaktan yürütülür.
+
+[E51]
+Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi
+Çalışma şekli: Uzaktan · Haftada 6 saat · 8 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Pazar araştırması (Gerekli); Sunum hazırlama (Gerekli); Proje yönetimi (Tercih edilen); İş modeli kanvası (Tercih edilen)
+Açıklama: Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.

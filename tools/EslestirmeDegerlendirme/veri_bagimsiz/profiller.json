@@ -1,0 +1,1205 @@
+[
+ {
+  "id": "B01",
+  "fullName": "Selin Ocakoğlu",
+  "stage": "Undergraduate",
+  "status": "Student",
+  "department": "Maden Mühendisliği",
+  "university": "Zonguldak Bülent Ecevit Üniversitesi",
+  "city": "Zonguldak",
+  "canRelocate": false,
+  "hoursPerWeek": 12,
+  "acceptedModes": [
+   "OnSite",
+   "Hybrid"
+  ],
+  "skills": [
+   "Kaya mekaniği",
+   "Açık ocak madenciliği",
+   "Surpac",
+   "AutoCAD",
+   "Patlatma tasarımı",
+   "Excel"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B1"
+   }
+  ],
+  "goal": "Maden planlama ve şev duraylılığı konusunda sahaya dayalı bir araştırma projesinde çalışmak istiyorum.",
+  "bio": "4. sınıf maden mühendisliği öğrencisiyim; kaya mekaniği laboratuvarında asistanlık yapıyorum.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Maden Mühendisliği",
+    "institution": "Zonguldak Bülent Ecevit Üniversitesi",
+    "startYear": 2023,
+    "endYear": 2027,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Yaz stajyeri",
+    "organization": "Bir kömür işletmesinin yeraltı ocağı",
+    "kind": "Industry",
+    "startYear": 2025,
+    "startMonth": 7,
+    "endYear": 2025,
+    "endMonth": 8,
+    "current": false,
+    "summary": "Yeraltı ocağında tahkimat kontrolü ve havalandırma ölçümlerine katıldım, vardiya raporlarını derledim."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Açık ocak basamak şevlerinde duraylılık analizi",
+    "summary": "Ders projesinde limit denge yöntemiyle farklı şev açıları için güvenlik katsayılarını hesapladım, ocak tasarımını Surpac'te çizdim.",
+    "skills": [
+     "Kaya mekaniği",
+     "Surpac"
+    ],
+    "year": 2026
+   },
+   {
+    "title": "Kaya numunelerinde tek eksenli basınç deneyleri",
+    "summary": "Laboratuvarda karot numuneleri hazırlayıp tek eksenli basınç ve nokta yükleme deneyleri yaptım, sonuçları Excel'de raporladım.",
+    "skills": [
+     "Kaya mekaniği",
+     "Excel"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B02",
+  "fullName": "Kerem Yalçınkaya",
+  "stage": "Masters",
+  "status": "Student",
+  "department": "Enerji Sistemleri Mühendisliği",
+  "university": "Gazi Üniversitesi",
+  "city": "Ankara",
+  "canRelocate": false,
+  "hoursPerWeek": 15,
+  "acceptedModes": [
+   "Remote",
+   "Hybrid"
+  ],
+  "skills": [
+   "Güneş enerjisi sistemleri",
+   "PVsyst",
+   "HOMER Pro",
+   "MATLAB",
+   "Python",
+   "Enerji verimliliği"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "C1"
+   },
+   {
+    "name": "Almanca",
+    "level": "A2"
+   }
+  ],
+  "goal": "Binalarda ve sanayide yenilenebilir enerji ile enerji verimliliğini birlikte ele alan bir projede tez çalışmama destek olacak deneyim kazanmak istiyorum.",
+  "bio": "Enerji sistemleri yüksek lisans öğrencisiyim; GES projelendirme tecrübem var.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Enerji Sistemleri Mühendisliği",
+    "institution": "Gazi Üniversitesi",
+    "startYear": 2019,
+    "endYear": 2023,
+    "ongoing": false
+   },
+   {
+    "level": "Master",
+    "field": "Enerji Sistemleri Mühendisliği",
+    "institution": "Gazi Üniversitesi",
+    "startYear": 2024,
+    "endYear": 2026,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Proje mühendisi yardımcısı",
+    "organization": "Bir güneş enerjisi proje firması",
+    "kind": "Industry",
+    "startYear": 2023,
+    "startMonth": 9,
+    "endYear": 2024,
+    "endMonth": 8,
+    "current": false,
+    "summary": "Çatı ve arazi tipi GES'ler için PVsyst ile üretim tahmini ve gölgelenme analizi yaptım, teklif dosyalarını hazırladım."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Kampüs binasında yalıtım senaryolarının enerji analizi",
+    "summary": "Fakülte binası için EnergyPlus modeli kurup dış duvar yalıtımı ve pencere değişiminin yıllık ısıtma yüküne etkisini karşılaştırdım; sonuçları Python ile görselleştirdim.",
+    "skills": [
+     "Python",
+     "Enerji verimliliği"
+    ],
+    "year": 2025
+   },
+   {
+    "title": "Kırsal tesis için hibrit sistem boyutlandırma",
+    "summary": "HOMER Pro ile güneş, batarya ve dizel jeneratörden oluşan bir sistemin maliyet optimizasyonunu yaptım.",
+    "skills": [
+     "HOMER Pro",
+     "Güneş enerjisi sistemleri"
+    ],
+    "year": 2024
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B03",
+  "fullName": "Arda Tunçel",
+  "stage": "Undergraduate",
+  "status": "Student",
+  "department": "Otomotiv Mühendisliği",
+  "university": "Bursa Uludağ Üniversitesi",
+  "city": "Bursa",
+  "canRelocate": true,
+  "hoursPerWeek": 10,
+  "acceptedModes": [
+   "Remote",
+   "Hybrid",
+   "OnSite"
+  ],
+  "skills": [
+   "Taşıt dinamiği",
+   "CATIA",
+   "MATLAB",
+   "Elektrikli araçlar",
+   "CAN bus",
+   "İçten yanmalı motorlar"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B2"
+   }
+  ],
+  "goal": "Elektrikli araç güç aktarma ve batarya sistemleri üzerine çalışan bir laboratuvarda yer almak istiyorum.",
+  "bio": "3. sınıf otomotiv mühendisliği öğrencisiyim, üniversitenin elektrikli araç takımındayım.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Otomotiv Mühendisliği",
+    "institution": "Bursa Uludağ Üniversitesi",
+    "startYear": 2024,
+    "endYear": 2028,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Ar-Ge stajyeri",
+    "organization": "Bir otomotiv yan sanayi firması",
+    "kind": "Industry",
+    "startYear": 2026,
+    "startMonth": 7,
+    "endYear": 2026,
+    "endMonth": 8,
+    "current": false,
+    "summary": "Koltuk mekanizması parçalarının CATIA modellerini güncelledim ve test raporlarının hazırlanmasına yardım ettim."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Elektrikli yarış aracı için batarya paketi modeli",
+    "summary": "Takımda Simulink'te hücre eşdeğer devre modeli kurup yarış profili boyunca paket sıcaklığını ve şarj durumunu tahmin ettim; araç verisini CAN bus üzerinden kaydettik.",
+    "skills": [
+     "MATLAB",
+     "Elektrikli araçlar",
+     "CAN bus"
+    ],
+    "year": 2026
+   },
+   {
+    "title": "Çeyrek taşıt süspansiyon modeli",
+    "summary": "Taşıt dinamiği dersinde iki serbestlik dereceli süspansiyon modelini MATLAB'da çözüp yay ve sönüm katsayılarının konfora etkisini inceledim.",
+    "skills": [
+     "Taşıt dinamiği",
+     "MATLAB"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B04",
+  "fullName": "Zeynep Demirkol",
+  "stage": "Undergraduate",
+  "status": "Graduate",
+  "department": "Metalurji ve Malzeme Mühendisliği",
+  "university": "İstanbul Teknik Üniversitesi",
+  "city": "İstanbul",
+  "canRelocate": true,
+  "hoursPerWeek": 25,
+  "acceptedModes": [
+   "OnSite",
+   "Hybrid"
+  ],
+  "skills": [
+   "Metalografi",
+   "SEM",
+   "XRD",
+   "Isıl işlem",
+   "Korozyon",
+   "Sertlik ölçümü",
+   "Çekme testi"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "C1"
+   }
+  ],
+  "goal": "Yüksek lisansa başlamadan önce hafif alaşımlar ya da yüzey işlemleri üzerine tam zamanlıya yakın bir araştırma projesinde çalışmak istiyorum.",
+  "bio": "2026'da mezun oldum; alüminyum alaşımları ve korozyon üzerine bitirme projesi yaptım.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Metalurji ve Malzeme Mühendisliği",
+    "institution": "İstanbul Teknik Üniversitesi",
+    "startYear": 2022,
+    "endYear": 2026,
+    "ongoing": false
+   }
+  ],
+  "experience": [
+   {
+    "title": "Lisans araştırma stajyeri",
+    "organization": "İTÜ Metalurji ve Malzeme Mühendisliği laboratuvarı",
+    "kind": "Academic",
+    "startYear": 2025,
+    "startMonth": 2,
+    "endYear": 2026,
+    "endMonth": 6,
+    "current": false,
+    "summary": "Thermo-Calc ile faz diyagramı hesapları yaptım, alüminyum alaşımlarında çökelme sertleşmesi deneylerinde numune hazırladım ve SEM incelemesi yaptım."
+   }
+  ],
+  "projects": [
+   {
+    "title": "7075 alüminyum alaşımında yaşlandırma süresinin sertlik ve korozyona etkisi",
+    "summary": "Farklı yaşlandırma sürelerinde ısıl işlem uygulayıp sertlik ölçümü, metalografi, XRD ve tuz püskürtme testleriyle sonuçları karşılaştırdım.",
+    "skills": [
+     "Isıl işlem",
+     "Sertlik ölçümü",
+     "XRD",
+     "Korozyon"
+    ],
+    "year": 2026
+   }
+  ],
+  "certifications": [
+   {
+    "name": "Taramalı elektron mikroskobu kullanıcı eğitimi",
+    "issuer": null,
+    "year": null,
+    "skill": null
+   }
+  ]
+ },
+ {
+  "id": "B05",
+  "fullName": "Ece Sarıgül",
+  "stage": "Undergraduate",
+  "status": "Student",
+  "department": "Elektronik ve Haberleşme Mühendisliği",
+  "university": "Dokuz Eylül Üniversitesi",
+  "city": "İzmir",
+  "canRelocate": false,
+  "hoursPerWeek": 8,
+  "acceptedModes": [
+   "Remote",
+   "Hybrid"
+  ],
+  "skills": [
+   "Sinyal işleme",
+   "MATLAB",
+   "Python",
+   "GNU Radio",
+   "Haberleşme sistemleri",
+   "Anten ve RF tasarımı"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B2"
+   }
+  ],
+  "goal": "Kablosuz haberleşme ya da anten tasarımı alanında yayına dönüşebilecek bir projede çalışmak istiyorum.",
+  "bio": null,
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Elektronik ve Haberleşme Mühendisliği",
+    "institution": "Dokuz Eylül Üniversitesi",
+    "startYear": 2023,
+    "endYear": 2027,
+    "ongoing": true
+   }
+  ],
+  "experience": [],
+  "projects": [
+   {
+    "title": "2,4 GHz mikroşerit yama anten tasarımı",
+    "summary": "Anteni HFSS'te tasarlayıp benzetimini yaptım, FR4 üzerine ürettirdikten sonra vektör ağ analizörüyle yansıma katsayısını ölçtüm.",
+    "skills": [
+     "Anten ve RF tasarımı"
+    ],
+    "year": 2026
+   },
+   {
+    "title": "RTL-SDR ile FM alıcı",
+    "summary": "Düşük maliyetli bir SDR alıcı ve GNU Radio akış grafiğiyle FM yayınlarını çözüp spektrumunu Python'da inceledim.",
+    "skills": [
+     "GNU Radio",
+     "Python",
+     "Sinyal işleme"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B06",
+  "fullName": "Bora Kalkan",
+  "stage": "Masters",
+  "status": "Student",
+  "department": "Kontrol ve Otomasyon Mühendisliği",
+  "university": "İstanbul Teknik Üniversitesi",
+  "city": "İstanbul",
+  "canRelocate": false,
+  "hoursPerWeek": 20,
+  "acceptedModes": [
+   "Hybrid",
+   "OnSite"
+  ],
+  "skills": [
+   "PLC programlama",
+   "Siemens TIA Portal",
+   "SCADA",
+   "PID ayarı",
+   "Python",
+   "MATLAB / Simulink",
+   "ROS"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "C1"
+   }
+  ],
+  "goal": "Endüstriyel otomasyon tecrübemi robotik ve ileri kontrol yöntemleriyle birleştirebileceğim bir projede çalışmak istiyorum.",
+  "bio": "Bir yıl otomasyon sektöründe çalıştıktan sonra yüksek lisansa başladım.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Kontrol ve Otomasyon Mühendisliği",
+    "institution": "Yıldız Teknik Üniversitesi",
+    "startYear": 2019,
+    "endYear": 2023,
+    "ongoing": false
+   },
+   {
+    "level": "Master",
+    "field": "Kontrol ve Otomasyon Mühendisliği",
+    "institution": "İstanbul Teknik Üniversitesi",
+    "startYear": 2024,
+    "endYear": 2026,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Otomasyon mühendisi",
+    "organization": "Bir makine imalat firması",
+    "kind": "Industry",
+    "startYear": 2023,
+    "startMonth": 8,
+    "endYear": 2024,
+    "endMonth": 9,
+    "current": false,
+    "summary": "Ambalaj makineleri için Siemens S7-1500 PLC yazılımı ve WinCC SCADA ekranları geliştirdim, sahada devreye alma yaptım."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Mobil robotta yörünge takibi",
+    "summary": "Diferansiyel sürüşlü bir robot için model predictive control tabanlı yörünge takip denetleyicisi yazdım; CasADi ile çözüp ROS üzerinden Gazebo'da denedim.",
+    "skills": [
+     "Python",
+     "ROS"
+    ],
+    "year": 2025
+   },
+   {
+    "title": "Sıvı seviye deney setinde PID ayarı",
+    "summary": "Laboratuvardaki iki tanklı sette sistem tanılama yapıp PID katsayılarını Simulink'te ayarladım ve gerçek sette doğruladım.",
+    "skills": [
+     "PID ayarı",
+     "MATLAB / Simulink"
+    ],
+    "year": 2024
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B07",
+  "fullName": "Can Özbilgin",
+  "stage": "Undergraduate",
+  "status": "Student",
+  "department": "Bilgisayar Mühendisliği",
+  "university": "Orta Doğu Teknik Üniversitesi",
+  "city": "Ankara",
+  "canRelocate": false,
+  "hoursPerWeek": 14,
+  "acceptedModes": [
+   "Remote"
+  ],
+  "skills": [
+   "Python",
+   "PyTorch",
+   "Doğal dil işleme",
+   "Pandas",
+   "Git",
+   "scikit-learn",
+   "SQL"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "C1"
+   }
+  ],
+  "goal": "Türkçe metinler üzerinde doğal dil işleme araştırması yapan bir grupta uzaktan çalışmak istiyorum.",
+  "bio": "4. sınıf öğrencisiyim; Türkçe metin sınıflandırma üzerine çalışıyorum.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Bilgisayar Mühendisliği",
+    "institution": "Orta Doğu Teknik Üniversitesi",
+    "startYear": 2023,
+    "endYear": 2027,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Veri bilimi stajyeri",
+    "organization": "Bir e-ticaret şirketi",
+    "kind": "Industry",
+    "startYear": 2026,
+    "startMonth": 6,
+    "endYear": 2026,
+    "endMonth": 9,
+    "current": false,
+    "summary": "Müşteri yorumlarında duygu analizi için veri hazırladım, scikit-learn ile temel modelleri kurup sonuçları SQL raporlarıyla karşılaştırdım."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Türkçe haber başlıklarında tık tuzağı tespiti",
+    "summary": "Hugging Face transformers kütüphanesiyle BERTurk modelini ince ayar yapıp 12 bin başlıkta F1 0,89 elde ettim.",
+    "skills": [
+     "Python",
+     "PyTorch",
+     "Doğal dil işleme"
+    ],
+    "year": 2026
+   },
+   {
+    "title": "Şarkı sözlerinden tür tahmini",
+    "summary": "TF-IDF ve lojistik regresyonla basit bir sınıflandırıcı kurdum.",
+    "skills": [
+     "scikit-learn",
+     "Pandas"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B08",
+  "fullName": "Mehmet Ali Gürsoy",
+  "stage": "Undergraduate",
+  "status": "Student",
+  "department": "Makine Mühendisliği",
+  "university": "Eskişehir Osmangazi Üniversitesi",
+  "city": "Eskişehir",
+  "canRelocate": false,
+  "hoursPerWeek": 6,
+  "acceptedModes": [
+   "Remote",
+   "Hybrid"
+  ],
+  "skills": [
+   "Solidworks",
+   "ANSYS",
+   "Termodinamik",
+   "Isı transferi",
+   "AutoCAD",
+   "Akışkanlar mekaniği"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B1"
+   }
+  ],
+  "goal": "Yapısal ya da ısıl analiz yapılan bir projede, derslerle birlikte yürütebileceğim kadar zaman ayırarak deneyim kazanmak istiyorum.",
+  "bio": "4. sınıf makine mühendisliği öğrencisiyim; ders yüküm yüksek olduğu için haftada birkaç saat ayırabiliyorum.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Makine Mühendisliği",
+    "institution": "Eskişehir Osmangazi Üniversitesi",
+    "startYear": 2023,
+    "endYear": 2027,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Yaz stajyeri",
+    "organization": "Bir raylı sistem üreticisi",
+    "kind": "Industry",
+    "startYear": 2025,
+    "startMonth": 7,
+    "endYear": 2025,
+    "endMonth": 8,
+    "current": false,
+    "summary": "Vagon iç donanım parçalarının SolidWorks modellerini hazırladım ve teknik resimlerini çizdim."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Kompozit braket tasarımı",
+    "summary": "Karbon fiber bir montaj braketinin finite element analysis'ini Abaqus'ta yaptım, katman dizilimini değiştirerek ağırlığı %18 azalttım.",
+    "skills": [
+     "SolidWorks"
+    ],
+    "year": 2026
+   },
+   {
+    "title": "Kanatlı ısı değiştiricide sayısal analiz",
+    "summary": "ANSYS Fluent ile kanat aralığının basınç düşümü ve ısı transferine etkisini inceledim.",
+    "skills": [
+     "ANSYS",
+     "Isı transferi",
+     "Akışkanlar mekaniği"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B09",
+  "fullName": "Oğuzhan Erdem",
+  "stage": "Undergraduate",
+  "status": "Graduate",
+  "department": "Elektrik-Elektronik Mühendisliği",
+  "university": "Kocaeli Üniversitesi",
+  "city": "Kocaeli",
+  "canRelocate": true,
+  "hoursPerWeek": 22,
+  "acceptedModes": [
+   "Remote",
+   "Hybrid",
+   "OnSite"
+  ],
+  "skills": [
+   "STM32",
+   "C",
+   "FreeRTOS",
+   "PCB tasarımı",
+   "KiCad",
+   "Güç elektroniği",
+   "Mikrodenetleyici programlama",
+   "ESP32"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B2"
+   }
+  ],
+  "goal": "Gömülü sistemler ve güç elektroniğini birleştiren uygulamalı bir projede çalışıp yüksek lisansa hazırlanmak istiyorum.",
+  "bio": "2025 mezunuyum; gömülü yazılım ve donanım tasarımı yapıyorum.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Elektrik-Elektronik Mühendisliği",
+    "institution": "Kocaeli Üniversitesi",
+    "startYear": 2021,
+    "endYear": 2025,
+    "ongoing": false
+   }
+  ],
+  "experience": [
+   {
+    "title": "Gömülü yazılım mühendisi",
+    "organization": "Bir beyaz eşya üreticisinin Ar-Ge merkezi",
+    "kind": "Industry",
+    "startYear": 2025,
+    "startMonth": 9,
+    "endYear": null,
+    "endMonth": null,
+    "current": true,
+    "summary": "STM32 tabanlı motor sürücü kartlarında FreeRTOS üzerinde çalışan yazılım geliştiriyor, kart testlerini yürütüyorum."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Lityum iyon pil için 4 hücreli aktif dengeleyici kart",
+    "summary": "Hücre gerilimlerini ölçüp dengeleme yapan kartı KiCad'de tasarladım, yazılımını STM32 üzerinde yazdım; sıcaklık ve aşırı akım korumasını da ekledim.",
+    "skills": [
+     "KiCad",
+     "STM32",
+     "Güç elektroniği"
+    ],
+    "year": 2025
+   },
+   {
+    "title": "ESP32 ile sera izleme düğümü",
+    "summary": "Sıcaklık ve nem verisini Wi-Fi üzerinden sunucuya gönderen düşük güçlü bir düğüm yaptım.",
+    "skills": [
+     "ESP32",
+     "Mikrodenetleyici programlama"
+    ],
+    "year": 2024
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B10",
+  "fullName": "Gizem Akbaş",
+  "stage": "Masters",
+  "status": "Student",
+  "department": "İnşaat Mühendisliği",
+  "university": "Boğaziçi Üniversitesi",
+  "city": "İstanbul",
+  "canRelocate": false,
+  "hoursPerWeek": 16,
+  "acceptedModes": [
+   "Hybrid",
+   "OnSite"
+  ],
+  "skills": [
+   "SAP2000",
+   "ETABS",
+   "Deprem mühendisliği",
+   "OpenSees",
+   "Python",
+   "Yapı sağlığı izleme",
+   "Betonarme tasarım"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "C1"
+   }
+  ],
+  "goal": "Deprem sonrası hasar tespitini veri ile hızlandıran çalışmalara katkı vermek istiyorum.",
+  "bio": "Deprem mühendisliği yüksek lisans öğrencisiyim.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "İnşaat Mühendisliği",
+    "institution": "Sakarya Üniversitesi",
+    "startYear": 2019,
+    "endYear": 2024,
+    "ongoing": false
+   },
+   {
+    "level": "Master",
+    "field": "İnşaat Mühendisliği",
+    "institution": "Boğaziçi Üniversitesi",
+    "startYear": 2024,
+    "endYear": 2026,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Statik proje mühendisi",
+    "organization": "Bir yapı tasarım ofisi",
+    "kind": "Industry",
+    "startYear": 2024,
+    "startMonth": 1,
+    "endYear": 2024,
+    "endMonth": 9,
+    "current": false,
+    "summary": "Betonarme konut projelerinin ETABS modellerini kurdum, deprem yönetmeliğine göre kontrollerini yaptım."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Betonarme çerçevede doğrusal olmayan zaman tanım alanında analiz",
+    "summary": "OpenSees'te beş katlı bir çerçeve modelleyip 2023 depremlerinin kayıtlarıyla analiz ettim, göreli kat ötelemelerini Python ile karşılaştırdım.",
+    "skills": [
+     "OpenSees",
+     "Python",
+     "Deprem mühendisliği"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B11",
+  "fullName": "Deniz Oral",
+  "stage": "Undergraduate",
+  "status": "Student",
+  "department": "Jeofizik Mühendisliği",
+  "university": "İstanbul Üniversitesi-Cerrahpaşa",
+  "city": "İstanbul",
+  "canRelocate": false,
+  "hoursPerWeek": 10,
+  "acceptedModes": [
+   "Remote",
+   "Hybrid",
+   "OnSite"
+  ],
+  "skills": [
+   "Sismik veri işleme",
+   "Mikrotremor ölçümleri",
+   "Python",
+   "ObsPy",
+   "Jeofizik yöntemler",
+   "Elektrik özdirenç yöntemi"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B2"
+   }
+  ],
+  "goal": "Yerel zemin etkileri ve sismik tehlike üzerine saha ölçümlü bir projede çalışmak istiyorum.",
+  "bio": "3. sınıf jeofizik mühendisliği öğrencisiyim.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Jeofizik Mühendisliği",
+    "institution": "İstanbul Üniversitesi-Cerrahpaşa",
+    "startYear": 2024,
+    "endYear": 2028,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Saha asistanı",
+    "organization": "Bölüm araştırma grubu",
+    "kind": "Academic",
+    "startYear": 2025,
+    "startMonth": 6,
+    "endYear": 2025,
+    "endMonth": 9,
+    "current": false,
+    "summary": "Avrupa yakasında tek istasyon mikrotremor ölçümlerine katıldım, kayıtları ObsPy ile ön işledim."
+   }
+  ],
+  "projects": [
+   {
+    "title": "HVSR yöntemiyle zemin hakim periyodu kestirimi",
+    "summary": "Otuz noktadaki mikrotremor kayıtlarından H/V oranlarını hesaplayıp hakim periyot haritası çıkardım.",
+    "skills": [
+     "Mikrotremor ölçümleri",
+     "Python",
+     "ObsPy"
+    ],
+    "year": 2026
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B12",
+  "fullName": "Buse Kaplan",
+  "stage": "Undergraduate",
+  "status": "Student",
+  "department": "Tekstil Mühendisliği",
+  "university": "Pamukkale Üniversitesi",
+  "city": "Denizli",
+  "canRelocate": false,
+  "hoursPerWeek": 18,
+  "acceptedModes": [
+   "OnSite",
+   "Hybrid"
+  ],
+  "skills": [
+   "Elektroeğirme",
+   "Lif teknolojisi",
+   "Tekstil testleri",
+   "Boyama ve terbiye",
+   "SEM",
+   "FTIR"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B1"
+   }
+  ],
+  "goal": "Teknik tekstiller ve nanolifler üzerine laboratuvar ağırlıklı bir projede çalışmak istiyorum.",
+  "bio": "4. sınıf tekstil mühendisliği öğrencisiyim.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Tekstil Mühendisliği",
+    "institution": "Pamukkale Üniversitesi",
+    "startYear": 2023,
+    "endYear": 2027,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Laboratuvar stajyeri",
+    "organization": "Bir denim fabrikasının kalite laboratuvarı",
+    "kind": "Industry",
+    "startYear": 2025,
+    "startMonth": 7,
+    "endYear": 2025,
+    "endMonth": 8,
+    "current": false,
+    "summary": "Kumaşlarda renk haslığı, yırtılma ve boncuklanma testlerini standartlara göre yaptım."
+   }
+  ],
+  "projects": [
+   {
+    "title": "PAN nanolif yüzeylerin elektroeğirmeyle üretimi",
+    "summary": "Çözelti konsantrasyonunun lif çapına etkisini inceledim, lif morfolojisini SEM ile, kimyasal yapıyı FTIR ile karakterize ettim.",
+    "skills": [
+     "Elektroeğirme",
+     "SEM",
+     "FTIR"
+    ],
+    "year": 2026
+   },
+   {
+    "title": "İletken iplikle basınç algılayan eldiven",
+    "summary": "Gümüş kaplı iplikle örülmüş parmak uçlarındaki direnç değişimini Arduino ile okuyup basit bir akıllı tekstil prototipi yaptım.",
+    "skills": [
+     "Lif teknolojisi"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B13",
+  "fullName": "Merve Çağlayan",
+  "stage": "Masters",
+  "status": "Student",
+  "department": "Moleküler Biyoloji ve Genetik",
+  "university": "Ege Üniversitesi",
+  "city": "İzmir",
+  "canRelocate": true,
+  "hoursPerWeek": 20,
+  "acceptedModes": [
+   "OnSite",
+   "Hybrid"
+  ],
+  "skills": [
+   "PCR",
+   "qPCR",
+   "Hücre kültürü",
+   "Western blot",
+   "Jel elektroforezi",
+   "R"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "C1"
+   }
+  ],
+  "goal": "Islak laboratuvar deneyimimi biyoinformatik analizlerle birleştirebileceğim bir projede çalışmak istiyorum.",
+  "bio": "Moleküler biyoloji yüksek lisans öğrencisiyim.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Biyoloji",
+    "institution": "Ege Üniversitesi",
+    "startYear": 2019,
+    "endYear": 2023,
+    "ongoing": false
+   },
+   {
+    "level": "Master",
+    "field": "Moleküler Biyoloji ve Genetik",
+    "institution": "Ege Üniversitesi",
+    "startYear": 2024,
+    "endYear": 2026,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Araştırma asistanı",
+    "organization": "Ege Üniversitesi hücre biyolojisi laboratuvarı",
+    "kind": "Academic",
+    "startYear": 2023,
+    "startMonth": 10,
+    "endYear": null,
+    "endMonth": null,
+    "current": true,
+    "summary": "Meme kanseri hücre hatlarında hücre kültürü yürütüyor, qPCR ve Western blot deneylerini yapıyorum."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Açık veri setinde diferansiyel gen ifadesi analizi",
+    "summary": "GEO'dan aldığım RNA-seq sayım verisini Bioconductor paketlerinden DESeq2 ile analiz edip yolak zenginleştirmesi yaptım.",
+    "skills": [
+     "R"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B14",
+  "fullName": "Hatice Yurdakul",
+  "stage": "Masters",
+  "status": "Student",
+  "department": "Halk Sağlığı",
+  "university": "Hacettepe Üniversitesi",
+  "city": "Ankara",
+  "canRelocate": false,
+  "hoursPerWeek": 12,
+  "acceptedModes": [
+   "Remote",
+   "Hybrid"
+  ],
+  "skills": [
+   "SPSS Statistics",
+   "Epidemiyolojik yöntemler",
+   "Anket tasarımı",
+   "Örneklem hesabı",
+   "Lojistik regresyon",
+   "Hasta verisi toplama"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B2"
+   }
+  ],
+  "goal": "Toplum temelli epidemiyolojik araştırmalarda veri toplama ve analiz deneyimimi artırmak istiyorum.",
+  "bio": "Hemşirelik mezunuyum, halk sağlığı yüksek lisansı yapıyorum.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Hemşirelik",
+    "institution": "Hacettepe Üniversitesi",
+    "startYear": 2018,
+    "endYear": 2022,
+    "ongoing": false
+   },
+   {
+    "level": "Master",
+    "field": "Halk Sağlığı",
+    "institution": "Hacettepe Üniversitesi",
+    "startYear": 2024,
+    "endYear": 2026,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Hemşire",
+    "organization": "Bir devlet hastanesi dahiliye servisi",
+    "kind": "Industry",
+    "startYear": 2022,
+    "startMonth": 9,
+    "endYear": 2024,
+    "endMonth": 8,
+    "current": false,
+    "summary": "Servis hemşiresi olarak çalıştım; bir klinik çalışmada hasta verisi toplama ekibinde yer aldım."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Lise öğrencilerinde sigara kullanımı ve ilişkili etmenler",
+    "summary": "Kesitsel bir çalışmada anket formunu hazırladım, örneklem hesabını yaptım, SPSS'te lojistik regresyonla analiz ettim.",
+    "skills": [
+     "Anket tasarımı",
+     "SPSS",
+     "Lojistik regresyon"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B15",
+  "fullName": "Yağmur Ateş",
+  "stage": "Undergraduate",
+  "status": "Student",
+  "department": "Psikoloji",
+  "university": "Marmara Üniversitesi",
+  "city": "İstanbul",
+  "canRelocate": false,
+  "hoursPerWeek": 5,
+  "acceptedModes": [
+   "Remote",
+   "Hybrid",
+   "OnSite"
+  ],
+  "skills": [
+   "SPSS",
+   "Deney tasarımı",
+   "PsychoPy",
+   "Psikometri",
+   "JASP",
+   "Literatür taraması"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B2"
+   }
+  ],
+  "goal": "Bilişsel psikoloji alanında deneysel bir çalışmada veri toplama ve analizde görev almak istiyorum.",
+  "bio": "3. sınıf psikoloji öğrencisiyim.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "Psikoloji",
+    "institution": "Marmara Üniversitesi",
+    "startYear": 2024,
+    "endYear": 2028,
+    "ongoing": true
+   }
+  ],
+  "experience": [
+   {
+    "title": "Gönüllü araştırma asistanı",
+    "organization": "Bölümdeki bilişsel psikoloji laboratuvarı",
+    "kind": "Academic",
+    "startYear": 2025,
+    "startMonth": 10,
+    "endYear": null,
+    "endMonth": null,
+    "current": true,
+    "summary": "Dikkat deneylerinde katılımcı karşılama ve oturum yürütme yapıyorum."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Stroop görevinde uykusuzluğun etkisi",
+    "summary": "PsychoPy'da Stroop görevini programladım, 40 katılımcıdan veri toplayıp JASP'te karşılaştırdım.",
+    "skills": [
+     "PsychoPy",
+     "Deney tasarımı",
+     "JASP"
+    ],
+    "year": 2026
+   }
+  ],
+  "certifications": []
+ },
+ {
+  "id": "B16",
+  "fullName": "Emre Sönmez",
+  "stage": "Undergraduate",
+  "status": "Graduate",
+  "department": "İktisat",
+  "university": "Ondokuz Mayıs Üniversitesi",
+  "city": "Samsun",
+  "canRelocate": false,
+  "hoursPerWeek": 25,
+  "acceptedModes": [
+   "Remote"
+  ],
+  "skills": [
+   "Ekonometri",
+   "EViews",
+   "Stata",
+   "Zaman serisi analizi",
+   "Panel veri analizi",
+   "Python",
+   "Excel"
+  ],
+  "languages": [
+   {
+    "name": "İngilizce",
+    "level": "B2"
+   }
+  ],
+  "goal": "Uygulamalı ekonometri alanında uzaktan çalışabileceğim bir projeyle yüksek lisans başvurusuna hazırlanmak istiyorum.",
+  "bio": "2026 iktisat mezunuyum.",
+  "education": [
+   {
+    "level": "Bachelor",
+    "field": "İktisat",
+    "institution": "Ondokuz Mayıs Üniversitesi",
+    "startYear": 2022,
+    "endYear": 2026,
+    "ongoing": false
+   }
+  ],
+  "experience": [
+   {
+    "title": "Araştırma stajyeri",
+    "organization": "Bir kalkınma ajansının analiz birimi",
+    "kind": "Industry",
+    "startYear": 2025,
+    "startMonth": 7,
+    "endYear": 2025,
+    "endMonth": 9,
+    "current": false,
+    "summary": "Bölge illerinin istihdam ve dış ticaret verilerini derleyip Excel ve Stata ile tablolar hazırladım."
+   }
+  ],
+  "projects": [
+   {
+    "title": "Türkiye'de enerji fiyatları ve enflasyon",
+    "summary": "EViews'te VAR modeliyle elektrik ve doğal gaz fiyat şoklarının TÜFE'ye etkisini inceledim.",
+    "skills": [
+     "EViews",
+     "Zaman serisi analizi",
+     "Ekonometri"
+    ],
+    "year": 2026
+   },
+   {
+    "title": "İl düzeyinde göç ve işsizlik",
+    "summary": "Stata ile sabit etkiler panel modeli kurdum.",
+    "skills": [
+     "Stata",
+     "Panel veri analizi"
+    ],
+    "year": 2025
+   }
+  ],
+  "certifications": []
+ }
+]

@@ -1,9 +1,9 @@
 @model ListingIndexVm
 @{
     ViewData["Title"] = "İlanlar";
-    string PageUrl(int p) => $"/ilanlar?q={Uri.EscapeDataString(Model.Q ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&mod={Model.Mode}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&ucret={Model.Pay}{(Model.VerifiedOnly ? "&dogrulanmis=true" : "")}&sayfa={p}";
+    string PageUrl(int p) => $"/ilanlar?q={Uri.EscapeDataString(Model.Q ?? "")}&sehir={Uri.EscapeDataString(Model.City ?? "")}&mod={Model.Mode}&seviye={Uri.EscapeDataString(Model.Level ?? "")}&ucret={Model.Pay}&bolum={Model.Department}&sira={Model.Sort}{(Model.VerifiedOnly ? "&dogrulanmis=true" : "")}&sayfa={p}";
     var hasFilters = Model.VerifiedOnly || !string.IsNullOrWhiteSpace(Model.Q) || !string.IsNullOrWhiteSpace(Model.City)
-        || Model.Mode is not null || !string.IsNullOrWhiteSpace(Model.Level) || Model.Pay is not null;
+        || Model.Mode is not null || !string.IsNullOrWhiteSpace(Model.Level) || Model.Pay is not null || Model.Department is not null || Model.Sort != "yeni";
 }
 <div class="container page">
     <div class="page-head">
@@ -67,6 +67,27 @@
                     }
                 </select>
             </div>
+            <div class="col-md-6">
+                <label class="form-label" for="bolum">Bölüm</label>
+                <select class="form-select" id="bolum" name="bolum">
+                    <option value="">Tümü</option>
+                    @foreach (var d in Catalog.DepartmentsSorted)
+                    {
+                        <option value="@d.Id" selected="@(Model.Department == d.Id)">@d.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="sira">Sıralama</label>
+                <select class="form-select" id="sira" name="sira">
+                    <option value="yeni" selected="@(Model.Sort == "yeni")">En yeni</option>
+                    @if (Model.CanSortByFit)
+                    {
+                        <option value="uyum" selected="@(Model.Sort == "uyum")">Bana en uygun</option>
+                    }
+                    <option value="son-tarih" selected="@(Model.Sort == "son-tarih")">Son başvurusu yaklaşan</option>
+                </select>
+            </div>
             <div class="col-12">
                 <label class="form-check mb-0">
                     <input class="form-check-input" type="checkbox" name="dogrulanmis" value="true" checked="@Model.VerifiedOnly" />
@@ -92,6 +113,7 @@
             <input type="hidden" name="mod" value="@Model.Mode" />
             <input type="hidden" name="seviye" value="@Model.Level" />
             <input type="hidden" name="ucret" value="@Model.Pay" />
+            <input type="hidden" name="bolum" value="@Model.Department" />
             <span class="small fw-semibold">Bu aramayı kaydet</span>
             <label class="form-check mb-0">
                 <input class="form-check-input" type="checkbox" name="haftalik" value="true" />
@@ -115,7 +137,7 @@
             {
                 <div class="col-md-6 col-lg-4">
                     <div class="card-wrap">
-                        <partial name="_ListingCard" model="l" />
+                        <partial name="_ListingCard" model="l" view-data='new ViewDataDictionary(ViewData) { { "Report", Model.Reports.GetValueOrDefault(l.Id) }, { "Compact", true } }' />
                         @if (User.IsInRole("Student"))
                         {
                             var saved = Model.SavedIds.Contains(l.Id);

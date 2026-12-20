@@ -9,7 +9,7 @@ namespace Asisteer.Services;
 public class GeminiOptions
 {
     public string ApiKey { get; set; } = "";
-    public string Model { get; set; } = "gemini-3.5-flash-lite";
+    public string Model { get; set; } = "gemini-3.8-flash";
     public bool Enabled => !string.IsNullOrWhiteSpace(ApiKey);
 }
 
@@ -53,6 +53,15 @@ public sealed record CvSuggestion(string FullName, string University, string Dep
 
     /// <summary>Staj, iş ve görevler, zaman aralıklarıyla.</summary>
     public IReadOnlyList<Asisteer.Data.ExperienceEntry> Experience { get; init; } = [];
+
+    /// <summary>Ders, kişisel ya da yarışma projeleri ve kullanılan beceriler.</summary>
+    public IReadOnlyList<Asisteer.Data.ProjectEntry> Projects { get; init; } = [];
+
+    /// <summary>Sertifika ve kurs belgeleri.</summary>
+    public IReadOnlyList<Asisteer.Data.CertificationEntry> Certifications { get; init; } = [];
+
+    /// <summary>Yabancı diller ve düzeyleri (A1–C2, Anadil).</summary>
+    public IReadOnlyList<Asisteer.Data.LanguageEntry> Languages { get; init; } = [];
 }
 
 /// <summary>Akademisyenin özgeçmişinden profil önerisi. Bağlantılar modelden değil belgeden ayrılır.</summary>
@@ -104,8 +113,37 @@ public sealed record ListingSuggestion
         + (Levels.Count > 0 ? 1 : 0) + (DepartmentIds.Count > 0 ? 1 : 0) + (Compensation is null ? 0 : 1);
 }
 
-/// <summary>Modele giden öğrenci özeti. Üniversite ve ad bilerek yoktur: ilan uyumu için gerekmez.</summary>
-public sealed record StudentBrief(string Level, string Department, string Skills, string Goal);
+/// <summary>
+/// Modele giden öğrenci özeti. Üniversite, kurum ve ad bilerek yoktur: ilan uyumu için gerekmez.
+/// <paramref name="Profile"/>: profildeki projeler, deneyimler, eğitim (tez), sertifikalar ve diller, düz metin.
+/// </summary>
+public sealed record StudentBrief(string Level, string Department, string Skills, string Goal, string Profile = "")
+{
+    public static StudentBrief From(Asisteer.Data.StudentProfile p) => new(
+        Asisteer.Data.Labels.LevelLabel(p.Stage, p.Status),
+        p.DepartmentLabel,
+        string.Join(", ", p.Skills),
+        p.Goal,
+        ProfileText(p));
+
+    /// <summary>Profilin yapılandırılmış bölümleri. Kurum ve okul adları yazılmaz.</summary>
+    public static string ProfileText(Asisteer.Data.StudentProfile p)
+    {
+        var sb = new System.Text.StringBuilder();
+        if (!string.IsNullOrWhiteSpace(p.Bio)) sb.AppendLine($"tanıtım: {p.Bio!.Trim()}");
+        foreach (var x in p.Projects)
+            sb.AppendLine($"proje: {x.Title}{(string.IsNullOrWhiteSpace(x.Summary) ? "" : ". " + x.Summary!.Trim())}{(x.Skills.Count > 0 ? " (kullanılan: " + string.Join(", ", x.Skills) + ")" : "")}");
+        foreach (var x in p.Experience)
+            sb.AppendLine($"deneyim: {x.Title}{(string.IsNullOrWhiteSpace(x.Summary) ? "" : ". " + x.Summary!.Trim())}");
+        foreach (var x in p.Education)
+            sb.AppendLine($"eğitim: {x.Field}{(string.IsNullOrWhiteSpace(x.Thesis) ? "" : "; tez: " + x.Thesis!.Trim())}");
+        foreach (var x in p.Certifications)
+            sb.AppendLine($"sertifika: {x.Name}{(string.IsNullOrWhiteSpace(x.Skill) ? "" : " (" + x.Skill + ")")}");
+        if (p.Languages.Count > 0)
+            sb.AppendLine("diller: " + string.Join(", ", p.Languages.Select(l => string.IsNullOrWhiteSpace(l.Level) ? l.Name : $"{l.Name} {l.Level}")));
+        return sb.ToString().TrimEnd();
+    }
+}
 
 /// <summary>
 /// Google AI Studio Gemini API. Anahtar user-secrets veya ortam değişkenindedir ve yalnızca x-goog-api-key
@@ -133,7 +171,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             department: belgede yazan bölüm adı. Yoksa boş.
             stage: belgedeki en güncel eğitim düzeyi. Yalnızca Associate, Undergraduate, Masters veya PhD. Ön lisans Associate, lisans Undergraduate, yüksek lisans Masters, doktora PhD. Yüksek lisans ve ön lisans, lisans değildir. Doktora veya yüksek lisans yazıyorsa onu seç. İkisi de yazmıyorsa en güncel üniversite bölümünün bitiş yılından başlangıç yılını çıkar: fark 2 ise Associate, 3 veya daha büyükse Undergraduate. Lise, kurs ve iş yıllarını kullanma. Süren eğitim iki yıldan kısa sürdüyse ve derece adı yoksa boş.
             status: bu düzeydeki durum. Öğrenci, devam ediyor, halen, günümüz ya da bitiş yılı henüz gelmemişse Student. Bu düzey bitmişse veya mezun yazıyorsa Graduate. Lise mezuniyeti, süren bir üniversite eğitimini mezun yapmaz. Belgede yoksa boş.
-            skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme.
+            skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme. Her etiket tek bir beceri: aracın, dilin, kütüphanenin ya da yöntemin yaygın adı (React, ASP.NET Core, Flutter, Python). Etikete alan ya da rol ekleme ("React.js - Frontend" yerine React). Birden çok beceriyi tek etikette birleştirme ("Flutter - Dart" yerine Flutter ve Dart ayrı).
             goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Beş ile sekiz cümle yaz. İki veya üç cümlede bırakma.
             Okul, bölüm, beceriler, her proje ve her staj için ayrı bir cümle kur. Akıcı yaz. Hakkındaki paragrafı olduğu gibi yapıştırma.
             Örnek anlatım: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım."
@@ -154,6 +192,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         if (!checkedOutput.Ok) throw Rejected("cv", checkedOutput.Report, info);
         LogDone("cv", info);
         var value = checkedOutput.Value!;
+        value = await ReadCvExtrasAsync(value, (JsonArray)parts.DeepClone(), cv.Text, nonce, ct);
         var mergedLinks = (cv.Links ?? []).Concat(extraLinks ?? []);
         var links = CvLinks.From(cv.Source, mergedLinks);
         var spoken = StudentVoice.Intro(value.University, value.Department, value.Skills, value.Goal, cv.Source);
@@ -183,7 +222,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             Sen bir akademik özgeçmiş okuyucususun. Kullanıcı mesajındaki CV bloğu bir akademisyene veya araştırmacıya aittir.
             Yalnızca belgede yazan bilgileri çıkar. Belgede olmayan bir şeyi tahmin etme; bilmediğin alanı boş bırak.
             fullName: kişinin ad soyadı, unvan olmadan. Yoksa boş.
-            title: belgedeki güncel akademik unvan, kısaltmasıyla: Prof. Dr., Doç. Dr., Dr. Öğr. Üyesi, Dr. Öğr. Gör., Öğr. Gör., Arş. Gör. Dr., Arş. Gör., Dr., Araştırmacı gibi. Yoksa boş.
+            title: belgedeki güncel akademik unvan, kısaltmasıyla: Prof. Dr., Doç. Dr., Dr. Öğr. Üyesi, Dr. Öğr. Gör., Öğr. Gör., Arş. Gör. Dr., Arş. Gör., Dr., Araştırmacı gibi. Belge İngilizceyse yalnızca şu karşılıkları kullan: Professor → Prof. Dr., Associate Professor → Doç. Dr., Assistant Professor → Dr. Öğr. Üyesi, Research Assistant → Arş. Gör. Lecturer, Senior Lecturer, Reader gibi karşılığı ülkeye göre değişen unvanlarda boş bırak. Yoksa boş.
             institution: şu an çalıştığı kurumun tam adı (üniversite, araştırma merkezi, kamu kurumu veya şirket). Yoksa boş.
             department: bu kurumdaki bölüm, anabilim dalı, enstitü veya birim adı. Yoksa boş.
             city: kurumun bulunduğu Türkiye ili, yalnızca belgede yazıyorsa. Yoksa boş.
@@ -231,7 +270,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             Belgeden ilan formunun alanlarını çıkar. Yalnızca belgede yazan bilgiyi kullan. Belgede olmayan alanı boş bırak; metinde "", sayıda 0, listede [].
             title: Türkçe, en fazla 100 karakter, projeyi anlatan kısa ve somut başlık. Belgede proje adı varsa onu kullan.
             description: Türkçe, iki ile dört paragraf, 300-3000 karakter. Proje nedir, öğrenci ne yapacak, ne öğrenecek, akademisyen ne bekliyor. Belgedeki bilgiyi akıcı biçimde yeniden yaz; belgede olmayan görev, yöntem, kurum veya sonuç ekleme.
-            skills: öğrenciden beklenen en fazla 20 kısa beceri etiketi (yazılım, yöntem, araç, dil). Her biri belgede geçmeli.
+            skills: öğrenciden beklenen en fazla 20 kısa beceri etiketi (yazılım, yöntem, araç, dil). Her biri belgede geçmeli. Her etiket tek bir beceri, yaygın adıyla; alan ya da rol ekleme, birden çok beceriyi tek etikette birleştirme.
             outputType: beklenen çıktı. Publication (makale, bildiri, yayın), Thesis (tez), Field (saha çalışması), Data (veri seti, veri toplama), Other. Belgede yoksa "".
             workMode: Remote (uzaktan, çevrim içi), Hybrid (hibrit), OnSite (yerinde, laboratuvarda, sahada). Belgede yoksa "".
             city: çalışmanın yapılacağı Türkiye ili. Belgede yoksa "".
@@ -261,7 +300,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
 
     public async Task<GeminiResult<string>> SummarizeListingAsync(
         byte[]? pdf, StudentBrief student, string title, string description, string skills,
-        bool forMentor = false, KnownPersonalData? known = null, CancellationToken ct = default)
+        bool forMentor = false, KnownPersonalData? known = null, CancellationToken ct = default, string? matchReport = null)
     {
         var info = new LlmCallInfo();
         var nonce = PromptGuard.NewNonce();
@@ -270,13 +309,30 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         var department = Prepare(student.Department, 120, known, true, info);
         var studentSkills = Prepare(student.Skills, 500, known, true, info);
         var goal = Prepare(student.Goal, 1500, known, true, info);
+        var profileText = Prepare(student.Profile, 3500, known, true, info);
         var listingTitle = Prepare(title, 200, null, true, info);
         var listingSkills = Prepare(skills, 400, null, true, info);
         var listingText = Prepare(description, 4000, null, true, info);
         // Metni okunamayan kayıtlı CV modele gönderilmez; özet yalnızca profilden yazılır ve kullanıcıya söylenir.
         var cv = await PrepareCvAsync(pdf, null, known, maskName: true, info, ct, skipUnreadable: true);
+        // Eşleştirme motorunun açıklaması (puansız). Akademisyende model onu tekrar etmez, tamamlar; öğrencide
+        // "Bu ilan sana neden uyuyor?" bölümünün bilgisi olarak ikinci paragrafın dayanağıdır.
+        var match = !string.IsNullOrWhiteSpace(matchReport) ? Prepare(matchReport, 3000, known, true, info) : null;
 
-        var task = forMentor
+        var task = match is not null && forMentor
+            ? """
+              Akademisyen, adayın ilanla uyumunu gösteren eşleştirme tablosunu (ESLESTIRME bloğu) zaten görüyor. Bu tabloyu tekrar etme ve onunla çelişme.
+              Tablo adayın onaylanmış profilinden (beceri, proje, sertifika, dil, deneyim, eğitim) hesaplanır; tablodaki kanıtları doğru kabul et, başka blokta geçmiyor diye sorgulama.
+              Görevin tabloyu tamamlamak: özgeçmişte ve profil metninde tablonun göstermediği ama ilanla ilgili olanları Türkçe yaz.
+              summary: iki ya da üç kısa paragraf, toplam 400-1600 karakter.
+              İlk paragraf "kısmen" ya da "yok" görünen gereksinimler için özgeçmişte veya profilde bunlara yakın bir iş, proje ya da ders olup olmadığını söyler; yoksa açıkça "metinlerde bulunmadı" de.
+              Sonraki paragraf tabloda yer almayan ama ilanın konusuyla ilgili deneyim, proje veya ilgiyi anlatır.
+              İlanda, profilde, özgeçmişte veya tabloda yazmayan beceri, okul, iş, yayın veya sonuç yazma.
+              Adayın adını yazma. "Aday" de.
+              Kabul veya red önerme, puan veya yüzde verme.
+              Özgeçmiş yoksa yalnızca profili kullan.
+              """
+            : forMentor
             ? """
               Akademisyene, bu adayın ilanla uyumunu Türkçe yaz.
               summary: üç kısa paragraf, toplam 400-1600 karakter.
@@ -288,14 +344,24 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
               Özgeçmiş yoksa yalnızca profili kullan.
               """
             : """
-              Aşağıdaki ilanı, öğrencinin profiline ve varsa özgeçmişe göre Türkçe özetle.
-              summary: üç kısa paragraf, toplam 400-1600 karakter.
-              İlk paragraf projenin ne üzerine olduğunu ve ne istendiğini yalnızca ilan metninden anlatır.
-              Sonraki paragraflar öğrencinin profilindeki ve özgeçmişindeki hangi beceri ve deneyimin bu işle örtüştüğünü söyler.
-              İlanda, profilde veya özgeçmişte yazmayan beceri, okul, iş, yayın veya sonuç yazma.
-              Öğrencinin adını yazma. Puan veya yüzde verme.
-              Özgeçmiş yoksa yalnızca profili kullan.
+              Bu özeti ilanı açan öğrenci okuyacak. Türkçe yaz, öğrenciye "sen" diye hitap et.
+              İki ayrı alan yaz; toplam 900-1900 karakter.
+              proje: yalnızca ILAN bloğundan projeyi özetler: amaç ne, öğrenci hangi işleri yapacak, hangi araç ve yöntemler kullanılacak, çıktı ve süre ne. Bu alanda öğrenciden hiç söz etme, "sen" deme.
+              iliski: bu projeyle öğrenci arasındaki ilişkiyi yorumlar. OGRENCI bloğunu (beceriler, tanıtım, projeler, deneyim, eğitim, sertifika, dil), varsa CV bloğunu ve ESLESTIRME bloğunu birlikte kullan.
+              iliski alanını projenin işleri üzerinden kur: ilandaki iki ya da üç somut işi (ör. "paneli yazmak", "veritabanı sorguları", "sensör verisini okumak") tek tek ele al ve her biri için öğrencinin hangi projesinde, deneyiminde ya da becerisinde buna benzer bir şey yaptığını söyle; neden işe yarayacağını o işin içeriğiyle bağla ("projenin şu kısmı şunu istiyor, sen şu projende şunu yaptın, bu yüzden ...").
+              Sonra öğrencinin zorlanabileceği işi aynı biçimde söyle: o iş neyi gerektiriyor ve profilde neden görünmüyor. Eksik bir gereksinime gerçekten yakın bir iş metinlerde varsa onu söyle; yoksa yalnızca profilinde görünmediğini söyle, ilgisiz proje veya beceri sayma.
+              ESLESTIRME bloğu öğrencinin profilinden hesaplanan uyum açıklamasıdır. Oradaki var/kısmen/yok işaretleriyle ve genel etiketle çelişme. Onu satır satır tekrar etme; öğrenci o listeyi zaten görüyor, sen işlerle bağlantısını anlat.
+              Gerekçeyi içerikle kur: öğrencinin o projede ya da deneyimde ne yaptığını kısaca söyle ve bunun ilandaki işin hangi parçasına benzediğini göster. "Çünkü bu beceri profilinde var" gibi kendini tekrar eden gerekçe yazma.
+              Eşleştirme sisteminin iç dilini kullanma: "bağ zayıf", "kısmen eşleşti", "ESLESTIRME", "tablo", "puan" gibi ifadeler yazma; "profilinde görünmüyor", "yakın bir deneyimin var" gibi sade söyle.
+              Kısa ve açık cümleler kur; bir cümlede tek fikir.
+              Aynı bilgiyi iki kez yazma.
+              Metinlere dayanmayan övgü, teselli ya da tahmin cümlesi kurma ("altyapın yeterli olabilir", "kolayca öğrenebilirsin" gibi).
+              İlanda, profilde, özgeçmişte veya ESLESTIRME bloğunda yazmayan beceri, okul, iş, yayın veya sonuç yazma.
+              Öğrencinin adını yazma. Puan veya yüzde verme. Başvur ya da başvurma deme; karar öğrencinin.
+              Özgeçmiş yoksa yalnızca profili kullan ve özgeçmişten söz etme.
               """;
+        if (match is not null && cv.Text is null)
+            task += "\nBu istekte özgeçmiş verilmedi; özgeçmiş hakkında hiçbir şey söyleme, yalnızca profil ve tablodan yaz.";
         var system = $"""
             {task}
             mentionedSkills: özette adı geçen tüm beceri ve teknoloji adları; her biri öğrenci, ilan veya CV bloğunda yazıldığı gibi.
@@ -303,7 +369,8 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             {PromptGuard.DataRules(nonce)}
             """;
 
-        var studentBlock = $"düzey: {level}\nbölüm: {department}\nbeceriler: {studentSkills}\nmetin: {goal}";
+        var studentBlock = $"düzey: {level}\nbölüm: {department}\nbeceriler: {studentSkills}\nmetin: {goal}"
+            + (string.IsNullOrWhiteSpace(profileText) ? "" : $"\n{profileText}");
         var listingBlock = $"başlık: {listingTitle}\naranan beceriler: {listingSkills}\nmetin: {listingText}";
 
         var parts = new JsonArray
@@ -312,10 +379,12 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             new JsonObject { ["text"] = PromptGuard.Block("ILAN", listingBlock, nonce) },
         };
         if (cv.Text is not null) parts.Add(new JsonObject { ["text"] = PromptGuard.Block("CV", cv.Text, nonce) });
+        if (match is not null) parts.Add(new JsonObject { ["text"] = PromptGuard.Block("ESLESTIRME", match, nonce) });
 
-        var raw = await GenerateAsync(forMentor ? "fit" : "summary", system, parts, SummarySchema, 0.2, info, ct);
+        var raw = await GenerateAsync(forMentor ? "fit" : "summary", system, parts, forMentor ? SummarySchema : StudentSummarySchema, 0.2, info, ct);
+        if (!forMentor) raw = JoinStudentSummary(raw);
         var grounding = new Grounding(
-            [level, department, studentSkills, goal, listingTitle, listingSkills, listingText, cv.Text]);
+            [level, department, studentSkills, goal, profileText, listingTitle, listingSkills, listingText, cv.Text, match]);
         var checkedOutput = LlmOutputGuard.ValidateSummary(raw, grounding, known, nonce);
         info.Output = checkedOutput.Report;
         if (!checkedOutput.Ok) throw Rejected(forMentor ? "fit" : "summary", checkedOutput.Report, info);
@@ -323,39 +392,37 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         return new GeminiResult<string>(checkedOutput.Value!.Text, info);
     }
 
-    // ------------------------------------------------------------------ sıralama
-
-    /// <summary>İlanları en uygundan aza sıralar. Yalnızca kimlik sırası döner; model gerekçe yazmaz.</summary>
-    public async Task<GeminiResult<IReadOnlyList<Guid>>> RankAsync(
-        string skills, string goal,
-        IReadOnlyList<(Guid Id, string Title, string Description, string Skills)> listings,
-        KnownPersonalData? known = null, CancellationToken ct = default)
+    /// <summary>
+    /// CV'deki projeler, sertifikalar ve diller (ikinci, küçük çağrı). Başarısız olursa ana sonuç olduğu gibi döner:
+    /// bu alanlar isteğe bağlıdır, öğrenci formda kendisi de ekleyebilir.
+    /// </summary>
+    private async Task<CvSuggestion> ReadCvExtrasAsync(CvSuggestion value, JsonArray parts, string cvText, string nonce, CancellationToken ct)
     {
         var info = new LlmCallInfo();
-        var nonce = PromptGuard.NewNonce();
-
-        var studentBlock = $"beceriler: {Prepare(skills, 500, known, true, info)}\nmetin: {Prepare(goal, 1500, known, true, info)}";
-        var parts = new JsonArray { new JsonObject { ["text"] = PromptGuard.Block("OGRENCI", studentBlock, nonce) } };
-        foreach (var l in listings)
-        {
-            var body = $"id: {l.Id:D}\nbaşlık: {Prepare(l.Title, 200, null, true, info)}\nbeceriler: {Prepare(l.Skills, 300, null, true, info)}\nmetin: {Prepare(l.Description, 700, null, true, info)}";
-            parts.Add(new JsonObject { ["text"] = PromptGuard.Block("ILAN", body, nonce) });
-        }
-
         var system = $"""
-            Verilen ilanlar öğrencinin düzey, bölüm, şehir ve çalışma biçimi elemesinden geçmiştir. Bu elemeyi yeniden yapma.
-            İlanları öğrencinin becerilerine ve metnine göre en uygun olandan daha az uygun olana sırala.
-            order: yalnızca ilanların id değerleri, sıralı. Verilen her id tam bir kez geçsin. Gerekçe veya başka metin yazma.
+            Sen bir özgeçmiş okuyucususun. Kullanıcı mesajındaki CV bloğundan yalnızca belgede yazan bilgileri çıkar.
+            projects: belgedeki her proje (ders, kişisel, yarışma; en fazla 6). title: proje adı, belgede yazdığı gibi. summary: ne yapıldığı, bir iki cümle, en fazla 300 karakter. skills: projede kullanılan araç, dil ve yöntemler; proje satırında ya da açıklamasında adı geçenleri yaz (ör. "React ve Firebase ile geliştirdim" → React, Firebase), en fazla 6. year: belgede yazan yıl; yoksa 0.
+            certifications: belgedeki sertifika ve kurs belgeleri (en fazla 6). name: belgenin adı. issuer: veren kurum; yoksa boş. year: yıl; yoksa 0. skill: belgenin doğrudan kanıtladığı tek beceri, belgede geçiyorsa; yoksa boş.
+            languages: belgede yazan diller (en fazla 6). name: dilin Türkçe adı (İngilizce, Almanca …). level: A1, A2, B1, B2, C1, C2 ya da Anadil; belgede düzey yoksa boş. Belgede yazmayan dili ekleme.
+            Staj ve işleri proje olarak yazma. Kişisel bilgi ve bağlantı yazma. Belgede olmayan bilgi ekleme.
 
             {PromptGuard.DataRules(nonce)}
             """;
-
-        var raw = await GenerateAsync("rank", system, parts, RankSchema, 0, info, ct);
-        var checkedOutput = LlmOutputGuard.ValidateRank(raw, listings.Select(l => l.Id).ToList());
-        info.Output = checkedOutput.Report;
-        if (!checkedOutput.Ok) throw Rejected("rank", checkedOutput.Report, info);
-        LogDone("rank", info);
-        return new GeminiResult<IReadOnlyList<Guid>>(checkedOutput.Value!, info);
+        try
+        {
+            var raw = await GenerateAsync("cv-extras", system, parts, CvExtrasSchema, 0.2, info, ct);
+            var checkedOutput = LlmOutputGuard.ValidateCvExtras(raw, cvText, nonce);
+            info.Output = checkedOutput.Report;
+            if (!checkedOutput.Ok) { log.LogWarning("CV ek alanları reddedildi: {Report}", checkedOutput.Report); return value; }
+            LogDone("cv-extras", info);
+            var x = checkedOutput.Value!;
+            return value with { Projects = x.Projects, Certifications = x.Certifications, Languages = x.Languages };
+        }
+        catch (GeminiException ex)
+        {
+            log.LogWarning("CV ek alanları okunamadı: {Failure}", ex.Failure);
+            return value;
+        }
     }
 
     // ------------------------------------------------------------------ hazırlık
@@ -436,6 +503,30 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["experience"] = ExperienceSchema,
     }, "fullName", "university", "department", "stage", "status", "skills", "goal", "education", "experience");
 
+    // Projeler, sertifikalar ve diller ayrı çağrıda: tek şemada Gemini "too many states" ile reddediyor.
+    private static JsonObject CvExtrasSchema => Schema(new JsonObject
+    {
+        ["projects"] = ObjArray("Projeler.", 6, new JsonObject
+        {
+            ["title"] = Str("Ad."),
+            ["summary"] = Str("Özet."),
+            ["skills"] = StrArray("Beceriler.", 6),
+            ["year"] = Int("Yıl ya da 0."),
+        }, "title", "summary", "skills", "year"),
+        ["certifications"] = ObjArray("Sertifikalar.", 6, new JsonObject
+        {
+            ["name"] = Str("Ad."),
+            ["issuer"] = Str("Kurum."),
+            ["year"] = Int("Yıl ya da 0."),
+            ["skill"] = Str("Beceri."),
+        }, "name", "issuer", "year", "skill"),
+        ["languages"] = ObjArray("Diller.", 6, new JsonObject
+        {
+            ["name"] = Str("Türkçe adı."),
+            ["level"] = Str("A1-C2, Anadil ya da boş."),
+        }, "name", "level"),
+    }, "projects", "certifications", "languages");
+
     private static JsonObject EducationSchema => ObjArray("Eğitim kayıtları, yeniden eskiye.", 10, new JsonObject
     {
         ["level"] = Str("Associate, Bachelor, Master, PhD ya da Other."),
@@ -503,16 +594,37 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         ["compensationNote"] = Str("Ücret açıklaması ya da boş."),
     }, "title", "description", "skills", "outputType", "workMode", "city", "durationWeeks", "hoursPerWeek", "capacity", "levels", "departments", "compensation", "compensationNote");
 
+    /// <summary>Öğrenci özeti: iki paragraf ayrı alanlarda istenir ki yapı her zaman tutsun (proje, sonra ilişki).</summary>
+    private static JsonObject StudentSummarySchema => Schema(new JsonObject
+    {
+        ["proje"] = Str("Birinci paragraf: yalnızca ilandan proje özeti; öğrenciden söz etmez."),
+        ["iliski"] = Str("İkinci paragraf: projenin işleri üzerinden öğrenciyle ilişkisi."),
+        ["mentionedSkills"] = StrArray("Özette adı geçen beceri ve teknoloji adları.", 20),
+    }, "proje", "iliski", "mentionedSkills");
+
+    /// <summary>proje + iliski alanlarını tek "summary" alanında birleştirir (doğrulama aynı kalır). Biçim bozuksa olduğu gibi döner.</summary>
+    internal static string? JoinStudentSummary(string? raw)
+    {
+        try
+        {
+            if (raw is null || JsonNode.Parse(raw) is not JsonObject o) return raw;
+            var a = ((string?)o["proje"] ?? "").Trim();
+            var b = ((string?)o["iliski"] ?? "").Trim();
+            if (a.Length == 0 && b.Length == 0) return raw;
+            return new JsonObject
+            {
+                ["summary"] = a.Length > 0 && b.Length > 0 ? $"{a}\n\n{b}" : a + b,
+                ["mentionedSkills"] = o["mentionedSkills"]?.DeepClone() ?? new JsonArray(),
+            }.ToJsonString();
+        }
+        catch (System.Text.Json.JsonException) { return raw; }
+    }
+
     private static JsonObject SummarySchema => Schema(new JsonObject
     {
-        ["summary"] = Str("Türkçe, üç kısa paragraf."),
+        ["summary"] = Str("Türkçe özet; paragraf sayısı ve içeriği talimattaki gibi."),
         ["mentionedSkills"] = StrArray("Özette adı geçen beceri ve teknoloji adları.", 20),
     }, "summary", "mentionedSkills");
-
-    private static JsonObject RankSchema => Schema(new JsonObject
-    {
-        ["order"] = StrArray("İlan kimlikleri, en uygundan aza.", 40),
-    }, "order");
 
     // ------------------------------------------------------------------ HTTP
 
@@ -520,7 +632,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
     {
         var opt = options.Value;
         if (!opt.Enabled) throw new GeminiException(GeminiFailure.BadKey);
-        var model = string.IsNullOrWhiteSpace(opt.Model) ? "gemini-3.5-flash-lite" : opt.Model.Trim();
+        var model = string.IsNullOrWhiteSpace(opt.Model) ? "gemini-3.8-flash" : opt.Model.Trim();
         var url = "https://generativelanguage.googleapis.com/v1beta/models/" + Uri.EscapeDataString(model) + ":generateContent";
         var body = new JsonObject
         {
@@ -529,7 +641,8 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             ["generationConfig"] = new JsonObject
             {
                 ["temperature"] = temperature,
-                ["maxOutputTokens"] = 2048,
+                // Düşünen modellerde (Gemini 4) düşünme payı da bu sınırdan sayılır; 2048 CV okumasında yetmiyordu.
+                ["maxOutputTokens"] = 8192,
                 ["responseMimeType"] = "application/json",
                 ["responseJsonSchema"] = schema,
             },
@@ -588,8 +701,12 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         if (!content.TryGetProperty("parts", out var parts)) return null;
         var sb = new StringBuilder();
         foreach (var part in parts.EnumerateArray())
+        {
+            // Düşünen modellerin düşünce özeti yanıta karışmaz.
+            if (part.TryGetProperty("thought", out var thought) && thought.ValueKind == JsonValueKind.True) continue;
             if (part.TryGetProperty("text", out var text))
                 sb.Append(text.GetString());
+        }
         return sb.ToString();
     }
 

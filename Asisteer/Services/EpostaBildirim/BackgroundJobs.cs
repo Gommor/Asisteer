@@ -32,7 +32,9 @@ public sealed class BackgroundJobs(IServiceScopeFactory scopes, ILogger<Backgrou
         await StepAsync("süresi dolan ilanlar", (sp, c) => CloseExpiredAsync(sp, c), ct);
         await StepAsync("son tarih hatırlatması", (sp, c) => RemindDeadlinesAsync(sp, c), ct);
         await StepAsync("haftalık özet", (sp, c) => WeeklyDigestAsync(sp, c), ct);
+        await StepAsync("uygun ilan özeti", (sp, c) => FitDigestAsync(sp, c), ct);
         await StepAsync("temizlik", (sp, c) => PruneAsync(sp, c), ct);
+        await StepAsync("eşleşme sürümü", (sp, c) => sp.GetRequiredService<MatchService>().RecomputeStaleAsync(c), ct);
     }
 
     private async Task StepAsync(string name, Func<IServiceProvider, CancellationToken, Task> step, CancellationToken ct)
@@ -134,7 +136,7 @@ public sealed class BackgroundJobs(IServiceScopeFactory scopes, ILogger<Backgrou
                 var since = s.LastSentAt;
                 var q = ListingSearch.Apply(db.Listings.AsNoTracking()
                         .Where(l => (l.Status == ListingStatus.Published || l.Status == ListingStatus.Full) && l.PublishedAt > since),
-                    s.Query, s.City, s.Mode, s.Level, s.Pay);
+                    s.Query, s.City, s.Mode, s.Level, s.Pay, s.DepartmentId);
                 foreach (var l in await q.OrderByDescending(l => l.PublishedAt).Take(10).ToListAsync(ct)) found.TryAdd(l.Id, l);
                 s.LastSentAt = now;
             }
@@ -159,6 +161,57 @@ public sealed class BackgroundJobs(IServiceScopeFactory scopes, ILogger<Backgrou
             }
         }
         if (searches.Count > 0) await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>
+    /// Uygun ilan özeti: öğrencinin son özetten bu yana yayınlanan ve eşleştirmenin "Çok uyumlu" bulduğu, henüz başvurmadığı
+    /// ilanlar. Saklanan eşleşmelerden okunur (dil modeli çağrılmaz). Yalnızca özeti açan öğrencilere gider.
+    /// </summary>
+    public static async Task FitDigestAsync(IServiceProvider sp, CancellationToken ct)
+    {
+        var db = sp.GetRequiredService<AppDbContext>();
+        var emails = sp.GetRequiredService<EmailQueue>();
+        var site = sp.GetRequiredService<SiteOptions>();
+        var version = sp.GetRequiredService<MatchService>().CurrentVersion;
+        var now = DateTimeOffset.UtcNow;
+        var due = now - DigestEvery;
+        var users = await db.Users
+            .Where(u => u.FitDigest && u.Role == UserRole.Student && u.DeletedAt == null && u.SuspendedAt == null
+                && (u.FitDigestSentAt == null || u.FitDigestSentAt <= due)
+                && u.StudentProfile != null && u.StudentProfile.PublishedAt != null)
+            .Take(200).ToListAsync(ct);
+        foreach (var u in users)
+        {
+            var since = u.FitDigestSentAt ?? due;
+            var found = await db.MatchResults.AsNoTracking()
+                .Where(m => m.StudentId == u.Id && m.EngineVersion == version && m.Band == FitScale.VeryGood
+                    && m.Listing.Status == ListingStatus.Published && m.Listing.PublishedAt > since
+                    && !db.Applications.Any(a => a.ListingId == m.ListingId && a.StudentId == u.Id))
+                .OrderByDescending(m => m.Score).Take(10)
+                .Select(m => new { m.Listing.Slug, m.Listing.Title }).ToListAsync(ct);
+            u.FitDigestSentAt = now;
+            if (found.Count == 0) continue;
+
+            var contact = await db.StudentProfiles.AsNoTracking().Where(p => p.UserId == u.Id).Select(p => p.ContactEmail).FirstOrDefaultAsync(ct);
+            var to = !string.IsNullOrWhiteSpace(contact) ? contact : u.Email;
+            if (!string.IsNullOrWhiteSpace(to))
+            {
+                var items = string.Join("", found.Select(l =>
+                    $"<li><a href=\"{WebUtility.HtmlEncode(site.BaseUrl.TrimEnd('/') + "/ilan/" + l.Slug)}\">{WebUtility.HtmlEncode(l.Title)}</a></li>"));
+                emails.Add(to, $"Sana çok uyumlu {found.Count} yeni ilan", EmailQueue.Wrap(
+                    $"<p>Geçen haftadan bu yana yayınlanan ve profiline çok uyumlu bulunan ilanlar:</p><ul>{items}</ul>"
+                    + "<p>Neden uygun olduklarını ilan sayfasında görebilirsin.</p>"
+                    + "<p style=\"color:#5e6a75;font-size:12px\">Bu özeti Kaydettiklerim sayfasından kapatabilirsin.</p>"));
+            }
+            db.Notifications.Add(new Notification
+            {
+                UserId = u.Id,
+                Kind = NotificationKind.NewListings,
+                Text = $"Sana çok uyumlu {found.Count} yeni ilan var.",
+                Link = "/ogrenci",
+            });
+        }
+        if (users.Count > 0) await db.SaveChangesAsync(ct);
     }
 
     public static async Task PruneAsync(IServiceProvider sp, CancellationToken ct)

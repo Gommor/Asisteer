@@ -1,0 +1,95 @@
+ÖĞRENCİ PROFİLİ
+Deniz Akbulut — Lisans mezunu, Biyomedikal Mühendisliği (Yeditepe Üniversitesi)
+Şehir: İstanbul (taşınmaya açık) · Haftada 18 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: Hücre kültürü, Biyomalzemeler, MTT testi, Floresan mikroskopi
+Diller: İngilizce C1
+Hedef: Doku mühendisliği ve biyomalzemeler alanında yüksek lisansa hazırlanırken laboratuvar deneyimimi artırmak istiyorum.
+Tanıtım: Biyomedikal mühendisliği mezunuyum; doku iskeleleri ve hücre-malzeme etkileşimi konularında çalıştım.
+Eğitim: Lisans, Biyomedikal Mühendisliği, Yeditepe Üniversitesi (2021 – 2025)
+Deneyim: Laboratuvar asistanı, Rejeneratif tıp araştırma merkezi (9/2025 – halen): Fibroblast ve osteoblast hücre hatlarının kültürünü yürütüyor, iskelelerde hücre canlılığı ve tutunma deneyleri yapıyorum.
+Deneyim: Yaz stajyeri, Bir ortopedik implant üreticisi (7/2024 – 8/2024): Titanyum implant yüzeylerinin pürüzlülük ölçümlerine ve steril paketleme süreç dokümantasyonuna katıldım.
+Proje: Elektroeğirme ile PCL/jelatin nanolif iskeleler (2025): Bitirme projesinde nanolif iskeleler üretip SEM ile lif çaplarını ölçtüm, MTT testiyle hücre canlılığını değerlendirdim.
+Proje: Hidrojel bazlı yara örtüsü (2024): Aljinat hidrojellerin şişme davranışını ve ilaç salımını inceledim.
+Sertifika: Hücre kültürü teknikleri kursu, Bir üniversite hastanesi araştırma merkezi (2024)
+
+İLANLAR
+
+[E43]
+Giyilebilir EKG cihazı için analog ön uç ve sinyal işleme
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Analog devre tasarımı (Gerekli); Biyosinyal işleme (Gerekli); PCB tasarımı (Tercih edilen); MATLAB (Tercih edilen); Gömülü C (Tercih edilen)
+Açıklama: Uzun süreli ritim takibi için düşük güçlü, giyilebilir bir EKG kayıt cihazı geliştiriyoruz. Öğrenci enstrümantasyon yükselteci ve filtre katlarının tasarımı, PCB üretimi ve kayıtlarda gürültü giderme algoritmalarının geliştirilmesinde görev alacak. Donanım çalışmaları laboratuvarda yapılır.
+
+[E50]
+Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Yaşam döngüsü değerlendirmesi (Gerekli); Excel (Gerekli); SimaPro (Tercih edilen); Sürdürülebilirlik raporlama (Tercih edilen)
+Açıklama: Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.
+
+[E52]
+Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama
+Çalışma şekli: Uzaktan · Haftada 6 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Teknik yazım (Gerekli); İngilizce (Gerekli); LaTeX (Tercih edilen); Kaynak yönetimi (Zotero) (Tercih edilen)
+Açıklama: Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.
+
+[E49]
+Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Veri analizi (Gerekli); Power BI (Tercih edilen); İstatistik (Tercih edilen)
+Açıklama: Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E26]
+Kemik doku mühendisliği için 3B baskılı iskelelerde hücre canlılığı
+Çalışma şekli: Hibrit · Konum: İstanbul (Ataşehir) · Haftada 15 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: Hücre kültürü (Gerekli); Biyomalzemeler (Gerekli); MTT testi (Tercih edilen); Biyoyazıcı kullanımı (Tercih edilen)
+Açıklama: Hidroksiapatit katkılı polimer iskeleleri biyoyazıcıyla üretip osteoblast hücreleriyle in vitro değerlendireceğiz. Öğrenci hücre kültürü, canlılık testleri ve floresan görüntüleme çalışmalarına katılacak. Hücre kültürü çalışmaları laboratuvarda yürütülür, veri analizi uzaktan yapılabilir.
+
+[E51]
+Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi
+Çalışma şekli: Uzaktan · Haftada 6 saat · 8 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Pazar araştırması (Gerekli); Sunum hazırlama (Gerekli); Proje yönetimi (Tercih edilen); İş modeli kanvası (Tercih edilen)
+Açıklama: Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.
+
+[E25]
+Taşınabilir EEG kayıtlarında uyku evrelerinin otomatik sınıflandırılması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: Biyosinyal işleme (Gerekli); MATLAB (Gerekli); EEG (Gerekli); Makine öğrenmesi (Tercih edilen)
+Açıklama: Az kanallı taşınabilir EEG cihazlarıyla evde alınan uyku kayıtlarında uyku evrelerini otomatik sınıflandıran yöntemler geliştireceğiz. Öğrenci sinyal ön işleme, öznitelik çıkarımı ve sınıflandırıcıların karşılaştırılmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E27]
+Ultrason görüntüleme fantomu tasarımı ve akustik karakterizasyonu
+Çalışma şekli: Yerinde · Konum: Ankara (Sıhhiye) · Haftada 10 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: Tıbbi görüntüleme (Gerekli); Ultrason fiziği (Gerekli); Silikon kalıplama (Tercih edilen)
+Açıklama: Ultrason eğitimi ve cihaz kalibrasyonu için doku eşdeğeri fantomlar geliştireceğiz. Öğrenci jel ve silikon tabanlı fantom üretimi ile ses hızı ve zayıflama ölçümlerinde görev alacak. Çalışma laboratuvarda yerinde yapılır.
+
+[E47]
+Akciğer BT görüntülerinde nodül tespiti için derin öğrenme
+Çalışma şekli: Uzaktan · Haftada 15 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Biyomedikal Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); Tıbbi görüntü işleme (Gerekli); PyTorch (Tercih edilen); DICOM (Tercih edilen)
+Açıklama: Göğüs hastalıkları kliniğiyle birlikte düşük doz BT taramalarında akciğer nodüllerini tespit eden üç boyutlu derin öğrenme modelleri geliştireceğiz. Öğrenci DICOM verilerinin ön işlenmesi, model eğitimi ve radyolog değerlendirmesiyle karşılaştırmada görev alacak. Çalışma uzaktan yürütülür.
+
+[E28]
+Kardiyovasküler stentlerde akış-yapı etkileşimi analizi
+Çalışma şekli: Uzaktan · Haftada 18 saat · 24 hafta
+Aday düzeyi: Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Biyomedikal Mühendisliği
+Gereksinimler: Hesaplamalı akışkanlar dinamiği (Gerekli); ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); Kardiyovasküler fizyoloji (Gerekli); Python (Tercih edilen); 3D Slicer (Tercih edilen)
+Açıklama: Hastaya özgü koroner arter geometrilerinde stent tasarımının duvar kayma gerilmesine etkisini akış-yapı etkileşimi analizleriyle inceleyeceğiz. Öğrenci BT görüntülerinden geometri çıkarımı, ağ oluşturma ve ANSYS ile eşlenik analizleri yürütecek. Çalışma uzaktan yapılır, aylık hastane toplantılarına çevrim içi katılım beklenir.

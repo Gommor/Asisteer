@@ -84,11 +84,11 @@
 
     <form method="post" action="/hesap/bildirim" class="mt-3" data-once>
         @Html.AntiForgeryToken()
-        <input type="hidden" name="bildirim" value="false" />
         <label class="form-check">
             <input class="form-check-input" type="checkbox" name="bildirim" value="true" checked="@Model.NotifyByEmail" data-autosubmit />
             <span class="form-check-label">Başvurularımla ilgili gelişmeleri e-postayla bildir</span>
         </label>
+        <input type="hidden" name="bildirim" value="false" />
         <noscript><button type="submit" class="btn btn-quiet btn-sm mt-1">Kaydet</button></noscript>
         <div class="live-hint">Yeni başvuru, kabul ve ret bildirimleri. Doğrulama, şifre sıfırlama gibi hesap güvenliği e-postaları her zaman gider.</div>
     </form>

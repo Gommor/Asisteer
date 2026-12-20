@@ -1,0 +1,83 @@
+ÖĞRENCİ PROFİLİ
+Mert Aydoğdu — Lisans öğrencisi, İnşaat Mühendisliği (Konya Teknik Üniversitesi)
+Şehir: Konya · Haftada 10 saat · Çalışma şekli: Yerinde, Hibrit
+Beceriler: SAP2000, AutoCAD
+Diller: İngilizce A2
+Hedef: Deprem mühendisliği alanında çalışmak istiyorum.
+Tanıtım: İnşaat mühendisliği 4. sınıf öğrencisiyim.
+Eğitim: Lisans, İnşaat Mühendisliği, Konya Teknik Üniversitesi (2023 – devam)
+Proje: Altı katlı betonarme konut binasının tasarımı (2026): Betonarme dersi projesinde binayı SAP2000'de modelleyip Türkiye Bina Deprem Yönetmeliği'ne göre deprem yüklerini hesapladım ve kolon-kiriş donatılarını boyutlandırdım.
+
+İLANLAR
+
+[E50]
+Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Yaşam döngüsü değerlendirmesi (Gerekli); Excel (Gerekli); SimaPro (Tercih edilen); Sürdürülebilirlik raporlama (Tercih edilen)
+Açıklama: Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.
+
+[E14]
+Küçük havzalarda taşkın modellemesi ve risk haritalaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: HEC-RAS (Gerekli); CBS (Gerekli); Hidroloji (Gerekli); Python (Tercih edilen)
+Açıklama: Ani taşkınlara açık küçük dere havzalarında yağış-akış ve hidrolik modelleri birleştirerek taşkın tehlike haritaları üreteceğiz. Öğrenci CBS ile havza verilerini hazırlayacak, HEC-RAS 2B modellerini kuracak ve senaryo analizleri yapacak. Çalışma tamamen uzaktan yürütülür.
+
+[E16]
+Derin kazılarda zemin-yapı etkileşiminin sayısal modellenmesi
+Çalışma şekli: Hibrit · Konum: İstanbul (Maslak) · Haftada 15 saat · 20 hafta
+Aday düzeyi: Yüksek lisans öğrencisi, Yüksek lisans mezunu, Doktora öğrencisi
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: PLAXIS (Gerekli); Zemin mekaniği (Gerekli); Sonlu elemanlar analizi (Gerekli); Geoteknik saha deneyleri (Tercih edilen); Python (Tercih edilen)
+Açıklama: Kentsel alanlardaki derin kazılarda iksa sistemlerinin ve komşu yapıların davranışını iki ve üç boyutlu sonlu eleman modelleriyle inceleyeceğiz. Öğrenci saha ölçüm verilerini kullanarak model kalibrasyonu ve parametrik analizler yapacak. İnklinometre verilerinin alındığı saha ziyaretleri İstanbul'da yerinde yapılır.
+
+[E52]
+Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama
+Çalışma şekli: Uzaktan · Haftada 6 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Teknik yazım (Gerekli); İngilizce (Gerekli); LaTeX (Tercih edilen); Kaynak yönetimi (Zotero) (Tercih edilen)
+Açıklama: Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.
+
+[E49]
+Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Veri analizi (Gerekli); Power BI (Tercih edilen); İstatistik (Tercih edilen)
+Açıklama: Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E51]
+Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi
+Çalışma şekli: Uzaktan · Haftada 6 saat · 8 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Pazar araştırması (Gerekli); Sunum hazırlama (Gerekli); Proje yönetimi (Tercih edilen); İş modeli kanvası (Tercih edilen)
+Açıklama: Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.
+
+[E15]
+Atık malzeme katkılı asfalt karışımlarının performans deneyleri
+Çalışma şekli: Yerinde · Konum: İzmir (Bornova) · Haftada 12 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: Asfalt laboratuvar deneyleri (Gerekli); Yol malzemeleri (Gerekli); Excel (Tercih edilen)
+Açıklama: Atık lastik tozu ve cam kırığı katkılı bitümlü karışımların tekerlek izi ve yorulma performansını inceleyeceğiz. Öğrenci karışım hazırlama, Marshall ve dolaylı çekme deneylerini yürütecek. Çalışma ulaştırma laboratuvarında yerinde yapılır.
+
+[E13]
+Mevcut betonarme okul binalarının hızlı deprem performans değerlendirmesi
+Çalışma şekli: Hibrit · Konum: Konya (Selçuklu) · Haftada 10 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: İnşaat Mühendisliği
+Gereksinimler: Betonarme (Gerekli); SAP2000 (Gerekli); Deprem yönetmeliği (TBDY 2018) (Gerekli); ETABS (Tercih edilen)
+Açıklama: İl genelindeki okul binalarının deprem performansını hızlı tarama ve doğrusal olmayan analizlerle değerlendiriyoruz. Öğrenci rölöve verilerinden yapısal modeller oluşturacak ve TBDY 2018'e göre performans hesaplarını yapacak. Saha ziyaretleri Konya'da yerinde, modelleme uzaktan yapılabilir.
+
+[E46]
+Kentsel yağmur suyu hasadı sistemlerinin tasarımı
+Çalışma şekli: Yerinde · Konum: Trabzon (Ortahisar) · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: İnşaat Mühendisliği, Çevre Mühendisliği
+Gereksinimler: Hidroloji (Gerekli); CBS (Gerekli); AutoCAD (Tercih edilen)
+Açıklama: Kampüs yapılarında yağmur suyu hasadı potansiyelini belirleyip depolama ve dağıtım sistemlerini tasarlayacağız. Öğrenci çatı alanlarının CBS ile çıkarılması, yağış verisi analizi ve tasarım çizimlerinde görev alacak. Saha ölçümleri nedeniyle çalışma yerinde yürütülür.

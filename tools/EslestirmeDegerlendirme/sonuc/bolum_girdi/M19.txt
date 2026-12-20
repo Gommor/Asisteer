@@ -1,0 +1,92 @@
+ÖĞRENCİ PROFİLİ
+Büşra Aksoy — Lisans öğrencisi, Çevre Mühendisliği (Gaziantep Üniversitesi)
+Şehir: Gaziantep · Haftada 10 saat · Çalışma şekli: Uzaktan, Hibrit, Yerinde
+Beceriler: Atık su arıtma, Su kalitesi analizleri, Excel
+Diller: İngilizce B1
+Hedef: Atık su arıtma tesislerinde proses performansını iyileştirmeye yönelik bir projede çalışmak istiyorum.
+Tanıtım: Çevre mühendisliği 4. sınıf öğrencisiyim.
+Eğitim: Lisans, Çevre Mühendisliği, Gaziantep Üniversitesi (2023 – devam)
+Deneyim: Yaz stajyeri, Bir organize sanayi bölgesi atık su arıtma tesisi (7/2026 – 8/2026): Aktif çamur havuzlarından numune alıp KOİ, AKM ve çözünmüş oksijen ölçümleri yaptım, işletme raporlarını derledim.
+Proje: Gri su arıtımında kum filtrasyonu (2026): Çevre laboratuvarı dersinde laboratuvar ölçekli kum filtresinin bulanıklık ve KOİ giderimini ölçtüm.
+
+İLANLAR
+
+[E52]
+Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama
+Çalışma şekli: Uzaktan · Haftada 6 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Teknik yazım (Gerekli); İngilizce (Gerekli); LaTeX (Tercih edilen); Kaynak yönetimi (Zotero) (Tercih edilen)
+Açıklama: Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.
+
+[E39]
+Belediye katı atıklarında kompostlama süreçlerinin izlenmesi
+Çalışma şekli: Yerinde · Konum: Konya (Karatay) · Haftada 8 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi
+Bölümler: Çevre Mühendisliği
+Gereksinimler: Katı atık yönetimi (Gerekli); Kompostlama (Gerekli); Laboratuvar analizleri (Tercih edilen)
+Açıklama: Pazar yeri organik atıklarının farklı karışım oranlarında kompostlanmasını pilot ölçekte izleyeceğiz. Öğrenci sıcaklık, nem ve C/N oranı ölçümlerini yapacak, olgunluk testlerini yürütecek. Çalışma belediye kompost alanında ve laboratuvarda yerinde yapılır.
+
+[E51]
+Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi
+Çalışma şekli: Uzaktan · Haftada 6 saat · 8 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Pazar araştırması (Gerekli); Sunum hazırlama (Gerekli); Proje yönetimi (Tercih edilen); İş modeli kanvası (Tercih edilen)
+Açıklama: Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.
+
+[E40]
+Mikrokirleticilerin ileri oksidasyon prosesleriyle giderimi
+Çalışma şekli: Hibrit · Konum: İzmir (Buca) · Haftada 18 saat · 20 hafta
+Aday düzeyi: Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Çevre Mühendisliği
+Gereksinimler: İleri oksidasyon prosesleri (Gerekli); HPLC (Gerekli); Atık su arıtma (Gerekli); Reaksiyon kinetiği (Gerekli); Deney tasarımı (Tercih edilen); LC-MS (Tercih edilen)
+Açıklama: Arıtılmış atık sularda kalan ilaç etken maddelerinin UV/H2O2 ve ozonlama prosesleriyle giderimini ve dönüşüm ürünlerini inceleyeceğiz. Öğrenci deney tasarımı, reaktör deneyleri, HPLC analizleri ve kinetik modellemeden sorumlu olacak. Deneyler laboratuvarda, modelleme uzaktan yapılabilir.
+
+[E46]
+Kentsel yağmur suyu hasadı sistemlerinin tasarımı
+Çalışma şekli: Yerinde · Konum: Trabzon (Ortahisar) · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: İnşaat Mühendisliği, Çevre Mühendisliği
+Gereksinimler: Hidroloji (Gerekli); CBS (Gerekli); AutoCAD (Tercih edilen)
+Açıklama: Kampüs yapılarında yağmur suyu hasadı potansiyelini belirleyip depolama ve dağıtım sistemlerini tasarlayacağız. Öğrenci çatı alanlarının CBS ile çıkarılması, yağış verisi analizi ve tasarım çizimlerinde görev alacak. Saha ölçümleri nedeniyle çalışma yerinde yürütülür.
+
+[E37]
+Belediye atık su arıtma tesisinde aktif çamur prosesinin optimizasyonu
+Çalışma şekli: Hibrit · Konum: Gaziantep (Şehitkamil) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Çevre Mühendisliği
+Gereksinimler: Atık su arıtma (Gerekli); Aktif çamur prosesi (Gerekli); Su kalitesi analizleri (Gerekli); Excel (Tercih edilen)
+Açıklama: Belediye atık su arıtma tesisinde havalandırma enerjisini azaltırken azot giderim verimini koruyacak işletme stratejileri geliştireceğiz. Öğrenci tesisten numune alma, laboratuvar analizleri ve işletme verilerinin değerlendirilmesinde görev alacak. Numune günleri tesiste, veri analizi uzaktan yapılır.
+
+[E44]
+Tarımsal atıklardan aktif karbon üretimi ve boya giderimi
+Çalışma şekli: Hibrit · Konum: Kayseri (Talas) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Kimya Mühendisliği, Çevre Mühendisliği
+Gereksinimler: Adsorpsiyon (Gerekli); Laboratuvar analizleri (Gerekli); UV-Vis spektrofotometri (Tercih edilen); Atık su arıtma (Tercih edilen)
+Açıklama: Ceviz kabuğu ve kayısı çekirdeği gibi tarımsal atıklardan kimyasal aktivasyonla aktif karbon üretip tekstil atık sularındaki boyaların adsorpsiyonla giderimini inceleyeceğiz. Öğrenci adsorban hazırlama, kesikli adsorpsiyon deneyleri ve izoterm modellemesinde görev alacak. Deneyler laboratuvarda, veri analizi uzaktan yapılabilir.
+
+[E49]
+Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Veri analizi (Gerekli); Power BI (Tercih edilen); İstatistik (Tercih edilen)
+Açıklama: Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E50]
+Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Yaşam döngüsü değerlendirmesi (Gerekli); Excel (Gerekli); SimaPro (Tercih edilen); Sürdürülebilirlik raporlama (Tercih edilen)
+Açıklama: Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.
+
+[E38]
+Sanayi bölgesinde partikül madde dağılımının AERMOD ile modellenmesi
+Çalışma şekli: Uzaktan · Haftada 10 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Çevre Mühendisliği
+Gereksinimler: Hava kirliliği modelleme (Gerekli); AERMOD (Gerekli); CBS (Tercih edilen); Python (Tercih edilen)
+Açıklama: Bir organize sanayi bölgesindeki noktasal ve alansal kaynaklardan yayılan partikül maddenin çevre yerleşimlere etkisini modelleyeceğiz. Öğrenci emisyon envanteri hazırlama, AERMOD benzetimleri ve sonuçların CBS ortamında haritalanmasından sorumlu olacak. Çalışma uzaktan yürütülür.

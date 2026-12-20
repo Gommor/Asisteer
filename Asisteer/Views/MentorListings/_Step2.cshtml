@@ -11,17 +11,25 @@
                 </div>
             }
         </div>
-        <div class="form-text">Hibrit ve yerinde ilanlarda yalnızca aynı şehirdeki (ya da taşınmaya açık) öğrenciler eşleşir.</div>
+        <div class="form-text">Hibrit ve yerinde ilanlarda yalnızca seçtiğin şehirlerden birine gidip gelebilecek (ya da taşınmaya açık) öğrenciler başvurabilir.</div>
     </div>
     <div class="col-md-6 field">
-        <label asp-for="City" class="form-label">Şehir</label>
-        <select asp-for="City" class="form-select">
-            <option value="">Seç… (uzaktan ilanlarda boş bırakılabilir)</option>
-            @foreach (var c in Catalog.Cities)
-            {
-                <option value="@c" selected="@(Model.City == c)">@c</option>
-            }
-        </select>
+        <label class="form-label">Konum</label>
+        @for (var i = 0; i < WizardVm.LocationSlots; i++)
+        {
+            var loc = i < Model.Locations.Count ? Model.Locations[i] : new LocationInput();
+            <div class="d-flex gap-2 mb-2">
+                <select name="Locations[@i].City" class="form-select" aria-label="@(i + 1). şehir">
+                    <option value="">@(i == 0 ? "Şehir seç…" : "Başka şehir (isteğe bağlı)")</option>
+                    @foreach (var c in Catalog.Cities)
+                    {
+                        <option value="@c" selected="@(loc.City == c)">@c</option>
+                    }
+                </select>
+                <input name="Locations[@i].District" value="@loc.District" class="form-control" maxlength="40" placeholder="İlçe (isteğe bağlı)" aria-label="@(i + 1). şehrin ilçesi" />
+            </div>
+        }
+        <div class="form-text">Uzaktan ilanlarda boş bırak. Birden çok şehir seçebilirsin (ör. İstanbul ve Kocaeli): öğrencinin şehri bunlardan birine yakınsa ilan ona uyar. İlçe öğrenciye gösterilir.</div>
     </div>
     <div class="col-md-4 field">
         <label asp-for="DurationWeeks" class="form-label">Süre (hafta)</label>

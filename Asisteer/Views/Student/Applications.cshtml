@@ -29,7 +29,7 @@
                 var decided = a.Status is ApplicationStatus.Accepted or ApplicationStatus.Rejected or ApplicationStatus.Closed;
                 var unread = Model.Unread.TryGetValue(a.Id, out var u) ? u : 0;
                 var last = Model.LastMessage.TryGetValue(a.Id, out var lm) ? lm : (DateTimeOffset?)null;
-                var updated = new[] { a.CreatedAt, a.DecidedAt ?? a.CreatedAt, last ?? a.CreatedAt }.Max();
+                var updated = new[] { a.CreatedAt, a.DecidedAt ?? a.CreatedAt, a.DeclinedAt ?? a.CreatedAt, last ?? a.CreatedAt }.Max();
                 <article class="panel app-card">
                     <div class="d-flex flex-wrap justify-content-between gap-2">
                         <div>
@@ -41,14 +41,18 @@
                     <ol class="steps-line" aria-label="Başvuru adımları">
                         <li class="done"><span>Gönderildi</span><small>@a.CreatedAt.Date()</small></li>
                         <li class="@(a.Status == ApplicationStatus.Withdrawn ? "done" : decided ? "done" : "current")">
-                            <span>@(a.Status == ApplicationStatus.Waitlisted ? "Bekleme listesinde" : a.Status == ApplicationStatus.Withdrawn ? "Geri çekildi" : "Hoca inceliyor")</span>
-                            <small>@(a.Status == ApplicationStatus.Withdrawn && a.DecidedAt is { } w ? w.Date() : "")</small>
+                            <span>@(a.Status == ApplicationStatus.Waitlisted ? "Bekleme listesinde" : a.Status == ApplicationStatus.Withdrawn ? (a.DeclinedAt is not null ? "Kabulden sonra katılmadın" : "Geri çekildi") : "Hoca inceliyor")</span>
+                            <small>@(a.Status == ApplicationStatus.Withdrawn && (a.DeclinedAt ?? a.DecidedAt) is { } w ? w.Date() : "")</small>
                         </li>
                         <li class="@(decided ? "done" : "")">
                             <span>@(a.Status switch { ApplicationStatus.Accepted => "Kabul edildi", ApplicationStatus.Rejected => "Olumsuz sonuçlandı", ApplicationStatus.Closed => "İlan kapandı", _ => "Karar" })</span>
                             <small>@(decided && a.DecidedAt is { } d ? d.Date() : "")</small>
                         </li>
                     </ol>
+                    @if (a.Status == ApplicationStatus.Rejected && a.RejectReason is not null)
+                    {
+                        <p class="small mb-2"><span class="text-muted">Hocanın belirttiği neden:</span> @a.RejectReason</p>
+                    }
                     <div class="d-flex flex-wrap gap-2">
                         @if (a.Status != ApplicationStatus.Withdrawn)
                         {
@@ -57,6 +61,13 @@
                         @if (a.Project is not null)
                         {
                             <a class="btn btn-line btn-sm" href="/projeler/@a.Project.Id">Projeye git</a>
+                            @if (Model.Declinable.Contains(a.Id))
+                            {
+                                <form method="post" asp-controller="Student" asp-action="Decline" asp-route-id="@a.Id" class="d-inline"
+                                      data-confirm="Bu projeye katılmayacağını hocana bildirmek istiyor musun? Yerin başka bir adaya açılır ve bu geri alınamaz.">
+                                    <button type="submit" class="btn btn-danger-line btn-sm">Katılmıyorum</button>
+                                </form>
+                            }
                         }
                         else if (a.Status is ApplicationStatus.Pending or ApplicationStatus.Waitlisted)
                         {

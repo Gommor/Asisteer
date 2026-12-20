@@ -84,6 +84,89 @@ public static class CareerForm
         return list.Ordered().ToList();
     }
 
+    public static List<ProjectEntry> ReadProjects(IList<ProjectRowVm>? rows, ModelStateDictionary state, string prefix = "Projects")
+    {
+        var list = new List<ProjectEntry>();
+        if (rows is null) return list;
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var r = rows[i];
+            if (r is null || r.IsBlank) continue;
+            var key = $"{prefix}[{i}]";
+            var title = Clean(r.Title, ProjectEntry.MaxTitle);
+            if (title.Length < 2) state.AddModelError($"{key}.Title", "Projenin adını yaz.");
+            string? url = null;
+            if (!string.IsNullOrWhiteSpace(r.Url) && !TextUtil.TryHttpsUrl(r.Url, out url))
+                state.AddModelError($"{key}.Url", "Bağlantı https:// ile başlamalı.");
+            if (r.Year is int y && (y < MinYear || y > DateTime.UtcNow.Year)) state.AddModelError($"{key}.Year", "Geçerli bir yıl yaz.");
+            if (list.Count >= ProjectEntry.MaxEntries)
+            {
+                state.AddModelError($"{key}.Title", $"En fazla {ProjectEntry.MaxEntries} proje eklenebilir.");
+                continue;
+            }
+            list.Add(new ProjectEntry
+            {
+                Title = title,
+                Summary = NullIfEmpty(Clean(r.Summary, ProjectEntry.MaxSummary)),
+                Skills = TextUtil.ParseTags(r.SkillsText).Take(ProjectEntry.MaxSkills).ToList(),
+                Url = url,
+                Year = r.Year,
+            });
+        }
+        return list.OrderByDescending(p => p.Year ?? 0).ToList();
+    }
+
+    public static List<CertificationEntry> ReadCertifications(IList<CertificationRowVm>? rows, ModelStateDictionary state, string prefix = "Certifications")
+    {
+        var list = new List<CertificationEntry>();
+        if (rows is null) return list;
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var r = rows[i];
+            if (r is null || r.IsBlank) continue;
+            var key = $"{prefix}[{i}]";
+            var name = Clean(r.Name, CertificationEntry.MaxText);
+            if (name.Length < 2) state.AddModelError($"{key}.Name", "Belgenin adını yaz.");
+            if (r.Year is int y && (y < MinYear || y > DateTime.UtcNow.Year)) state.AddModelError($"{key}.Year", "Geçerli bir yıl yaz.");
+            if (list.Count >= CertificationEntry.MaxEntries)
+            {
+                state.AddModelError($"{key}.Name", $"En fazla {CertificationEntry.MaxEntries} sertifika eklenebilir.");
+                continue;
+            }
+            list.Add(new CertificationEntry
+            {
+                Name = name,
+                Issuer = NullIfEmpty(Clean(r.Issuer, CertificationEntry.MaxText)),
+                Year = r.Year,
+                Skill = NullIfEmpty(Clean(r.Skill, CertificationEntry.MaxText)),
+            });
+        }
+        return list;
+    }
+
+    public static List<LanguageEntry> ReadLanguages(IList<LanguageRowVm>? rows, ModelStateDictionary state, string prefix = "Languages")
+    {
+        var list = new List<LanguageEntry>();
+        if (rows is null) return list;
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var r = rows[i];
+            if (r is null || r.IsBlank) continue;
+            var key = $"{prefix}[{i}]";
+            var name = Clean(r.Name, 40);
+            if (name.Length < 2) state.AddModelError($"{key}.Name", "Dili yaz.");
+            if (!LanguageEntry.Levels.Contains(r.Level)) state.AddModelError($"{key}.Level", "Düzeyi seç.");
+            if (list.Any(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase))) continue;
+            if (list.Count >= LanguageEntry.MaxEntries)
+            {
+                state.AddModelError($"{key}.Name", $"En fazla {LanguageEntry.MaxEntries} dil eklenebilir.");
+                continue;
+            }
+            list.Add(new LanguageEntry { Name = name, Level = r.Level ?? "" });
+        }
+        return list;
+    }
+
     private static void CheckYears(int? start, int? end, int? startMonth, int? endMonth, string startKey, string endKey, ModelStateDictionary state)
     {
         if (start is int s && (s < MinYear || s > MaxYear)) state.AddModelError(startKey, $"Yıl {MinYear}-{MaxYear} arasında olmalı.");

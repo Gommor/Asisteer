@@ -20,10 +20,10 @@ public class ListingService(AppDbContext db)
         var p = new List<string>();
         if (l.Title.Trim().Length < 5) p.Add("Başlık en az 5 karakter olmalı.");
         if (l.Description.Trim().Length < 50) p.Add("Açıklama en az 50 karakter olmalı.");
-        if (l.Skills.Count == 0) p.Add("En az bir beceri ekle.");
+        if (!l.Requirements.Any(r => r.Importance == Importance.Required)) p.Add("En az bir gerekli beceri ekle.");
         if (l.DurationWeeks is < 1 or > 104) p.Add("Süreyi 1-104 hafta arasında gir.");
         if (l.HoursPerWeek is < 1 or > 60) p.Add("Haftalık saati 1-60 arasında gir.");
-        if (l.WorkMode != WorkMode.Remote && !Catalog.IsCity(l.City)) p.Add("Hibrit ve yerinde ilanlar için şehir seç.");
+        if (l.WorkMode != WorkMode.Remote && (l.Locations.Count == 0 || l.Locations.Any(x => !Catalog.IsCity(x.City)))) p.Add("Hibrit ve yerinde ilanlar için en az bir şehir seç.");
         if (l.Capacity is < 1 or > 100) p.Add("Kapasiteyi 1-100 arasında gir.");
         if (l.CandidateLevels.Count == 0) p.Add("En az bir aday seviyesi seç.");
         if (l.Compensation == Compensation.Paid && string.IsNullOrWhiteSpace(l.CompensationNote))

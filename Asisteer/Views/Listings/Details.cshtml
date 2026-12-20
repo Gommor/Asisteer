@@ -82,6 +82,24 @@
                 }
             </section>
 
+            @if (Model.IsStudent && Model.Report is { Eligible: true } && !Model.IsOwner)
+            {
+                var fb = Model.Feedback;
+                <section class="panel" id="oneri-geri-bildirim" aria-labelledby="geri-bildirim-baslik">
+                    <h2 class="h6 mb-1" id="geri-bildirim-baslik">Bu ilan sana uygun mu?</h2>
+                    <p class="small text-muted mb-2">Cevabın eşleştirmeyi iyileştirmek için kaydedilir. “Uygun değil” dersen ilan önerilerinden çıkar.</p>
+                    <form method="post" action="/ogrenci/oneri/@l.Id/geri-bildirim" class="feedback-row" data-once>
+                        @Html.AntiForgeryToken()
+                        <button type="submit" name="deger" value="@(fb == MatchEventKind.Liked ? "geri-al" : "uygun")" class="btn btn-quiet btn-sm @(fb == MatchEventKind.Liked ? "is-on" : "")" aria-pressed="@(fb == MatchEventKind.Liked ? "true" : "false")">👍 Uygun</button>
+                        <button type="submit" name="deger" value="@(fb == MatchEventKind.Disliked ? "geri-al" : "uygun-degil")" class="btn btn-quiet btn-sm @(fb == MatchEventKind.Disliked ? "is-on" : "")" aria-pressed="@(fb == MatchEventKind.Disliked ? "true" : "false")">👎 Uygun değil</button>
+                        @if (fb == MatchEventKind.Disliked)
+                        {
+                            <span class="small text-muted">Önerilerinde gösterilmiyor; tekrar basarsan geri gelir.</span>
+                        }
+                    </form>
+                </section>
+            }
+
             @if (Model.CanReport)
             {
                 <details class="report-box">
@@ -151,26 +169,19 @@
                 else if (!Model.Eligible)
                 {
                     <h2 class="h5">Bu ilana başvuramazsın</h2>
-                    <p class="text-muted small">@Model.BlockReason</p>
+                    <p class="text-muted small">Başvuramazsın: @Model.BlockReason</p>
                     <a class="btn btn-line w-100" href="/ogrenci">Sana uyan ilanlar</a>
                 }
                 else
                 {
                     <h2 class="h5">Başvur</h2>
-                    @if (Model.FitLines.Count > 0)
+                    @if (l.BlindReview)
                     {
-                        <p class="small-label mb-1">Sana uyuyor mu</p>
-                        <ul class="fit-lines mb-3">
-                            @foreach (var line in Model.FitLines)
-                            {
-                                <li class="@line.Css"><span class="fit-mark" aria-hidden="true">@line.Mark</span><span>@line.Text</span></li>
-                            }
-                        </ul>
+                        <p class="small text-muted mb-2">Bu ilanda başvurular önce isimsiz incelenir: hoca adını ve üniversiteni kabul etmeden ya da açmadan görmez.</p>
                     }
-                    else if (Model.Reasons.Count > 0)
+                    @if (Model.Report is { Eligible: true } rep)
                     {
-                        <p class="small-label mb-1">Sana uyuyor</p>
-                        <ul class="reasons mb-3">@foreach (var r in Model.Reasons.Take(4)) { <li>@r</li> }</ul>
+                        <p class="small mb-3">@rep.Summary <a href="#uyum">Ayrıntı</a></p>
                     }
                     @if (l.Status == ListingStatus.Full)
                     {

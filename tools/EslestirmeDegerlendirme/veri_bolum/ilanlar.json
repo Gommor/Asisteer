@@ -1,0 +1,2005 @@
+[
+ {
+  "id": "E01",
+  "title": "Laboratuvar cihaz rezervasyon sistemi için REST API ve veritabanı geliştirme",
+  "description": "Fakültemizdeki ortak araştırma cihazlarının rezervasyonu ve kullanım takibi için bir web platformu geliştiriyoruz. Öğrenci ASP.NET Core ile REST uç noktalarını yazacak, ilişkisel veritabanı şemasını tasarlayacak ve birim testlerini hazırlayacak. Haftalık çevrim içi kod gözden geçirme toplantısı yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Bilgisayar Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "C#",
+    "importance": "Required"
+   },
+   {
+    "skill": "ASP.NET Core",
+    "importance": "Required"
+   },
+   {
+    "skill": "SQL",
+    "importance": "Required"
+   },
+   {
+    "skill": "Docker",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Git",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 14,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E02",
+  "title": "Histopatoloji görüntülerinde derin öğrenme ile hücre çekirdeği bölütleme",
+  "description": "Patoloji bölümüyle ortak yürüttüğümüz projede boyalı doku kesiti görüntülerinde hücre çekirdeklerini otomatik bölütleyen modeller geliştireceğiz. Öğrenci veri ön işleme, PyTorch ile model eğitimi ve sonuçların uzman etiketleriyle karşılaştırılmasında görev alacak. Haftada bir gün laboratuvarda, kalan çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Bilgisayar Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Python",
+    "importance": "Required"
+   },
+   {
+    "skill": "PyTorch",
+    "importance": "Required"
+   },
+   {
+    "skill": "Görüntü işleme",
+    "importance": "Required"
+   },
+   {
+    "skill": "OpenCV",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 16,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Çankaya"
+   }
+  ]
+ },
+ {
+  "id": "E03",
+  "title": "Kablosuz sensör ağlarında enerji verimli yönlendirme protokolü simülasyonu",
+  "description": "Tarımsal izleme senaryosunda kullanılan kablosuz sensör ağları için kümeleme tabanlı bir yönlendirme protokolü öneriyoruz. Öğrenci protokolü NS-3 ortamında C++ ile gerçekleyecek ve ağ ömrü ile paket iletim oranını mevcut protokollerle karşılaştıracak. Çalışma bölüm ağ laboratuvarında yürütülecektir.",
+  "candidateLevels": [
+   "Undergraduate:Student"
+  ],
+  "departments": [
+   "Bilgisayar Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "C++",
+    "importance": "Required"
+   },
+   {
+    "skill": "Bilgisayar ağları",
+    "importance": "Required"
+   },
+   {
+    "skill": "NS-3",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 12,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Trabzon",
+    "district": "Ortahisar"
+   }
+  ]
+ },
+ {
+  "id": "E04",
+  "title": "Türkçe büyük dil modellerinin alan uyarlaması ve değerlendirilmesi",
+  "description": "Açık kaynak büyük dil modellerini hukuk ve sağlık metinleri üzerinde parametre verimli ince ayar yöntemleriyle Türkçeye uyarlayacağız. Öğrenci veri kümesi hazırlama, çok GPU'lu eğitim betikleri ve otomatik değerlendirme düzeneğinden sorumlu olacak. Projenin sonunda uluslararası bir konferansa bildiri hazırlanması hedeflenmektedir.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Bilgisayar Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Doğal dil işleme",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "PyTorch",
+    "importance": "Required"
+   },
+   {
+    "skill": "Hugging Face Transformers",
+    "importance": "Required"
+   },
+   {
+    "skill": "Derin öğrenme",
+    "importance": "Required"
+   },
+   {
+    "skill": "Linux",
+    "importance": "Required"
+   },
+   {
+    "skill": "Dağıtık model eğitimi",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 20,
+  "durationWeeks": 24,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E05",
+  "title": "Elektrikli araç şarj istasyonları için çift yönlü DC-DC dönüştürücü tasarımı",
+  "description": "Araçtan şebekeye enerji aktarımını destekleyen, yüksek verimli çift yönlü bir DC-DC dönüştürücü topolojisi üzerinde çalışıyoruz. Öğrenci devrenin Simulink modelini kuracak, kontrol algoritmasını doğrulayacak ve düşük güçlü prototipin PCB tasarımına katkı verecek. Prototip testleri laboratuvarda, simülasyonlar uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Elektrik-Elektronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Güç elektroniği",
+    "importance": "Required"
+   },
+   {
+    "skill": "MATLAB/Simulink",
+    "importance": "Required"
+   },
+   {
+    "skill": "PCB tasarımı",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "LTspice",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 15,
+  "durationWeeks": 20,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İzmir",
+    "district": "Buca"
+   }
+  ]
+ },
+ {
+  "id": "E06",
+  "title": "Düşük güçlü mikrodenetleyici ile titreşim izleme düğümü",
+  "description": "Endüstriyel motorlarda kestirimci bakım için pille çalışan bir titreşim izleme düğümü geliştiriyoruz. Öğrenci STM32 tabanlı kartta ivmeölçerden veri okuma, sayısal filtreleme ve düşük güç modlarının yazılımını geliştirecek. Geliştirme kartları öğrenciye gönderilir, çalışma tamamen uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student"
+  ],
+  "departments": [
+   "Elektrik-Elektronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Gömülü C",
+    "importance": "Required"
+   },
+   {
+    "skill": "STM32",
+    "importance": "Required"
+   },
+   {
+    "skill": "Sayısal sinyal işleme",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "I2C/SPI haberleşme",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 8,
+  "durationWeeks": 12,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E07",
+  "title": "Yüksek gerilim yalıtkanlarında kısmi boşalma ölçümü ve sınıflandırılması",
+  "description": "Kompozit yalıtkanlarda yaşlanmanın kısmi boşalma örüntülerine etkisini inceleyeceğiz. Öğrenci yüksek gerilim laboratuvarında ölçüm düzeneğinin kurulmasına, IEC 60270'e uygun ölçümlerin alınmasına ve verilerin raporlanmasına katılacak. Laboratuvar güvenliği nedeniyle çalışma yerinde yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Elektrik-Elektronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Yüksek gerilim tekniği",
+    "importance": "Required"
+   },
+   {
+    "skill": "Kısmi boşalma ölçümü",
+    "importance": "Required"
+   },
+   {
+    "skill": "Osiloskop kullanımı",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 10,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Etimesgut"
+   }
+  ]
+ },
+ {
+  "id": "E08",
+  "title": "Mikrodalga frekanslarında metayüzey tabanlı anten tasarımı",
+  "description": "5G ve uydu haberleşmesi için kazancı artırılmış, düşük profilli metayüzey antenler tasarlıyoruz. Öğrenci elektromanyetik benzetimler, parametrik optimizasyon ve üretilen prototiplerin yansımasız odada ölçümlerinde görev alacak. Ölçüm günleri laboratuvarda, benzetimler uzaktan yürütülür.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Elektrik-Elektronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Elektromanyetik teori",
+    "importance": "Required"
+   },
+   {
+    "skill": "CST Studio Suite",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "Anten tasarımı",
+    "importance": "Required"
+   },
+   {
+    "skill": "MATLAB",
+    "importance": "Required"
+   },
+   {
+    "skill": "HFSS",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Vektör ağ analizörü",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 18,
+  "durationWeeks": 24,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İstanbul",
+    "district": "Sarıyer"
+   }
+  ]
+ },
+ {
+  "id": "E09",
+  "title": "Elektronik soğutma için mikrokanallı ısı alıcıların CFD analizi",
+  "description": "Yüksek güç yoğunluklu elektronik bileşenler için farklı mikrokanal geometrilerinin ısıl ve hidrolik performansını sayısal olarak karşılaştıracağız. Öğrenci geometri hazırlama, ağ oluşturma ve ANSYS Fluent analizlerini yürütecek. Haftalık çevrim içi toplantılarla ilerleme takip edilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Makine Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "ANSYS Fluent",
+    "importance": "Required"
+   },
+   {
+    "skill": "Isı transferi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Akışkanlar mekaniği",
+    "importance": "Required"
+   },
+   {
+    "skill": "SolidWorks",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 14,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E10",
+  "title": "Eklemeli imalatla üretilen kafes yapıların tasarımı ve basma testleri",
+  "description": "Darbe sönümleme uygulamaları için farklı birim hücre tiplerine sahip kafes yapıları tasarlayıp polimer ve metal 3B yazıcılarla üreteceğiz. Öğrenci CAD modelleme, üretim parametrelerinin belirlenmesi ve basma testlerinin yapılmasında görev alacak. Üretim ve testler laboratuvarda, tasarım işleri uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Makine Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "SolidWorks",
+    "importance": "Required"
+   },
+   {
+    "skill": "Eklemeli imalat",
+    "importance": "Required"
+   },
+   {
+    "skill": "Sonlu elemanlar analizi",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Malzeme testleri",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 16,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Eskişehir",
+    "district": "Tepebaşı"
+   }
+  ]
+ },
+ {
+  "id": "E11",
+  "title": "Araç süspansiyon sistemlerinde titreşim ölçümü ve deneysel modal analiz",
+  "description": "Hafif ticari araç süspansiyon bileşenlerinin dinamik davranışını deneysel modal analizle inceleyeceğiz. Öğrenci ivmeölçer yerleşimi, darbe çekici testleri ve LabVIEW ile veri toplama işlerine katılacak; sonuçlar sonlu eleman modeliyle karşılaştırılacak. Testler sanayi ortağının tesisinde yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Makine Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Mekanik titreşimler",
+    "importance": "Required"
+   },
+   {
+    "skill": "Modal analiz",
+    "importance": "Required"
+   },
+   {
+    "skill": "LabVIEW",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "MATLAB",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 16,
+  "durationWeeks": 12,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Bursa",
+    "district": "Nilüfer"
+   }
+  ]
+ },
+ {
+  "id": "E12",
+  "title": "Gaz türbini kanatçıklarında film soğutmanın sayısal ve deneysel incelenmesi",
+  "description": "Türbin kanatçığı ön kenarında farklı delik geometrilerinin film soğutma etkinliğine etkisini RANS ve LES benzetimleriyle ve rüzgar tüneli deneyleriyle inceleyeceğiz. Öğrenci türbülans modeli seçimi, ağ bağımsızlık çalışmaları ve PIV ölçüm verilerinin işlenmesinden sorumlu olacak. Projenin bir kısmı rüzgar tüneli laboratuvarında yürütülür.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Makine Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "ANSYS Fluent",
+    "importance": "Required",
+    "minMonths": 12
+   },
+   {
+    "skill": "Türbülans modelleme",
+    "importance": "Required"
+   },
+   {
+    "skill": "Isı transferi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Deneysel akışkanlar mekaniği",
+    "importance": "Required"
+   },
+   {
+    "skill": "Python",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "PIV",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 20,
+  "durationWeeks": 24,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Çankaya"
+   }
+  ]
+ },
+ {
+  "id": "E13",
+  "title": "Mevcut betonarme okul binalarının hızlı deprem performans değerlendirmesi",
+  "description": "İl genelindeki okul binalarının deprem performansını hızlı tarama ve doğrusal olmayan analizlerle değerlendiriyoruz. Öğrenci rölöve verilerinden yapısal modeller oluşturacak ve TBDY 2018'e göre performans hesaplarını yapacak. Saha ziyaretleri Konya'da yerinde, modelleme uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "İnşaat Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Betonarme",
+    "importance": "Required"
+   },
+   {
+    "skill": "SAP2000",
+    "importance": "Required"
+   },
+   {
+    "skill": "Deprem yönetmeliği (TBDY 2018)",
+    "importance": "Required"
+   },
+   {
+    "skill": "ETABS",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 12,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Konya",
+    "district": "Selçuklu"
+   }
+  ]
+ },
+ {
+  "id": "E14",
+  "title": "Küçük havzalarda taşkın modellemesi ve risk haritalaması",
+  "description": "Ani taşkınlara açık küçük dere havzalarında yağış-akış ve hidrolik modelleri birleştirerek taşkın tehlike haritaları üreteceğiz. Öğrenci CBS ile havza verilerini hazırlayacak, HEC-RAS 2B modellerini kuracak ve senaryo analizleri yapacak. Çalışma tamamen uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "İnşaat Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "HEC-RAS",
+    "importance": "Required"
+   },
+   {
+    "skill": "CBS",
+    "importance": "Required"
+   },
+   {
+    "skill": "Hidroloji",
+    "importance": "Required"
+   },
+   {
+    "skill": "Python",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 16,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E15",
+  "title": "Atık malzeme katkılı asfalt karışımlarının performans deneyleri",
+  "description": "Atık lastik tozu ve cam kırığı katkılı bitümlü karışımların tekerlek izi ve yorulma performansını inceleyeceğiz. Öğrenci karışım hazırlama, Marshall ve dolaylı çekme deneylerini yürütecek. Çalışma ulaştırma laboratuvarında yerinde yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student"
+  ],
+  "departments": [
+   "İnşaat Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Asfalt laboratuvar deneyleri",
+    "importance": "Required"
+   },
+   {
+    "skill": "Yol malzemeleri",
+    "importance": "Required"
+   },
+   {
+    "skill": "Excel",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 10,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "İzmir",
+    "district": "Bornova"
+   }
+  ]
+ },
+ {
+  "id": "E16",
+  "title": "Derin kazılarda zemin-yapı etkileşiminin sayısal modellenmesi",
+  "description": "Kentsel alanlardaki derin kazılarda iksa sistemlerinin ve komşu yapıların davranışını iki ve üç boyutlu sonlu eleman modelleriyle inceleyeceğiz. Öğrenci saha ölçüm verilerini kullanarak model kalibrasyonu ve parametrik analizler yapacak. İnklinometre verilerinin alındığı saha ziyaretleri İstanbul'da yerinde yapılır.",
+  "candidateLevels": [
+   "Masters:Student",
+   "Masters:Graduate",
+   "PhD:Student"
+  ],
+  "departments": [
+   "İnşaat Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "PLAXIS",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "Zemin mekaniği",
+    "importance": "Required"
+   },
+   {
+    "skill": "Sonlu elemanlar analizi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Geoteknik saha deneyleri",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Python",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 15,
+  "durationWeeks": 20,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İstanbul",
+    "district": "Maslak"
+   }
+  ]
+ },
+ {
+  "id": "E17",
+  "title": "Son kilometre dağıtımında araç rotalama için sezgisel algoritmalar",
+  "description": "Zaman pencereli ve heterojen filolu son kilometre dağıtım problemleri için matematiksel modeller ve büyük komşuluk arama tabanlı sezgiseller geliştireceğiz. Öğrenci modelleri Python ve Gurobi ile kodlayacak, gerçek dağıtım verisi üzerinde deneyler yapacak. Haftalık çevrim içi toplantılar yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Endüstri Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Doğrusal programlama",
+    "importance": "Required"
+   },
+   {
+    "skill": "Python",
+    "importance": "Required"
+   },
+   {
+    "skill": "Araç rotalama problemi",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Gurobi",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 16,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E18",
+  "title": "Montaj hatlarında ergonomik risk değerlendirmesi ve iş istasyonu iyileştirme",
+  "description": "Beyaz eşya montaj hattındaki iş istasyonlarında kas-iskelet sistemi risklerini değerlendirip yeniden tasarım önerileri geliştireceğiz. Öğrenci video kayıtları ve gözlemle duruş analizi yapacak, iş etüdü verilerini toplayacak. Çalışma fabrika sahasında yerinde yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student"
+  ],
+  "departments": [
+   "Endüstri Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Ergonomi",
+    "importance": "Required"
+   },
+   {
+    "skill": "İş etüdü",
+    "importance": "Required"
+   },
+   {
+    "skill": "REBA/RULA",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Yalın üretim",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 12,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Kayseri",
+    "district": "Melikgazi"
+   }
+  ]
+ },
+ {
+  "id": "E19",
+  "title": "Hastane acil servis süreçlerinin kesikli olay benzetimi",
+  "description": "Bir eğitim araştırma hastanesinin acil servisinde hasta akışını modelleyerek bekleme sürelerini azaltacak kaynak planlama senaryolarını değerlendireceğiz. Öğrenci süreç verilerini analiz edip Arena'da benzetim modeli kuracak. Veri toplama günleri hastanede, modelleme uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Endüstri Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Benzetim (simülasyon)",
+    "importance": "Required"
+   },
+   {
+    "skill": "Arena",
+    "importance": "Required"
+   },
+   {
+    "skill": "İstatistik",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 8,
+  "durationWeeks": 14,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Altındağ"
+   }
+  ]
+ },
+ {
+  "id": "E20",
+  "title": "Stokastik talep altında çok aşamalı tedarik zinciri ağ tasarımı",
+  "description": "Talep belirsizliği ve tesis kesintileri altında tedarik zinciri ağ tasarımı için iki aşamalı stokastik programlama modelleri ve Benders ayrıştırması tabanlı çözüm yöntemleri geliştireceğiz. Öğrenci model kodlama, hesaplamalı deneyler ve makale taslağının hazırlanmasında görev alacak.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Endüstri Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Stokastik programlama",
+    "importance": "Required"
+   },
+   {
+    "skill": "Karışık tamsayılı programlama",
+    "importance": "Required"
+   },
+   {
+    "skill": "GAMS",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "Python",
+    "importance": "Required"
+   },
+   {
+    "skill": "Ayrıştırma algoritmaları",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "İngilizce akademik yazım",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 16,
+  "durationWeeks": 24,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E21",
+  "title": "Biyodizel üretim prosesinin Aspen Plus ile simülasyonu ve enerji entegrasyonu",
+  "description": "Atık yağlardan biyodizel üretimi için alternatif proses akış şemalarını Aspen Plus'ta modelleyip enerji entegrasyonu ile işletme maliyetlerini karşılaştıracağız. Öğrenci proses benzetimi, duyarlılık analizleri ve pinch analizini yürütecek. Çalışma uzaktan yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Kimya Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Aspen Plus",
+    "importance": "Required"
+   },
+   {
+    "skill": "Kütle ve enerji denklikleri",
+    "importance": "Required"
+   },
+   {
+    "skill": "Isı değiştirici tasarımı",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Pinch analizi",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 14,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E22",
+  "title": "Gaz ayırma için karışık matrisli polimer membranların hazırlanması",
+  "description": "Metal-organik kafes katkılı polimer membranların CO2/N2 ayırma performansını inceleyeceğiz. Öğrenci membran hazırlama, FTIR ve SEM karakterizasyonu ile gaz geçirgenlik ölçümlerine katılacak. Deneysel çalışmalar laboratuvarda, veri analizi uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Kimya Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Polimer kimyası",
+    "importance": "Required"
+   },
+   {
+    "skill": "Membran hazırlama",
+    "importance": "Required"
+   },
+   {
+    "skill": "FTIR",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "SEM",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 16,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İzmir",
+    "district": "Urla"
+   }
+  ]
+ },
+ {
+  "id": "E23",
+  "title": "Elektrokimyasal CO2 indirgeme için bakır esaslı katalizör sentezi",
+  "description": "Karbondioksitin elektrokimyasal yolla değerli ürünlere dönüştürülmesi için bakır esaslı nanoyapılı katalizörler sentezleyeceğiz. Öğrenci katalizör sentezi, XRD karakterizasyonu ve elektrokimyasal testlere katılacak. Deneyler laboratuvarda, raporlama uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Kimya Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Katalizör sentezi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Elektrokimya",
+    "importance": "Required"
+   },
+   {
+    "skill": "XRD",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 15,
+  "durationWeeks": 16,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Çankaya"
+   }
+  ]
+ },
+ {
+  "id": "E24",
+  "title": "Lityum iyon pil katot malzemelerinde bozunma mekanizmalarının incelenmesi",
+  "description": "Nikelce zengin katot malzemelerinde uzun çevrim sırasında oluşan kapasite kaybının mekanizmalarını elektrokimyasal ve yapısal yöntemlerle inceleyeceğiz. Öğrenci hücre hazırlama, çevrim testleri, EIS ve CV ölçümleri ile XRD analizlerinden sorumlu olacak. Çalışmanın büyük kısmı eldivenli kabin bulunan laboratuvarda yürütülür.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Kimya Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Elektrokimyasal empedans spektroskopisi",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "Pil teknolojileri",
+    "importance": "Required"
+   },
+   {
+    "skill": "Döngüsel voltametri",
+    "importance": "Required"
+   },
+   {
+    "skill": "XRD",
+    "importance": "Required"
+   },
+   {
+    "skill": "Eldivenli kabin (glove box) çalışması",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Python",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 20,
+  "durationWeeks": 24,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İstanbul",
+    "district": "Tuzla"
+   }
+  ]
+ },
+ {
+  "id": "E25",
+  "title": "Taşınabilir EEG kayıtlarında uyku evrelerinin otomatik sınıflandırılması",
+  "description": "Az kanallı taşınabilir EEG cihazlarıyla evde alınan uyku kayıtlarında uyku evrelerini otomatik sınıflandıran yöntemler geliştireceğiz. Öğrenci sinyal ön işleme, öznitelik çıkarımı ve sınıflandırıcıların karşılaştırılmasında görev alacak. Çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Biyomedikal Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Biyosinyal işleme",
+    "importance": "Required"
+   },
+   {
+    "skill": "MATLAB",
+    "importance": "Required"
+   },
+   {
+    "skill": "EEG",
+    "importance": "Required"
+   },
+   {
+    "skill": "Makine öğrenmesi",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 16,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E26",
+  "title": "Kemik doku mühendisliği için 3B baskılı iskelelerde hücre canlılığı",
+  "description": "Hidroksiapatit katkılı polimer iskeleleri biyoyazıcıyla üretip osteoblast hücreleriyle in vitro değerlendireceğiz. Öğrenci hücre kültürü, canlılık testleri ve floresan görüntüleme çalışmalarına katılacak. Hücre kültürü çalışmaları laboratuvarda yürütülür, veri analizi uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Biyomedikal Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Hücre kültürü",
+    "importance": "Required"
+   },
+   {
+    "skill": "Biyomalzemeler",
+    "importance": "Required"
+   },
+   {
+    "skill": "MTT testi",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Biyoyazıcı kullanımı",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 15,
+  "durationWeeks": 20,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İstanbul",
+    "district": "Ataşehir"
+   }
+  ]
+ },
+ {
+  "id": "E27",
+  "title": "Ultrason görüntüleme fantomu tasarımı ve akustik karakterizasyonu",
+  "description": "Ultrason eğitimi ve cihaz kalibrasyonu için doku eşdeğeri fantomlar geliştireceğiz. Öğrenci jel ve silikon tabanlı fantom üretimi ile ses hızı ve zayıflama ölçümlerinde görev alacak. Çalışma laboratuvarda yerinde yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student"
+  ],
+  "departments": [
+   "Biyomedikal Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Tıbbi görüntüleme",
+    "importance": "Required"
+   },
+   {
+    "skill": "Ultrason fiziği",
+    "importance": "Required"
+   },
+   {
+    "skill": "Silikon kalıplama",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 10,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Sıhhiye"
+   }
+  ]
+ },
+ {
+  "id": "E28",
+  "title": "Kardiyovasküler stentlerde akış-yapı etkileşimi analizi",
+  "description": "Hastaya özgü koroner arter geometrilerinde stent tasarımının duvar kayma gerilmesine etkisini akış-yapı etkileşimi analizleriyle inceleyeceğiz. Öğrenci BT görüntülerinden geometri çıkarımı, ağ oluşturma ve ANSYS ile eşlenik analizleri yürütecek. Çalışma uzaktan yapılır, aylık hastane toplantılarına çevrim içi katılım beklenir.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Biyomedikal Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Hesaplamalı akışkanlar dinamiği",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "ANSYS",
+    "importance": "Required"
+   },
+   {
+    "skill": "Sonlu elemanlar analizi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Kardiyovasküler fizyoloji",
+    "importance": "Required"
+   },
+   {
+    "skill": "Python",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "3D Slicer",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 18,
+  "durationWeeks": 24,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E29",
+  "title": "Kapalı ortam mobil robotunda ROS 2 ile SLAM ve otonom navigasyon",
+  "description": "Depo ortamında çalışacak bir mobil robot için lidar ve kamera tabanlı SLAM ile otonom navigasyon yığını geliştireceğiz. Öğrenci ROS 2 düğümlerinin yazılması, simülasyon testleri ve gerçek robot denemelerinde görev alacak. Robot denemeleri laboratuvarda, yazılım geliştirme uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Mekatronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "ROS",
+    "importance": "Required"
+   },
+   {
+    "skill": "Python",
+    "importance": "Required"
+   },
+   {
+    "skill": "SLAM",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Lidar",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "C++",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 16,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Bursa",
+    "district": "Yıldırım"
+   }
+  ]
+ },
+ {
+  "id": "E30",
+  "title": "Pnömatik ayıklama istasyonu için PLC tabanlı kontrol ve SCADA arayüzü",
+  "description": "Eğitim amaçlı bir ayıklama istasyonunun otomasyon yazılımını yeniden tasarlıyoruz. Öğrenci TIA Portal ile PLC programını yazacak, pnömatik elemanların sıralı kontrolünü kuracak ve operatör ekranlarını hazırlayacak. Devreye alma çalışmaları laboratuvarda yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Mekatronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "PLC programlama",
+    "importance": "Required"
+   },
+   {
+    "skill": "TIA Portal",
+    "importance": "Required"
+   },
+   {
+    "skill": "SCADA",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Pnömatik sistemler",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 12,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Kocaeli",
+    "district": "Umuttepe"
+   }
+  ]
+ },
+ {
+  "id": "E31",
+  "title": "Yumuşak robotik tutucular için silikon aktüatör tasarımı",
+  "description": "Hassas tarım ürünlerini kavramak için basınçlı havayla çalışan yumuşak tutucular geliştireceğiz. Öğrenci 3B baskılı kalıplarla silikon aktüatör üretimi ve kavrama kuvveti ölçümlerinde görev alacak. Üretim ve testler laboratuvarda, tasarım uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student"
+  ],
+  "departments": [
+   "Mekatronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Yumuşak robotik",
+    "importance": "Required"
+   },
+   {
+    "skill": "3B baskı",
+    "importance": "Required"
+   },
+   {
+    "skill": "Silikon kalıplama",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 8,
+  "durationWeeks": 12,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İzmir",
+    "district": "Bornova"
+   }
+  ]
+ },
+ {
+  "id": "E32",
+  "title": "Model öngörülü kontrol ile insansız hava aracı yörünge takibi",
+  "description": "Rüzgar bozucuları altında çok rotorlu insansız hava araçlarının yörünge takibi için doğrusal olmayan model öngörülü kontrolcüler geliştireceğiz. Öğrenci sistem modelleme, kontrolcü tasarımı ve PX4 tabanlı benzetim ortamında doğrulamadan sorumlu olacak.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Mekatronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Kontrol teorisi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Model öngörülü kontrol (MPC)",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "MATLAB/Simulink",
+    "importance": "Required"
+   },
+   {
+    "skill": "Sistem tanılama",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Gömülü C",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "PX4",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 15,
+  "durationWeeks": 20,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E33",
+  "title": "Alüminyum döküm parçalarda ısıl işlem parametrelerinin mekanik özelliklere etkisi",
+  "description": "Otomotiv jant alaşımlarında çözeltiye alma ve yaşlandırma koşullarının mikroyapı ve mekanik özelliklere etkisini inceleyeceğiz. Öğrenci ısıl işlem deneyleri, metalografik numune hazırlama ve sertlik ölçümlerini yapacak. Çalışma laboratuvarda yerinde yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student"
+  ],
+  "departments": [
+   "Metalurji ve Malzeme Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Isıl işlem",
+    "importance": "Required"
+   },
+   {
+    "skill": "Döküm",
+    "importance": "Required"
+   },
+   {
+    "skill": "Metalografi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Sertlik ölçümü",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 12,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Sakarya",
+    "district": "Serdivan"
+   }
+  ]
+ },
+ {
+  "id": "E34",
+  "title": "Deniz suyu ortamında paslanmaz çeliklerin korozyon davranışı",
+  "description": "Deniz yapılarında kullanılan dupleks ve östenitik paslanmaz çeliklerin yapay deniz suyunda korozyon davranışını karşılaştıracağız. Öğrenci elektrokimyasal korozyon testleri, yüzey incelemeleri ve kaplamalı numunelerin değerlendirilmesinde görev alacak. Deneyler laboratuvarda, raporlama uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Metalurji ve Malzeme Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Korozyon",
+    "importance": "Required"
+   },
+   {
+    "skill": "Potansiyodinamik polarizasyon",
+    "importance": "Required"
+   },
+   {
+    "skill": "SEM",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Kaplama teknolojileri",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 16,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İstanbul",
+    "district": "Maslak"
+   }
+  ]
+ },
+ {
+  "id": "E35",
+  "title": "Toz metalurjisi ile yüksek entropili alaşım üretimi",
+  "description": "Mekanik alaşımlama ve sinterleme yoluyla CoCrFeNi esaslı yüksek entropili alaşımlar üreteceğiz. Öğrenci toz hazırlama, preslemeye ve sinterlemeye katılacak, faz analizlerini XRD ile yapacak. Çalışma laboratuvarda yerinde yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Metalurji ve Malzeme Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Toz metalurjisi",
+    "importance": "Required"
+   },
+   {
+    "skill": "XRD",
+    "importance": "Required"
+   },
+   {
+    "skill": "Mekanik alaşımlama",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 15,
+  "durationWeeks": 14,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Etimesgut"
+   }
+  ]
+ },
+ {
+  "id": "E36",
+  "title": "Nikel süperalaşımlarda sürünme davranışının mikroyapısal modellenmesi",
+  "description": "Türbin disklerinde kullanılan nikel esaslı süperalaşımlarda gama üssü çökeltilerin sürünme dayanımına etkisini termodinamik hesaplamalar ve mikroyapı tabanlı modellerle inceleyeceğiz. Öğrenci CALPHAD hesapları, deneysel sürünme verilerinin analizi ve model geliştirmeden sorumlu olacak.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Metalurji ve Malzeme Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Faz dönüşümleri",
+    "importance": "Required"
+   },
+   {
+    "skill": "Thermo-Calc",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "Sürünme mekanizmaları",
+    "importance": "Required"
+   },
+   {
+    "skill": "Python",
+    "importance": "Required"
+   },
+   {
+    "skill": "TEM",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Sonlu elemanlar analizi",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 16,
+  "durationWeeks": 24,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E37",
+  "title": "Belediye atık su arıtma tesisinde aktif çamur prosesinin optimizasyonu",
+  "description": "Belediye atık su arıtma tesisinde havalandırma enerjisini azaltırken azot giderim verimini koruyacak işletme stratejileri geliştireceğiz. Öğrenci tesisten numune alma, laboratuvar analizleri ve işletme verilerinin değerlendirilmesinde görev alacak. Numune günleri tesiste, veri analizi uzaktan yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Çevre Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Atık su arıtma",
+    "importance": "Required"
+   },
+   {
+    "skill": "Aktif çamur prosesi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Su kalitesi analizleri",
+    "importance": "Required"
+   },
+   {
+    "skill": "Excel",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 14,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Gaziantep",
+    "district": "Şehitkamil"
+   }
+  ]
+ },
+ {
+  "id": "E38",
+  "title": "Sanayi bölgesinde partikül madde dağılımının AERMOD ile modellenmesi",
+  "description": "Bir organize sanayi bölgesindeki noktasal ve alansal kaynaklardan yayılan partikül maddenin çevre yerleşimlere etkisini modelleyeceğiz. Öğrenci emisyon envanteri hazırlama, AERMOD benzetimleri ve sonuçların CBS ortamında haritalanmasından sorumlu olacak. Çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Çevre Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Hava kirliliği modelleme",
+    "importance": "Required"
+   },
+   {
+    "skill": "AERMOD",
+    "importance": "Required"
+   },
+   {
+    "skill": "CBS",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Python",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 12,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E39",
+  "title": "Belediye katı atıklarında kompostlama süreçlerinin izlenmesi",
+  "description": "Pazar yeri organik atıklarının farklı karışım oranlarında kompostlanmasını pilot ölçekte izleyeceğiz. Öğrenci sıcaklık, nem ve C/N oranı ölçümlerini yapacak, olgunluk testlerini yürütecek. Çalışma belediye kompost alanında ve laboratuvarda yerinde yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student"
+  ],
+  "departments": [
+   "Çevre Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Katı atık yönetimi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Kompostlama",
+    "importance": "Required"
+   },
+   {
+    "skill": "Laboratuvar analizleri",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 8,
+  "durationWeeks": 10,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Konya",
+    "district": "Karatay"
+   }
+  ]
+ },
+ {
+  "id": "E40",
+  "title": "Mikrokirleticilerin ileri oksidasyon prosesleriyle giderimi",
+  "description": "Arıtılmış atık sularda kalan ilaç etken maddelerinin UV/H2O2 ve ozonlama prosesleriyle giderimini ve dönüşüm ürünlerini inceleyeceğiz. Öğrenci deney tasarımı, reaktör deneyleri, HPLC analizleri ve kinetik modellemeden sorumlu olacak. Deneyler laboratuvarda, modelleme uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Masters:Student",
+   "PhD:Student"
+  ],
+  "departments": [
+   "Çevre Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "İleri oksidasyon prosesleri",
+    "importance": "Required"
+   },
+   {
+    "skill": "HPLC",
+    "importance": "Required",
+    "minMonths": 6
+   },
+   {
+    "skill": "Atık su arıtma",
+    "importance": "Required"
+   },
+   {
+    "skill": "Reaksiyon kinetiği",
+    "importance": "Required"
+   },
+   {
+    "skill": "Deney tasarımı",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "LC-MS",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 18,
+  "durationWeeks": 20,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "İzmir",
+    "district": "Buca"
+   }
+  ]
+ },
+ {
+  "id": "E41",
+  "title": "Elektrikli araç tahrik sistemleri için motor sürücü test düzeneği",
+  "description": "Elektrikli hafif ticari araçlar için geliştirilen sürekli mıknatıslı senkron motorun sürücüsünü test edecek bir dinamometre düzeneği kuruyoruz. Öğrenci düzeneğin mekanik tasarımı, motor ve sürücü modellemesi ya da veri toplama yazılımı alanlarından birinde görev alacak. Test çalışmaları Bursa'da yerinde, modelleme uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Mekatronik Mühendisliği",
+   "Makine Mühendisliği",
+   "Elektrik-Elektronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Elektrik motorları",
+    "importance": "Required"
+   },
+   {
+    "skill": "MATLAB/Simulink",
+    "importance": "Required"
+   },
+   {
+    "skill": "Güç elektroniği",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "LabVIEW",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "SolidWorks",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 16,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Bursa",
+    "district": "Nilüfer"
+   }
+  ]
+ },
+ {
+  "id": "E42",
+  "title": "Üretim hattı sensör verilerinden makine öğrenmesiyle arıza tahmini",
+  "description": "Bir otomotiv yan sanayi firmasının pres hattından toplanan sensör verileriyle arıza öncesi örüntüleri tespit eden modeller geliştireceğiz. Öğrenci veri temizleme, öznitelik mühendisliği ve modellerin bakım planlamasına etkisinin değerlendirilmesinde görev alacak. Çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Bilgisayar Mühendisliği",
+   "Endüstri Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Python",
+    "importance": "Required"
+   },
+   {
+    "skill": "Makine öğrenmesi",
+    "importance": "Required"
+   },
+   {
+    "skill": "SQL",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Zaman serisi analizi",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 14,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E43",
+  "title": "Giyilebilir EKG cihazı için analog ön uç ve sinyal işleme",
+  "description": "Uzun süreli ritim takibi için düşük güçlü, giyilebilir bir EKG kayıt cihazı geliştiriyoruz. Öğrenci enstrümantasyon yükselteci ve filtre katlarının tasarımı, PCB üretimi ve kayıtlarda gürültü giderme algoritmalarının geliştirilmesinde görev alacak. Donanım çalışmaları laboratuvarda yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Biyomedikal Mühendisliği",
+   "Elektrik-Elektronik Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Analog devre tasarımı",
+    "importance": "Required"
+   },
+   {
+    "skill": "Biyosinyal işleme",
+    "importance": "Required"
+   },
+   {
+    "skill": "PCB tasarımı",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "MATLAB",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Gömülü C",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 12,
+  "durationWeeks": 20,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Çankaya"
+   }
+  ]
+ },
+ {
+  "id": "E44",
+  "title": "Tarımsal atıklardan aktif karbon üretimi ve boya giderimi",
+  "description": "Ceviz kabuğu ve kayısı çekirdeği gibi tarımsal atıklardan kimyasal aktivasyonla aktif karbon üretip tekstil atık sularındaki boyaların adsorpsiyonla giderimini inceleyeceğiz. Öğrenci adsorban hazırlama, kesikli adsorpsiyon deneyleri ve izoterm modellemesinde görev alacak. Deneyler laboratuvarda, veri analizi uzaktan yapılabilir.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Kimya Mühendisliği",
+   "Çevre Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Adsorpsiyon",
+    "importance": "Required"
+   },
+   {
+    "skill": "Laboratuvar analizleri",
+    "importance": "Required"
+   },
+   {
+    "skill": "UV-Vis spektrofotometri",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Atık su arıtma",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 14,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Kayseri",
+    "district": "Talas"
+   }
+  ]
+ },
+ {
+  "id": "E45",
+  "title": "Kaynaklı bağlantılarda yorulma ömrü tahmini",
+  "description": "Yüksek dayanımlı çeliklerin kaynaklı bağlantılarında kaynak dikişi geometrisi ve artık gerilmelerin yorulma ömrüne etkisini sayısal yöntemlerle inceleyeceğiz. Öğrenci literatürdeki deney verilerini derleyecek, yerel gerilme yaklaşımlarıyla ömür tahmini yapacak. Çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Metalurji ve Malzeme Mühendisliği",
+   "Makine Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Malzeme bilimi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Yorulma analizi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Sonlu elemanlar analizi",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Kaynak teknolojisi",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 16,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E46",
+  "title": "Kentsel yağmur suyu hasadı sistemlerinin tasarımı",
+  "description": "Kampüs yapılarında yağmur suyu hasadı potansiyelini belirleyip depolama ve dağıtım sistemlerini tasarlayacağız. Öğrenci çatı alanlarının CBS ile çıkarılması, yağış verisi analizi ve tasarım çizimlerinde görev alacak. Saha ölçümleri nedeniyle çalışma yerinde yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "İnşaat Mühendisliği",
+   "Çevre Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Hidroloji",
+    "importance": "Required"
+   },
+   {
+    "skill": "CBS",
+    "importance": "Required"
+   },
+   {
+    "skill": "AutoCAD",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 8,
+  "durationWeeks": 12,
+  "workMode": "OnSite",
+  "locations": [
+   {
+    "city": "Trabzon",
+    "district": "Ortahisar"
+   }
+  ]
+ },
+ {
+  "id": "E47",
+  "title": "Akciğer BT görüntülerinde nodül tespiti için derin öğrenme",
+  "description": "Göğüs hastalıkları kliniğiyle birlikte düşük doz BT taramalarında akciğer nodüllerini tespit eden üç boyutlu derin öğrenme modelleri geliştireceğiz. Öğrenci DICOM verilerinin ön işlenmesi, model eğitimi ve radyolog değerlendirmesiyle karşılaştırmada görev alacak. Çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [
+   "Bilgisayar Mühendisliği",
+   "Biyomedikal Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Python",
+    "importance": "Required"
+   },
+   {
+    "skill": "Derin öğrenme",
+    "importance": "Required"
+   },
+   {
+    "skill": "Tıbbi görüntü işleme",
+    "importance": "Required"
+   },
+   {
+    "skill": "PyTorch",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "DICOM",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 15,
+  "durationWeeks": 20,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E48",
+  "title": "KOBİ'lerde yalın üretim ve ekipman etkinliği iyileştirme saha çalışması",
+  "description": "Metal işleme sektöründeki KOBİ'lerde toplam ekipman etkinliğini artırmaya yönelik yalın üretim uygulamalarını saha çalışmasıyla değerlendireceğiz. Öğrenci değer akış haritalama, duruş verilerinin toplanması ve iyileştirme önerilerinin hazırlanmasında görev alacak. Saha günleri Kocaeli'de, raporlama uzaktan yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate"
+  ],
+  "departments": [
+   "Endüstri Mühendisliği",
+   "Makine Mühendisliği"
+  ],
+  "requirements": [
+   {
+    "skill": "Yalın üretim",
+    "importance": "Required"
+   },
+   {
+    "skill": "Değer akış haritalama",
+    "importance": "Required"
+   },
+   {
+    "skill": "Excel",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Minitab",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 12,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Kocaeli",
+    "district": "Gebze"
+   }
+  ]
+ },
+ {
+  "id": "E49",
+  "title": "Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi",
+  "description": "Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student"
+  ],
+  "departments": [],
+  "requirements": [
+   {
+    "skill": "Python",
+    "importance": "Required"
+   },
+   {
+    "skill": "Veri analizi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Power BI",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "İstatistik",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 8,
+  "durationWeeks": 12,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E50",
+  "title": "Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı",
+  "description": "Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Masters:Student"
+  ],
+  "departments": [],
+  "requirements": [
+   {
+    "skill": "Yaşam döngüsü değerlendirmesi",
+    "importance": "Required"
+   },
+   {
+    "skill": "Excel",
+    "importance": "Required"
+   },
+   {
+    "skill": "SimaPro",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Sürdürülebilirlik raporlama",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 10,
+  "durationWeeks": 16,
+  "workMode": "Hybrid",
+  "locations": [
+   {
+    "city": "Ankara",
+    "district": "Çankaya"
+   }
+  ]
+ },
+ {
+  "id": "E51",
+  "title": "Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi",
+  "description": "Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student"
+  ],
+  "departments": [],
+  "requirements": [
+   {
+    "skill": "Pazar araştırması",
+    "importance": "Required"
+   },
+   {
+    "skill": "Sunum hazırlama",
+    "importance": "Required"
+   },
+   {
+    "skill": "Proje yönetimi",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "İş modeli kanvası",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 6,
+  "durationWeeks": 8,
+  "workMode": "Remote",
+  "locations": []
+ },
+ {
+  "id": "E52",
+  "title": "Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama",
+  "description": "Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.",
+  "candidateLevels": [
+   "Undergraduate:Student",
+   "Undergraduate:Graduate",
+   "Masters:Student",
+   "Masters:Graduate"
+  ],
+  "departments": [],
+  "requirements": [
+   {
+    "skill": "Teknik yazım",
+    "importance": "Required"
+   },
+   {
+    "skill": "İngilizce",
+    "importance": "Required"
+   },
+   {
+    "skill": "LaTeX",
+    "importance": "Preferred"
+   },
+   {
+    "skill": "Kaynak yönetimi (Zotero)",
+    "importance": "Preferred"
+   }
+  ],
+  "hoursPerWeek": 6,
+  "durationWeeks": 10,
+  "workMode": "Remote",
+  "locations": []
+ }
+]

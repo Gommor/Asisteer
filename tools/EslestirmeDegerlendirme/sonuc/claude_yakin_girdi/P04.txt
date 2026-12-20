@@ -1,0 +1,99 @@
+ÖĞRENCİ PROFİLİ
+Burak Yıldız — Yüksek lisans öğrencisi, İstatistik (Eskişehir Teknik Üniversitesi)
+Şehir: Eskişehir · Haftada 10 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: R, SPSS, Regresyon analizi, Zaman serisi analizi, SQL, Python
+Diller: İngilizce B2
+Hedef: Kamu verileriyle uygulamalı istatistik ve ekonometri çalışmalarında yer almak istiyorum.
+Eğitim: Yüksek lisans, İstatistik, Eskişehir Teknik Üniversitesi (2025 – devam); tez: Türkiye'de il düzeyinde işsizliğin mekânsal panel veri modelleriyle incelenmesi
+Eğitim: Lisans, İstatistik, Anadolu Üniversitesi (2021 – 2025)
+Deneyim: Araştırma görevlisi yardımcısı, Eskişehir Teknik Üniversitesi (10/2025 – halen): Bölümdeki bir projede anket verilerini temizleyip pandas ve R ile tanımlayıcı analizler yapıyorum.
+
+İLANLAR
+
+[Y671]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 24 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak.
+
+[Y685]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen); Power BI (Gerekli); ArcGIS (Gerekli)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak. Projede ayrıca Power BI ve ArcGIS bilgisi gerekecek.
+
+[Y132]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 15 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak.
+
+[Y202]
+Hastane acil servis bekleme sürelerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen); Power BI (Gerekli)
+Açıklama: Bir şehir hastanesinin anonim acil servis kayıtlarıyla bekleme sürelerini etkileyen etmenleri inceleyeceğiz. Öğrenci veri temizleme, sorgular ve görselleştirmede çalışacak. Projede ayrıca Power BI bilgisi gerekecek.
+
+[Y295]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak.
+
+[Y748]
+Hastane acil servis bekleme sürelerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen)
+Açıklama: Bir şehir hastanesinin anonim acil servis kayıtlarıyla bekleme sürelerini etkileyen etmenleri inceleyeceğiz. Öğrenci veri temizleme, sorgular ve görselleştirmede çalışacak.
+
+[Y209]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen); R (Tercih edilen); SPSS (Tercih edilen)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak.
+
+[Y454]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen); Power BI (Gerekli)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak. Projede ayrıca Power BI bilgisi gerekecek.
+
+[Y289]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); PostgreSQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. PostgreSQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak.
+
+[Y347]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Yerinde · Konum: Hakkari · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak.
+
+[Y781]
+Büyükşehir toplu taşıma kart verisiyle yolculuk örüntülerinin analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Pandas (Gerekli); SQL (Gerekli); Veri görselleştirme (Tercih edilen); Mekânsal analiz (Tercih edilen); Power BI (Tercih edilen)
+Açıklama: Belediyenin paylaştığı anonim toplu taşıma kartı verileriyle hangi semtlerde, hangi saatlerde yoğunluk oluştuğunu inceleyeceğiz. SQL ile veri çekme, Python ile analiz ve harita üzerinde görselleştirme yapılacak. Sonuçlar belediyeye kısa bir rapor olarak sunulacak. Power BI bilen adaylar tercih edilir.

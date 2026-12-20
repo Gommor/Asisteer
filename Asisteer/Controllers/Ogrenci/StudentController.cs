@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Student))]
-public class StudentController(AppDbContext db, MatchService matches, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs) : AppController
+public class StudentController(AppDbContext db, MatchService matchService, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs) : AppController
 {
     [HttpGet("/ogrenci")]
     public async Task<IActionResult> Index(int sayfa = 1)
@@ -25,40 +25,25 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .Include(m => m.Listing).ThenInclude(l => l.Mentor).ThenInclude(u => u.MentorProfile)
             .ToListAsync();
 
+        // Önerilenler: yalnızca başvurulabilir ve en az "Kısmen uyumlu" ilanlar (35 altı öneride yok, kullanıcı kararı 17.12),
+        // puana göre (puan, etiket ve gerekçe aynı rapordan).
+        // "Bana uygun değil" denenler öneriden çıkar (tüm ilanlar sayfasında görünmeye devam eder).
+        var feedback = await matchService.FeedbackAsync(uid);
+        var hidden = matchRows.Count(m => feedback.GetValueOrDefault(m.ListingId) == MatchEventKind.Disliked);
         var ordered = matchRows
-            .Select(m =>
-            {
-                var coverage = FitScale.Coverage(profile.Skills, m.Listing.Skills);
-                var live = MatchService.Evaluate(profile, m.Listing);
-                return new
-                {
-                    Card = new MatchCardVm
-                    {
-                        Listing = m.Listing,
-                        Reasons = live.PassesFilters ? live.Reasons : m.Reasons,
-                        FitLines = MatchService.Explain(profile, m.Listing),
-                        Fit = MatchService.FitBand(profile, m.Listing),
-                    },
-                    coverage.Ratio,
-                    coverage.Matched,
-                    m.Score,
-                    m.Listing.PublishedAt,
-                };
-            })
-            .OrderBy(x => x.Card.Fit)
-            .ThenByDescending(x => x.Ratio)
-            .ThenByDescending(x => x.Matched)
-            .ThenByDescending(x => x.Score)
-            .ThenByDescending(x => x.PublishedAt)
-            .Select(x => x.Card)
+            .Where(m => feedback.GetValueOrDefault(m.ListingId) != MatchEventKind.Disliked)
+            .Select(m => (Row: m, Report: m.Report))
+            .Where(x => x.Report is { Eligible: true } && x.Report.Band != FitScale.None)
+            .OrderByDescending(x => x.Row.Score)
+            .ThenByDescending(x => x.Row.Listing.PublishedAt)
+            .Select(x => new MatchCardVm { Listing = x.Row.Listing, Report = x.Report!, Fit = x.Report!.Band })
             .ToList();
-        // Hiç beceri tutmayan ilan öneri sayılmaz: sayfanın altında katlanmış bölümde durur.
-        var unmatched = ordered.Where(c => c.Fit == FitScale.None).ToList();
-        ordered = ordered.Where(c => c.Fit != FitScale.None).ToList();
         const int pageSize = 4;
         var pages = Math.Max(1, (int)Math.Ceiling(ordered.Count / (double)pageSize));
         sayfa = Math.Clamp(sayfa, 1, pages);
         var matches = ordered.Skip((sayfa - 1) * pageSize).Take(pageSize).ToList();
+        if (matches.Count > 0)
+            await matchService.LogShownAsync(uid, matches.Select(m => m.Listing.Id).ToList(), (sayfa - 1) * pageSize + 1);
 
         var apps = await db.Applications.AsNoTracking()
             .Where(a => a.StudentId == uid && a.Status != ApplicationStatus.Withdrawn)
@@ -89,8 +74,10 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             Page = sayfa,
             TotalPages = pages,
             TotalCount = ordered.Count,
-            Unmatched = unmatched,
             HasSkills = profile.Skills.Count > 0,
+            Gaps = SkillGaps.From(ordered.Select(m => m.Report).ToList()),
+            Feedback = feedback,
+            HiddenCount = hidden,
             Applications = apps,
             Projects = projects,
         });
@@ -110,7 +97,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         tracked.UpdatedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
         profile.Stage = level.Stage;
-        await matches.RecomputeForStudentAsync(profile.UserId);
+        await matchService.RecomputeForStudentAsync(profile.UserId);
         return true;
     }
 
@@ -301,7 +288,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         || suggestion.Skills.Count > 0
         || suggestion.Goal.Length >= 20
         || suggestion.Education.Count > 0
-        || suggestion.Experience.Count > 0;
+        || suggestion.Experience.Count > 0
+        || suggestion.Projects.Count > 0 || suggestion.Certifications.Count > 0 || suggestion.Languages.Count > 0;
 
     /// <summary>
     /// Eğitim kayıtları varsa seviye ve durum yıllardan belirlenir: şu an süren üniversite eğitimi varsa öğrenci,
@@ -346,6 +334,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (suggestion.OtherLinks.Count > 0) vm.OtherLinks = string.Join('\n', suggestion.OtherLinks);
         if (suggestion.Education.Count > 0) vm.Educations = suggestion.Education.Ordered().Select(EducationRowVm.From).ToList();
         if (suggestion.Experience.Count > 0) vm.Experiences = suggestion.Experience.Ordered().Select(ExperienceRowVm.From).ToList();
+        if (suggestion.Projects.Count > 0) vm.Projects = suggestion.Projects.Select(ProjectRowVm.From).ToList();
+        if (suggestion.Certifications.Count > 0) vm.Certifications = suggestion.Certifications.Select(CertificationRowVm.From).ToList();
+        if (suggestion.Languages.Count > 0) vm.Languages = suggestion.Languages.Select(LanguageRowVm.From).ToList();
         ApplyStudyLevel(vm);
     }
 
@@ -370,6 +361,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         if (local.Status is not null) vm.Status = local.Status.Value;
         if (local.Education.Count > 0) vm.Educations = local.Education.Ordered().Select(EducationRowVm.From).ToList();
         if (local.Experience.Count > 0) vm.Experiences = local.Experience.Ordered().Select(ExperienceRowVm.From).ToList();
+        if (local.Projects.Count > 0) vm.Projects = local.Projects.Select(ProjectRowVm.From).ToList();
+        if (local.Certifications.Count > 0) vm.Certifications = local.Certifications.Select(CertificationRowVm.From).ToList();
+        if (local.Languages.Count > 0) vm.Languages = local.Languages.Select(LanguageRowVm.From).ToList();
         ApplyStudyLevel(vm);
     }
 
@@ -472,7 +466,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             return RedirectToAction(nameof(Profile));
         }
         await LlmConsent.GrantAsync(db, CurrentUserId);
-        Flash("Onayın kaydedildi. İstediğin zaman geri alabilirsin. Öneri sıralaması bir sonraki yenilemede yapay zekâ ile yapılır.");
+        Flash("Onayın kaydedildi. İstediğin zaman geri alabilirsin.");
         return RedirectToAction(nameof(Profile));
     }
 
@@ -483,8 +477,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         var uid = CurrentUserId;
         await LlmConsent.WithdrawAsync(db, uid);
         var published = await db.StudentProfiles.AsNoTracking().AnyAsync(p => p.UserId == uid && p.PublishedAt != null);
-        if (published) await matches.RecomputeForStudentAsync(uid);
-        Flash("Onayın geri alındı. Üretilmiş özetlerin silindi, eşleşmelerin yalnızca kurala göre sıralanıyor.");
+        if (published) await matchService.RecomputeForStudentAsync(uid);
+        Flash("Onayın geri alındı. Üretilmiş özetlerin silindi. Eşleşmelerin etkilenmez.");
         return RedirectToAction(nameof(Profile));
     }
 
@@ -517,6 +511,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             ModelState.AddModelError(nameof(vm.OtherLinks), linkError);
         var education = CareerForm.ReadEducation(vm.Educations, ModelState);
         var experience = CareerForm.ReadExperience(vm.Experiences, ModelState);
+        var projects = CareerForm.ReadProjects(vm.Projects, ModelState);
+        var certifications = CareerForm.ReadCertifications(vm.Certifications, ModelState);
+        var languages = CareerForm.ReadLanguages(vm.Languages, ModelState);
         ApplyStudyLevel(vm, education);
 
         if (!ModelState.IsValid)
@@ -552,18 +549,82 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         p.OtherLinks = otherLinks;
         p.Education = education;
         p.Experience = experience;
+        p.Projects = projects;
+        p.Certifications = certifications;
+        p.Languages = languages;
         p.UpdatedAt = DateTimeOffset.UtcNow;
         p.PublishedAt ??= DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
 
-        var rank = await matches.RecomputeForStudentAsync(uid);
-        var rankNote = rank switch
+        await matchService.RecomputeForStudentAsync(uid);
+        Flash(isNew || vm.IsNew ? "Profilin yayında. Sana uyan ilanlar aşağıda." : "Profilin güncellendi.");
+        return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>Öneriye açık geri bildirim: "uygun", "uygun-degil" ya da "geri-al". İlan detayının altındaki kutudan gelir.</summary>
+    [HttpPost("/ogrenci/oneri/{id:guid}/geri-bildirim")]
+    public async Task<IActionResult> Feedback(Guid id, string deger)
+    {
+        var uid = CurrentUserId;
+        var kind = deger switch
         {
-            RankOutcome.Llm => " Sana uyan ilanlar uyum sırasına göre dizildi.",
-            RankOutcome.Unavailable => " Sıralama şu an yenilenemedi. Eşleşmeler kurala göre duruyor.",
-            _ => "",
+            "uygun" => MatchEventKind.Liked,
+            "uygun-degil" => MatchEventKind.Disliked,
+            "geri-al" => MatchEventKind.FeedbackCleared,
+            _ => (MatchEventKind?)null,
         };
-        Flash((isNew || vm.IsNew ? "Profilin yayında. Sana uyan ilanlar aşağıda." : "Profilin güncellendi.") + rankNote);
+        if (kind is null) return BadRequest();
+        var slug = await db.Listings.Where(l => l.Id == id).Select(l => l.Slug).FirstOrDefaultAsync();
+        if (slug is null) return NotFound();
+        await matchService.SetFeedbackAsync(uid, id, kind.Value);
+        Flash(kind switch
+        {
+            MatchEventKind.Disliked => "Bu ilan önerilerinden çıkarıldı. Geri bildirimin eşleştirmeyi iyileştirmek için kaydedildi.",
+            MatchEventKind.Liked => "Teşekkürler; geri bildirimin kaydedildi.",
+            _ => "Geri bildirim geri alındı.",
+        });
+        return Redirect($"/ilan/{slug}#oneri-geri-bildirim");
+    }
+
+    /// <summary>Gizlenen (uygun değil denen) bütün önerileri geri getirir.</summary>
+    [HttpPost("/ogrenci/oneri/gizlenenleri-geri-getir")]
+    public async Task<IActionResult> RestoreHidden()
+    {
+        var uid = CurrentUserId;
+        foreach (var (listingId, kind) in await matchService.FeedbackAsync(uid))
+            if (kind == MatchEventKind.Disliked) await matchService.SetFeedbackAsync(uid, listingId, MatchEventKind.FeedbackCleared);
+        Flash("Gizlediğin öneriler geri getirildi.");
+        return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>"Profilini güçlendir" kartından tek beceri ekleme; öğrenci kullandığını onaylar, uyum yeniden hesaplanır.</summary>
+    [HttpPost("/ogrenci/beceri-ekle")]
+    public async Task<IActionResult> AddSkill(string? beceri, bool kullandim)
+    {
+        var tag = TextUtil.ParseTags(beceri).FirstOrDefault();
+        if (tag is null || !kullandim)
+        {
+            FlashError("Beceriyi eklemek için kullandığını onaylaman gerekiyor.");
+            return RedirectToAction(nameof(Index));
+        }
+        var profile = await db.StudentProfiles.FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
+        if (profile?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
+        if (profile.Skills.Any(s => SkillMatch.Matches(s, tag)))
+        {
+            Flash($"{tag} zaten profilinde.");
+            return RedirectToAction(nameof(Index));
+        }
+        var updated = TextUtil.ParseTags(string.Join(",", profile.Skills.Append(tag)));
+        if (updated.Count == profile.Skills.Count)
+        {
+            FlashError("Beceri listen dolu. Profilini düzenleyerek yer açabilirsin.");
+            return RedirectToAction(nameof(Index));
+        }
+        profile.Skills = updated;
+        profile.UpdatedAt = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync();
+        await matchService.RecomputeForStudentAsync(profile.UserId);
+        Flash($"{tag} profiline eklendi; uyumun yeniden hesaplandı.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -572,13 +633,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
     {
         var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
         if (profile?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
-        var rank = await matches.RecomputeForStudentAsync(CurrentUserId);
-        Flash(rank switch
-        {
-            RankOutcome.Llm => "İlanlar uyum sırasına göre dizildi.",
-            RankOutcome.Unavailable => "Sıralama şu an yenilenemedi. Eşleşmeler kurala göre duruyor.",
-            _ => "İlanlar profiline göre dizildi.",
-        });
+        await matchService.RecomputeForStudentAsync(CurrentUserId);
+        Flash("İlanlar profiline göre dizildi.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -626,7 +682,7 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                 await db.SaveChangesAsync();
                 return Redirect("/ogrenci/baslangic?adim=3");
             case 3:
-                KeepOnly(nameof(vm.FullName), nameof(vm.University), nameof(vm.DepartmentId), nameof(vm.DepartmentCustom), nameof(vm.Educations), nameof(vm.Experiences));
+                KeepOnly(nameof(vm.FullName), nameof(vm.University), nameof(vm.DepartmentId), nameof(vm.DepartmentCustom), nameof(vm.Educations), nameof(vm.Experiences), nameof(vm.Projects), nameof(vm.Certifications), nameof(vm.Languages));
                 if (vm.FullName.Trim().Length < 3) ModelState.AddModelError(nameof(vm.FullName), "Adını yaz.");
                 if (string.IsNullOrWhiteSpace(vm.University)) ModelState.AddModelError(nameof(vm.University), "Üniversiteni seç ya da Diğer ile yaz.");
                 if (vm.DepartmentId is not null && !Catalog.Departments.Any(d => d.Id == vm.DepartmentId))
@@ -635,6 +691,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                     ModelState.AddModelError(nameof(vm.DepartmentId), "Bölümünü listeden seç ya da Diğer ile yaz.");
                 var education = CareerForm.ReadEducation(vm.Educations, ModelState);
                 var experience = CareerForm.ReadExperience(vm.Experiences, ModelState);
+                var projects = CareerForm.ReadProjects(vm.Projects, ModelState);
+                var certifications = CareerForm.ReadCertifications(vm.Certifications, ModelState);
+                var languages = CareerForm.ReadLanguages(vm.Languages, ModelState);
                 ApplyStudyLevel(vm, education);
                 if (!ModelState.IsValid) return await ShowStart(3, vm);
                 tracked = await EnsureStudentDraft(tracked);
@@ -646,6 +705,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                 else { tracked.DepartmentId = null; tracked.DepartmentCustom = vm.DepartmentCustom!.Trim(); }
                 tracked.Education = education;
                 tracked.Experience = experience;
+                tracked.Projects = projects;
+                tracked.Certifications = certifications;
+                tracked.Languages = languages;
                 tracked.WizardStep = Math.Max(tracked.WizardStep, 4);
                 tracked.UpdatedAt = DateTimeOffset.UtcNow;
                 await db.SaveChangesAsync();
@@ -716,14 +778,8 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
                 tracked.WizardStep = 8;
                 tracked.UpdatedAt = DateTimeOffset.UtcNow;
                 await db.SaveChangesAsync();
-                var rank = await matches.RecomputeForStudentAsync(CurrentUserId);
-                var note = rank switch
-                {
-                    RankOutcome.Llm => " Sana uyan ilanlar uyum sırasına göre dizildi.",
-                    RankOutcome.Unavailable => " Sıralama şu an yenilenemedi. Eşleşmeler kurala göre duruyor.",
-                    _ => "",
-                };
-                Flash("Profilin yayında. Sana uyan ilanlar aşağıda." + note);
+                await matchService.RecomputeForStudentAsync(CurrentUserId);
+                Flash("Profilin yayında. Sana uyan ilanlar aşağıda.");
                 return Redirect("/ogrenci");
             default:
                 return Redirect("/ogrenci/baslangic");
@@ -795,6 +851,12 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
         var experience = CareerForm.ReadExperience(vm.Experiences, scratch);
         if (!onlyFilled || education.Count > 0) profile.Education = education;
         if (!onlyFilled || experience.Count > 0) profile.Experience = experience;
+        var projects = CareerForm.ReadProjects(vm.Projects, scratch);
+        var certifications = CareerForm.ReadCertifications(vm.Certifications, scratch);
+        if (!onlyFilled || projects.Count > 0) profile.Projects = projects;
+        if (!onlyFilled || certifications.Count > 0) profile.Certifications = certifications;
+        var languages = CareerForm.ReadLanguages(vm.Languages, scratch);
+        if (!onlyFilled || languages.Count > 0) profile.Languages = languages;
         if (profile.WizardStep < nextStep) profile.WizardStep = nextStep;
         profile.UpdatedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
@@ -841,6 +903,9 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             OtherLinks = p.OtherLinks,
             Educations = p.Education.Ordered().Select(EducationRowVm.From).ToList(),
             Experiences = p.Experience.Ordered().Select(ExperienceRowVm.From).ToList(),
+            Projects = p.Projects.Select(ProjectRowVm.From).ToList(),
+            Certifications = p.Certifications.Select(CertificationRowVm.From).ToList(),
+            Languages = p.Languages.Select(LanguageRowVm.From).ToList(),
         };
 
     [HttpGet("/ogrenci/basvurular")]
@@ -861,7 +926,20 @@ public class StudentController(AppDbContext db, MatchService matches, Applicatio
             .Where(m => ids.Contains(m.ApplicationId))
             .GroupBy(m => m.ApplicationId).Select(g => new { g.Key, At = g.Max(m => m.CreatedAt) })
             .ToDictionaryAsync(x => x.Key, x => x.At);
-        return View(new StudentApplicationsVm { Applications = apps, Unread = unread, LastMessage = lastMessage });
+        // Kabul edilip projesi henüz başlamayanlar: öğrenci "Katılmıyorum" diyebilir.
+        var declinable = new HashSet<Guid>();
+        foreach (var a in apps.Where(a => a.Status == ApplicationStatus.Accepted && a.Project is not null))
+            if (await applications.ProjectNotStartedAsync(a.Project!.Id)) declinable.Add(a.Id);
+        return View(new StudentApplicationsVm { Applications = apps, Unread = unread, LastMessage = lastMessage, Declinable = declinable });
+    }
+
+    [HttpPost("/ogrenci/basvurular/{id:guid}/katilmiyorum")]
+    public async Task<IActionResult> Decline(Guid id)
+    {
+        var result = await applications.DeclineAcceptedAsync(CurrentUserId, id);
+        if (result.Ok) Flash("Hocana katılmayacağını bildirdik; yerin başka bir adaya açıldı.");
+        else FlashError(result.Error!);
+        return RedirectToAction(nameof(Applications));
     }
 
     [HttpPost("/ogrenci/basvurular/{id:guid}/geri-cek")]

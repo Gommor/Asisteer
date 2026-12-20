@@ -26,9 +26,9 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             .Include(a => a.Student).ThenInclude(u => u.StudentProfile)
             .Include(a => a.Project)
             .ToListAsync();
-        // Durum grupları korunur; grup içinde varsayılan sıra uyumdur (yalnızca kurallar, yapay zekâ yok).
+        // Durum grupları korunur; grup içinde varsayılan sıra eşleştirme puanıdır (yapay zekâ yok).
         var order = ApplicantOrder.Normalize(sira);
-        var fits = apps.ToDictionary(a => a.Id, a => ApplicantOrder.FitOf(a.Student.StudentProfile, listing));
+        var fits = apps.ToDictionary(a => a.Id, a => a.Student.StudentProfile is { } sp ? ApplicantFit.From(matches.Report(sp, listing)) : ApplicantFit.None);
         apps = ApplicantOrder.Sort(apps, fits, order);
         var deptNames = Catalog.Departments.Where(d => listing.DepartmentIds.Contains(d.Id)).Select(d => d.Name).ToList();
         var me = CurrentUserId;
@@ -88,7 +88,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             .Include(a => a.Student).ThenInclude(u => u.StudentProfile).ThenInclude(p => p!.Department)
             .ToListAsync();
         var order = ApplicantOrder.Normalize(sira);
-        var fits = apps.ToDictionary(a => a.Id, a => ApplicantOrder.FitOf(a.Student.StudentProfile, listing));
+        var fits = apps.ToDictionary(a => a.Id, a => a.Student.StudentProfile is { } sp ? ApplicantFit.From(matches.Report(sp, listing)) : ApplicantFit.None);
         return View(new CompareVm { Listing = listing, Applications = ApplicantOrder.Sort(apps, fits, order), Fits = fits, Order = order });
     }
 
@@ -102,12 +102,13 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
 
         var student = await db.StudentProfiles.AsNoTracking().Include(s => s.Department)
             .Include(s => s.User).FirstOrDefaultAsync(s => s.UserId == app.StudentId);
-        var vm = new ApplicationReviewVm { Application = app, Student = student };
+        var vm = new ApplicationReviewVm { Application = app, Student = student, Blind = BlindReview.Hidden(app.Listing.BlindReview, app) };
         if (student is not null)
         {
-            var ev = MatchService.Evaluate(student, app.Listing);
-            vm.Reasons = ev.Reasons;
-            vm.Mismatch = ev.BlockReason;
+            var report = matches.Report(student, app.Listing);
+            vm.Report = report;
+            vm.Reasons = report.Strengths.ToList();
+            vm.Mismatch = report.BlockReason;
             vm.HasCv = StudentDataAccess.IsCvOpen(app.Status)
                 && await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == student.UserId);
             vm.StudentLlmConsent = await LlmConsent.HasAsync(db, student.UserId);
@@ -118,6 +119,31 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             vm.Summary = string.IsNullOrWhiteSpace(summary) ? null : summary;
         }
         return View(vm);
+    }
+
+    /// <summary>İsimsiz incelemede adayın kimliğini açar; an kaydedilir, geri kapatılamaz.</summary>
+    [HttpPost("/akademisyen/basvurular/{id:guid}/adayi-goster")]
+    public async Task<IActionResult> Reveal(Guid id)
+    {
+        var app = await db.Applications.FirstOrDefaultAsync(a => a.Id == id && a.Listing.MentorId == CurrentUserId);
+        if (app is null) return NotFound();
+        app.RevealedAt ??= DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(Review), new { id });
+    }
+
+    /// <summary>Motorun gereksinim tablosu, Gemini'ye verilecek düz metin olarak (puan yok; akademisyenin gördüğü işaretler).</summary>
+    internal static string MatchReportText(FitReport rep)
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"genel: {rep.BandLabel}");
+        if (rep.BlockReason is not null) sb.AppendLine($"koşul: {FitWording.ThirdPerson(rep.BlockReason)}");
+        foreach (var r in rep.Requirements)
+        {
+            var mark = r.Mark switch { FitKind.Yes => "var", FitKind.Partial => "kısmen", _ => "yok" };
+            sb.AppendLine($"- {r.Skill} ({r.ImportanceLabel}): {mark}; {FitWording.ThirdPerson(r.Evidence)}");
+        }
+        return sb.ToString().TrimEnd();
     }
 
     [HttpPost("/akademisyen/basvurular/{id:guid}/uyum")]
@@ -161,16 +187,13 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
         {
             var result = await gemini.SummarizeListingAsync(
                 pdf,
-                new StudentBrief(
-                    Labels.LevelLabel(student.Stage, student.Status),
-                    student.DepartmentLabel,
-                    string.Join(", ", student.Skills),
-                    student.Goal),
+                StudentBrief.From(student),
                 app.Listing.Title,
                 app.Listing.Description,
                 string.Join(", ", app.Listing.Skills),
                 forMentor: true,
-                known: KnownPersonalData.ForStudent(student));
+                known: KnownPersonalData.ForStudent(student),
+                matchReport: MatchReportText(matches.Report(student, app.Listing)));
             var text = result.Value;
             FlashNotice(result.Info.Notice());
 
@@ -211,12 +234,12 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
     }
 
     [HttpPost("/akademisyen/basvurular/{id:guid}/karar")]
-    public async Task<IActionResult> Decide(Guid id, string karar)
+    public async Task<IActionResult> Decide(Guid id, string karar, string? gerekce)
     {
         var accept = karar == "kabul";
         if (!accept && karar != "red") return BadRequest();
         var listingId = await db.Applications.Where(a => a.Id == id).Select(a => a.ListingId).FirstOrDefaultAsync();
-        var result = await applications.DecideAsync(CurrentUserId, id, accept);
+        var result = await applications.DecideAsync(CurrentUserId, id, accept, accept ? null : gerekce);
         if (result.Ok) Flash(accept ? "Başvuru kabul edildi. Proje açıldı." : "Başvuru reddedildi.");
         else FlashError(result.Error!);
         return listingId == Guid.Empty ? RedirectToAction("Index", "Mentor") : RedirectToAction(nameof(Manage), new { id = listingId });
@@ -518,10 +541,10 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
         if (s.Title.Length > 0) { l.Title = s.Title.Length <= 120 ? s.Title : s.Title[..120].Trim(); n++; }
         if (s.Description.Length > 0) { l.Description = s.Description.Length <= 4000 ? s.Description : s.Description[..4000]; n++; }
         var skills = TextUtil.ParseTags(string.Join(", ", s.Skills));
-        if (skills.Count > 0) { l.Skills = skills; n++; }
+        if (skills.Count > 0) { l.Requirements = skills.Select(x => new ListingRequirement { Skill = x }).ToList(); n++; }
         if (s.OutputType is OutputType output) { l.OutputType = output; n++; }
         if (s.WorkMode is WorkMode mode) { l.WorkMode = mode; n++; }
-        if (Catalog.IsCity(s.City)) { l.City = s.City; n++; }
+        if (Catalog.IsCity(s.City)) { l.Locations = [new ListingLocation { City = s.City }]; n++; }
         if (s.DurationWeeks is >= 1 and <= 104) { l.DurationWeeks = s.DurationWeeks; n++; }
         if (s.HoursPerWeek is >= 1 and <= 60) { l.HoursPerWeek = s.HoursPerWeek; n++; }
         if (s.Capacity is >= 1 and <= 100) { l.Capacity = Math.Max(s.Capacity, l.AcceptedCount); n++; }
@@ -584,12 +607,26 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
             case 1:
                 l.Title = (vm.Title ?? "").Trim();
                 l.Description = (vm.Description ?? "").Trim();
-                l.Skills = TextUtil.ParseTags(vm.SkillsText);
+                var required = TextUtil.ParseTags(vm.SkillsText);
+                var preferred = TextUtil.ParseTags(vm.PreferredSkillsText)
+                    .Where(p => !required.Any(r => SkillMatch.Matches(r, p))).ToList();
+                l.Requirements = required.Select(x => new ListingRequirement { Skill = x, Importance = Importance.Required })
+                    .Concat(preferred.Select(x => new ListingRequirement { Skill = x, Importance = Importance.Preferred }))
+                    .Take(20).ToList();
                 l.OutputType = vm.OutputType;
                 break;
             case 2:
                 l.WorkMode = vm.WorkMode;
-                l.City = (vm.City ?? "").Trim();
+                // Uzaktan ilanda konum tutulmaz; diğerlerinde seçilen şehirler (aynı şehir bir kez), ilçe isteğe bağlı.
+                l.Locations = vm.WorkMode == WorkMode.Remote ? [] : (vm.Locations ?? [])
+                    .Where(x => !string.IsNullOrWhiteSpace(x.City))
+                    .Select(x => new ListingLocation
+                    {
+                        City = x.City!.Trim(),
+                        District = string.IsNullOrWhiteSpace(x.District) ? null : x.District.Trim()[..Math.Min(40, x.District.Trim().Length)],
+                    })
+                    .DistinctBy(x => (x.City, x.District))
+                    .Take(ListingLocation.MaxLocations).ToList();
                 l.DurationWeeks = vm.DurationWeeks;
                 l.HoursPerWeek = vm.HoursPerWeek;
                 l.Capacity = vm.Capacity;
@@ -621,6 +658,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
                         : [],
                 }).ToList();
                 l.AllowEnquiries = vm.AllowEnquiries;
+                l.BlindReview = vm.BlindReview;
                 break;
         }
     }
@@ -635,7 +673,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
                 if (l.Description.Length > 4000) e.Add("Açıklama en fazla 4000 karakter olabilir.");
                 break;
             case 2:
-                if (!string.IsNullOrEmpty(l.City) && !Catalog.IsCity(l.City)) e.Add("Listeden bir şehir seç.");
+                if (l.Locations.Any(x => !Catalog.IsCity(x.City))) e.Add("Listeden bir şehir seç.");
                 if (l.DurationWeeks is < 0 or > 104) e.Add("Süreyi 1-104 hafta arasında gir.");
                 if (l.HoursPerWeek is < 0 or > 60) e.Add("Haftalık saati 1-60 arasında gir.");
                 if (l.Capacity is < 0 or > 100) e.Add("Kapasiteyi 1-100 arasında gir.");

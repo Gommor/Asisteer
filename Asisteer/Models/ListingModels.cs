@@ -14,8 +14,18 @@ public class QuestionInput
     public string? OptionsText { get; set; }
 }
 
+/// <summary>Sihirbazdaki bir konum satırı: şehir ve isteğe bağlı ilçe.</summary>
+public class LocationInput
+{
+    public string? City { get; set; }
+    public string? District { get; set; }
+}
+
 public class WizardVm
 {
+    /// <summary>Sihirbazda gösterilen konum satırı sayısı (en fazla bu kadar şehir).</summary>
+    public const int LocationSlots = 3;
+
     public const int StepCount = 6;
 
     public Guid ListingId { get; set; }
@@ -26,12 +36,16 @@ public class WizardVm
     // Adım 1: temel bilgiler
     public string? Title { get; set; }
     public string? Description { get; set; }
+    /// <summary>Gerekli beceriler (virgülle).</summary>
     public string? SkillsText { get; set; }
+    /// <summary>Tercih edilen beceriler (virgülle): şart değil, varsa artı.</summary>
+    public string? PreferredSkillsText { get; set; }
     public OutputType OutputType { get; set; }
 
     // Adım 2: çalışma ve konum
     public WorkMode WorkMode { get; set; }
-    public string? City { get; set; }
+    /// <summary>Bir ya da birden çok şehir, her biri isteğe bağlı ilçeyle.</summary>
+    public List<LocationInput> Locations { get; set; } = [];
     public int DurationWeeks { get; set; }
     public int HoursPerWeek { get; set; }
     public int Capacity { get; set; }
@@ -53,6 +67,9 @@ public class WizardVm
     /// <summary>Başvuru öncesi soru kabul edilsin mi (5. adım).</summary>
     public bool AllowEnquiries { get; set; } = true;
 
+    /// <summary>İsimsiz ilk inceleme (5. adım).</summary>
+    public bool BlindReview { get; set; }
+
     // Adım 6: önizleme
     public List<string> Problems { get; set; } = [];
     /// <summary>Taslak ilan, ama akademisyen henüz doğrulanmamış: yayınlama düğmesi kapalı.</summary>
@@ -67,10 +84,13 @@ public class WizardVm
         AcceptedCount = l.AcceptedCount,
         Title = l.Title,
         Description = l.Description,
-        SkillsText = string.Join(", ", l.Skills),
+        SkillsText = string.Join(", ", l.Requirements.Where(r => r.Importance == Importance.Required).Select(r => r.Skill)),
+        PreferredSkillsText = string.Join(", ", l.Requirements.Where(r => r.Importance == Importance.Preferred).Select(r => r.Skill)),
         OutputType = l.OutputType,
         WorkMode = l.WorkMode,
-        City = l.City,
+        Locations = l.Locations.Select(x => new LocationInput { City = x.City, District = x.District })
+            .Concat(Enumerable.Range(0, LocationSlots).Select(_ => new LocationInput()))
+            .Take(LocationSlots).ToList(),
         DurationWeeks = l.DurationWeeks,
         HoursPerWeek = l.HoursPerWeek,
         Capacity = l.Capacity,
@@ -82,6 +102,7 @@ public class WizardVm
         CompensationNote = l.CompensationNote,
         InstitutionType = l.InstitutionType,
         AllowEnquiries = l.AllowEnquiries,
+        BlindReview = l.BlindReview,
         Questions = l.Questions.Select(q => new QuestionInput
         {
             Id = q.Id,
@@ -111,7 +132,7 @@ public class ManageListingVm
     public List<Application> Applications { get; set; } = [];
     public List<string> DepartmentNames { get; set; } = [];
 
-    /// <summary>Başvuranlar arasında istenen becerilerin en az üçte ikisini taşıyanların sayısı.</summary>
+    /// <summary>Geri çekmeyen başvuranlar arasında "Çok uyumlu" (puanı ≥ 75) olanların sayısı.</summary>
     public int StrongFits { get; set; }
 
     /// <summary>Düşük ilgide gösterilen ipucu. Yoksa null.</summary>
@@ -133,8 +154,12 @@ public class ApplicationReviewVm
     public StudentProfile? Student { get; set; }
     public List<string> Reasons { get; set; } = [];
     public string? Mismatch { get; set; }
+    /// <summary>Eşleştirme raporu: puan, dağılım ve gereksinim satırları (✓ ~ ✗ ve kanıt).</summary>
+    public FitReport? Report { get; set; }
     public bool HasCv { get; set; }
     public string? Summary { get; set; }
+    /// <summary>İsimsiz inceleme sürüyor: ad, kurum, iletişim, CV ve tam profil bağlantısı gizli.</summary>
+    public bool Blind { get; set; }
 
     /// <summary>Aday yapay zekâ ile işlemeye onay vermediyse uyum yazısı üretilemez.</summary>
     public bool StudentLlmConsent { get; set; }

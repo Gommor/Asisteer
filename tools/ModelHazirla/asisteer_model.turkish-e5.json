@@ -1,0 +1,16 @@
+{
+  "Id": "ytu-ce-cosmos/turkish-e5-large",
+  "Tokenizer": "sentencepiece",
+  "Lowercase": false,
+  "MaxTokens": 256,
+  "QueryPrefix": "Instruct: Given a Turkish search query, retrieve relevant passages written in Turkish that best answer the query\nQuery: ",
+  "PassagePrefix": "",
+  "SpmOffset": 1,
+  "ModelFile": "model.onnx",
+  "SemanticLow": 0.33,
+  "SemanticHigh": 0.45,
+  "TopicLow": 0.35,
+  "TopicHigh": 0.55,
+  "ProfileLow": 0.30,
+  "ProfileHigh": 0.55
+}

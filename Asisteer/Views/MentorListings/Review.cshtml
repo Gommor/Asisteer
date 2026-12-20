@@ -2,7 +2,8 @@
 @{
     var a = Model.Application;
     var s = Model.Student;
-    ViewData["Title"] = "Başvuru: " + (s?.FullName ?? "Aday");
+    var displayName = BlindReview.Name(a.Listing.BlindReview, a, s?.FullName, "Aday");
+    ViewData["Title"] = "Başvuru: " + displayName;
     var canAccept = a.Status == ApplicationStatus.Pending && a.Listing.AcceptedCount < a.Listing.Capacity;
     var canReject = a.Status is ApplicationStatus.Pending or ApplicationStatus.Waitlisted;
 }
@@ -10,7 +11,7 @@
     <div class="page-head">
         <div>
             <a class="small" href="/akademisyen/ilanlar/@a.ListingId">← @a.Listing.Title</a>
-            <h1 class="h2 mt-1 mb-0">@(s?.FullName ?? "Aday")</h1>
+            <h1 class="h2 mt-1 mb-0">@displayName</h1>
             <p>
                 <span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span>
                 · @a.CreatedAt.DateTime() tarihinde başvurdu
@@ -32,9 +33,19 @@
             <dialog id="reject-dialog" class="logout-dialog" aria-labelledby="reddet-baslik">
                 <div class="logout-mark" aria-hidden="true">!</div>
                 <h2 class="h5 mb-2" id="reddet-baslik">Başvuruyu reddet</h2>
-                <p class="mb-3">Bu başvuruyu reddetmek istediğine emin misin?</p>
-                <form method="post" asp-controller="MentorListings" asp-action="Decide" asp-route-id="@a.Id" class="logout-actions" data-once>
+                <p class="mb-2">Bu başvuruyu reddetmek istediğine emin misin?</p>
+                <form method="post" asp-controller="MentorListings" asp-action="Decide" asp-route-id="@a.Id" class="logout-actions flex-wrap" data-once>
                     <input type="hidden" name="karar" value="red" />
+                    <div class="w-100 text-start mb-2">
+                        <label class="form-label small" for="gerekce">Nedeni (isteğe bağlı, öğrenciye gösterilir)</label>
+                        <select class="form-select form-select-sm" id="gerekce" name="gerekce">
+                            <option value="">Belirtme</option>
+                            @foreach (var r in Asisteer.Services.ApplicationService.RejectReasons)
+                            {
+                                <option value="@r">@r</option>
+                            }
+                        </select>
+                    </div>
                     <button type="button" class="btn btn-quiet" data-confirm-cancel>Vazgeç</button>
                     <button type="submit" class="btn btn-danger-line" data-loading-text="Reddediliyor...">Reddet</button>
                 </form>
@@ -84,34 +95,49 @@
                     <dl class="kv">
                         <dt>Seviye</dt><dd>@Labels.LevelLabel(s.Stage, s.Status)</dd>
                         <dt>Bölüm</dt><dd>@s.DepartmentLabel</dd>
-                        <dt>Üniversite</dt><dd>@s.University</dd>
+                        @if (!Model.Blind)
+                        {
+                            <dt>Üniversite</dt><dd>@s.University</dd>
+                        }
                         <dt>Şehir</dt><dd>@s.City</dd>
                         <dt>Haftalık saat</dt><dd>@s.HoursPerWeek</dd>
                         <dt>Çalışma şekli</dt><dd>@s.AcceptedModes.Label()</dd>
                     </dl>
-                    <h3 class="h6 mt-3">İletişim</h3>
-                    <partial name="_StudentContact" model="s" />
+                    @if (Model.Blind)
+                    {
+                        <div class="flash-note small mt-3">
+                            İsimsiz inceleme: ad, üniversite, iletişim bilgileri ve CV gizli. Kabul edersen ya da aşağıdan açarsan görünür.
+                            <form method="post" action="/akademisyen/basvurular/@a.Id/adayi-goster" class="mt-2" data-once>
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-line btn-sm">Adayı göster</button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <h3 class="h6 mt-3">İletişim</h3>
+                        <partial name="_StudentContact" model="s" />
+                    }
                     @if (s.Skills.Count > 0)
                     {
-                        var matchedCount = a.Listing.Skills.Count(ls => s.Skills.Any(sk => Asisteer.Services.MatchService.SkillsMatch(sk, ls)));
-                        <div class="d-flex justify-content-between align-items-center mt-3 mb-2">
-                            <span class="small-label">Beceriler</span>
-                            @if (a.Listing.Skills.Count > 0)
-                            {
-                                <span class="badge-x @(matchedCount > 0 ? "b-ok" : "b-mute")">@matchedCount / @a.Listing.Skills.Count ilanla örtüşüyor</span>
-                            }
-                        </div>
+                        // İşaretler motorun raporundan: beceri bir gereksinimi tam (✓) ya da kısmen (~) karşıladıysa.
+                        var used = Model.Report?.Requirements.Where(r => r.Source is not null && r.Mark != FitKind.No).ToList() ?? [];
+                        <div class="small-label mt-3 mb-2">Beceriler</div>
                         <div>
                             @foreach (var sk in s.Skills)
                             {
-                                var isMatch = a.Listing.Skills.Any(ls => Asisteer.Services.MatchService.SkillsMatch(sk, ls));
-                                <span class="chip @(isMatch ? "chip-match" : "")">@(isMatch ? "✓ " + sk : sk)</span>
+                                var hit = used.Where(r => SkillMatch.Matches(sk, r.Source!)).OrderByDescending(r => r.Value).FirstOrDefault();
+                                var title = hit is null ? null : $"{hit.Skill}: {FitWording.ThirdPerson(hit.Evidence)}";
+                                <span class="chip @(hit?.Mark == FitKind.Yes ? "chip-match" : "")" title="@title">@(hit is null ? sk : (hit.Mark == FitKind.Yes ? "✓ " : "~ ") + sk)</span>
                             }
                         </div>
                     }
                     <div class="d-flex flex-wrap gap-2 mt-3">
-                        <a class="btn btn-line btn-sm" href="/ogrenciler/@s.UserId">Tam profili gör</a>
-                        @if (Model.HasCv)
+                        @if (!Model.Blind)
+                        {
+                            <a class="btn btn-line btn-sm" href="/ogrenciler/@s.UserId">Tam profili gör</a>
+                        }
+                        @if (Model.HasCv && !Model.Blind)
                         {
                             <a class="btn btn-line btn-sm" href="/cv/@s.UserId" target="_blank" rel="noopener">CV'yi görüntüle</a>
                         }
@@ -121,12 +147,26 @@
                     <h2 class="h5">İlanla uyumu</h2>
                     @if (Model.Mismatch is not null)
                     {
-                        <p class="text-muted">@Model.Mismatch</p>
+                        <p class="text-muted">Aday ilanın koşullarını şu an karşılamıyor: @FitWording.ThirdPerson(Model.Mismatch)</p>
                     }
-                    <ul class="reasons">
-                        @foreach (var r in Model.Reasons) { <li>@r</li> }
-                    </ul>
-                    <p class="text-muted small mt-3">Adayın profili@(Model.HasCv ? " ve CV'si" : "") ile ilan birlikte okunur. Yazmayan bir deneyim eklenmez. Karar yine sende.</p>
+                    @if (Model.Report is { } rep)
+                    {
+                        <p class="mb-1"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <strong class="ms-2">Puan @rep.Score.ToString("0")</strong> <span class="small text-muted">/ 100</span></p>
+                        <p class="small text-muted mb-2">@rep.Breakdown@(rep.Penalty < 1 ? $" · karşılanmayan gerekli gereksinim nedeniyle ×{rep.Penalty:0.##}" : "")@(rep.HoursFactor < 1 ? $" · haftalık saat yetmediği için ×{rep.HoursFactor:0.##}" : "")@(rep.CapNote is { } cap ? $" · tavan: {cap}" : "")</p>
+                        <p class="mb-2">@FitWording.ThirdPerson(rep.Summary)</p>
+                        <partial name="_FitRequirements" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
+                        @if (rep.Strengths.Count > 0)
+                        {
+                            <p class="small-label mt-3 mb-1">Güçlü yanları</p>
+                            <ul class="reasons">@foreach (var r in rep.Strengths) { <li>@FitWording.ThirdPerson(r)</li> }</ul>
+                        }
+                        @if (rep.Weaknesses.Count > 0)
+                        {
+                            <p class="small-label mt-3 mb-1">Zayıf yanları</p>
+                            <ul class="reasons">@foreach (var r in rep.Weaknesses) { <li>@FitWording.ThirdPerson(r)</li> }</ul>
+                        }
+                    }
+                    <p class="text-muted small mt-3">Yapay zekâ yorumu yukarıdaki tabloyu tekrar etmez; adayın profilinde@(Model.HasCv ? " ve CV'sinde" : "") tablonun göstermediği ilgili bilgileri yazar. Yazmayan bir deneyim eklenmez. Karar yine sende.</p>
                     @if (!string.IsNullOrWhiteSpace(Model.Summary))
                     {
                         <div class="pre-line mb-3">@Model.Summary</div>

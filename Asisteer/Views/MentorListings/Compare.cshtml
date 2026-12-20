@@ -9,7 +9,7 @@
     <div class="page-head mt-2">
         <div>
             <h1 class="h3 mb-1">Adayları karşılaştır</h1>
-            <p class="mb-0">@l.Title · @Model.Applications.Count aday. Beceri sütunu ilanın istediği becerilerden kaçının adayda olduğunu gösterir.</p>
+            <p class="mb-0">@l.Title · @Model.Applications.Count aday. Uyum sütunu eşleştirme puanını ve her gereksinimin adayda karşılanıp karşılanmadığını (✓ tam, ~ kısmen, ✗ yok) gösterir.</p>
         </div>
         <nav class="sort-toggle" aria-label="Aday sırası">
             <span class="small text-muted">Sırala:</span>
@@ -25,7 +25,7 @@
                     <th scope="col">Durum</th>
                     <th scope="col">Seviye</th>
                     <th scope="col">Bölüm</th>
-                    <th scope="col">Beceri örtüşmesi</th>
+                    <th scope="col">Uyum</th>
                     <th scope="col">Haftalık saat</th>
                     <th scope="col">Şehir</th>
                     @foreach (var q in questions)
@@ -38,18 +38,19 @@
                 @foreach (var a in Model.Applications)
                 {
                     var sp = a.Student.StudentProfile;
-                    var cov = sp is null ? default : FitScale.Coverage(sp.Skills, l.Skills);
+                    var cf = Model.Fits.TryGetValue(a.Id, out var fv) ? fv : ApplicantFit.None;
                     var answers = a.Answers.ToDictionary(x => x.QuestionId, x => x.Answer);
                     <tr>
-                        <th scope="row"><a href="/akademisyen/basvurular/@a.Id">@(sp?.FullName ?? a.Student.Username)</a></th>
+                        <th scope="row"><a href="/akademisyen/basvurular/@a.Id">@BlindReview.Name(a.Listing.BlindReview, a, sp?.FullName, a.Student.Username)</a></th>
                         <td><span class="badge-x @a.Status.BadgeClass()">@a.Status.Label()</span></td>
                         <td>@(sp is null ? "-" : Labels.LevelLabel(sp.Stage, sp.Status))</td>
                         <td>@(sp?.DepartmentLabel ?? "-")</td>
                         <td>
-                            @if (sp is not null && l.Skills.Count > 0)
+                            @if (sp is not null && cf.Report is { } rep)
                             {
-                                <span class="fit-name @FitScale.Css(Model.Fits.TryGetValue(a.Id, out var cf) ? cf.Band : 2)">@cov.Matched / @cov.Requested</span>
-                                <div class="small text-muted">@string.Join(", ", l.Skills.Where(s => sp.Skills.Any(ss => MatchService.SkillsMatch(ss, s))))</div>
+                                <span class="fit-name @FitScale.Css(cf.Band)">@FitScale.Label(cf.Band)</span> <span class="small">@cf.Score.ToString("0")</span>
+                                <div class="small text-muted">@rep.ShortCounts</div>
+                                <div class="small">@foreach (var r in rep.Requirements) { <span class="me-2 @(r.Mark == FitKind.Yes ? "text-success" : r.Mark == FitKind.Partial ? "" : "text-muted")">@(r.Mark == FitKind.Yes ? "✓" : r.Mark == FitKind.Partial ? "~" : "✗") @r.Skill</span> }</div>
                             }
                             else { <span>-</span> }
                         </td>

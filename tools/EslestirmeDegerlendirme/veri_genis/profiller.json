@@ -1,0 +1,2272 @@
+[
+  {
+    "id": "P01",
+    "fullName": "Deniz Arslan",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Bilgisayar Mühendisliği",
+    "university": "Yıldız Teknik Üniversitesi",
+    "city": "İstanbul",
+    "canRelocate": false,
+    "hoursPerWeek": 12,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Python",
+      "Keras",
+      "OpenCV",
+      "Bilgisayarla görü",
+      "NumPy",
+      "Git"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Sağlık alanında görüntü işleme ve derin öğrenme üzerine bir araştırma projesinde yer alıp yayın deneyimi kazanmak istiyorum.",
+    "bio": "3. sınıf bilgisayar mühendisliği öğrencisiyim; görüntü sınıflandırma modelleriyle uğraşıyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Bilgisayar Mühendisliği",
+        "institution": "Yıldız Teknik Üniversitesi",
+        "startYear": 2024,
+        "endYear": 2028,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Yaz stajyeri",
+        "organization": "Bir sağlık teknolojisi girişimi",
+        "kind": "Industry",
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 8,
+        "current": false,
+        "summary": "Röntgen görüntülerinde veri artırma ve model değerlendirme betikleri yazdım."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Akciğer röntgeninde zatürre sınıflandırması",
+        "summary": "Keras ile transfer öğrenme kullanarak açık veri setinde %91 doğruluk elde ettim.",
+        "skills": [
+          "Keras",
+          "Python"
+        ],
+        "year": 2026
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P02",
+    "fullName": "Mert Kaya",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Bilgisayar Mühendisliği",
+    "university": "Hacettepe Üniversitesi",
+    "city": "Ankara",
+    "canRelocate": false,
+    "hoursPerWeek": 15,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid",
+      "OnSite"
+    ],
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "PostgreSQL",
+      "REST API",
+      "Git",
+      "Docker"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Gerçek kullanıcısı olan bir web uygulamasında arka uç geliştirme tecrübemi artırmak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Bilgisayar Mühendisliği",
+        "institution": "Hacettepe Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Yazılım stajyeri",
+        "organization": "Bir bankanın yazılım birimi",
+        "kind": "Industry",
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2026,
+        "endMonth": 9,
+        "current": false,
+        "summary": "Spring Boot ile kredi başvuru servisine REST uç noktaları ekledim, birim testleri yazdım."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Kulüp üyelik sistemi",
+        "summary": "React ön yüz ve Spring Boot arka uçla üyelik ve aidat takibi yapan bir uygulama.",
+        "skills": [
+          "React",
+          "Spring Boot",
+          "PostgreSQL"
+        ],
+        "year": 2025
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P03",
+    "fullName": "Elif Şahin",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Yazılım Mühendisliği",
+    "university": "Ege Üniversitesi",
+    "city": "İzmir",
+    "canRelocate": false,
+    "hoursPerWeek": 10,
+    "acceptedModes": [
+      "Remote"
+    ],
+    "skills": [
+      "Python",
+      "Git"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      }
+    ],
+    "goal": "Türkçe metinlerle çalışan dil modelleri üzerine araştırma yapmak, ileride yüksek lisansa devam etmek istiyorum.",
+    "bio": "Son sınıf öğrencisiyim. Bitirme projem Türkçe duygu analizi.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Yazılım Mühendisliği",
+        "institution": "Ege Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "Türkçe tweetlerde duygu analizi",
+        "summary": "BERTurk modelini transformers kütüphanesiyle ince ayarladım; veri setini kendim etiketledim ve sonuçları F1 ile raporladım.",
+        "skills": [
+          "Python"
+        ],
+        "year": 2026
+      },
+      {
+        "title": "Ders notlarından soru üreten sohbet botu",
+        "summary": "Açık kaynak bir dil modeline ders notlarını getirme (RAG) yöntemiyle bağlayan küçük bir uygulama.",
+        "skills": [
+          "Python"
+        ],
+        "year": 2026
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P04",
+    "fullName": "Burak Yıldız",
+    "stage": "Masters",
+    "status": "Student",
+    "department": "İstatistik",
+    "university": "Eskişehir Teknik Üniversitesi",
+    "city": "Eskişehir",
+    "canRelocate": false,
+    "hoursPerWeek": 10,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "R",
+      "SPSS",
+      "Regresyon analizi",
+      "Zaman serisi analizi",
+      "SQL",
+      "Python"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Kamu verileriyle uygulamalı istatistik ve ekonometri çalışmalarında yer almak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Master",
+        "field": "İstatistik",
+        "institution": "Eskişehir Teknik Üniversitesi",
+        "startYear": 2025,
+        "endYear": 2027,
+        "ongoing": true,
+        "thesis": "Türkiye'de il düzeyinde işsizliğin mekânsal panel veri modelleriyle incelenmesi"
+      },
+      {
+        "level": "Bachelor",
+        "field": "İstatistik",
+        "institution": "Anadolu Üniversitesi",
+        "startYear": 2021,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Araştırma görevlisi yardımcısı",
+        "organization": "Eskişehir Teknik Üniversitesi",
+        "kind": "Academic",
+        "startYear": 2025,
+        "startMonth": 10,
+        "current": true,
+        "summary": "Bölümdeki bir projede anket verilerini temizleyip pandas ve R ile tanımlayıcı analizler yapıyorum."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P05",
+    "fullName": "Can Öztürk",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Elektrik-Elektronik Mühendisliği",
+    "university": "Dokuz Eylül Üniversitesi",
+    "city": "İzmir",
+    "canRelocate": false,
+    "hoursPerWeek": 12,
+    "acceptedModes": [
+      "Hybrid",
+      "OnSite"
+    ],
+    "skills": [
+      "Arduino",
+      "STM32",
+      "C",
+      "PCB tasarımı",
+      "Altium Designer",
+      "Osiloskop kullanımı"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Gömülü sistemler ve sahada çalışan sensör cihazları üzerine uygulamalı bir proje arıyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Elektrik-Elektronik Mühendisliği",
+        "institution": "Dokuz Eylül Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "LoRa ile haberleşen hava istasyonu",
+        "summary": "STM32 tabanlı, güneş paneliyle beslenen bir istasyon tasarladım; verileri LoRa üzerinden ağ geçidine gönderiyor. Kartı Altium'da çizdim.",
+        "skills": [
+          "STM32",
+          "PCB tasarımı",
+          "C"
+        ],
+        "year": 2026
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P06",
+    "fullName": "Zeynep Aydın",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Mekatronik Mühendisliği",
+    "university": "Atılım Üniversitesi",
+    "city": "Ankara",
+    "canRelocate": false,
+    "hoursPerWeek": 16,
+    "acceptedModes": [
+      "Hybrid",
+      "OnSite"
+    ],
+    "skills": [
+      "ROS",
+      "C++",
+      "Python",
+      "Kontrol sistemleri",
+      "MATLAB / Simulink",
+      "OpenCV",
+      "PID ayarı"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Otonom robotlar ve insansız araçlar için kontrol algoritmaları geliştirmek istiyorum.",
+    "bio": "Üniversitenin İHA takımında yazılım sorumlusuyum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Mekatronik Mühendisliği",
+        "institution": "Atılım Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Yazılım sorumlusu",
+        "organization": "Üniversite İHA takımı",
+        "kind": "Other",
+        "startYear": 2024,
+        "startMonth": 10,
+        "current": true,
+        "summary": "Teknofest yarışması için ROS üzerinde görev planlama ve görüntüyle hedef tespiti yazılımı geliştiriyoruz."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P07",
+    "fullName": "Emre Çelik",
+    "stage": "Masters",
+    "status": "Student",
+    "department": "Makine Mühendisliği",
+    "university": "Eskişehir Osmangazi Üniversitesi",
+    "city": "Eskişehir",
+    "canRelocate": false,
+    "hoursPerWeek": 6,
+    "acceptedModes": [
+      "OnSite",
+      "Hybrid"
+    ],
+    "skills": [
+      "ANSYS",
+      "SolidWorks",
+      "Sonlu elemanlar analizi",
+      "Kompozit malzemeler",
+      "MATLAB"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Tez çalışmamla bağlantılı, kompozit yapıların mekanik davranışı üzerine bir projede yer almak istiyorum.",
+    "bio": "Aynı zamanda bir savunma sanayii firmasında yarı zamanlı çalışıyorum; haftada ancak birkaç saat ayırabiliyorum.",
+    "education": [
+      {
+        "level": "Master",
+        "field": "Makine Mühendisliği",
+        "institution": "Eskişehir Osmangazi Üniversitesi",
+        "startYear": 2025,
+        "endYear": 2027,
+        "ongoing": true,
+        "thesis": "Cam elyaf takviyeli kompozit plakalarda darbe hasarının sonlu elemanlarla modellenmesi"
+      },
+      {
+        "level": "Bachelor",
+        "field": "Makine Mühendisliği",
+        "institution": "Eskişehir Osmangazi Üniversitesi",
+        "startYear": 2020,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Yarı zamanlı tasarım mühendisi",
+        "organization": "Bir savunma sanayii firması",
+        "kind": "Industry",
+        "startYear": 2025,
+        "startMonth": 9,
+        "current": true,
+        "summary": "Mekanik parçaların SolidWorks modellerini hazırlıyor, statik analizlerini yapıyorum."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P08",
+    "fullName": "Selin Doğan",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "İnşaat Mühendisliği",
+    "university": "Kocaeli Üniversitesi",
+    "city": "Kocaeli",
+    "canRelocate": false,
+    "hoursPerWeek": 10,
+    "acceptedModes": [
+      "Hybrid",
+      "OnSite"
+    ],
+    "skills": [
+      "SAP2000",
+      "ETABS",
+      "Deprem mühendisliği",
+      "AutoCAD",
+      "Betonarme tasarım"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Mevcut yapıların deprem performansı üzerine araştırma yapmak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "İnşaat Mühendisliği",
+        "institution": "Kocaeli Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Stajyer",
+        "organization": "Bir yapı denetim firması",
+        "kind": "Industry",
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 8,
+        "current": false,
+        "summary": "Mevcut binaların performans analizi raporlarında ETABS modellerinin hazırlanmasına yardım ettim; sahada hasar fotoğraflarını düzenledim."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Python ile kesit hesap aracı",
+        "summary": "Betonarme kesitlerin moment-eğrilik ilişkisini hesaplayan küçük bir Python betiği yazdım.",
+        "skills": [
+          "Betonarme tasarım"
+        ],
+        "year": 2026
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P09",
+    "fullName": "Ayşe Koç",
+    "stage": "Undergraduate",
+    "status": "Graduate",
+    "department": "Moleküler Biyoloji ve Genetik",
+    "university": "Orta Doğu Teknik Üniversitesi",
+    "city": "Ankara",
+    "canRelocate": false,
+    "hoursPerWeek": 20,
+    "acceptedModes": [
+      "OnSite",
+      "Hybrid"
+    ],
+    "skills": [
+      "PCR",
+      "qPCR",
+      "Hücre kültürü",
+      "Western blot",
+      "Jel elektroforezi",
+      "Mikroskopi"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      }
+    ],
+    "goal": "Kanser biyolojisi alanında laboratuvar deneyimimi artırıp yurt dışında yüksek lisansa başvurmak istiyorum.",
+    "bio": "2026 Haziran'da mezun oldum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Moleküler Biyoloji ve Genetik",
+        "institution": "Orta Doğu Teknik Üniversitesi",
+        "startYear": 2022,
+        "endYear": 2026,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Lisans araştırma öğrencisi",
+        "organization": "ODTÜ Moleküler Biyoloji Laboratuvarı",
+        "kind": "Academic",
+        "startYear": 2025,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 6,
+        "current": false,
+        "summary": "Akciğer kanseri hücre hatlarında ilaç uygulaması sonrası gen ifadesini qPCR ile ölçtüm. Biyogüvenlik kabini kullanımı ve laboratuvar güvenliği eğitimlerini aldım."
+      }
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Biyogüvenlik ve laboratuvar güvenliği eğitimi",
+        "issuer": "ODTÜ",
+        "year": 2025,
+        "skill": null
+      }
+    ]
+  },
+  {
+    "id": "P10",
+    "fullName": "Hande Yılmaz",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Hemşirelik",
+    "university": "Ege Üniversitesi",
+    "city": "İzmir",
+    "canRelocate": false,
+    "hoursPerWeek": 12,
+    "acceptedModes": [
+      "OnSite",
+      "Hybrid"
+    ],
+    "skills": [
+      "Hasta bakımı",
+      "Hasta verisi toplama",
+      "Ölçek uygulama",
+      "SPSS",
+      "Hasta eğitimi"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Yoğun bakım hemşireliği alanında klinik araştırmalara katılmak istiyorum.",
+    "bio": "Son sınıf hemşirelik öğrencisiyim, yoğun bakımda intörnlük yapıyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Hemşirelik",
+        "institution": "Ege Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "İntörn hemşire",
+        "organization": "Bir üniversite hastanesi yoğun bakım ünitesi",
+        "kind": "Other",
+        "startYear": 2026,
+        "startMonth": 9,
+        "current": true,
+        "summary": "Hasta izlemi, bakım planı hazırlama ve ağrı ölçeklerinin uygulanması."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Hemşirelik öğrencilerinde stres düzeyi anketi",
+        "summary": "Ders kapsamında 120 öğrenciye ölçek uyguladım ve SPSS ile analiz ettim.",
+        "skills": [
+          "SPSS",
+          "Ölçek uygulama"
+        ],
+        "year": 2026
+      }
+    ],
+    "certifications": [
+      {
+        "name": "İyi Klinik Uygulamalar temel eğitimi",
+        "issuer": "Bir üniversite klinik araştırmalar birimi",
+        "year": 2026,
+        "skill": "İyi klinik uygulamalar"
+      }
+    ]
+  },
+  {
+    "id": "P11",
+    "fullName": "Kerem Polat",
+    "stage": "PhD",
+    "status": "Student",
+    "department": "Biyoloji",
+    "university": "Atatürk Üniversitesi",
+    "city": "Erzurum",
+    "canRelocate": false,
+    "hoursPerWeek": 10,
+    "acceptedModes": [
+      "Remote"
+    ],
+    "skills": [
+      "R",
+      "Bioconductor",
+      "Linux",
+      "Dizi analizi",
+      "Python",
+      "BLAST"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      }
+    ],
+    "goal": "Mikrobiyal genomik ve biyoinformatik üzerine uzaktan yürütülebilecek projelerde çalışmak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "PhD",
+        "field": "Biyoloji",
+        "institution": "Atatürk Üniversitesi",
+        "startYear": 2024,
+        "ongoing": true,
+        "thesis": "Toprak bakterilerinin tüm genom dizileme verileriyle karşılaştırmalı genomik analizi"
+      },
+      {
+        "level": "Master",
+        "field": "Biyoloji",
+        "institution": "Atatürk Üniversitesi",
+        "startYear": 2021,
+        "endYear": 2024,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Araştırma görevlisi",
+        "organization": "Atatürk Üniversitesi",
+        "kind": "Academic",
+        "startYear": 2022,
+        "startMonth": 3,
+        "current": true,
+        "summary": "Bölüm sunucusunda dizileme verileri için analiz hatları kuruyorum."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P12",
+    "fullName": "Nur Aksoy",
+    "stage": "Masters",
+    "status": "Student",
+    "department": "Sosyoloji",
+    "university": "Gaziantep Üniversitesi",
+    "city": "Gaziantep",
+    "canRelocate": false,
+    "hoursPerWeek": 12,
+    "acceptedModes": [
+      "Hybrid",
+      "OnSite",
+      "Remote"
+    ],
+    "skills": [
+      "Nitel araştırma",
+      "Derinlemesine görüşme",
+      "NVivo",
+      "Odak grup",
+      "Saha çalışması"
+    ],
+    "languages": [
+      {
+        "name": "Arapça",
+        "level": "C1"
+      },
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Göç ve toplumsal cinsiyet üzerine saha araştırmalarında deneyim kazanmak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Master",
+        "field": "Sosyoloji",
+        "institution": "Gaziantep Üniversitesi",
+        "startYear": 2025,
+        "endYear": 2027,
+        "ongoing": true,
+        "thesis": "Kayıt dışı istihdamda göçmen kadınların gündelik deneyimleri"
+      },
+      {
+        "level": "Bachelor",
+        "field": "Sosyoloji",
+        "institution": "Gaziantep Üniversitesi",
+        "startYear": 2021,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Saha araştırmacısı",
+        "organization": "Bir insani yardım derneği",
+        "kind": "Other",
+        "startYear": 2024,
+        "startMonth": 6,
+        "endYear": 2025,
+        "endMonth": 9,
+        "current": false,
+        "summary": "Mülteci hanelerle ihtiyaç analizi görüşmeleri yaptım, Arapça görüşmeleri deşifre ettim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P13",
+    "fullName": "Ece Demir",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Psikoloji",
+    "university": "Boğaziçi Üniversitesi",
+    "city": "İstanbul",
+    "canRelocate": false,
+    "hoursPerWeek": 8,
+    "acceptedModes": [
+      "OnSite",
+      "Hybrid"
+    ],
+    "skills": [
+      "Deney tasarımı",
+      "SPSS",
+      "PsychoPy",
+      "Anket tasarımı",
+      "R"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      }
+    ],
+    "goal": "Bilişsel psikoloji, özellikle dikkat ve bellek üzerine deneysel çalışmalarda yer almak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Psikoloji",
+        "institution": "Boğaziçi Üniversitesi",
+        "startYear": 2024,
+        "endYear": 2028,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Gönüllü araştırma asistanı",
+        "organization": "Bir üniversitenin bilişsel bilim laboratuvarı",
+        "kind": "Academic",
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 6,
+        "current": false,
+        "summary": "Katılımcı toplama ve deney oturumlarını yürütme; Stroop görevinin PsychoPy sürümünü hazırlama."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P14",
+    "fullName": "Ozan Güneş",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "İktisat",
+    "university": "Ankara Üniversitesi",
+    "city": "Ankara",
+    "canRelocate": false,
+    "hoursPerWeek": 8,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Ekonometri",
+      "Stata",
+      "EViews",
+      "Excel",
+      "Zaman serisi analizi"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Emek piyasası ve kamu politikaları üzerine ampirik çalışmalarda araştırma asistanlığı yapmak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "İktisat",
+        "institution": "Ankara Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "Enflasyon ve döviz kuru ilişkisi",
+        "summary": "Ekonometri dersi için VAR modeliyle döviz kurunun enflasyona geçişini EViews'te tahmin ettim.",
+        "skills": [
+          "EViews",
+          "Zaman serisi analizi"
+        ],
+        "year": 2026
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P15",
+    "fullName": "İrem Kurt",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Hukuk",
+    "university": "İstanbul Üniversitesi",
+    "city": "İstanbul",
+    "canRelocate": false,
+    "hoursPerWeek": 8,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Hukuki araştırma",
+      "KVKK",
+      "İçtihat taraması",
+      "Mevzuat analizi",
+      "Lexpera"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      },
+      {
+        "name": "Almanca",
+        "level": "A2"
+      }
+    ],
+    "goal": "Teknoloji hukuku ve veri koruma alanında akademik yazım deneyimi kazanmak istiyorum.",
+    "bio": "Son sınıf hukuk öğrencisiyim, teknoloji hukuku kulübünün başkanıyım.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Hukuk",
+        "institution": "İstanbul Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Stajyer",
+        "organization": "Bir hukuk bürosu",
+        "kind": "Industry",
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 9,
+        "current": false,
+        "summary": "Müvekkil şirketler için KVKK uyum dokümanları ve aydınlatma metinleri hazırlanmasına yardım ettim; GDPR ile farklarını özetledim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P16",
+    "fullName": "Berk Aslan",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Gazetecilik",
+    "university": "Marmara Üniversitesi",
+    "city": "İstanbul",
+    "canRelocate": false,
+    "hoursPerWeek": 10,
+    "acceptedModes": [
+      "Hybrid",
+      "OnSite",
+      "Remote"
+    ],
+    "skills": [
+      "Haber yazımı",
+      "Röportaj",
+      "Video kurgu",
+      "Sosyal medya yönetimi",
+      "Fotoğrafçılık"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Çevre ve iklim haberciliğinde uzmanlaşmak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Gazetecilik",
+        "institution": "Marmara Üniversitesi",
+        "startYear": 2024,
+        "endYear": 2028,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Muhabir",
+        "organization": "Fakültenin öğrenci gazetesi",
+        "kind": "Other",
+        "startYear": 2025,
+        "startMonth": 10,
+        "current": true,
+        "summary": "Kampüs ve şehir haberleri yazıyorum. Yerel seçim sonuçları için Datawrapper ile grafikler hazırladım."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P17",
+    "fullName": "Melis Tan",
+    "stage": "Masters",
+    "status": "Student",
+    "department": "Mimarlık",
+    "university": "Bursa Uludağ Üniversitesi",
+    "city": "Bursa",
+    "canRelocate": false,
+    "hoursPerWeek": 12,
+    "acceptedModes": [
+      "OnSite",
+      "Hybrid"
+    ],
+    "skills": [
+      "AutoCAD",
+      "Revit",
+      "Rölöve",
+      "Restorasyon",
+      "Fotogrametri",
+      "Adobe Photoshop"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Tarihi yapıların belgelenmesi ve korunması üzerine çalışmak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Master",
+        "field": "Mimarlık (Restorasyon)",
+        "institution": "Bursa Uludağ Üniversitesi",
+        "startYear": 2025,
+        "endYear": 2027,
+        "ongoing": true
+      },
+      {
+        "level": "Bachelor",
+        "field": "Mimarlık",
+        "institution": "Bursa Uludağ Üniversitesi",
+        "startYear": 2020,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Mimar",
+        "organization": "Bir restorasyon ofisi",
+        "kind": "Industry",
+        "startYear": 2025,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 6,
+        "current": false,
+        "summary": "Cumalıkızık'taki tescilli konutların rölöve ve restitüsyon çizimlerinde çalıştım."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P18",
+    "fullName": "Gamze Erdem",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Sınıf Öğretmenliği",
+    "university": "Necmettin Erbakan Üniversitesi",
+    "city": "Konya",
+    "canRelocate": false,
+    "hoursPerWeek": 6,
+    "acceptedModes": [
+      "Remote"
+    ],
+    "skills": [
+      "Materyal geliştirme",
+      "Ders planı hazırlama",
+      "Canva",
+      "Eğitim teknolojileri",
+      "Sınıf yönetimi"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "A2"
+      }
+    ],
+    "goal": "Çocukların matematiği sevmesini sağlayacak dijital materyaller üretmek istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Sınıf Öğretmenliği",
+        "institution": "Necmettin Erbakan Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Öğretmenlik uygulaması",
+        "organization": "Bir devlet ilkokulu",
+        "kind": "Other",
+        "startYear": 2026,
+        "startMonth": 9,
+        "current": true,
+        "summary": "4. sınıflarda ders anlatıyor, etkileşimli tahta için etkinlik hazırlıyorum."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Kesirler kutu oyunu",
+        "summary": "Kesirleri öğretmek için kartlarla oynanan ve dijital sürümü Canva'da hazırlanan bir oyun.",
+        "skills": [
+          "Materyal geliştirme",
+          "Canva"
+        ],
+        "year": 2026
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P19",
+    "fullName": "Yusuf Bulut",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Çevre Mühendisliği",
+    "university": "Konya Teknik Üniversitesi",
+    "city": "Konya",
+    "canRelocate": false,
+    "hoursPerWeek": 12,
+    "acceptedModes": [
+      "OnSite",
+      "Hybrid"
+    ],
+    "skills": [
+      "Su ve atık su arıtımı",
+      "Numune hazırlama",
+      "Laboratuvar güvenliği",
+      "Titrasyon",
+      "Atık yönetimi"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Atık su arıtımında düşük maliyetli yöntemler üzerine laboratuvar araştırması yapmak istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Çevre Mühendisliği",
+        "institution": "Konya Teknik Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Stajyer",
+        "organization": "Bir organize sanayi bölgesi atık su arıtma tesisi",
+        "kind": "Industry",
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 8,
+        "current": false,
+        "summary": "Giriş ve çıkış sularında KOİ ve renk ölçümleri yaptım; spektrofotometre ile absorbans ölçümü öğrendim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P20",
+    "fullName": "Arda Şimşek",
+    "stage": "Associate",
+    "status": "Graduate",
+    "department": "Bilgisayar Programcılığı",
+    "university": "İstanbul Üniversitesi-Cerrahpaşa",
+    "city": "İstanbul",
+    "canRelocate": false,
+    "hoursPerWeek": 15,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "HTML / CSS",
+      "JavaScript",
+      "PHP",
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "MySQL"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "A2"
+      }
+    ],
+    "goal": "Mobil uygulama geliştirme alanında portfolyomu güçlendirip lisans tamamlamaya geçmek istiyorum.",
+    "bio": null,
+    "education": [
+      {
+        "level": "Associate",
+        "field": "Bilgisayar Programcılığı",
+        "institution": "İstanbul Üniversitesi-Cerrahpaşa",
+        "startYear": 2023,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Serbest mobil geliştirici",
+        "organization": "Serbest çalışma",
+        "kind": "Industry",
+        "startYear": 2025,
+        "startMonth": 9,
+        "current": true,
+        "summary": "Küçük işletmeler için Flutter ile sipariş ve randevu uygulamaları geliştiriyorum; veriler Firebase'de."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Kampüs ring servisi takip uygulaması",
+        "summary": "Servislerin konumunu haritada gösteren Flutter uygulaması.",
+        "skills": [
+          "Flutter",
+          "Firebase"
+        ],
+        "year": 2025
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P21",
+    "fullName": "Ahmet Yılmaz",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Psikoloji",
+    "university": "Anadolu Devlet Üniversitesi",
+    "city": "Ankara",
+    "canRelocate": true,
+    "hoursPerWeek": 10,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "SPSS",
+      "Anket Tasarımı",
+      "İstatistiksel Analiz"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Yapay zeka ve veri bilimi ekiplerinde kullanıcı davranış analisti olarak deneyim kazanmak.",
+    "bio": "Psikoloji 3. sınıf öğrencisiyim, nicel araştırma yöntemleri ve istatistik üzerine yoğunlaşıyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Psikoloji",
+        "institution": "Anadolu Devlet Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Araştırma Asistanı Stajyeri",
+        "organization": "Psikometri Laboratuvarı",
+        "kind": "Academic",
+        "startYear": 2025,
+        "startMonth": 9,
+        "endYear": 2026,
+        "endMonth": 2,
+        "current": false,
+        "summary": "SPSS ile veri temizleme ve regresyon analizleri yaptım."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Dijital Bağımlılık Analizi",
+        "summary": "500 katılımcı ile yapılan anketi SPSS kullanarak analiz ettim.",
+        "skills": [
+          "SPSS"
+        ],
+        "year": 2025
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P22",
+    "fullName": "Ayşe Kaya",
+    "stage": "Masters",
+    "status": "Student",
+    "department": "Biyoloji",
+    "university": "Ege Bölge Üniversitesi",
+    "city": "İzmir",
+    "canRelocate": false,
+    "hoursPerWeek": 15,
+    "acceptedModes": [
+      "Remote"
+    ],
+    "skills": [],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      }
+    ],
+    "goal": "Biyoenformatik projelerinde PyTorch ve Python kullanarak genom dizilim analizleri yapmak.",
+    "bio": "Yüksek lisans öğrencisiyim, biyolojik verilerin makine öğrenmesiyle işlenmesi üzerine çalışıyorum.",
+    "education": [
+      {
+        "level": "Master",
+        "field": "Biyoloji",
+        "institution": "Ege Bölge Üniversitesi",
+        "startYear": 2024,
+        "endYear": 2026,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "Genom Dizilimi Sınıflandırma",
+        "summary": "PyTorch ve Biopython kütüphanelerini kullanarak DNA dizilerini sınıflandıran derin öğrenme modeli geliştirdim.",
+        "skills": [
+          "PyTorch",
+          "Python",
+          "Biopython"
+        ],
+        "year": 2026
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P23",
+    "fullName": "Mehmet Demir",
+    "stage": "Associate",
+    "status": "Student",
+    "department": "Bilişim Sistemleri Mühendisliği",
+    "university": "Bursa Teknik Meslek Yüksekokulu",
+    "city": "Bursa",
+    "canRelocate": true,
+    "hoursPerWeek": 20,
+    "acceptedModes": [
+      "Remote",
+      "OnSite"
+    ],
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vue.js"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "A2"
+      }
+    ],
+    "goal": "Ön yüz geliştirici olarak Vue.js odaklı projelerde yer almak.",
+    "bio": "Ön lisans son sınıf öğrencisiyim, modern web teknolojileriyle ilgileniyorum.",
+    "education": [
+      {
+        "level": "Associate",
+        "field": "Bilişim Sistemleri Mühendisliği",
+        "institution": "Bursa Teknik Meslek Yüksekokulu",
+        "startYear": 2024,
+        "endYear": 2026,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Web Arayüz Stajyeri",
+        "organization": "Bursa Dijital Ajans",
+        "kind": "Industry",
+        "startYear": 2025,
+        "startMonth": 6,
+        "endYear": 2025,
+        "endMonth": 8,
+        "current": false,
+        "summary": "Vue.js bileşenleri üreterek müşteri web sitelerinin ön yüzünü geliştirdim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P24",
+    "fullName": "Fatma Şahin",
+    "stage": "PhD",
+    "status": "Student",
+    "department": "Fizik",
+    "university": "Eskişehir Bilim Üniversitesi",
+    "city": "Eskişehir",
+    "canRelocate": false,
+    "hoursPerWeek": 6,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "MATLAB",
+      "Kuantum Hesaplama",
+      "C++"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C2"
+      },
+      {
+        "name": "Almanca",
+        "level": "B1"
+      }
+    ],
+    "goal": "Kuantum simülasyonları ve kuantum algoritmaları üzerine akademik veya endüstriyel araştırmalara katkı sağlamak.",
+    "bio": "Fizik doktora öğrencisiyim, yoğun madde fiziği ve kuantum bilgi teorisi üzerine araştırmalar yapıyorum.",
+    "education": [
+      {
+        "level": "PhD",
+        "field": "Fizik",
+        "institution": "Eskişehir Bilim Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Araştırma Görevlisi",
+        "organization": "Fizik Bölümü",
+        "kind": "Academic",
+        "startYear": 2023,
+        "startMonth": 9,
+        "endYear": 2026,
+        "endMonth": 1,
+        "current": true,
+        "summary": "MATLAB ile kuantum sistemlerin zaman evrimini modelleyen algoritmalar yazdım."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P25",
+    "fullName": "Emre Çelik",
+    "stage": "Undergraduate",
+    "status": "Graduate",
+    "department": "Makine Mühendisliği",
+    "university": "Kocaeli Sanayi Üniversitesi",
+    "city": "Kocaeli",
+    "canRelocate": true,
+    "hoursPerWeek": 25,
+    "acceptedModes": [
+      "OnSite",
+      "Hybrid"
+    ],
+    "skills": [
+      "SolidWorks",
+      "ANSYS",
+      "CAD/CAM"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Otomotiv veya imalat sektöründe mekanik tasarım mühendisi olarak rol almak.",
+    "bio": "Makine mühendisliği mezunuyum. Sonlu elemanlar analizi ve katı modelleme konularında deneyimliyim.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Makine Mühendisliği",
+        "institution": "Kocaeli Sanayi Üniversitesi",
+        "startYear": 2021,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Tasarım Mühendisi Adayı",
+        "organization": "OtoParça İmalat A.Ş.",
+        "kind": "Industry",
+        "startYear": 2025,
+        "startMonth": 2,
+        "endYear": 2025,
+        "endMonth": 9,
+        "current": false,
+        "summary": "SolidWorks ile mekanik aksam çizimleri yaptım, ANSYS ile gerilme analizleri gerçekleştirdim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P26",
+    "fullName": "Zeynep Yıldız",
+    "stage": "Masters",
+    "status": "Graduate",
+    "department": "Hemşirelik",
+    "university": "Akdeniz Sağlık Üniversitesi",
+    "city": "Antalya",
+    "canRelocate": false,
+    "hoursPerWeek": 12,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Hasta Bakımı",
+      "Klinik Araştırma",
+      "Epidemiyoloji"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Sağlık yönetimi ve klinik araştırma projelerinde danışmanlık yapmak.",
+    "bio": "Hemşirelikte yüksek lisansımı tamamladım. Sağlık araştırmaları ve saha verisi toplama deneyimim var.",
+    "education": [
+      {
+        "level": "Master",
+        "field": "Hemşirelik",
+        "institution": "Akdeniz Sağlık Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Klinik Araştırma Hemşiresi",
+        "organization": "Özel Akdeniz Hastanesi",
+        "kind": "Industry",
+        "startYear": 2024,
+        "startMonth": 1,
+        "endYear": 2025,
+        "endMonth": 12,
+        "current": false,
+        "summary": "Klinik ilaç araştırmalarında hasta takibi ve veri kayıt süreçlerini yönettim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P27",
+    "fullName": "Can Öztürk",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Yapay Zeka ve Veri Mühendisliği",
+    "university": "İstanbul Teknik Kampüsü",
+    "city": "İstanbul",
+    "canRelocate": false,
+    "hoursPerWeek": 18,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "TensorFlow",
+      "Scikit-learn",
+      "Python",
+      "SQL"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      }
+    ],
+    "goal": "TensorFlow kullanarak doğal dil işleme ve tabular veri analizi projelerinde çalışmak.",
+    "bio": "3. sınıf Yapay Zeka ve Veri Mühendisliği öğrencisiyim. TensorFlow framework'ü ile makine öğrenmesi modelleri geliştiriyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Yapay Zeka ve Veri Mühendisliği",
+        "institution": "İstanbul Teknik Kampüsü",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "Müşteri Kayıp Riski Tahmini",
+        "summary": "TensorFlow ve Scikit-learn ile bankacılık ver seti üzerinde %88 doğrulukla çalışan tahmin modeli kurdum.",
+        "skills": [
+          "TensorFlow",
+          "Python"
+        ],
+        "year": 2025
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P28",
+    "fullName": "Burcu Aydın",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Mimarlık",
+    "university": "Konya Selçuk Üniversitesi",
+    "city": "Konya",
+    "canRelocate": true,
+    "hoursPerWeek": 14,
+    "acceptedModes": [
+      "Hybrid",
+      "OnSite"
+    ],
+    "skills": [
+      "Revit",
+      "Rhino",
+      "Grasshopper",
+      "Photoshop"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Parametrik tasarım ve sürdürülebilir mimari projelerinde görselleştirme ve modelleme uzmanı olarak yer almak.",
+    "bio": "Mimarlık 4. sınıf öğrencisiyim. Parametrik modelleme araçlarıyla ilgileniyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Mimarlık",
+        "institution": "Konya Selçuk Üniversitesi",
+        "startYear": 2022,
+        "endYear": 2026,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Mimar Stajyeri",
+        "organization": "Tasarım Mimarlık Ofisi",
+        "kind": "Industry",
+        "startYear": 2025,
+        "startMonth": 6,
+        "endYear": 2025,
+        "endMonth": 8,
+        "current": false,
+        "summary": "Revit ortamında 3D bina modelleri ve ruhsat projeleri çizdim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P29",
+    "fullName": "Oğuzhan Özdemir",
+    "stage": "PhD",
+    "status": "Graduate",
+    "department": "Tarih",
+    "university": "Erzurum Atatürk Üniversitesi",
+    "city": "Erzurum",
+    "canRelocate": true,
+    "hoursPerWeek": 8,
+    "acceptedModes": [
+      "Remote"
+    ],
+    "skills": [],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      },
+      {
+        "name": "Arapça",
+        "level": "B1"
+      }
+    ],
+    "goal": "Tarihi arşiv belgelerinin OCR ve dijital beşeri bilimler araçlarıyla analizi projelerinde koordinatörlük yapmak.",
+    "bio": "Tarih doktora mezunuyum. Dijital arşivcilik ve Osmanlı paleografyası uzmanlık alanımdır.",
+    "education": [
+      {
+        "level": "PhD",
+        "field": "Tarih",
+        "institution": "Erzurum Atatürk Üniversitesi",
+        "startYear": 2019,
+        "endYear": 2024,
+        "ongoing": false
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "Dijital Osmanlı Arşivi Tarama Projesi",
+        "summary": "Osmanlıca el yazması belgeleri dijitalleştirip Transkribus yazılımı ile metne dönüştürdüm.",
+        "skills": [
+          "Osmanlı Türkçesi",
+          "Transkribus",
+          "Dijital Arşivcilik"
+        ],
+        "year": 2024
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P30",
+    "fullName": "Elif Aslan",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Okul Öncesi Öğretmenliği",
+    "university": "Gaziantep Üniversitesi",
+    "city": "Gaziantep",
+    "canRelocate": false,
+    "hoursPerWeek": 10,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Çocuk Psikolojisi",
+      "Eğitsel Oyun Tasarımı",
+      "Materyal Geliştirme"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "A2"
+      }
+    ],
+    "goal": "Çocuklar için eğitici dijital oyunlar ve mobil uygulamalar için içerik yazarı ve pedagojik danışman olmak.",
+    "bio": "Okul öncesi öğretmenliği son sınıf öğrencisiyim. Dijital eğitici içerik geliştirme ile ilgileniyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Okul Öncesi Öğretmenliği",
+        "institution": "Gaziantep Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P31",
+    "fullName": "Mustafa Kılıç",
+    "stage": "Associate",
+    "status": "Graduate",
+    "department": "Turizm İşletmeciliği",
+    "university": "Karadeniz Teknik Meslek Yüksekokulu",
+    "city": "Trabzon",
+    "canRelocate": true,
+    "hoursPerWeek": 30,
+    "acceptedModes": [
+      "OnSite"
+    ],
+    "skills": [
+      "Ön Büro Yönetimi",
+      "Fidelio",
+      "Müşteri İlişkileri"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      },
+      {
+        "name": "Rusça",
+        "level": "B1"
+      }
+    ],
+    "goal": "Otel operasyonları ve turizm yönetiminde tam zamanlı sorumluluk üstlenmek.",
+    "bio": "Turizm işletmeciliği mezunuyum. Otel otomasyon sistemleri ve operasyon yönetiminde 2 yıl deneyimim var.",
+    "education": [
+      {
+        "level": "Associate",
+        "field": "Turizm İşletmeciliği",
+        "institution": "Karadeniz Teknik Meslek Yüksekokulu",
+        "startYear": 2022,
+        "endYear": 2024,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Resepsiyon Görevlisi",
+        "organization": "Trabzon Sahil Otel",
+        "kind": "Industry",
+        "startYear": 2024,
+        "startMonth": 5,
+        "endYear": 2025,
+        "endMonth": 10,
+        "current": false,
+        "summary": "Fidelio programı ile müşteri giriş-çıkış ve rezervasyon süreçlerini yönettim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P32",
+    "fullName": "Merve Koca",
+    "stage": "Masters",
+    "status": "Student",
+    "department": "Kimya Mühendisliği",
+    "university": "Samsun 19 Mayıs Üniversitesi",
+    "city": "Samsun",
+    "canRelocate": false,
+    "hoursPerWeek": 16,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Aspen Plus",
+      "Proje Yönetimi",
+      "Kimyasal Proses Tasarımı"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      }
+    ],
+    "goal": "Yenilenebilir enerji ve biyokütle dönüşüm proseslerinin Aspen Plus ile simülasyonu üzerine çalışmak.",
+    "bio": "Kimya Mühendisliği yüksek lisans öğrencisiyim. Proses simülasyonu ve polimer kimyası ana odak alanımdır.",
+    "education": [
+      {
+        "level": "Master",
+        "field": "Kimya Mühendisliği",
+        "institution": "Samsun 19 Mayıs Üniversitesi",
+        "startYear": 2024,
+        "endYear": 2026,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "Biyoetanol Proses Modellemesi",
+        "summary": "Aspen Plus ortamında mısır nişastasından biyoetanol üretim prosesinin kütle ve enerji denkliğini simüle ettim.",
+        "skills": [
+          "Aspen Plus"
+        ],
+        "year": 2025
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P33",
+    "fullName": "Kaan Erdoğan",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Uluslararası İlişkiler",
+    "university": "Çukurova Üniversitesi",
+    "city": "Adana",
+    "canRelocate": true,
+    "hoursPerWeek": 12,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Politika Analizi",
+      "Raporlama",
+      "Stratejik Planlama"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      },
+      {
+        "name": "Fransızca",
+        "level": "B1"
+      }
+    ],
+    "goal": "Sivil toplum kuruluşlarında proje yazımı ve uluslararası fon yönetimi süreçlerinde yer almak.",
+    "bio": "Uluslararası İlişkiler 3. sınıf öğrencisiyim. AB projeleri ve küresel politika analizleri ile ilgileniyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Uluslararası İlişkiler",
+        "institution": "Çukurova Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Proje Asistanı",
+        "organization": "Bölgesel Kalkınma Derneği",
+        "kind": "Other",
+        "startYear": 2025,
+        "startMonth": 2,
+        "endYear": 2025,
+        "endMonth": 11,
+        "current": false,
+        "summary": "Erasmus+ proje başvuruları için mantıksal çerçeve matrisi hazırladım."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P34",
+    "fullName": "Büşra Koç",
+    "stage": "Undergraduate",
+    "status": "Graduate",
+    "department": "Beslenme ve Diyetetik",
+    "university": "Kayseri Erciyes Üniversitesi",
+    "city": "Kayseri",
+    "canRelocate": false,
+    "hoursPerWeek": 22,
+    "acceptedModes": [
+      "Hybrid",
+      "OnSite"
+    ],
+    "skills": [
+      "Diyet Planlama",
+      "Klinik Beslenme",
+      "Nutrisyonel Analiz"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Sporcu beslenmesi ve kurumsal beslenme danışmanlığı alanında deneyim kazanmak.",
+    "bio": "Beslenme ve Diyetetik mezunuyum. Klinik stajlarımı tamamladım, toplu beslenme sistemleri üzerine çalıştım.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Beslenme ve Diyetetik",
+        "institution": "Kayseri Erciyes Üniversitesi",
+        "startYear": 2021,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Stajyer Diyetisyen",
+        "organization": "Erciyes Üniversite Hastanesi",
+        "kind": "Academic",
+        "startYear": 2024,
+        "startMonth": 9,
+        "endYear": 2025,
+        "endMonth": 6,
+        "current": false,
+        "summary": "Yatan hastalara özel nutrisyonel destek ve menü planlaması yaptım."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P35",
+    "fullName": "Kerem Güneş",
+    "stage": "Masters",
+    "status": "Graduate",
+    "department": "Grafik Tasarım",
+    "university": "Sakarya Uygulamalı Bilimler Üniversitesi",
+    "city": "Sakarya",
+    "canRelocate": true,
+    "hoursPerWeek": 20,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Adobe Illustrator",
+      "Figma",
+      "UI/UX Tasarımı"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Mobil ve web uygulamalarında UI/UX tasarım lideri olarak ürün geliştirme süreçlerini yönlendirmek.",
+    "bio": "Grafik Tasarım yüksek lisans mezunuyum. Kullanıcı arayüzü ve dijital marka kimliği oluşturma konularında uzmanım.",
+    "education": [
+      {
+        "level": "Master",
+        "field": "Grafik Tasarım",
+        "institution": "Sakarya Uygulamalı Bilimler Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2025,
+        "ongoing": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "UI Tasarımcısı",
+        "organization": "Yazılım Evi A.Ş.",
+        "kind": "Industry",
+        "startYear": 2024,
+        "startMonth": 3,
+        "endYear": 2025,
+        "endMonth": 8,
+        "current": false,
+        "summary": "Figma kullanarak SaaS platformlarının arayüz tasarım sistemlerini ve tel kafes (wireframe) çizimlerini hazırladım."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P36",
+    "fullName": "Gizem Tekin",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Eczacılık",
+    "university": "Tekirdağ Namık Kemal Üniversitesi",
+    "city": "Tekirdağ",
+    "canRelocate": false,
+    "hoursPerWeek": 5,
+    "acceptedModes": [
+      "Remote"
+    ],
+    "skills": [],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "C1"
+      }
+    ],
+    "goal": "Klinik ilaç araştırmalarında literatür taraması ve farmakovijilans raporlaması yapmak.",
+    "bio": "Eczacılık 4. sınıf öğrencisiyim. Farmakoloji ve klinik ilaç denemeleri süreçlerine ilgi duyuyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Eczacılık",
+        "institution": "Tekirdağ Namık Kemal Üniversitesi",
+        "startYear": 2022,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "İlaç Etkileşim Veritabanı Taraması",
+        "summary": "Antikoagülan ilaçların diğer etken maddelerle etkileşimlerini derleyen bir literatür analizi raporu hazırladım.",
+        "skills": [
+          "Farmakoloji",
+          "Literatür Taraması"
+        ],
+        "year": 2025
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P37",
+    "fullName": "Serkan Bulut",
+    "stage": "PhD",
+    "status": "Student",
+    "department": "Elektrik-Elektronik Mühendisliği",
+    "university": "Manisa Celal Bayar Üniversitesi",
+    "city": "Manisa",
+    "canRelocate": true,
+    "hoursPerWeek": 15,
+    "acceptedModes": [
+      "Hybrid",
+      "OnSite"
+    ],
+    "skills": [
+      "Verilog",
+      "FPGA",
+      "Embedded C",
+      "STM32"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Gömülü sistemler ve FPGA tabanlı sayısal tasarım projelerinde uzman mühendis olarak yer almak.",
+    "bio": "Elektrik-Elektronik Mühendisliği doktora öğrencisiyim. Gömülü yazılım ve sayısal devre tasarımı konularına odaklanıyorum.",
+    "education": [
+      {
+        "level": "PhD",
+        "field": "Elektrik-Elektronik Mühendisliği",
+        "institution": "Manisa Celal Bayar Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Gömülü Sistemler Stajyeri",
+        "organization": "Elektronik Sanayi Ticaret",
+        "kind": "Industry",
+        "startYear": 2024,
+        "startMonth": 6,
+        "endYear": 2024,
+        "endMonth": 9,
+        "current": false,
+        "summary": "STM32 mikrodenetleyiciler için C diliyle sürücü yazılımları ve CAN-bus haberleşme protokolü geliştirdim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P38",
+    "fullName": "Hazal Yalçın",
+    "stage": "Undergraduate",
+    "status": "Student",
+    "department": "Sosyoloji",
+    "university": "Pamukkale Üniversitesi",
+    "city": "Denizli",
+    "canRelocate": false,
+    "hoursPerWeek": 9,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid"
+    ],
+    "skills": [
+      "Nvivo",
+      "Nitel Araştırma",
+      "Saha Çalışması"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Pazar araştırması ve sosyal etki analizi projelerinde saha araştırmacısı olarak rol almak.",
+    "bio": "Sosyoloji 3. sınıf öğrencisiyim. Nitel veri analizi ve derinlemesine mülakat teknikleri üzerine pratik yapıyorum.",
+    "education": [
+      {
+        "level": "Bachelor",
+        "field": "Sosyoloji",
+        "institution": "Pamukkale Üniversitesi",
+        "startYear": 2023,
+        "endYear": 2027,
+        "ongoing": true
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "Kentsel Dönüşümün Sosyal Etkileri",
+        "summary": "Nvivo kullanarak 25 katılımcı mülakatını kodladım ve tematik analiz raporu sundum.",
+        "skills": [
+          "Nvivo",
+          "Nitel Araştırma"
+        ],
+        "year": 2025
+      }
+    ],
+    "certifications": []
+  },
+  {
+    "id": "P39",
+    "fullName": "Barış Avcı",
+    "stage": "Associate",
+    "status": "Student",
+    "department": "Yönetim Bilişim Sistemleri",
+    "university": "Malatya İnönü Üniversitesi",
+    "city": "Malatya",
+    "canRelocate": true,
+    "hoursPerWeek": 28,
+    "acceptedModes": [
+      "Remote",
+      "Hybrid",
+      "OnSite"
+    ],
+    "skills": [
+      "SQL Server",
+      "Power BI",
+      "İş Analizi"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B1"
+      }
+    ],
+    "goal": "Veri tabanı yönetimi ve iş zekası raporlaması süreçlerinde junior iş analisti olmak.",
+    "bio": "Yönetim Bilişim Sistemleri ön lisans öğrencisiyim. Veri ambarı ve Power BI ile panolar (dashboard) oluşturuyorum.",
+    "education": [
+      {
+        "level": "Associate",
+        "field": "Yönetim Bilişim Sistemleri",
+        "institution": "Malatya İnönü Üniversitesi",
+        "startYear": 2024,
+        "endYear": 2026,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Veri Analiz Stajyeri",
+        "organization": "Malatya Lojistik Firması",
+        "kind": "Industry",
+        "startYear": 2025,
+        "startMonth": 7,
+        "endYear": 2025,
+        "endMonth": 9,
+        "current": false,
+        "summary": "SQL queries yazarak satış verilerini çektim ve Power BI üzerinde görsel panolar tasarladım."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  {
+    "id": "P40",
+    "fullName": "Tuğba Arıkan",
+    "stage": "Masters",
+    "status": "Student",
+    "department": "Moleküler Biyoloji ve Genetik",
+    "university": "Diyarbakır Dicle Üniversitesi",
+    "city": "Diyarbakır",
+    "canRelocate": false,
+    "hoursPerWeek": 11,
+    "acceptedModes": [
+      "OnSite"
+    ],
+    "skills": [
+      "PCR",
+      "Jel Elektroforezi",
+      "Hücre Kültürü"
+    ],
+    "languages": [
+      {
+        "name": "İngilizce",
+        "level": "B2"
+      }
+    ],
+    "goal": "Kanser biyolojisi araştırmalarında laboratuvar teknikleri ve gen ekspresyon analizlerinde çalışmak.",
+    "bio": "Moleküler Biyoloji ve Genetik yüksek lisans öğrencisiyim. Islak laboratuvar deneyimi ve genetik analiz becerilerim var.",
+    "education": [
+      {
+        "level": "Master",
+        "field": "Moleküler Biyoloji ve Genetik",
+        "institution": "Diyarbakır Dicle Üniversitesi",
+        "startYear": 2024,
+        "endYear": 2026,
+        "ongoing": true
+      }
+    ],
+    "experience": [
+      {
+        "title": "Laboratuvar Araştırmacısı",
+        "organization": "Dicle Genetik Laboratuvarı",
+        "kind": "Academic",
+        "startYear": 2025,
+        "startMonth": 1,
+        "endYear": 2025,
+        "endMonth": 12,
+        "current": true,
+        "summary": "Real-Time PCR ve Western Blot analizleri gerçekleştirdim."
+      }
+    ],
+    "projects": [],
+    "certifications": []
+  }
+]

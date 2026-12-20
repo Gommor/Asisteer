@@ -1,0 +1,45 @@
+ÖĞRENCİ PROFİLİ
+Arda Gökalp — Lisans öğrencisi, Mekatronik Mühendisliği (Bursa Teknik Üniversitesi)
+Şehir: Bursa · Haftada 14 saat · Çalışma şekli: Uzaktan, Hibrit, Yerinde
+Beceriler: ROS, Python, C++, Lidar, Gazebo
+Diller: İngilizce B2
+Hedef: Otonom mobil robotlar ve SLAM üzerine uygulamalı bir araştırma projesinde çalışmak istiyorum.
+Tanıtım: Mekatronik mühendisliği 3. sınıf öğrencisiyim; üniversitenin robotik takımında yazılım sorumlusuyum.
+Eğitim: Lisans, Mekatronik Mühendisliği, Bursa Teknik Üniversitesi (2024 – devam)
+Deneyim: Yazılım sorumlusu, Üniversite otonom robot takımı (3/2025 – halen): Takımın yarışma robotunda ROS 2 ile navigasyon yığınını kurdum, lidar verisiyle engel kaçınma geliştirdim.
+Proje: Diferansiyel sürüşlü robotta haritalama (2026): Gazebo simülasyonunda ve gerçek robotta gmapping ile kapalı alan haritası çıkardım.
+Proje: Çizgi izleyen robot (2025): PID kontrolcüyü C++ ile yazıp parametrelerini deneysel olarak ayarladım.
+
+İLANLAR
+
+[E84]
+Giyilebilir dış iskelet için EMG tabanlı niyet tahmini
+Çalışma şekli: Uzaktan · Haftada 10 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: EMG sinyal işleme (Gerekli); Biyomekanik (Gerekli); Python (Gerekli); C++ (Tercih edilen)
+Açıklama: Diz destek dış iskeletinde kullanıcının hareket niyetini EMG sinyallerinden tahmin eden bir algoritma geliştiriyoruz. Öğrenci açık veri kümelerinde öznitelik çıkarımı yapacak, sınıflandırıcıları karşılaştıracak ve sonuçları raporlayacak. Tamamen uzaktan yürütülür.
+
+[E83]
+Fabrika içi otonom yönlendirmeli araç için hız kontrolü ve PLC entegrasyonu
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: CODESYS (Gerekli); Webots (Gerekli); Modbus (Tercih edilen); Scilab/Xcos (Tercih edilen)
+Açıklama: Üretim hattında malzeme taşıyan otonom yönlendirmeli bir aracın hız kontrolünü ve hat PLC'leriyle haberleşmesini geliştiriyoruz. Araç davranışı Webots ile simüle edilmekte, kontrol yazılımı CODESYS üzerinde çalışmaktadır. Öğrenci simülasyon senaryolarını ve haberleşme yazılımını geliştirecek.
+
+[E82]
+Elektro-hidrolik servo eyleyicide konum kontrolü
+Çalışma şekli: Hibrit · Konum: Kocaeli (İzmit) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: Kontrol teorisi (Gerekli); MATLAB/Simulink (Gerekli); Hidrolik sistemler (Gerekli); Sistem tanılama (Tercih edilen)
+Açıklama: Bir elektro-hidrolik servo eyleyicinin konum kontrolü için doğrusal olmayan kontrolcüler tasarlıyoruz. Öğrenci sistem modelini çıkaracak, kontrolcüleri Simulink'te tasarlayacak ve deney düzeneğinde doğrulayacak. Haftada bir gün laboratuvarda çalışılır.
+
+[E81]
+Tarım robotunda kamera tabanlı sıra takibi
+Çalışma şekli: Uzaktan · Konum: Bursa · Haftada 12 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: ROS (Gerekli); Python (Gerekli); Bilgisayarlı görü (Gerekli); OpenCV (Tercih edilen)
+Açıklama: Sera içinde bitki sıraları arasında ilerleyen bir mobil robotun kamera görüntüleriyle sırayı takip etmesini sağlıyoruz. Öğrenci görüntüden sıra çizgisini çıkaran algoritmayı geliştirecek ve robotun navigasyon yığınına entegre edecek. Testler simülasyonda yapılır, saha denemeleri ekip tarafından yürütülür.

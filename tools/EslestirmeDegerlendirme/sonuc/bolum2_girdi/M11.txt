@@ -1,0 +1,36 @@
+ÖĞRENCİ PROFİLİ
+Onur Başaran — Lisans öğrencisi, Kimya Mühendisliği (Ankara Üniversitesi)
+Şehir: Ankara · Haftada 12 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: Kütle ve enerji denklikleri, Excel, MATLAB
+Diller: İngilizce B2
+Hedef: Kimyasal proses tasarımı ve simülasyonu konusunda bir araştırma projesinde deneyim kazanmak istiyorum.
+Tanıtım: Kimya mühendisliği 4. sınıf öğrencisiyim; proses tasarımı ve enerji verimliliğiyle ilgileniyorum.
+Eğitim: Lisans, Kimya Mühendisliği, Ankara Üniversitesi (2023 – devam)
+Deneyim: Proses stajyeri, Bir rafineri (7/2026 – 8/2026): Damıtma kolonunun Aspen Plus modelinde besleme koşullarına duyarlılık analizi yaptım ve ısı değiştirici ağının enerji tüketimini inceledim.
+Proje: Metanol üretim tesisi ön tasarımı (2026): Tasarım dersi projesinde reaktör ve ayırma birimlerinin kütle-enerji denkliklerini çıkardım, ekipman boyutlandırmasını yaptım.
+
+İLANLAR
+
+[E76]
+Laktik asit fermantasyonunun kinetik modellenmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Kimya Mühendisliği
+Gereksinimler: Reaksiyon kinetiği (Gerekli); MATLAB (Gerekli); Biyoproses mühendisliği (Tercih edilen); Excel (Tercih edilen)
+Açıklama: Gıda atıklarından laktik asit üretimi için kesikli fermantasyon deneylerinin verileriyle kinetik model geliştiriyoruz. Öğrenci model parametrelerini kestirecek, farklı substrat derişimlerinde verimi karşılaştıracak ve sonuçları raporlayacak. Deney verileri hazırdır, çalışma uzaktan yürütülür.
+
+[E75]
+Membranla CO2 ayırma ünitesinin proses modellemesi
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Kimya Mühendisliği
+Gereksinimler: gPROMS (Gerekli); Python (Gerekli); COMSOL Multiphysics (Tercih edilen); Gaz ayırma (Tercih edilen)
+Açıklama: Biyogaz zenginleştirme için çok kademeli membran gaz ayırma ünitesinin proses modelini kuruyoruz. Membran modülleri gPROMS ile modellenmekte, sonuçlar Python ile işlenmekte, akış dağılımı COMSOL ile incelenmektedir. Öğrenci kademe düzenlerini karşılaştıracak ve enerji tüketimini hesaplayacak.
+
+[E74]
+Yeşil hidrojen üretim tesisinin tekno-ekonomik analizi
+Çalışma şekli: Uzaktan · Konum: Ankara · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Kimya Mühendisliği
+Gereksinimler: Kütle ve enerji denklikleri (Gerekli); Aspen HYSYS (Gerekli); Tekno-ekonomik analiz (Gerekli); Excel (Tercih edilen)
+Açıklama: Rüzgâr enerjisiyle çalışan bir PEM elektroliz tesisinin proses tasarımını ve maliyet analizini yapıyoruz. Öğrenci tesisin kütle ve enerji denkliklerini çıkaracak, Aspen HYSYS modelini kuracak ve birim hidrojen maliyetini hesaplayacak. Çalışma uzaktan yürütülür.

@@ -1,0 +1,85 @@
+ÖĞRENCİ PROFİLİ
+Hakan Severcan — Yüksek lisans öğrencisi, Mekatronik Mühendisliği (Kocaeli Üniversitesi)
+Şehir: Kocaeli · Haftada 12 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: Kontrol teorisi, MATLAB/Simulink
+Diller: İngilizce B2
+Hedef: Endüstriyel otomasyon ve kontrol sistemleri alanında tezime katkı sağlayacak bir projede çalışmak istiyorum.
+Tanıtım: Mekatronik yüksek lisans öğrencisiyim; aynı zamanda bir otomasyon firmasında yarı zamanlı çalışıyorum.
+Eğitim: Lisans, Mekatronik Mühendisliği, Kocaeli Üniversitesi (2018 – 2023)
+Eğitim: Yüksek lisans, Mekatronik Mühendisliği, Kocaeli Üniversitesi (2024 – devam); tez: Elektro-pnömatik konumlandırma sistemlerinde kayan kipli kontrol
+Deneyim: Otomasyon mühendisi (yarı zamanlı), Bir endüstriyel otomasyon firması (9/2023 – halen): Siemens S7-1500 PLC'ler için TIA Portal'da program yazıyor, WinCC ile SCADA ekranları hazırlıyor ve pnömatik dolum hatlarını devreye alıyorum.
+Proje: Pnömatik silindirde konum kontrolü (2025): Oransal valfli düzenekte PID ve kayan kipli kontrolcüleri Simulink'te tasarlayıp deney düzeneğinde karşılaştırdım.
+
+İLANLAR
+
+[E50]
+Yerleşke için yaşam döngüsü değerlendirmesi ve karbon ayak izi hesabı
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Yaşam döngüsü değerlendirmesi (Gerekli); Excel (Gerekli); SimaPro (Tercih edilen); Sürdürülebilirlik raporlama (Tercih edilen)
+Açıklama: Üniversitenin yıllık karbon ayak izini kapsam 1-2-3 ayrımıyla hesaplayıp yemekhane ve ulaşım hizmetleri için yaşam döngüsü değerlendirmesi yapacağız. Öğrenci veri toplama, hesaplama tablolarının hazırlanması ve sürdürülebilirlik raporunun yazımında görev alacak. Veri toplama günleri yerleşkede, kalan çalışma uzaktan yapılır.
+
+[E51]
+Teknoloji transfer ofisi için ürün fikri doğrulama ve pazar analizi
+Çalışma şekli: Uzaktan · Haftada 6 saat · 8 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Pazar araştırması (Gerekli); Sunum hazırlama (Gerekli); Proje yönetimi (Tercih edilen); İş modeli kanvası (Tercih edilen)
+Açıklama: Akademisyenlerin patent başvurusu yaptığı buluşların ticarileşme potansiyelini değerlendirmek için pazar ve rakip analizleri yapacağız. Öğrenci müşteri görüşmeleri planlayacak, iş modeli kanvası hazırlayacak ve yatırımcı sunumlarına katkı verecek. Çalışma uzaktan yürütülür.
+
+[E32]
+Model öngörülü kontrol ile insansız hava aracı yörünge takibi
+Çalışma şekli: Uzaktan · Haftada 15 saat · 20 hafta
+Aday düzeyi: Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: Kontrol teorisi (Gerekli); Model öngörülü kontrol (MPC) (Gerekli); MATLAB/Simulink (Gerekli); Sistem tanılama (Tercih edilen); Gömülü C (Tercih edilen); PX4 (Tercih edilen)
+Açıklama: Rüzgar bozucuları altında çok rotorlu insansız hava araçlarının yörünge takibi için doğrusal olmayan model öngörülü kontrolcüler geliştireceğiz. Öğrenci sistem modelleme, kontrolcü tasarımı ve PX4 tabanlı benzetim ortamında doğrulamadan sorumlu olacak.
+
+[E49]
+Üniversite yerleşkesi enerji tüketim verilerinin analizi ve görselleştirilmesi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Veri analizi (Gerekli); Power BI (Tercih edilen); İstatistik (Tercih edilen)
+Açıklama: Yerleşkedeki binaların akıllı sayaç verilerini analiz ederek tüketim örüntülerini ve tasarruf fırsatlarını ortaya çıkaracağız. Öğrenci veri temizleme, istatistiksel analiz ve yöneticiler için etkileşimli bir pano hazırlanmasında görev alacak. Çalışma uzaktan yürütülür.
+
+[E29]
+Kapalı ortam mobil robotunda ROS 2 ile SLAM ve otonom navigasyon
+Çalışma şekli: Hibrit · Konum: Bursa (Yıldırım) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: ROS (Gerekli); Python (Gerekli); SLAM (Tercih edilen); Lidar (Tercih edilen); C++ (Tercih edilen)
+Açıklama: Depo ortamında çalışacak bir mobil robot için lidar ve kamera tabanlı SLAM ile otonom navigasyon yığını geliştireceğiz. Öğrenci ROS 2 düğümlerinin yazılması, simülasyon testleri ve gerçek robot denemelerinde görev alacak. Robot denemeleri laboratuvarda, yazılım geliştirme uzaktan yapılabilir.
+
+[E52]
+Araştırma laboratuvarları için İngilizce teknik dokümantasyon hazırlama
+Çalışma şekli: Uzaktan · Haftada 6 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Teknik yazım (Gerekli); İngilizce (Gerekli); LaTeX (Tercih edilen); Kaynak yönetimi (Zotero) (Tercih edilen)
+Açıklama: Fakültemizdeki araştırma laboratuvarlarının cihaz kullanım kılavuzlarını ve standart çalışma prosedürlerini İngilizce olarak yeniden yazıyoruz. Öğrenci laboratuvar sorumlularıyla görüşerek içerikleri derleyecek, LaTeX şablonlarıyla belgeleri düzenleyecek. Çalışma uzaktan yürütülür.
+
+[E41]
+Elektrikli araç tahrik sistemleri için motor sürücü test düzeneği
+Çalışma şekli: Hibrit · Konum: Bursa (Nilüfer) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği, Makine Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Elektrik motorları (Gerekli); MATLAB/Simulink (Gerekli); Güç elektroniği (Tercih edilen); LabVIEW (Tercih edilen); SolidWorks (Tercih edilen)
+Açıklama: Elektrikli hafif ticari araçlar için geliştirilen sürekli mıknatıslı senkron motorun sürücüsünü test edecek bir dinamometre düzeneği kuruyoruz. Öğrenci düzeneğin mekanik tasarımı, motor ve sürücü modellemesi ya da veri toplama yazılımı alanlarından birinde görev alacak. Test çalışmaları Bursa'da yerinde, modelleme uzaktan yapılabilir.
+
+[E30]
+Pnömatik ayıklama istasyonu için PLC tabanlı kontrol ve SCADA arayüzü
+Çalışma şekli: Hibrit · Konum: Kocaeli (Umuttepe) · Haftada 10 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: PLC programlama (Gerekli); TIA Portal (Gerekli); SCADA (Tercih edilen); Pnömatik sistemler (Tercih edilen)
+Açıklama: Eğitim amaçlı bir ayıklama istasyonunun otomasyon yazılımını yeniden tasarlıyoruz. Öğrenci TIA Portal ile PLC programını yazacak, pnömatik elemanların sıralı kontrolünü kuracak ve operatör ekranlarını hazırlayacak. Devreye alma çalışmaları laboratuvarda yapılır.
+
+[E31]
+Yumuşak robotik tutucular için silikon aktüatör tasarımı
+Çalışma şekli: Hibrit · Konum: İzmir (Bornova) · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi
+Bölümler: Mekatronik Mühendisliği
+Gereksinimler: Yumuşak robotik (Gerekli); 3B baskı (Gerekli); Silikon kalıplama (Tercih edilen)
+Açıklama: Hassas tarım ürünlerini kavramak için basınçlı havayla çalışan yumuşak tutucular geliştireceğiz. Öğrenci 3B baskılı kalıplarla silikon aktüatör üretimi ve kavrama kuvveti ölçümlerinde görev alacak. Üretim ve testler laboratuvarda, tasarım uzaktan yapılabilir.

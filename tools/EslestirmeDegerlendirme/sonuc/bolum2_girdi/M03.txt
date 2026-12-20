@@ -1,0 +1,21 @@
+ÖĞRENCİ PROFİLİ
+Burak Tezcan — Lisans mezunu, Elektrik-Elektronik Mühendisliği (Dokuz Eylül Üniversitesi)
+Şehir: İzmir (taşınmaya açık) · Haftada 20 saat · Çalışma şekli: Hibrit, Yerinde
+Beceriler: Güç elektroniği, MATLAB, LTspice, PCB tasarımı, Elektrik motorları
+Diller: İngilizce B2
+Hedef: Güç elektroniği ve elektrikli araç şarj sistemleri alanında yüksek lisansa başlamadan önce araştırma deneyimi kazanmak istiyorum.
+Tanıtım: 2026 yılında elektrik-elektronik mühendisliğinden mezun oldum. Güç dönüştürücüleri ve motor sürücüleri üzerine çalışıyorum.
+Eğitim: Lisans, Elektrik-Elektronik Mühendisliği, Dokuz Eylül Üniversitesi (2022 – 2026)
+Deneyim: Ar-Ge stajyeri, Bir UPS ve invertör üreticisi (7/2025 – 9/2025): Boost dönüştürücü kartının test ölçümlerini yaptım, Simulink modelinde verim kayıplarını hesapladım.
+Proje: 3 kW çift aktif köprü DC-DC dönüştürücü (2026): Bitirme projesinde faz kaydırmalı kontrolle çalışan dönüştürücüyü Simulink'te modelledim, düşük güçlü prototipini kurup PCB'sini tasarladım.
+Proje: BLDC motor için alan yönlendirmeli kontrol simülasyonu (2025): Elektrik makineleri dersi kapsamında FOC algoritmasını MATLAB'da uyguladım ve hız tepkisini karşılaştırdım.
+
+İLANLAR
+
+[E57]
+Fotovoltaik sistemler için MPPT kontrollü yükseltici dönüştürücüde kayıp analizi
+Çalışma şekli: Hibrit · Konum: İzmir (Buca) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Elektrik-Elektronik Mühendisliği
+Gereksinimler: Güç elektroniği (Gerekli); LTspice (Gerekli); PLECS (Gerekli); Termal analiz (Tercih edilen)
+Açıklama: Çatı tipi güneş panelleri için geliştirilen yükseltici dönüştürücünün anahtarlama ve iletim kayıplarını ayrıştırmayı amaçlıyoruz. Öğrenci devre simülasyonlarını kuracak, PLECS ile termal modeli oluşturacak ve laboratuvarda verim ölçümlerine katılacak. Haftada bir gün laboratuvarda bulunmak gerekir.

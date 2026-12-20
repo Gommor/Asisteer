@@ -1,0 +1,269 @@
+ÖĞRENCİ PROFİLİ
+Buse Kaplan — Lisans öğrencisi, Tekstil Mühendisliği (Pamukkale Üniversitesi)
+Şehir: Denizli · Haftada 18 saat · Çalışma şekli: Yerinde, Hibrit
+Beceriler: Elektroeğirme, Lif teknolojisi, Tekstil testleri, Boyama ve terbiye, SEM, FTIR
+Diller: İngilizce B1
+Hedef: Teknik tekstiller ve nanolifler üzerine laboratuvar ağırlıklı bir projede çalışmak istiyorum.
+Tanıtım: 4. sınıf tekstil mühendisliği öğrencisiyim.
+Eğitim: Lisans, Tekstil Mühendisliği, Pamukkale Üniversitesi (2023 – devam)
+Deneyim: Laboratuvar stajyeri, Bir denim fabrikasının kalite laboratuvarı (7/2025 – 8/2025): Kumaşlarda renk haslığı, yırtılma ve boncuklanma testlerini standartlara göre yaptım.
+Proje: PAN nanolif yüzeylerin elektroeğirmeyle üretimi (2026): Çözelti konsantrasyonunun lif çapına etkisini inceledim, lif morfolojisini SEM ile, kimyasal yapıyı FTIR ile karakterize ettim.
+Proje: İletken iplikle basınç algılayan eldiven (2025): Gümüş kaplı iplikle örülmüş parmak uçlarındaki direnç değişimini Arduino ile okuyup basit bir akıllı tekstil prototipi yaptım.
+
+İLANLAR
+
+[Z27]
+Perovskit güneş hücrelerinde nem ve ısı altında kararlılık ölçümleri
+Çalışma şekli: Yerinde · Konum: Ankara (Çankaya) · Haftada 16 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Fizik, Fizik Mühendisliği, Enerji Sistemleri Mühendisliği, Malzeme Bilimi ve Mühendisliği, Metalurji ve Malzeme Mühendisliği, Kimya
+Gereksinimler: UV-Vis spektroskopisi (Gerekli); XRD (Gerekli); Deneysel düzenek kurma (Gerekli); Python (Tercih edilen); Katı hal fiziği (Tercih edilen)
+Açıklama: Laboratuvarda üretilen perovskit güneş hücrelerinin nem ve sıcaklık altında zamanla bozunmasını inceleyecek bir ölçüm düzeneği kurup UV-Vis ve XRD ölçümleriyle yapısal değişimleri izleyeceğiz. Ölçüm verilerinin Python ile işlenmesi tercih edilir. Ankara'daki laboratuvarda yerinde çalışma.
+
+[Z32]
+Kapanan maden ocaklarının yerel istihdama etkisi: il ve ilçe düzeyinde panel veri
+Çalışma şekli: Uzaktan · Haftada 15 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Panel veri analizi (Gerekli); Stata (Gerekli); Ekonometri (Gerekli); QGIS (Tercih edilen); Python (Tercih edilen)
+Açıklama: Son yirmi yılda kapanan kömür ve metal madenlerinin bulunduğu ilçelerde kayıtlı istihdam ve göç üzerindeki etkiyi farkların farkı ve panel veri yöntemleriyle tahmin edeceğiz. Verilerin derlenmesi, temizlenmesi ve Stata ile tahmin yapılacak. Uzaktan çalışılır; madencilik bölgelerini tanıyan farklı bölümlerden adaylar da başvurabilir.
+
+[Z23]
+Gemi direnci için CFD ile tekne formu optimizasyonu
+Çalışma şekli: Uzaktan · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Gemi İnşaatı ve Gemi Makineleri Mühendisliği, Makine Mühendisliği, Havacılık ve Uzay Mühendisliği
+Gereksinimler: Hesaplamalı akışkanlar dinamiği (CFD) (Gerekli); OpenFOAM (Gerekli); Gemi hidrodinamiği (Gerekli); Python (Tercih edilen); Linux (Tercih edilen)
+Açıklama: Bir balıkçı teknesinin form parametrelerini değiştirerek sakin su direncini OpenFOAM ile hesaplayacak ve en düşük dirençli formu arayacağız. Hesaplar üniversitenin hesaplama kümesinde uzaktan çalıştırılacak; Linux komut satırı ve Python ile betik yazma bilgisi işi kolaylaştırır.
+
+[Z16]
+Göletlerde su kalitesi izleme için LoRa tabanlı IoT düğümü
+Çalışma şekli: Hibrit · Konum: Sakarya (Serdivan) · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: ESP32 (Gerekli); IoT (Gerekli); Mikrodenetleyici programlama (Gerekli); PCB tasarımı (Tercih edilen); Su kalitesi ölçümü (Tercih edilen); Python (Tercih edilen)
+Açıklama: Sulama göletlerinde sıcaklık, çözünmüş oksijen ve bulanıklık ölçen, güneş paneliyle beslenen ve LoRa ile veri gönderen bir ölçüm düğümü geliştireceğiz. ESP32 tabanlı yazılım, düşük güç tasarımı ve saha kurulumları yapılacak. Sakarya'daki laboratuvarda ve sahada haftada bir gün, kalan iş uzaktan.
+
+[Z19]
+Türkçe haber metinlerinde iddia tespiti için dil modeli ince ayarı
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Türkçe haber ve sosyal medya metinlerinde doğrulanması gereken iddiaları tespit eden bir model geliştireceğiz. Etiketli veri setinin hazırlanması, Hugging Face üzerindeki Türkçe modellerin ince ayarı ve büyük dil modelleriyle karşılaştırma yapılacak. Tamamen uzaktan, haftalık çevrim içi toplantı.
+
+[Z29]
+Hava kirliliği ile çocuklarda astım acil başvuruları arasındaki ilişki
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 10 saat · 20 hafta
+Aday düzeyi: Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Zaman serisi analizi (Gerekli); R (Gerekli); Epidemiyolojik yöntemler (Gerekli); Hava kalitesi (Gerekli); Python (Tercih edilen); QGIS (Tercih edilen)
+Açıklama: Ankara'daki hava kalitesi istasyonlarının PM2.5 ve NO2 ölçümleri ile hastane acil başvuru kayıtlarını birleştirip zaman serisi yöntemleriyle gecikmeli etkileri tahmin edeceğiz. Analizler R ile yapılacak; mekânsal gösterim için QGIS tercih edilir. Hastane verisi yalnızca kurum içinde işlenebildiği için haftada bir gün Ankara'da çalışılır.
+
+[Z30]
+Kısa video kullanımının sürekli dikkat performansına etkisi
+Çalışma şekli: Yerinde · Konum: İstanbul (Kadıköy) · Haftada 8 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Psikoloji, Psikolojik Danışmanlık ve Rehberlik
+Gereksinimler: Deney tasarımı (Gerekli); PsychoPy (Gerekli); SPSS (Gerekli); R (Tercih edilen); Göz izleme (Tercih edilen)
+Açıklama: Kısa video izleme alışkanlığı farklı olan katılımcılarda sürekli dikkat performansını bilgisayarlı bir deneyle karşılaştıracağız. Deney PsychoPy'da programlanacak, katılımcılar İstanbul Göztepe'deki laboratuvarda test edilecek ve veriler SPSS ile analiz edilecek. Göz izleme deneyimi artı.
+
+[Z05]
+Sanayi tesisi çatısı için güneş enerjisi ve batarya depolama fizibilitesi
+Çalışma şekli: Uzaktan · Haftada 10 saat · 10 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Enerji Sistemleri Mühendisliği, Elektrik Mühendisliği, Elektrik-Elektronik Mühendisliği, Makine Mühendisliği
+Gereksinimler: Güneş enerjisi sistemleri (Gerekli); PVsyst (Gerekli); HOMER Pro (Tercih edilen); Enerji depolama sistemleri (Tercih edilen); Excel (Tercih edilen)
+Açıklama: Orta ölçekli bir üretim tesisinin saatlik tüketim verisini kullanarak çatı tipi güneş santrali ve batarya depolama seçeneklerinin teknik ve ekonomik fizibilitesini çıkaracağız. Üretim tahmini PVsyst ile yapılacak, depolama boyutlandırması için HOMER Pro tercih edilir. Uzaktan çalışılır.
+
+[Z22]
+Betonarme binalarda ivme kayıtlarıyla deprem sonrası hızlı hasar tahmini
+Çalışma şekli: Hibrit · Konum: İstanbul (Üsküdar) · Haftada 14 saat · 24 hafta
+Aday düzeyi: Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: İnşaat Mühendisliği, Jeofizik Mühendisliği
+Gereksinimler: Deprem mühendisliği (Gerekli); Yapı sağlığı izleme (Gerekli); OpenSees (Gerekli); Python (Gerekli); Sinyal işleme (Gerekli); Betonarme tasarım (Gerekli); Makine öğrenmesi (Gerekli); SAP2000 (Tercih edilen); ETABS (Tercih edilen)
+Açıklama: Binalara yerleştirilen ivmeölçerlerin deprem kayıtlarından hasar düzeyini hızlıca tahmin eden bir yöntem geliştireceğiz. OpenSees ile betonarme bina modelleri üzerinde çok sayıda analiz yapılacak, kayıtlar sinyal işleme yöntemleriyle işlenip makine öğrenmesi modelleri Python ile eğitilecek. Yapı sağlığı izleme ve betonarme tasarım bilgisi gerekli. İstanbul'daki ofiste haftada bir toplantı, kalan iş uzaktan.
+
+[Z03]
+Kuyu logu verisinden makine öğrenmesiyle litoloji tahmini
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Petrol ve Doğal Gaz Mühendisliği, Jeofizik Mühendisliği, Jeoloji Mühendisliği, Bilgisayar Mühendisliği, Yapay Zeka ve Veri Mühendisliği
+Gereksinimler: Kuyu logu analizi (Gerekli); Python (Gerekli); Makine öğrenmesi (Gerekli); Petrofizik (Tercih edilen); scikit-learn (Tercih edilen)
+Açıklama: Açık erişimli kuyu logu veri setlerinde (gama ışını, yoğunluk, nötron, özdirenç) litolojiyi sınıflandıran modeller geliştireceğiz. Logların temizlenmesi, derinlik eşleme, öznitelik çıkarımı ve modellerin kuyular arası doğrulaması işin parçaları. Tamamen uzaktan yürütülecek, haftada bir çevrim içi toplantı yapılacak.
+
+[Z08]
+Elektrikli araç batarya paketinin ısıl modeli ve soğutma stratejisi
+Çalışma şekli: Hibrit · Konum: Bursa (Nilüfer) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Otomotiv Mühendisliği, Makine Mühendisliği, Enerji Sistemleri Mühendisliği, Mekatronik Mühendisliği
+Gereksinimler: MATLAB / Simulink (Gerekli); Elektrikli araçlar (Gerekli); Isı transferi (Gerekli); Batarya yönetim sistemleri (Tercih edilen); GT-SUITE (Tercih edilen)
+Açıklama: Bir elektrikli hafif ticari araç batarya paketinin hücre düzeyinden paket düzeyine ısıl modelini Simulink'te kurup sıvı soğutma stratejilerini sürüş çevrimleri altında karşılaştıracağız. Laboratuvardaki test düzeneğinden alınan sıcaklık verileriyle model doğrulanacak. Haftada bir gün Bursa'daki laboratuvarda, kalan zaman uzaktan.
+
+[Z20]
+Derin öğrenmeyle dokuma kumaşta hata tespiti
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Tekstil Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); Bilgisayarla görü (Gerekli); PyTorch (Tercih edilen); Dokuma teknolojisi (Tercih edilen)
+Açıklama: Bir dokuma işletmesinden alınmış kumaş görüntülerinde atkı kaçığı, çözgü kopuğu ve leke gibi hataları tespit eden derin öğrenme modelleri eğiteceğiz. Görüntüler hazır; veri etiketleme, model eğitimi ve hata türlerine göre değerlendirme yapılacak. Çalışma uzaktan yürütülür.
+
+[Z09]
+Kamera tabanlı şerit takip yardımcısının gerçek zamanlı uygulaması
+Çalışma şekli: Yerinde · Konum: İstanbul (Sarıyer) · Haftada 18 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Otomotiv Mühendisliği, Bilgisayar Mühendisliği, Kontrol ve Otomasyon Mühendisliği, Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: ADAS (Gerekli); Bilgisayarla görü (Gerekli); OpenCV (Gerekli); C++ (Gerekli); Python (Gerekli); ROS (Gerekli); Taşıt dinamiği (Tercih edilen); CAN bus (Tercih edilen); PyTorch (Tercih edilen)
+Açıklama: Ölçekli bir test aracında, kamerayla şerit çizgilerini algılayıp direksiyon komutu üreten bir şerit takip yardımcısı (ADAS) geliştireceğiz. Görüntü işleme hattı OpenCV ile Python'da prototiplenip C++'a taşınacak, sistem ROS üzerinde çalışacak. Araç verisinin CAN bus'tan okunması ve derin öğrenme tabanlı şerit algılama deneyimi artı. Deneyler nedeniyle İstanbul'daki laboratuvarda yerinde çalışma gerekir.
+
+[Z17]
+Şişe dolum hattı için PLC ve SCADA tabanlı dijital ikiz
+Çalışma şekli: Yerinde · Konum: Kocaeli (Gebze) · Haftada 16 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Kontrol ve Otomasyon Mühendisliği, Mekatronik Mühendisliği, Elektrik-Elektronik Mühendisliği, Elektrik Mühendisliği, Endüstri Mühendisliği
+Gereksinimler: PLC programlama (Gerekli); Siemens TIA Portal (Gerekli); SCADA (Gerekli); Kontrol sistemleri (Gerekli); Sensör entegrasyonu (Gerekli); Simülasyon modelleme (Gerekli); Python (Tercih edilen); OPC UA (Tercih edilen)
+Açıklama: Laboratuvardaki küçük ölçekli şişe dolum hattının Siemens PLC yazılımını yeniden düzenleyip SCADA ekranlarıyla birlikte hattın benzetim modelini (dijital ikiz) kuracağız. Sensörlerin entegrasyonu, kontrol döngülerinin ayarı ve sanal devreye alma senaryoları çalışılacak. Python ile veri toplama ve OPC UA bilgisi artı. Kocaeli Gebze'deki laboratuvarda yerinde çalışma.
+
+[Z21]
+Karbon fiber İHA kol yapısının sonlu elemanlar analizi ve deneysel doğrulama
+Çalışma şekli: Hibrit · Konum: Eskişehir (Tepebaşı) · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği, Otomotiv Mühendisliği, İmalat Mühendisliği
+Gereksinimler: Sonlu elemanlar analizi (Gerekli); Abaqus (Gerekli); Kompozit malzemeler (Gerekli); SolidWorks (Tercih edilen); Python (Tercih edilen)
+Açıklama: Çok rotorlu bir insansız hava aracının karbon fiber kollarında farklı katman dizilimlerini sonlu elemanlar yöntemiyle Abaqus'ta analiz edip laboratuvardaki eğilme deneyleriyle karşılaştıracağız. Deneyler Eskişehir'de, modelleme uzaktan yürütülebilir.
+
+[Z13]
+İletken iplikli örme kumaşla nefes takibi yapan akıllı tişört
+Çalışma şekli: Hibrit · Konum: İzmir (Buca) · Haftada 8 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Tekstil Mühendisliği, Elektrik-Elektronik Mühendisliği, Elektronik ve Haberleşme Mühendisliği, Biyomedikal Mühendisliği
+Gereksinimler: Akıllı tekstiller (Gerekli); Arduino (Gerekli); Örme teknolojisi (Gerekli); Sinyal işleme (Gerekli); Python (Tercih edilen); 3B yazıcı (Tercih edilen)
+Açıklama: Göğüs bölgesine iletken iplikle örülmüş bir şerit sensörden solunum hızını ölçen akıllı tekstil prototipi geliştireceğiz. Sensör kumaşın örülmesi, Arduino ile direnç ölçümü ve solunum sinyalinin filtrelenmesi işin parçaları. İzmir'deki laboratuvarda haftada bir gün, kalan iş uzaktan.
+
+[Z07]
+Elektrikli scooter bataryası için batarya yönetim sistemi kartı
+Çalışma şekli: Yerinde · Konum: Kocaeli (İzmit) · Haftada 24 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Elektrik Mühendisliği, Elektrik-Elektronik Mühendisliği, Elektronik ve Haberleşme Mühendisliği, Mekatronik Mühendisliği, Kontrol ve Otomasyon Mühendisliği
+Gereksinimler: Batarya yönetim sistemleri (Gerekli); STM32 (Gerekli); C (Gerekli); PCB tasarımı (Gerekli); KiCad (Gerekli); Güç elektroniği (Gerekli); CAN bus (Gerekli); FreeRTOS (Tercih edilen); MATLAB / Simulink (Tercih edilen)
+Açıklama: 13 seri hücreli bir lityum iyon paket için hücre gerilimi ve sıcaklık ölçümü, pasif dengeleme ve koruma işlevleri olan bir batarya yönetim sistemi kartı geliştireceğiz. Kart KiCad'de tasarlanacak, yazılım STM32 üzerinde C ile yazılacak, araç denetleyicisiyle CAN bus üzerinden haberleşecek. FreeRTOS ve Simulink'te şarj durumu kestirimi bilgisi artı. Laboratuvar Kocaeli'de, çalışma yerinde.
+
+[Z15]
+5G için 28 GHz mikroşerit anten dizisi tasarımı
+Çalışma şekli: Uzaktan · Haftada 5 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Elektronik ve Haberleşme Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Anten ve RF tasarımı (Gerekli); HFSS (Gerekli); CST Studio Suite (Tercih edilen); MATLAB (Tercih edilen)
+Açıklama: 28 GHz bandında çalışan, hüzme yönlendirmeye uygun 1x8 mikroşerit anten dizisinin tasarımı ve elektromanyetik benzetimi yapılacak. Benzetimler HFSS ile yürütülecek; üretim ve ölçüm grup tarafından yapılacağı için çalışma tamamen uzaktan.
+
+[Z01]
+Linyit açık ocağında basamak şevlerinin duraylılık analizi
+Çalışma şekli: Hibrit · Konum: Manisa (Yunusemre) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Maden Mühendisliği, Jeoloji Mühendisliği
+Gereksinimler: Kaya mekaniği (Gerekli); Açık ocak madenciliği (Gerekli); Sonlu elemanlar analizi (Tercih edilen); Surpac (Tercih edilen); Python (Tercih edilen)
+Açıklama: Manisa yöresindeki bir linyit açık ocağında, prizma ölçümleri ve kaya kütlesi sınıflamalarını kullanarak basamak şevlerinin duraylılığını değerlendireceğiz. Öğrenci saha verisini derleyecek, limit denge ve sayısal yöntemlerle güvenlik katsayılarını hesaplayacak. İki haftada bir saha günü Manisa'da yerinde, analizler uzaktan yürütülür.
+
+[Z26]
+Kıyı sedimanlarında mikroplastiklerin spektroskopik tanımlanması
+Çalışma şekli: Yerinde · Konum: Trabzon (Ortahisar) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Kimya, Çevre Mühendisliği, Kimya Mühendisliği, Biyoloji, Su Ürünleri, Moleküler Biyoloji ve Genetik
+Gereksinimler: FTIR (Gerekli); Raman spektroskopisi (Gerekli); Numune hazırlama (Gerekli); Mikroskopi (Tercih edilen); R (Tercih edilen)
+Açıklama: Doğu Karadeniz kıyısından toplanan sediman örneklerinde mikroplastikleri yoğunluk ayırmasıyla ayırıp FTIR ve Raman spektroskopisiyle polimer türlerini belirleyeceğiz. Numune hazırlama ve mikroskopik sayım yapılacak. Trabzon'daki laboratuvarda yerinde çalışma.
+
+[Z18]
+Model öngörülü kontrol ile mobil robotta engelden kaçınarak yörünge takibi
+Çalışma şekli: Hibrit · Konum: İstanbul (Sarıyer) · Haftada 15 saat · 18 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Kontrol ve Otomasyon Mühendisliği, Mekatronik Mühendisliği, Makine Mühendisliği, Bilgisayar Mühendisliği, Elektrik-Elektronik Mühendisliği, Otomotiv Mühendisliği
+Gereksinimler: Model öngörülü kontrol (MPC) (Gerekli); ROS (Gerekli); Python (Gerekli); C++ (Tercih edilen); Hareket planlama (Tercih edilen)
+Açıklama: Diferansiyel sürüşlü bir mobil robot için engel kısıtlarını içeren model öngörülü kontrol (MPC) tabanlı bir yörünge takip denetleyicisi geliştirip önce Gazebo'da, sonra gerçek robotta deneyeceğiz. Yazılım ROS üzerinde Python ile yazılacak. Robot denemeleri İstanbul'daki laboratuvarda, geliştirme uzaktan yapılabilir.
+
+[Z10]
+7xxx serisi alüminyum alaşımlarında ısıl işlem ve korozyon ilişkisi
+Çalışma şekli: Yerinde · Konum: İstanbul (Sarıyer) · Haftada 20 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Metalurji ve Malzeme Mühendisliği, Malzeme Bilimi ve Mühendisliği, Kimya Mühendisliği
+Gereksinimler: Isıl işlem (Gerekli); Metalografi (Gerekli); SEM (Gerekli); XRD (Gerekli); Korozyon (Gerekli); Sertlik ölçümü (Gerekli); Elektrokimya (Tercih edilen); Thermo-Calc (Tercih edilen)
+Açıklama: Havacılıkta kullanılan 7xxx serisi alüminyum alaşımlarında farklı yaşlandırma ve geri dönüş ısıl işlemlerinin mikroyapıya, sertliğe ve gerilmeli korozyon davranışına etkisini inceleyeceğiz. Numune hazırlama, metalografi, SEM ve XRD karakterizasyonu, sertlik ölçümleri ve korozyon testleri yapılacak; elektrokimyasal ölçüm ve Thermo-Calc deneyimi tercih sebebi. İstanbul'daki laboratuvarda yerinde çalışılır.
+
+[Z12]
+Elektroeğirme ile hava filtrasyonu için nanolif membran geliştirme
+Çalışma şekli: Yerinde · Konum: Denizli (Pamukkale) · Haftada 12 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Tekstil Mühendisliği, Malzeme Bilimi ve Mühendisliği, Metalurji ve Malzeme Mühendisliği, Kimya Mühendisliği
+Gereksinimler: Elektroeğirme (Gerekli); SEM (Gerekli); Tekstil testleri (Gerekli); FTIR (Tercih edilen); Polimerler (Tercih edilen)
+Açıklama: Polimer nanolif katmanların elektroeğirmeyle üretilip dokusuz yüzey taşıyıcılar üzerine kaplanması ve filtrasyon veriminin ölçülmesi hedefleniyor. Lif morfolojisi SEM ile incelenecek, hava geçirgenliği ve filtrasyon testleri yapılacak. Denizli'deki laboratuvarda yerinde çalışma.
+
+[Z04]
+Düşük tenörlü bakır cevherinde flotasyon koşullarının optimizasyonu
+Çalışma şekli: Yerinde · Konum: Ankara (Çankaya) · Haftada 15 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu
+Bölümler: Maden Mühendisliği, Metalurji ve Malzeme Mühendisliği, Kimya Mühendisliği
+Gereksinimler: Cevher hazırlama (Gerekli); Flotasyon (Gerekli); Deney tasarımı (Gerekli); XRD (Tercih edilen); Minitab (Tercih edilen)
+Açıklama: Bölüm laboratuvarında düşük tenörlü bir bakır cevheri için toplayıcı dozajı, pH ve tane boyunun flotasyon verimine etkisini deney tasarımıyla inceleyeceğiz. Numune hazırlama, flotasyon deneyleri ve sonuçların istatistiksel değerlendirmesi yapılacak. Deneyler Ankara'daki laboratuvarda yerinde yürütülür.
+
+[Z24]
+Kuraklık stresi altında buğdayda aday genlerin ifade analizi
+Çalışma şekli: Yerinde · Konum: İzmir (Bornova) · Haftada 15 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Moleküler Biyoloji ve Genetik, Biyoloji, Tarım Bilimleri, Ziraat Mühendisliği, Biyomühendislik
+Gereksinimler: qPCR (Gerekli); RNA izolasyonu (Gerekli); Jel elektroforezi (Gerekli); R (Tercih edilen)
+Açıklama: Kuraklık stresine maruz bırakılan yerel buğday çeşitlerinde aday genlerin ifadesini qPCR ile inceleyeceğiz. Bitki örneklerinden RNA izolasyonu, cDNA sentezi, jel elektroforezi ve qPCR deneyleri yapılacak; veriler R ile analiz edilebilir. İzmir'deki laboratuvarda yerinde çalışma.
+
+[Z28]
+Üniversite öğrencilerinde uyku kalitesi ve ekran süresi: kesitsel çalışma
+Çalışma şekli: Uzaktan · Haftada 6 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Halk Sağlığı, Hemşirelik, Psikoloji, Sağlık Yönetimi, Beslenme ve Diyetetik
+Gereksinimler: Anket tasarımı (Gerekli); SPSS (Gerekli); Epidemiyolojik yöntemler (Gerekli); Lojistik regresyon (Tercih edilen); Etik kurul başvurusu (Tercih edilen)
+Açıklama: Farklı üniversitelerden öğrencilere çevrim içi anket uygulayarak uyku kalitesi ile günlük ekran süresi arasındaki ilişkiyi inceleyeceğiz. Anket formunun hazırlanması, etik kurul başvurusu, veri toplama ve SPSS ile analiz yapılacak. Tamamen uzaktan.
+
+[Z02]
+Mikrotremor ölçümleriyle ilçe ölçeğinde zemin hakim periyodu haritası
+Çalışma şekli: Hibrit · Konum: İstanbul (Avcılar) · Haftada 12 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Jeofizik Mühendisliği, Jeoloji Mühendisliği, İnşaat Mühendisliği
+Gereksinimler: Mikrotremor ölçümleri (Gerekli); Jeofizik yöntemler (Gerekli); Python (Gerekli); Geopsy (Tercih edilen); QGIS (Tercih edilen)
+Açıklama: İstanbul Avcılar'da yoğun bir ağda tek istasyon mikrotremor ölçümü alıp H/V yöntemiyle zemin hakim periyodu ve büyütme haritası hazırlayacağız. Sahada ölçüm ekibine katılım ve kayıtların Python ile işlenmesi beklenir; sonuçlar mevcut sondaj verileriyle karşılaştırılacak. Ölçüm günleri yerinde, değerlendirme uzaktan yapılabilir.
+
+[Z31]
+Sağlık çalışanlarında tükenmişlik için kısa ölçek geliştirme
+Çalışma şekli: Uzaktan · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Psikoloji, Halk Sağlığı, Hemşirelik, Sağlık Yönetimi, Psikolojik Danışmanlık ve Rehberlik
+Gereksinimler: Ölçek geliştirme (Gerekli); Psikometri (Gerekli); Faktör analizi (Gerekli); SPSS (Gerekli); AMOS (Tercih edilen); R (Tercih edilen)
+Açıklama: Hastanelerde çalışan hemşire ve hekimler için kısa bir tükenmişlik ölçeği geliştirip geçerlik ve güvenirliğini sınayacağız. Madde havuzunun oluşturulması, çevrim içi veri toplama, açımlayıcı ve doğrulayıcı faktör analizi yapılacak. Çalışma uzaktan yürütülür.
+
+[Z11]
+Eklemeli imalatla üretilmiş Ti-6Al-4V numunelerde yorulma davranışı
+Çalışma şekli: Hibrit · Konum: Eskişehir (Tepebaşı) · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Makine Mühendisliği, İmalat Mühendisliği, Metalurji ve Malzeme Mühendisliği, Malzeme Bilimi ve Mühendisliği, Havacılık ve Uzay Mühendisliği
+Gereksinimler: Yorulma testi (Gerekli); Eklemeli imalat (Gerekli); Mekanik testler (Gerekli); SEM (Tercih edilen); Sonlu elemanlar analizi (Tercih edilen)
+Açıklama: Toz yatağında lazerle ergitme yöntemiyle farklı yönlerde basılmış titanyum alaşımı numunelerin yorulma ömrünü ve kırılma yüzeylerini inceleyeceğiz. Yorulma testleri ve kırık yüzeylerin SEM incelemesi Eskişehir'deki laboratuvarda yapılacak, veri değerlendirmesi uzaktan sürdürülebilir.
+
+[Z25]
+Kolorektal kanser hücre hatlarında ilaç direncinin transkriptom düzeyinde incelenmesi
+Çalışma şekli: Hibrit · Konum: İzmir (Balçova) · Haftada 20 saat · 24 hafta
+Aday düzeyi: Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Moleküler Biyoloji ve Genetik, Biyoloji, Biyomühendislik, Tıp, Bilgisayar Mühendisliği
+Gereksinimler: RNA-seq analizi (Gerekli); R (Gerekli); Bioconductor (Gerekli); Hücre kültürü (Gerekli); qPCR (Gerekli); Linux (Gerekli); Python (Tercih edilen); Western blot (Tercih edilen)
+Açıklama: Kemoterapi ilacına direnç geliştirmiş kolorektal kanser hücre hatlarını kültürde çoğaltıp, RNA-seq ile duyarlı hatlardan farklı ifade edilen genleri belirleyeceğiz. Hücre kültürü ve qPCR doğrulaması laboratuvarda, RNA-seq analizi R ve Bioconductor paketleriyle Linux sunucuda yapılacak. Western blot deneyimi ve Python bilgisi artı. İzmir Balçova'daki laboratuvarda haftada üç gün, analizler uzaktan.
+
+[Z06]
+Okul binalarında yalıtım ve ısı pompası senaryolarının enerji simülasyonu
+Çalışma şekli: Hibrit · Konum: Ankara (Çankaya) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Enerji Sistemleri Mühendisliği, Makine Mühendisliği, Mimarlık
+Gereksinimler: Bina enerji simülasyonu (Gerekli); EnergyPlus (Gerekli); Isı transferi (Gerekli); HVAC sistemleri (Tercih edilen); Python (Tercih edilen)
+Açıklama: Ankara'daki üç okul binasının EnergyPlus modellerini kurup yalıtım iyileştirmesi ve ısı pompasına geçiş senaryolarının yıllık enerji tüketimine ve maliyetine etkisini karşılaştıracağız. Bina ölçümleri için birkaç saha ziyareti yapılacak, modelleme uzaktan yürütülebilir.
+
+[Z14]
+Yazılım tanımlı radyo ile bilişsel radyo için spektrum algılama
+Çalışma şekli: Hibrit · Konum: İzmir (Urla) · Haftada 12 saat · 20 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Elektronik ve Haberleşme Mühendisliği, Elektrik-Elektronik Mühendisliği, Bilgisayar Mühendisliği
+Gereksinimler: Yazılım tanımlı radyo (SDR) (Gerekli); GNU Radio (Gerekli); Sinyal işleme (Gerekli); Python (Gerekli); Kablosuz haberleşme (Gerekli); Makine öğrenmesi (Gerekli); MATLAB (Tercih edilen); C++ (Tercih edilen)
+Açıklama: Yazılım tanımlı radyo platformlarıyla ISM bandında gerçek ortam kaydı alıp, enerji algılama ve makine öğrenmesi tabanlı spektrum algılama yöntemlerini karşılaştıracağız. Alıcı zinciri GNU Radio ile kurulacak, sinyal işleme ve sınıflandırma Python ile yapılacak; kablosuz haberleşme temelleri gerekli. Ölçümler için İzmir'deki laboratuvara haftada bir gelinmesi beklenir.

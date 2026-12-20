@@ -45,15 +45,25 @@
     }
 
     <div class="panel">
+        <form method="post" action="/ogrenci/uygun-ilan-ozeti" class="mb-3" data-once>
+            @Html.AntiForgeryToken()
+            <label class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" name="acik" value="true" checked="@Model.FitDigest" data-autosubmit />
+                <span class="form-check-label">Bana <strong>çok uyumlu</strong> yeni ilanları, arama kaydetmesem de haftada bir e-postayla gönder</span>
+            </label>
+            @* Gizli alan kutudan SONRA: işaretliyken ilk değer "true" bağlanır. *@
+            <input type="hidden" name="acik" value="false" />
+            <noscript><button type="submit" class="btn btn-quiet btn-sm">Kaydet</button></noscript>
+        </form>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
             <h2 class="h4 mb-0">Kayıtlı aramalar</h2>
             <form method="post" action="/ogrenci/haftalik-ozet" data-once>
                 @Html.AntiForgeryToken()
-                <input type="hidden" name="acik" value="false" />
                 <label class="form-check mb-0">
                     <input class="form-check-input" type="checkbox" name="acik" value="true" checked="@Model.WeeklyDigest" data-autosubmit />
                     <span class="form-check-label">Uyan yeni ilanları haftada bir e-postayla gönder</span>
                 </label>
+                <input type="hidden" name="acik" value="false" />
                 <noscript><button type="submit" class="btn btn-quiet btn-sm">Kaydet</button></noscript>
             </form>
         </div>
@@ -73,6 +83,7 @@
                         s.Mode is null ? null : "mod=" + s.Mode,
                         s.Level is null ? null : "seviye=" + Uri.EscapeDataString(s.Level),
                         s.Pay is null ? null : "ucret=" + s.Pay,
+                        s.DepartmentId is null ? null : "bolum=" + s.DepartmentId,
                     }.Where(x => x is not null));
                     <li class="py-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <a href="@url" class="fw-semibold">@ListingSearch.Describe(s)</a>

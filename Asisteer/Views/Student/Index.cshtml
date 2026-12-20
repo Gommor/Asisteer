@@ -33,6 +33,14 @@
                     <a class="btn btn-brand btn-sm" href="/ogrenci/profil/duzenle">Becerilerimi ekle</a>
                 </div>
             }
+            @if (Model.HiddenCount > 0)
+            {
+                <form method="post" action="/ogrenci/oneri/gizlenenleri-geri-getir" class="small text-muted mb-2" data-once>
+                    @Html.AntiForgeryToken()
+                    “Uygun değil” dediğin @Model.HiddenCount ilan önerilerde gösterilmiyor.
+                    <button type="submit" class="btn btn-link btn-sm p-0 align-baseline">Geri getir</button>
+                </form>
+            }
             @if (Model.TotalCount == 0)
             {
                 <div class="empty">
@@ -50,7 +58,7 @@
                     @foreach (var m in Model.Matches)
                     {
                         <div class="col-md-6">
-                            <partial name="_ListingCard" model="m.Listing" view-data='new ViewDataDictionary(ViewData) { { "Reasons", m.Reasons }, { "FitLines", m.FitLines }, { "Fit", m.Fit } }' />
+                            <partial name="_ListingCard" model="m.Listing" view-data='new ViewDataDictionary(ViewData) { { "Report", m.Report } }' />
                         </div>
                     }
                 </div>
@@ -79,24 +87,43 @@
                     </nav>
                 }
             }
-            @if (Model.Unmatched.Count > 0)
-            {
-                <details class="panel mt-4 unmatched">
-                    <summary><strong>Becerilerinle eşleşmeyen @Model.Unmatched.Count ilan daha var</strong> <span class="small text-muted">— göster</span></summary>
-                    <p class="small text-muted mt-2">Bu ilanların istediği becerilerden hiçbiri profilinde yok. Farklı bir alanda kendini denemek istersen yine de bakabilirsin.</p>
-                    <div class="row g-3">
-                        @foreach (var m in Model.Unmatched)
-                        {
-                            <div class="col-md-6">
-                                <partial name="_ListingCard" model="m.Listing" view-data='new ViewDataDictionary(ViewData) { { "Reasons", m.Reasons }, { "FitLines", m.FitLines }, { "Fit", m.Fit } }' />
-                            </div>
-                        }
-                    </div>
-                </details>
-            }
         </div>
 
         <div class="col-lg-4">
+            @if (Model.Gaps.Count > 0)
+            {
+                <div class="panel gap-card">
+                    <h2 class="h5 mb-1">Profilini güçlendir</h2>
+                    <p class="small text-muted mb-2">Başvurabileceğin ilanlarda sık istenen ama profilinde tam karşılığı olmayan beceriler.</p>
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var g in Model.Gaps)
+                        {
+                            <li class="gap-item">
+                                @if (g.Missing)
+                                {
+                                    <p class="mb-1"><strong>@g.Skill</strong> profilinde görünmüyor. Sana uyabilecek @g.Total ilandan @g.Count tanesinde isteniyor.</p>
+                                }
+                                else
+                                {
+                                    <p class="mb-1"><strong>@g.Skill</strong> için profilinde yakın @(g.Near is null ? "bir ifade" : "bir beceri") var@(g.Near is null ? "" : $" ({g.Near})"), ama kendisi yazmıyor. Kullandıysan ekle. <span class="small text-muted">· @g.Count ilanda isteniyor</span></p>
+                                }
+                                <details class="small">
+                                    <summary class="link-like">Profilime ekle</summary>
+                                    <form method="post" action="/ogrenci/beceri-ekle" class="mt-2" data-once>
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="beceri" value="@g.Skill" />
+                                        <label class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" name="kullandim" value="true" required />
+                                            <span class="form-check-label">@g.Skill becerisini gerçekten kullandım</span>
+                                        </label>
+                                        <button type="submit" class="btn btn-line btn-sm">Ekle</button>
+                                    </form>
+                                </details>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
             @if (Model.Strength.Percent < 100)
             {
                 var next = Model.Strength.Next;
@@ -144,8 +171,6 @@
                 <form method="post" action="/ogrenci/gorunurluk" data-once>
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="donus" value="/ogrenci" />
-                    <input type="hidden" name="acik" value="false" />
-                    <input type="hidden" name="projeler" value="false" />
                     <label class="form-check">
                         <input class="form-check-input" type="checkbox" name="acik" value="true" checked="@p.OpenToProjects" data-autosubmit />
                         <span class="form-check-label"><strong>Projelere açığım</strong>: akademisyenler aday havuzunda seviyeni, bölümünü, becerilerini ve hedefini görüp seni bir ilana davet edebilir. Adın ve iletişim bilgilerin havuzda görünmez.</span>
@@ -154,6 +179,9 @@
                         <input class="form-check-input" type="checkbox" name="projeler" value="true" checked="@p.ShowCompletedProjects" data-autosubmit />
                         <span class="form-check-label">Tamamladığım projeler ve hocanın değerlendirme ortalaması profilimde ve hocanın profilinde görünsün</span>
                     </label>
+                    @* Gizli alanlar kutulardan SONRA: model bağlama ilk değeri alır, işaretliyken "true" gelmeli. *@
+                    <input type="hidden" name="acik" value="false" />
+                    <input type="hidden" name="projeler" value="false" />
                     <noscript><button type="submit" class="btn btn-quiet btn-sm mt-2">Kaydet</button></noscript>
                 </form>
             </div>

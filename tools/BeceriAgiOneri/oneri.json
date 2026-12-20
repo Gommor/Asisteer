@@ -1,0 +1,3547 @@
+{
+ "bolumler": [
+  {
+   "ad": "Elektrik Mühendisliği",
+   "gruplar": [
+    "power_energy",
+    "ee_circuits",
+    "control",
+    "ee_tools",
+    "embedded"
+   ],
+   "gerekce": "İTÜ, YTÜ, Marmara gibi birçok üniversitede EE'den ayrı lisans programı."
+  },
+  {
+   "ad": "Elektronik ve Haberleşme Mühendisliği",
+   "gruplar": [
+    "telecom",
+    "ee_circuits",
+    "embedded",
+    "ee_tools",
+    "prog",
+    "data_ai"
+   ],
+   "gerekce": "Çok yaygın program; haberleşme ve RF ağırlıklı."
+  },
+  {
+   "ad": "Kontrol ve Otomasyon Mühendisliği",
+   "gruplar": [
+    "control",
+    "embedded",
+    "ee_tools",
+    "ee_circuits",
+    "prog",
+    "data_ai"
+   ],
+   "gerekce": "İTÜ, YTÜ ve diğerlerinde ayrı lisans programı."
+  },
+  {
+   "ad": "Enerji Sistemleri Mühendisliği",
+   "gruplar": [
+    "power_energy",
+    "thermal_energy",
+    "mech_sim",
+    "env"
+   ],
+   "gerekce": "Yaygın program; elektrik ve ısıl enerji birlikte işlenir."
+  },
+  {
+   "ad": "Metalurji ve Malzeme Mühendisliği",
+   "gruplar": [
+    "materials",
+    "metallurgy",
+    "manufacturing",
+    "lab_chem",
+    "mech_sim"
+   ],
+   "gerekce": "Türkiye'de malzeme programlarının en yaygın adı."
+  },
+  {
+   "ad": "Maden Mühendisliği",
+   "gruplar": [
+    "mining",
+    "geo",
+    "gis"
+   ],
+   "gerekce": "Köklü ve yaygın mühendislik programı."
+  },
+  {
+   "ad": "Petrol ve Doğal Gaz Mühendisliği",
+   "gruplar": [
+    "petroleum",
+    "geo",
+    "geophysics"
+   ],
+   "gerekce": "ODTÜ, İTÜ, Batman gibi üniversitelerde var."
+  },
+  {
+   "ad": "Jeofizik Mühendisliği",
+   "gruplar": [
+    "geophysics",
+    "geo",
+    "gis",
+    "sci_comp"
+   ],
+   "gerekce": "İTÜ, İÜC, Ankara, DEÜ, KTÜ gibi birçok üniversitede var."
+  },
+  {
+   "ad": "Fizik Mühendisliği",
+   "gruplar": [
+    "physics",
+    "sci_comp",
+    "materials",
+    "math"
+   ],
+   "gerekce": "Hacettepe, İTÜ, Ankara ve diğerlerinde var."
+  },
+  {
+   "ad": "Biyomühendislik",
+   "gruplar": [
+    "lab_bio",
+    "chem_eng",
+    "bioinfo",
+    "lab_chem"
+   ],
+   "gerekce": "YTÜ, GTÜ ve birçok yeni üniversitede yaygın."
+  },
+  {
+   "ad": "Tekstil Mühendisliği",
+   "gruplar": [
+    "textile",
+    "materials",
+    "lab_chem",
+    "manufacturing"
+   ],
+   "gerekce": "İTÜ, Uludağ, DEÜ, Pamukkale gibi üniversitelerde köklü program."
+  },
+  {
+   "ad": "Otomotiv Mühendisliği",
+   "gruplar": [
+    "automotive",
+    "mech_design",
+    "mech_sim",
+    "manufacturing",
+    "control"
+   ],
+   "gerekce": "Birçok üniversitede ayrı program; taşıt odaklı."
+  },
+  {
+   "ad": "Gemi İnşaatı ve Gemi Makineleri Mühendisliği",
+   "gruplar": [
+    "marine",
+    "mech_design",
+    "mech_sim",
+    "thermal_energy"
+   ],
+   "gerekce": "İTÜ, YTÜ, KTÜ gibi üniversitelerde var."
+  },
+  {
+   "ad": "İmalat Mühendisliği",
+   "gruplar": [
+    "manufacturing",
+    "mech_design",
+    "mech_sim",
+    "metallurgy",
+    "ie"
+   ],
+   "gerekce": "İTÜ, Gazi, Atılım gibi üniversitelerde var."
+  },
+  {
+   "ad": "Biyosistem Mühendisliği",
+   "gruplar": [
+    "agri",
+    "mech_design",
+    "embedded",
+    "gis"
+   ],
+   "gerekce": "Ziraat fakültelerinde yaygın (eski tarım makineleri)."
+  },
+  {
+   "ad": "Bilgisayar ve Öğretim Teknolojileri Eğitimi",
+   "gruplar": [
+    "edu",
+    "edu_research",
+    "prog",
+    "web",
+    "media"
+   ],
+   "gerekce": "Eğitim fakültelerinde yaygın; yazılım ve eğitim teknolojisi birlikte."
+  },
+  {
+   "ad": "İngilizce Öğretmenliği",
+   "gruplar": [
+    "edu",
+    "edu_research",
+    "linguistics",
+    "lit"
+   ],
+   "gerekce": "En yaygın öğretmenlik programlarından."
+  },
+  {
+   "ad": "Türkçe Öğretmenliği",
+   "gruplar": [
+    "edu",
+    "edu_research",
+    "lit",
+    "linguistics"
+   ],
+   "gerekce": "Eğitim fakültelerinde yaygın."
+  },
+  {
+   "ad": "Sosyal Bilgiler Öğretmenliği",
+   "gruplar": [
+    "edu",
+    "edu_research",
+    "humanities"
+   ],
+   "gerekce": "Eğitim fakültelerinde yaygın."
+  },
+  {
+   "ad": "Özel Eğitim Öğretmenliği",
+   "gruplar": [
+    "edu",
+    "edu_research",
+    "psych"
+   ],
+   "gerekce": "Eğitim fakültelerinde yaygın ve araştırma yoğun."
+  },
+  {
+   "ad": "Ebelik",
+   "gruplar": [
+    "nursing",
+    "clinical",
+    "biostat"
+   ],
+   "gerekce": "Sağlık bilimleri fakültelerinde çok yaygın."
+  },
+  {
+   "ad": "Gastronomi ve Mutfak Sanatları",
+   "gruplar": [
+    "tourism",
+    "food",
+    "business"
+   ],
+   "gerekce": "Son yıllarda çok yaygınlaşan program."
+  },
+  {
+   "ad": "Sanat Tarihi",
+   "gruplar": [
+    "fine_arts",
+    "humanities",
+    "archaeo"
+   ],
+   "gerekce": "Edebiyat fakültelerinde yaygın."
+  },
+  {
+   "ad": "Çalışma Ekonomisi ve Endüstri İlişkileri",
+   "gruplar": [
+    "econ",
+    "law",
+    "business",
+    "social_methods"
+   ],
+   "gerekce": "İİBF'lerde yaygın; iktisat, iş hukuku ve İK birlikte."
+  }
+ ],
+ "yeni_gruplar": [
+  {
+   "anahtar": "telecom",
+   "ad": "Haberleşme ve RF",
+   "alan": "Elektrik-elektronik",
+   "beceriler": [
+    "Haberleşme sistemleri",
+    "Kablosuz haberleşme",
+    "Mobil ağlar (5G)",
+    "Optik haberleşme",
+    "Anten ve RF tasarımı",
+    "Mikrodalga devre tasarımı",
+    "Radar sistemleri",
+    "Yazılım tanımlı radyo (SDR)",
+    "GNU Radio",
+    "HFSS",
+    "CST Studio Suite",
+    "Sinyal işleme"
+   ],
+   "gerekce": "Haberleşme bölümleri için ayrı seçici; mevcut iki beceri de burada görünür."
+  },
+  {
+   "anahtar": "power_energy",
+   "ad": "Elektrik enerji sistemleri",
+   "alan": "Elektrik-elektronik",
+   "beceriler": [
+    "Güç sistemleri analizi",
+    "Yük akışı analizi",
+    "Koruma ve röle koordinasyonu",
+    "Akıllı şebekeler",
+    "Enerji depolama sistemleri",
+    "Batarya yönetim sistemleri",
+    "Yenilenebilir enerji sistemleri",
+    "Güneş enerjisi sistemleri",
+    "Rüzgar enerjisi sistemleri",
+    "Güç elektroniği",
+    "Elektrik makineleri",
+    "DIgSILENT PowerFactory",
+    "ETAP",
+    "PSCAD",
+    "PVsyst",
+    "HOMER Pro"
+   ],
+   "gerekce": "Güç sistemleri ve yenilenebilir enerji projeleri katalogda çok sığ."
+  },
+  {
+   "anahtar": "thermal_energy",
+   "ad": "Isı ve enerji sistemleri",
+   "alan": "Makine ve üretim",
+   "beceriler": [
+    "Termodinamik",
+    "Isı transferi",
+    "Enerji verimliliği",
+    "HVAC sistemleri",
+    "Isı değiştirici tasarımı",
+    "Yanma",
+    "Yakıt hücreleri",
+    "Hidrojen teknolojileri",
+    "Bina enerji simülasyonu",
+    "EnergyPlus",
+    "TRNSYS",
+    "EES"
+   ],
+   "gerekce": "Makine ve enerji bölümlerinde ısıl sistem projeleri çok yaygın."
+  },
+  {
+   "anahtar": "automotive",
+   "ad": "Otomotiv",
+   "alan": "Makine ve üretim",
+   "beceriler": [
+    "Taşıt dinamiği",
+    "İçten yanmalı motorlar",
+    "Elektrikli araçlar",
+    "Batarya yönetim sistemleri",
+    "ADAS",
+    "AUTOSAR",
+    "CarSim",
+    "GT-SUITE"
+   ],
+   "gerekce": "Otomotiv bölümü ve makinede taşıt projeleri için."
+  },
+  {
+   "anahtar": "marine",
+   "ad": "Gemi ve deniz teknolojisi",
+   "alan": "Makine ve üretim",
+   "beceriler": [
+    "Gemi tasarımı",
+    "Gemi hidrodinamiği",
+    "Gemi direnci ve sevki",
+    "Gemi stabilitesi",
+    "Gemi yapıları",
+    "Açık deniz yapıları",
+    "Maxsurf"
+   ],
+   "gerekce": "Gemi inşaatı bölümünün temel alanları."
+  },
+  {
+   "anahtar": "metallurgy",
+   "ad": "Metalurji",
+   "alan": "Kimya ve çevre",
+   "beceriler": [
+    "Isıl işlem",
+    "Döküm teknolojisi",
+    "Toz metalurjisi",
+    "Korozyon",
+    "Ekstraktif metalurji",
+    "Kırılma mekaniği",
+    "Kaplama teknolojileri",
+    "Thermo-Calc",
+    "Metalografi",
+    "Kaynak teknolojileri"
+   ],
+   "gerekce": "Metalurji süreçleri katalogda yok; malzeme grubu yalnızca karakterizasyon."
+  },
+  {
+   "anahtar": "textile",
+   "ad": "Tekstil",
+   "alan": "Kimya ve çevre",
+   "beceriler": [
+    "Lif teknolojisi",
+    "İplik teknolojisi",
+    "Dokuma teknolojisi",
+    "Örme teknolojisi",
+    "Boyama ve terbiye",
+    "Teknik tekstiller",
+    "Akıllı tekstiller",
+    "Tekstil testleri",
+    "Konfeksiyon teknolojisi",
+    "Elektroeğirme"
+   ],
+   "gerekce": "Tekstil mühendisliğinin temel alanları; katalogda hiç yok."
+  },
+  {
+   "anahtar": "mining",
+   "ad": "Madencilik",
+   "alan": "İnşaat ve yer bilimleri",
+   "beceriler": [
+    "Açık ocak madenciliği",
+    "Yeraltı madenciliği",
+    "Maden planlama",
+    "Kaya mekaniği",
+    "Patlatma tasarımı",
+    "Cevher hazırlama",
+    "Flotasyon",
+    "Kaynak ve rezerv kestirimi",
+    "Jeoistatistik",
+    "Maden havalandırması",
+    "Surpac",
+    "Datamine"
+   ],
+   "gerekce": "Maden mühendisliğinin temel alanları; katalogda hiç yok."
+  },
+  {
+   "anahtar": "petroleum",
+   "ad": "Petrol ve doğal gaz",
+   "alan": "İnşaat ve yer bilimleri",
+   "beceriler": [
+    "Rezervuar mühendisliği",
+    "Rezervuar simülasyonu",
+    "Sondaj mühendisliği",
+    "Petrofizik",
+    "Kuyu logu analizi",
+    "PVT analizi",
+    "Petrel"
+   ],
+   "gerekce": "Petrol ve doğal gaz bölümünün temel alanları."
+  },
+  {
+   "anahtar": "geophysics",
+   "ad": "Jeofizik",
+   "alan": "İnşaat ve yer bilimleri",
+   "beceriler": [
+    "Jeofizik yöntemler",
+    "Sismik veri işleme",
+    "Sismik yorumlama",
+    "Sismoloji",
+    "Gravite ve manyetik yöntemler",
+    "Elektrik özdirenç yöntemi",
+    "Yer radarı (GPR)",
+    "Mikrotremor ölçümleri",
+    "Jeofizik ters çözüm"
+   ],
+   "gerekce": "Jeofizikte tek genel beceri var; yöntemler ayrışmıyor."
+  }
+ ],
+ "yeni_beceriler": [
+  {
+   "grup": "civil",
+   "ad": "Zemin mekaniği",
+   "gerekce": "İnşaatın temel dersi ve sık istenen araştırma alanı."
+  },
+  {
+   "grup": "civil",
+   "ad": "Zemin iyileştirme",
+   "gerekce": "Geoteknik projelerinde sık konu."
+  },
+  {
+   "grup": "civil",
+   "ad": "Hidroloji",
+   "gerekce": "Su kaynakları projelerinde temel; katalogda yok."
+  },
+  {
+   "grup": "civil",
+   "ad": "Kıyı mühendisliği",
+   "gerekce": "İnşaatın hidrolik dalında yaygın alan."
+  },
+  {
+   "grup": "civil",
+   "ad": "Trafik mühendisliği",
+   "gerekce": "Ulaştırma dalının ayrı alt alanı."
+  },
+  {
+   "grup": "civil",
+   "ad": "Karayolu tasarımı",
+   "gerekce": "Ulaştırma dalında sık proje konusu."
+  },
+  {
+   "grup": "civil",
+   "ad": "Yapı malzemeleri",
+   "gerekce": "İnşaatın ana dallarından; katalogda yok."
+  },
+  {
+   "grup": "civil",
+   "ad": "Beton teknolojisi",
+   "gerekce": "Yapı malzemesi projelerinde en sık konu."
+  },
+  {
+   "grup": "civil",
+   "ad": "Yapı sağlığı izleme",
+   "gerekce": "Sensörlü izleme projeleri yaygın."
+  },
+  {
+   "grup": "civil",
+   "ad": "Deprem performans değerlendirmesi",
+   "gerekce": "Türkiye'de mevcut yapı değerlendirme projeleri çok yaygın."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "ideCAD",
+   "gerekce": "Türkiye'de yaygın yapı analiz yazılımı."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "STA4CAD",
+   "gerekce": "Türkiye'de yaygın yapı analiz yazılımı."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "Probina Orion",
+   "gerekce": "Türkiye'de yaygın yapı analiz yazılımı."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "Tekla Structures",
+   "gerekce": "Çelik ve betonarme BIM detaylandırma aracı."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "Navisworks",
+   "gerekce": "BIM koordinasyon aracı."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "PLAXIS",
+   "gerekce": "Geoteknikte standart sonlu eleman yazılımı."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "OpenSees",
+   "gerekce": "Deprem mühendisliği araştırmalarında standart araç."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "HEC-RAS",
+   "gerekce": "Hidrolik modellemede standart araç."
+  },
+  {
+   "grup": "civil_tools",
+   "ad": "HEC-HMS",
+   "gerekce": "Hidrolojik modellemede standart araç."
+  },
+  {
+   "grup": "gis",
+   "ad": "Jeodezi",
+   "gerekce": "Harita mühendisliğinin temel alanı; katalogda yok."
+  },
+  {
+   "grup": "gis",
+   "ad": "Dengeleme hesabı",
+   "gerekce": "Harita mühendisliğinin temel yöntemi."
+  },
+  {
+   "grup": "gis",
+   "ad": "Kadastro",
+   "gerekce": "Harita mühendisliğinde yaygın araştırma konusu."
+  },
+  {
+   "grup": "gis",
+   "ad": "Mühendislik ölçmeleri",
+   "gerekce": "Harita mühendisliğinin temel uygulama alanı."
+  },
+  {
+   "grup": "gis",
+   "ad": "Netcad",
+   "gerekce": "Türkiye'de yaygın CAD/CBS yazılımı."
+  },
+  {
+   "grup": "gis",
+   "ad": "Google Earth Engine",
+   "gerekce": "Uzaktan algılama araştırmalarında çok yaygın."
+  },
+  {
+   "grup": "gis",
+   "ad": "ERDAS Imagine",
+   "gerekce": "Uydu görüntüsü işleme yazılımı."
+  },
+  {
+   "grup": "gis",
+   "ad": "ENVI",
+   "gerekce": "Uydu görüntüsü işleme yazılımı."
+  },
+  {
+   "grup": "gis",
+   "ad": "LiDAR",
+   "gerekce": "Lazer tabanlı uzaktan algılama; yaygın veri türü."
+  },
+  {
+   "grup": "gis",
+   "ad": "Agisoft Metashape",
+   "gerekce": "Fotogrametri ve İHA haritalamada yaygın."
+  },
+  {
+   "grup": "gis",
+   "ad": "Pix4D",
+   "gerekce": "Fotogrametri ve İHA haritalamada yaygın."
+  },
+  {
+   "grup": "geo",
+   "ad": "Yapısal jeoloji",
+   "gerekce": "Jeolojinin temel dalı; katalogda yok."
+  },
+  {
+   "grup": "geo",
+   "ad": "Sedimantoloji",
+   "gerekce": "Jeolojinin temel dalı."
+  },
+  {
+   "grup": "geo",
+   "ad": "Jeokimya",
+   "gerekce": "Jeolojinin temel dalı."
+  },
+  {
+   "grup": "geo",
+   "ad": "Mühendislik jeolojisi",
+   "gerekce": "Jeoloji mühendisliğinde en yaygın uygulama alanı."
+  },
+  {
+   "grup": "geo",
+   "ad": "Paleontoloji",
+   "gerekce": "Jeolojinin temel dalı."
+  },
+  {
+   "grup": "ee_circuits",
+   "ad": "VLSI tasarımı",
+   "gerekce": "Tümleşik devre tasarımı; katalogda yok."
+  },
+  {
+   "grup": "ee_tools",
+   "ad": "Multisim",
+   "gerekce": "Yaygın devre simülasyon aracı."
+  },
+  {
+   "grup": "ee_tools",
+   "ad": "PSpice",
+   "gerekce": "Yaygın devre simülasyon aracı."
+  },
+  {
+   "grup": "ee_tools",
+   "ad": "Xilinx Vivado",
+   "gerekce": "FPGA geliştirme aracı."
+  },
+  {
+   "grup": "ee_tools",
+   "ad": "Intel Quartus",
+   "gerekce": "FPGA geliştirme aracı."
+  },
+  {
+   "grup": "ee_tools",
+   "ad": "Cadence Virtuoso",
+   "gerekce": "Tümleşik devre tasarım aracı."
+  },
+  {
+   "grup": "embedded",
+   "ad": "ESP32",
+   "gerekce": "IoT projelerinde en yaygın mikrodenetleyici."
+  },
+  {
+   "grup": "embedded",
+   "ad": "FreeRTOS",
+   "gerekce": "Yaygın gerçek zamanlı işletim sistemi."
+  },
+  {
+   "grup": "embedded",
+   "ad": "CAN bus",
+   "gerekce": "Otomotiv ve endüstride gömülü haberleşme."
+  },
+  {
+   "grup": "control",
+   "ad": "Model öngörülü kontrol (MPC)",
+   "gerekce": "Kontrol araştırmalarında çok yaygın yöntem."
+  },
+  {
+   "grup": "control",
+   "ad": "Bulanık mantık denetimi",
+   "gerekce": "Türk kontrol literatüründe çok yaygın."
+  },
+  {
+   "grup": "control",
+   "ad": "Sistem tanılama",
+   "gerekce": "Kontrolün temel adımı; katalogda yok."
+  },
+  {
+   "grup": "control",
+   "ad": "Hareket planlama",
+   "gerekce": "Robotik araştırmalarında temel konu."
+  },
+  {
+   "grup": "control",
+   "ad": "SLAM",
+   "gerekce": "Mobil robotikte temel konu."
+  },
+  {
+   "grup": "control",
+   "ad": "Endüstriyel robot programlama",
+   "gerekce": "Robot kolu projelerinde istenir."
+  },
+  {
+   "grup": "control",
+   "ad": "Siemens TIA Portal",
+   "gerekce": "Türkiye'de en yaygın PLC ortamı."
+  },
+  {
+   "grup": "mech_design",
+   "ad": "PTC Creo",
+   "gerekce": "Yaygın BDT yazılımı."
+  },
+  {
+   "grup": "mech_design",
+   "ad": "Autodesk Inventor",
+   "gerekce": "Yaygın BDT yazılımı."
+  },
+  {
+   "grup": "mech_design",
+   "ad": "Solid Edge",
+   "gerekce": "Yaygın BDT yazılımı."
+  },
+  {
+   "grup": "mech_design",
+   "ad": "Makine elemanları tasarımı",
+   "gerekce": "Makine tasarım projelerinin temeli."
+  },
+  {
+   "grup": "mech_sim",
+   "ad": "OpenFOAM",
+   "gerekce": "Akademide en yaygın açık kaynak CFD aracı."
+  },
+  {
+   "grup": "mech_sim",
+   "ad": "Ansys Fluent",
+   "gerekce": "En yaygın ticari CFD aracı."
+  },
+  {
+   "grup": "mech_sim",
+   "ad": "STAR-CCM+",
+   "gerekce": "Yaygın ticari CFD aracı."
+  },
+  {
+   "grup": "mech_sim",
+   "ad": "LS-DYNA",
+   "gerekce": "Çarpışma ve darbe analizinde standart araç."
+  },
+  {
+   "grup": "mech_sim",
+   "ad": "HyperMesh",
+   "gerekce": "Sonlu eleman ağ oluşturmada standart araç."
+  },
+  {
+   "grup": "mech_sim",
+   "ad": "MSC Nastran",
+   "gerekce": "Havacılık ve otomotivde yaygın FEA çözücüsü."
+  },
+  {
+   "grup": "mech_sim",
+   "ad": "Topoloji optimizasyonu",
+   "gerekce": "Tasarım optimizasyonunda çok yaygın araştırma konusu."
+  },
+  {
+   "grup": "manufacturing",
+   "ad": "Talaşlı imalat",
+   "gerekce": "Üretimin temel yöntemi; katalogda yok."
+  },
+  {
+   "grup": "manufacturing",
+   "ad": "Plastik enjeksiyon",
+   "gerekce": "Yaygın üretim yöntemi."
+  },
+  {
+   "grup": "manufacturing",
+   "ad": "Sac metal şekillendirme",
+   "gerekce": "Yaygın üretim yöntemi."
+  },
+  {
+   "grup": "manufacturing",
+   "ad": "Kalıp tasarımı",
+   "gerekce": "Üretim projelerinde sık istenir."
+  },
+  {
+   "grup": "manufacturing",
+   "ad": "Mastercam",
+   "gerekce": "Yaygın CAM yazılımı."
+  },
+  {
+   "grup": "manufacturing",
+   "ad": "Koordinat ölçüm makinesi (CMM)",
+   "gerekce": "Boyutsal kalite kontrolde standart ölçüm aracı."
+  },
+  {
+   "grup": "aero",
+   "ad": "İnsansız hava araçları (İHA)",
+   "gerekce": "Türkiye'de çok yaygın proje konusu."
+  },
+  {
+   "grup": "aero",
+   "ad": "Uçak tasarımı",
+   "gerekce": "Havacılığın temel proje alanı."
+  },
+  {
+   "grup": "aero",
+   "ad": "XFLR5",
+   "gerekce": "Kanat profili ve İHA aerodinamiğinde yaygın."
+  },
+  {
+   "grup": "aero",
+   "ad": "Roket motoru tasarımı",
+   "gerekce": "Roket takımlarında ve projelerde yaygın."
+  },
+  {
+   "grup": "ie",
+   "ad": "Tesis planlama",
+   "gerekce": "Endüstrinin temel konularından."
+  },
+  {
+   "grup": "ie",
+   "ad": "Envanter yönetimi",
+   "gerekce": "Endüstrinin temel konularından."
+  },
+  {
+   "grup": "ie",
+   "ad": "Çizelgeleme",
+   "gerekce": "Endüstride çok yaygın araştırma konusu."
+  },
+  {
+   "grup": "ie",
+   "ad": "Metasezgisel algoritmalar",
+   "gerekce": "Optimizasyon tezlerinde çok yaygın."
+  },
+  {
+   "grup": "ie",
+   "ad": "Tamsayılı programlama",
+   "gerekce": "Doğrusal programlamanın yanında temel yöntem."
+  },
+  {
+   "grup": "ie",
+   "ad": "Çok kriterli karar verme",
+   "gerekce": "Türk endüstri literatüründe çok yaygın."
+  },
+  {
+   "grup": "ie",
+   "ad": "AHP",
+   "gerekce": "En yaygın çok kriterli karar yöntemi."
+  },
+  {
+   "grup": "ie",
+   "ad": "TOPSIS",
+   "gerekce": "En yaygın çok kriterli karar yöntemlerinden."
+  },
+  {
+   "grup": "ie",
+   "ad": "Veri zarflama analizi",
+   "gerekce": "Verimlilik ölçümünde çok yaygın yöntem."
+  },
+  {
+   "grup": "ie",
+   "ad": "İstatistiksel süreç kontrolü",
+   "gerekce": "Kalite kontrolün temel yöntemi."
+  },
+  {
+   "grup": "ie",
+   "ad": "Talep tahmini",
+   "gerekce": "Endüstride yaygın araştırma konusu."
+  },
+  {
+   "grup": "ie",
+   "ad": "İş etüdü",
+   "gerekce": "Endüstrinin temel yöntemi."
+  },
+  {
+   "grup": "ie_tools",
+   "ad": "FlexSim",
+   "gerekce": "Yaygın kesikli olay simülasyon aracı."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "Proses simülasyonu",
+   "gerekce": "Aspen gibi araçların ortak üst becerisi."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "Aspen HYSYS",
+   "gerekce": "Yaygın proses simülatörü."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "ChemCAD",
+   "gerekce": "Yaygın proses simülatörü."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "DWSIM",
+   "gerekce": "Açık kaynak proses simülatörü; öğrencide yaygın."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "Biyoproses mühendisliği",
+   "gerekce": "Kimya ve biyomühendislikte yaygın alan."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "Fermantasyon",
+   "gerekce": "Biyoproses projelerinin temel yöntemi."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "Biyoreaktör tasarımı",
+   "gerekce": "Biyoproses projelerinde sık istenir."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "Kataliz",
+   "gerekce": "Kimya mühendisliğinde çok yaygın araştırma alanı."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "Adsorpsiyon",
+   "gerekce": "Ayırma ve arıtma projelerinde çok yaygın."
+  },
+  {
+   "grup": "chem_eng",
+   "ad": "Membran prosesleri",
+   "gerekce": "Ayırma ve arıtma projelerinde çok yaygın."
+  },
+  {
+   "grup": "lab_chem",
+   "ad": "Raman spektroskopisi",
+   "gerekce": "Yaygın spektroskopi yöntemi."
+  },
+  {
+   "grup": "lab_chem",
+   "ad": "Atomik absorpsiyon spektroskopisi (AAS)",
+   "gerekce": "Metal analizinde yaygın yöntem."
+  },
+  {
+   "grup": "lab_chem",
+   "ad": "ICP-OES",
+   "gerekce": "Element analizinde yaygın yöntem."
+  },
+  {
+   "grup": "lab_chem",
+   "ad": "Floresans spektroskopisi",
+   "gerekce": "Yaygın spektroskopi yöntemi."
+  },
+  {
+   "grup": "lab_chem",
+   "ad": "LC-MS",
+   "gerekce": "Yaygın kromatografi-kütle yöntemi."
+  },
+  {
+   "grup": "lab_chem",
+   "ad": "Elektrokimya",
+   "gerekce": "Pil, sensör ve korozyon projelerinde temel."
+  },
+  {
+   "grup": "lab_chem",
+   "ad": "Döngüsel voltametri",
+   "gerekce": "En yaygın elektrokimyasal yöntem."
+  },
+  {
+   "grup": "materials",
+   "ad": "TEM",
+   "gerekce": "SEM'in yanında temel mikroskopi yöntemi."
+  },
+  {
+   "grup": "materials",
+   "ad": "XPS",
+   "gerekce": "Yüzey analizinde yaygın yöntem."
+  },
+  {
+   "grup": "materials",
+   "ad": "Termal analiz",
+   "gerekce": "DSC ve TGA'nın üst becerisi."
+  },
+  {
+   "grup": "materials",
+   "ad": "DSC",
+   "gerekce": "Polimer ve malzemede yaygın termal yöntem."
+  },
+  {
+   "grup": "materials",
+   "ad": "TGA",
+   "gerekce": "Yaygın termal analiz yöntemi."
+  },
+  {
+   "grup": "materials",
+   "ad": "Sertlik ölçümü",
+   "gerekce": "En yaygın mekanik test."
+  },
+  {
+   "grup": "materials",
+   "ad": "Çekme testi",
+   "gerekce": "En yaygın mekanik test."
+  },
+  {
+   "grup": "materials",
+   "ad": "Yorulma testi",
+   "gerekce": "Yaygın mekanik test."
+  },
+  {
+   "grup": "materials",
+   "ad": "Kompozit malzemeler",
+   "gerekce": "Yalnızca havacılıkta duruyor; malzemede de temel."
+  },
+  {
+   "grup": "sci_comp",
+   "ad": "Yoğunluk fonksiyonel teorisi",
+   "gerekce": "Kimya, fizik ve malzemede yaygın hesaplama yöntemi."
+  },
+  {
+   "grup": "sci_comp",
+   "ad": "VASP",
+   "gerekce": "Yaygın DFT yazılımı."
+  },
+  {
+   "grup": "sci_comp",
+   "ad": "Quantum ESPRESSO",
+   "gerekce": "Yaygın açık kaynak DFT yazılımı."
+  },
+  {
+   "grup": "sci_comp",
+   "ad": "Moleküler dinamik simülasyonu",
+   "gerekce": "Kimya, biyoloji ve malzemede yaygın yöntem."
+  },
+  {
+   "grup": "sci_comp",
+   "ad": "LAMMPS",
+   "gerekce": "Yaygın moleküler dinamik yazılımı."
+  },
+  {
+   "grup": "sci_comp",
+   "ad": "GROMACS",
+   "gerekce": "Biyomoleküler MD'de yaygın yazılım."
+  },
+  {
+   "grup": "env",
+   "ad": "Hidroloji",
+   "gerekce": "Çevre mühendisliğinde de temel; iki grupta durmalı."
+  },
+  {
+   "grup": "env",
+   "ad": "Su kalitesi ölçümü",
+   "gerekce": "Yalnızca su ürünlerinde duruyor; çevrede de temel."
+  },
+  {
+   "grup": "env",
+   "ad": "Hava kirliliği modelleme",
+   "gerekce": "Hava kalitesi projelerinde yaygın."
+  },
+  {
+   "grup": "env",
+   "ad": "AERMOD",
+   "gerekce": "Standart hava dağılım modeli."
+  },
+  {
+   "grup": "env",
+   "ad": "Biyolojik arıtma",
+   "gerekce": "Atık su arıtımının ana türü."
+  },
+  {
+   "grup": "env",
+   "ad": "Remediasyon",
+   "gerekce": "Toprak ve su kirliliği projelerinde yaygın."
+  },
+  {
+   "grup": "env",
+   "ad": "SimaPro",
+   "gerekce": "Yaygın yaşam döngüsü analizi yazılımı."
+  },
+  {
+   "grup": "env",
+   "ad": "OpenLCA",
+   "gerekce": "Açık kaynak yaşam döngüsü analizi yazılımı."
+  },
+  {
+   "grup": "food",
+   "ad": "Gıda güvenliği",
+   "gerekce": "Gıdanın temel alanı; katalogda yok."
+  },
+  {
+   "grup": "food",
+   "ad": "Gıda kimyası",
+   "gerekce": "Gıdanın temel alanı."
+  },
+  {
+   "grup": "food",
+   "ad": "Gıda ambalajlama",
+   "gerekce": "Yaygın araştırma konusu."
+  },
+  {
+   "grup": "food",
+   "ad": "Fonksiyonel gıdalar",
+   "gerekce": "Yaygın araştırma konusu."
+  },
+  {
+   "grup": "food",
+   "ad": "Raf ömrü analizi",
+   "gerekce": "Ürün geliştirme projelerinde sık istenir."
+  },
+  {
+   "grup": "food",
+   "ad": "Tekstür analizi",
+   "gerekce": "Yaygın gıda analiz yöntemi."
+  },
+  {
+   "grup": "lab_bio",
+   "ad": "Akış sitometrisi",
+   "gerekce": "Hücre biyolojisinde temel yöntem."
+  },
+  {
+   "grup": "lab_bio",
+   "ad": "İmmünohistokimya",
+   "gerekce": "Tıp ve biyolojide temel yöntem."
+  },
+  {
+   "grup": "lab_bio",
+   "ad": "Protein saflaştırma",
+   "gerekce": "Biyokimya ve biyomühendislikte temel yöntem."
+  },
+  {
+   "grup": "lab_bio",
+   "ad": "Yeni nesil dizileme",
+   "gerekce": "Moleküler biyolojide yaygın yöntem."
+  },
+  {
+   "grup": "bioinfo",
+   "ad": "RNA-seq analizi",
+   "gerekce": "En yaygın genomik analiz türlerinden."
+  },
+  {
+   "grup": "biomed",
+   "ad": "Doku mühendisliği",
+   "gerekce": "Biyomedikalin ana araştırma alanlarından."
+  },
+  {
+   "grup": "biomed",
+   "ad": "Biyosensörler",
+   "gerekce": "Biyomedikalde çok yaygın araştırma alanı."
+  },
+  {
+   "grup": "biomed",
+   "ad": "EEG analizi",
+   "gerekce": "En yaygın biyosinyal türü."
+  },
+  {
+   "grup": "biomed",
+   "ad": "EKG analizi",
+   "gerekce": "En yaygın biyosinyal türü."
+  },
+  {
+   "grup": "biomed",
+   "ad": "3D Slicer",
+   "gerekce": "Yaygın açık kaynak tıbbi görüntü aracı."
+  },
+  {
+   "grup": "clinical",
+   "ad": "Randomize kontrollü çalışma",
+   "gerekce": "Klinik araştırmanın temel tasarımı."
+  },
+  {
+   "grup": "biostat",
+   "ad": "GraphPad Prism",
+   "gerekce": "Biyoloji ve sağlık laboratuvarlarında çok yaygın."
+  },
+  {
+   "grup": "biostat",
+   "ad": "Lojistik regresyon",
+   "gerekce": "Sağlık araştırmalarında en yaygın model."
+  },
+  {
+   "grup": "stats",
+   "ad": "Faktör analizi",
+   "gerekce": "Ölçek çalışmalarında çok yaygın."
+  },
+  {
+   "grup": "stats",
+   "ad": "Yapısal eşitlik modellemesi",
+   "gerekce": "Sosyal ve işletme araştırmalarında çok yaygın."
+  },
+  {
+   "grup": "social_tools",
+   "ad": "JASP",
+   "gerekce": "SPSS yerine giderek yaygınlaşan araç."
+  },
+  {
+   "grup": "social_tools",
+   "ad": "Jamovi",
+   "gerekce": "SPSS yerine giderek yaygınlaşan araç."
+  },
+  {
+   "grup": "social_tools",
+   "ad": "SmartPLS",
+   "gerekce": "İşletme araştırmalarında çok yaygın YEM aracı."
+  },
+  {
+   "grup": "social_tools",
+   "ad": "LISREL",
+   "gerekce": "Yaygın YEM aracı."
+  },
+  {
+   "grup": "social_tools",
+   "ad": "ATLAS.ti",
+   "gerekce": "NVivo ve MAXQDA'nın yanında yaygın nitel araç."
+  },
+  {
+   "grup": "social_methods",
+   "ad": "Tematik analiz",
+   "gerekce": "En yaygın nitel analiz yöntemi."
+  },
+  {
+   "grup": "social_methods",
+   "ad": "Temellendirilmiş kuram",
+   "gerekce": "Yaygın nitel araştırma deseni."
+  },
+  {
+   "grup": "social_methods",
+   "ad": "Karma yöntem araştırması",
+   "gerekce": "Yaygın araştırma deseni; katalogda yok."
+  },
+  {
+   "grup": "psych",
+   "ad": "Göz izleme",
+   "gerekce": "Bilişsel psikolojide yaygın ölçüm yöntemi."
+  },
+  {
+   "grup": "econ",
+   "ad": "Eşbütünleşme analizi",
+   "gerekce": "Türk iktisat tezlerinde çok yaygın."
+  },
+  {
+   "grup": "econ",
+   "ad": "Gretl",
+   "gerekce": "Ekonometride yaygın ücretsiz araç."
+  },
+  {
+   "grup": "business",
+   "ad": "Örgütsel davranış",
+   "gerekce": "İşletmede en yaygın araştırma alanlarından."
+  },
+  {
+   "grup": "law",
+   "ad": "Ceza hukuku",
+   "gerekce": "Temel hukuk dalı; katalogda yok."
+  },
+  {
+   "grup": "law",
+   "ad": "İdare hukuku",
+   "gerekce": "Temel hukuk dalı."
+  },
+  {
+   "grup": "law",
+   "ad": "Anayasa hukuku",
+   "gerekce": "Temel hukuk dalı."
+  },
+  {
+   "grup": "law",
+   "ad": "Medeni hukuk",
+   "gerekce": "Temel hukuk dalı."
+  },
+  {
+   "grup": "law",
+   "ad": "İş hukuku",
+   "gerekce": "Temel hukuk dalı; çalışma ekonomisinde de gerekli."
+  },
+  {
+   "grup": "law",
+   "ad": "Bilişim hukuku",
+   "gerekce": "Giderek yaygınlaşan araştırma alanı."
+  },
+  {
+   "grup": "media",
+   "ad": "Final Cut Pro",
+   "gerekce": "Yaygın video kurgu yazılımı."
+  },
+  {
+   "grup": "product",
+   "ad": "Adobe XD",
+   "gerekce": "Yaygın arayüz tasarım aracı."
+  },
+  {
+   "grup": "product",
+   "ad": "Kullanılabilirlik testi",
+   "gerekce": "UX araştırmalarının temel yöntemi."
+  },
+  {
+   "grup": "arch",
+   "ad": "Parametrik tasarım",
+   "gerekce": "Mimarlıkta çok yaygın araştırma konusu."
+  },
+  {
+   "grup": "arch",
+   "ad": "Lazer tarama",
+   "gerekce": "Rölöve ve restorasyonda yaygın yöntem."
+  },
+  {
+   "grup": "arch_tools",
+   "ad": "ArchiCAD",
+   "gerekce": "Revit'in yanında yaygın BIM aracı."
+  },
+  {
+   "grup": "arch_tools",
+   "ad": "Dynamo",
+   "gerekce": "Revit ile parametrik tasarım aracı."
+  },
+  {
+   "grup": "arch_tools",
+   "ad": "Enscape",
+   "gerekce": "Yaygın mimari görselleştirme aracı."
+  },
+  {
+   "grup": "arch_tools",
+   "ad": "Twinmotion",
+   "gerekce": "Yaygın mimari görselleştirme aracı."
+  },
+  {
+   "grup": "planning",
+   "ad": "Mekân dizimi analizi",
+   "gerekce": "Kentsel analizde yaygın yöntem (space syntax)."
+  },
+  {
+   "grup": "translation",
+   "ad": "Makine çevirisi sonrası düzenleme",
+   "gerekce": "Çeviri araştırmalarında güncel ve yaygın konu."
+  },
+  {
+   "grup": "edu",
+   "ad": "Moodle",
+   "gerekce": "En yaygın öğrenme yönetim sistemi."
+  },
+  {
+   "grup": "edu",
+   "ad": "STEM eğitimi",
+   "gerekce": "Eğitim araştırmalarında çok yaygın konu."
+  },
+  {
+   "grup": "edu",
+   "ad": "Yabancı dil öğretimi",
+   "gerekce": "İngilizce öğretmenliği için temel beceri."
+  },
+  {
+   "grup": "edu",
+   "ad": "İlk okuma yazma öğretimi",
+   "gerekce": "Sınıf öğretmenliğinin temel alanı."
+  },
+  {
+   "grup": "edu",
+   "ad": "Bireyselleştirilmiş eğitim programı hazırlama",
+   "gerekce": "Özel eğitimin temel becerisi."
+  },
+  {
+   "grup": "agri",
+   "ad": "Sulama sistemleri",
+   "gerekce": "Ziraat ve biyosistemde temel alan."
+  },
+  {
+   "grup": "agri",
+   "ad": "Bitki ıslahı",
+   "gerekce": "Ziraatin temel dallarından."
+  },
+  {
+   "grup": "agri",
+   "ad": "Tarımsal mekanizasyon",
+   "gerekce": "Biyosistem mühendisliğinin temel alanı."
+  },
+  {
+   "grup": "agri",
+   "ad": "Bitki besleme",
+   "gerekce": "Ziraatin temel dallarından."
+  },
+  {
+   "grup": "nursing",
+   "ad": "Doğum öncesi bakım",
+   "gerekce": "Ebelik araştırmalarının temel konusu."
+  },
+  {
+   "grup": "nursing",
+   "ad": "Doğum sonu bakım",
+   "gerekce": "Ebelik araştırmalarının temel konusu."
+  },
+  {
+   "grup": "tourism",
+   "ad": "Menü planlama",
+   "gerekce": "Gastronomi bölümünün temel becerisi."
+  },
+  {
+   "grup": "tourism",
+   "ad": "Mutfak uygulamaları",
+   "gerekce": "Gastronomi bölümünün temel becerisi."
+  },
+  {
+   "grup": "fine_arts",
+   "ad": "İkonografik analiz",
+   "gerekce": "Sanat tarihinin temel yöntemi."
+  }
+ ],
+ "bolum_grup_ekleri": [
+  {
+   "bolum": "Elektrik-Elektronik Mühendisliği",
+   "grup": "telecom",
+   "gerekce": "Haberleşme EE'nin ana dallarından."
+  },
+  {
+   "bolum": "Elektrik-Elektronik Mühendisliği",
+   "grup": "power_energy",
+   "gerekce": "Güç sistemleri EE'nin ana dallarından."
+  },
+  {
+   "bolum": "Makine Mühendisliği",
+   "grup": "thermal_energy",
+   "gerekce": "Isıl sistemler makinenin ana dallarından."
+  },
+  {
+   "bolum": "Makine Mühendisliği",
+   "grup": "automotive",
+   "gerekce": "Taşıt projeleri makinede çok yaygın."
+  },
+  {
+   "bolum": "Malzeme Bilimi ve Mühendisliği",
+   "grup": "metallurgy",
+   "gerekce": "Metalurji malzemenin ana dalı."
+  },
+  {
+   "bolum": "Jeoloji Mühendisliği",
+   "grup": "geophysics",
+   "gerekce": "Jeolojide jeofizik yöntemler sık kullanılır."
+  },
+  {
+   "bolum": "Endüstri Mühendisliği",
+   "grup": "manufacturing",
+   "gerekce": "Yalın üretim ve kalite kontrol endüstride yaygın."
+  },
+  {
+   "bolum": "Biyomedikal Mühendisliği",
+   "grup": "materials",
+   "gerekce": "Biyomalzeme karakterizasyonu biyomedikalde yaygın."
+  },
+  {
+   "bolum": "Bilgisayar Mühendisliği",
+   "grup": "embedded",
+   "gerekce": "IoT ve gömülü projeler bilgisayarda yaygın."
+  }
+ ],
+ "ara_kavramlar": [
+  {
+   "ad": "Coğrafi bilgi sistemleri",
+   "grup": "gis"
+  },
+  {
+   "ad": "Gömülü sistemler",
+   "grup": "embedded"
+  },
+  {
+   "ad": "Devre simülasyonu",
+   "grup": "ee_tools"
+  },
+  {
+   "ad": "Elektron mikroskopisi",
+   "grup": "materials"
+  },
+  {
+   "ad": "Matematiksel programlama",
+   "grup": "ie"
+  },
+  {
+   "ad": "Ulaştırma mühendisliği",
+   "grup": "civil"
+  },
+  {
+   "ad": "Sismik yöntemler",
+   "grup": "geophysics"
+  },
+  {
+   "ad": "Mimari görselleştirme",
+   "grup": "arch_tools"
+  },
+  {
+   "ad": "Bilgisayar destekli çeviri",
+   "grup": "translation"
+  },
+  {
+   "ad": "Sözlü çeviri",
+   "grup": "translation"
+  }
+ ],
+ "inceltmeler": [
+  {
+   "alt": "Kablosuz haberleşme",
+   "ust": "Haberleşme sistemleri",
+   "gerekce": "Haberleşme sistemi türü."
+  },
+  {
+   "alt": "Optik haberleşme",
+   "ust": "Haberleşme sistemleri",
+   "gerekce": "Haberleşme sistemi türü."
+  },
+  {
+   "alt": "Mobil ağlar (5G)",
+   "ust": "Kablosuz haberleşme",
+   "gerekce": "Kablosuz haberleşme türü."
+  },
+  {
+   "alt": "GNU Radio",
+   "ust": "Yazılım tanımlı radyo (SDR)",
+   "gerekce": "SDR aracı."
+  },
+  {
+   "alt": "HFSS",
+   "ust": "Anten ve RF tasarımı",
+   "gerekce": "Anten/RF tasarım aracı."
+  },
+  {
+   "alt": "CST Studio Suite",
+   "ust": "Anten ve RF tasarımı",
+   "gerekce": "Anten/RF tasarım aracı."
+  },
+  {
+   "alt": "Mikrodalga devre tasarımı",
+   "ust": "Anten ve RF tasarımı",
+   "gerekce": "RF tasarım türü."
+  },
+  {
+   "alt": "Yük akışı analizi",
+   "ust": "Güç sistemleri analizi",
+   "gerekce": "Güç sistemi analizi türü."
+  },
+  {
+   "alt": "Koruma ve röle koordinasyonu",
+   "ust": "Güç sistemleri analizi",
+   "gerekce": "Güç sistemi çalışması türü."
+  },
+  {
+   "alt": "DIgSILENT PowerFactory",
+   "ust": "Güç sistemleri analizi",
+   "gerekce": "Güç sistemi analiz aracı."
+  },
+  {
+   "alt": "ETAP",
+   "ust": "Güç sistemleri analizi",
+   "gerekce": "Güç sistemi analiz aracı."
+  },
+  {
+   "alt": "PSCAD",
+   "ust": "Güç sistemleri analizi",
+   "gerekce": "Güç sistemi geçici durum aracı."
+  },
+  {
+   "alt": "Güneş enerjisi sistemleri",
+   "ust": "Yenilenebilir enerji sistemleri",
+   "gerekce": "Yenilenebilir enerji türü."
+  },
+  {
+   "alt": "Rüzgar enerjisi sistemleri",
+   "ust": "Yenilenebilir enerji sistemleri",
+   "gerekce": "Yenilenebilir enerji türü."
+  },
+  {
+   "alt": "PVsyst",
+   "ust": "Güneş enerjisi sistemleri",
+   "gerekce": "PV tasarım aracı."
+  },
+  {
+   "alt": "HOMER Pro",
+   "ust": "Yenilenebilir enerji sistemleri",
+   "gerekce": "Hibrit yenilenebilir sistem boyutlandırma aracı."
+  },
+  {
+   "alt": "Batarya yönetim sistemleri",
+   "ust": "Enerji depolama sistemleri",
+   "gerekce": "Depolama sistemi bileşeni."
+  },
+  {
+   "alt": "EnergyPlus",
+   "ust": "Bina enerji simülasyonu",
+   "gerekce": "Bina enerji simülasyon aracı."
+  },
+  {
+   "alt": "Isı değiştirici tasarımı",
+   "ust": "Isı transferi",
+   "gerekce": "Uygulamalı ısı transferi işi."
+  },
+  {
+   "alt": "CarSim",
+   "ust": "Taşıt dinamiği",
+   "gerekce": "Taşıt dinamiği simülasyon aracı."
+  },
+  {
+   "alt": "Hesaplamalı akışkanlar dinamiği (CFD)",
+   "ust": "Akışkanlar mekaniği",
+   "gerekce": "Akışkanlar mekaniğinin hesaplamalı yöntemi."
+  },
+  {
+   "alt": "Aerodinamik",
+   "ust": "Akışkanlar mekaniği",
+   "gerekce": "Akışkanlar mekaniği dalı."
+  },
+  {
+   "alt": "Gemi hidrodinamiği",
+   "ust": "Akışkanlar mekaniği",
+   "gerekce": "Akışkanlar mekaniği dalı."
+  },
+  {
+   "alt": "Gemi direnci ve sevki",
+   "ust": "Gemi hidrodinamiği",
+   "gerekce": "Gemi hidrodinamiği konusu."
+  },
+  {
+   "alt": "Maxsurf",
+   "ust": "Gemi tasarımı",
+   "gerekce": "Gemi tasarım aracı."
+  },
+  {
+   "alt": "OpenFOAM",
+   "ust": "Hesaplamalı akışkanlar dinamiği (CFD)",
+   "gerekce": "CFD aracı."
+  },
+  {
+   "alt": "Ansys Fluent",
+   "ust": "Hesaplamalı akışkanlar dinamiği (CFD)",
+   "gerekce": "CFD aracı."
+  },
+  {
+   "alt": "STAR-CCM+",
+   "ust": "Hesaplamalı akışkanlar dinamiği (CFD)",
+   "gerekce": "CFD aracı."
+  },
+  {
+   "alt": "LS-DYNA",
+   "ust": "Sonlu elemanlar analizi",
+   "gerekce": "Sonlu eleman çözücüsü."
+  },
+  {
+   "alt": "HyperMesh",
+   "ust": "Sonlu elemanlar analizi",
+   "gerekce": "Sonlu eleman ön işlemcisi."
+  },
+  {
+   "alt": "MSC Nastran",
+   "ust": "Sonlu elemanlar analizi",
+   "gerekce": "Sonlu eleman çözücüsü."
+  },
+  {
+   "alt": "PTC Creo",
+   "ust": "Bilgisayar destekli tasarım",
+   "gerekce": "BDT aracı."
+  },
+  {
+   "alt": "Autodesk Inventor",
+   "ust": "Bilgisayar destekli tasarım",
+   "gerekce": "BDT aracı."
+  },
+  {
+   "alt": "Solid Edge",
+   "ust": "Bilgisayar destekli tasarım",
+   "gerekce": "BDT aracı."
+  },
+  {
+   "alt": "Mastercam",
+   "ust": "CNC programlama",
+   "gerekce": "CAM/CNC aracı."
+  },
+  {
+   "alt": "3B yazıcı",
+   "ust": "Eklemeli imalat",
+   "gerekce": "Eklemeli imalatın uygulaması."
+  },
+  {
+   "alt": "Koordinat ölçüm makinesi (CMM)",
+   "ust": "Kalite kontrol",
+   "gerekce": "Kalite kontrol ölçüm aracı."
+  },
+  {
+   "alt": "İstatistiksel süreç kontrolü",
+   "ust": "Kalite kontrol",
+   "gerekce": "Kalite kontrol yöntemi."
+  },
+  {
+   "alt": "Kalite kontrol",
+   "ust": "Kalite yönetimi",
+   "gerekce": "Kalite yönetiminin parçası."
+  },
+  {
+   "alt": "Altı Sigma",
+   "ust": "Kalite yönetimi",
+   "gerekce": "Kalite yönetimi yaklaşımı."
+  },
+  {
+   "alt": "XFLR5",
+   "ust": "Aerodinamik",
+   "gerekce": "Aerodinamik analiz aracı."
+  },
+  {
+   "alt": "Roket motoru tasarımı",
+   "ust": "İtki sistemleri",
+   "gerekce": "İtki sistemi türü."
+  },
+  {
+   "alt": "Matematiksel programlama",
+   "ust": "Optimizasyon",
+   "gerekce": "Optimizasyon yöntemi ailesi."
+  },
+  {
+   "alt": "Doğrusal programlama",
+   "ust": "Matematiksel programlama",
+   "gerekce": "Matematiksel programlama türü."
+  },
+  {
+   "alt": "Tamsayılı programlama",
+   "ust": "Matematiksel programlama",
+   "gerekce": "Matematiksel programlama türü."
+  },
+  {
+   "alt": "Metasezgisel algoritmalar",
+   "ust": "Optimizasyon",
+   "gerekce": "Optimizasyon yöntemi."
+  },
+  {
+   "alt": "GAMS",
+   "ust": "Matematiksel programlama",
+   "gerekce": "Modelleme dili/çözücü."
+  },
+  {
+   "alt": "CPLEX",
+   "ust": "Matematiksel programlama",
+   "gerekce": "Çözücü."
+  },
+  {
+   "alt": "Gurobi",
+   "ust": "Matematiksel programlama",
+   "gerekce": "Çözücü."
+  },
+  {
+   "alt": "Excel Solver",
+   "ust": "Matematiksel programlama",
+   "gerekce": "Çözücü."
+  },
+  {
+   "alt": "Çok kriterli karar verme",
+   "ust": "Karar analizi",
+   "gerekce": "Karar analizi türü."
+  },
+  {
+   "alt": "AHP",
+   "ust": "Çok kriterli karar verme",
+   "gerekce": "ÇKKV yöntemi."
+  },
+  {
+   "alt": "TOPSIS",
+   "ust": "Çok kriterli karar verme",
+   "gerekce": "ÇKKV yöntemi."
+  },
+  {
+   "alt": "Çizelgeleme",
+   "ust": "Üretim planlama",
+   "gerekce": "Üretim planlamanın parçası."
+  },
+  {
+   "alt": "AnyLogic",
+   "ust": "Simülasyon modelleme",
+   "gerekce": "Simülasyon aracı."
+  },
+  {
+   "alt": "Arena",
+   "ust": "Simülasyon modelleme",
+   "gerekce": "Simülasyon aracı."
+  },
+  {
+   "alt": "FlexSim",
+   "ust": "Simülasyon modelleme",
+   "gerekce": "Simülasyon aracı."
+  },
+  {
+   "alt": "Zemin mekaniği",
+   "ust": "Geoteknik",
+   "gerekce": "Geoteknik dalı."
+  },
+  {
+   "alt": "Kaya mekaniği",
+   "ust": "Geoteknik",
+   "gerekce": "Geoteknik dalı."
+  },
+  {
+   "alt": "Zemin iyileştirme",
+   "ust": "Geoteknik",
+   "gerekce": "Geoteknik uygulaması."
+  },
+  {
+   "alt": "PLAXIS",
+   "ust": "Geoteknik",
+   "gerekce": "Geoteknik analiz aracı."
+  },
+  {
+   "alt": "Beton teknolojisi",
+   "ust": "Yapı malzemeleri",
+   "gerekce": "Yapı malzemesi dalı."
+  },
+  {
+   "alt": "Deprem performans değerlendirmesi",
+   "ust": "Deprem mühendisliği",
+   "gerekce": "Deprem mühendisliği uygulaması."
+  },
+  {
+   "alt": "OpenSees",
+   "ust": "Deprem mühendisliği",
+   "gerekce": "Deprem mühendisliği analiz aracı."
+  },
+  {
+   "alt": "ideCAD",
+   "ust": "Yapı statiği",
+   "gerekce": "SAP2000/ETABS gibi yapı analiz aracı."
+  },
+  {
+   "alt": "STA4CAD",
+   "ust": "Yapı statiği",
+   "gerekce": "Yapı analiz aracı."
+  },
+  {
+   "alt": "Probina Orion",
+   "ust": "Yapı statiği",
+   "gerekce": "Yapı analiz aracı."
+  },
+  {
+   "alt": "Tekla Structures",
+   "ust": "BIM",
+   "gerekce": "BIM aracı."
+  },
+  {
+   "alt": "Navisworks",
+   "ust": "BIM",
+   "gerekce": "BIM koordinasyon aracı."
+  },
+  {
+   "alt": "ArchiCAD",
+   "ust": "BIM",
+   "gerekce": "BIM aracı."
+  },
+  {
+   "alt": "HEC-RAS",
+   "ust": "Hidrolik",
+   "gerekce": "Hidrolik modelleme aracı."
+  },
+  {
+   "alt": "HEC-HMS",
+   "ust": "Hidroloji",
+   "gerekce": "Hidrolojik modelleme aracı."
+  },
+  {
+   "alt": "Ulaştırma planlama",
+   "ust": "Ulaştırma mühendisliği",
+   "gerekce": "Ulaştırma dalı."
+  },
+  {
+   "alt": "Trafik mühendisliği",
+   "ust": "Ulaştırma mühendisliği",
+   "gerekce": "Ulaştırma dalı."
+  },
+  {
+   "alt": "Karayolu tasarımı",
+   "ust": "Ulaştırma mühendisliği",
+   "gerekce": "Ulaştırma dalı."
+  },
+  {
+   "alt": "Coğrafi bilgi sistemleri yazılımı",
+   "ust": "Coğrafi bilgi sistemleri",
+   "gerekce": "CBS'nin aracı; 'gis' eş anlamı bu düğüme bağlanır."
+  },
+  {
+   "alt": "Netcad",
+   "ust": "Coğrafi bilgi sistemleri yazılımı",
+   "gerekce": "CBS/CAD yazılımı."
+  },
+  {
+   "alt": "Google Earth Engine",
+   "ust": "Uzaktan algılama",
+   "gerekce": "Uzaktan algılama platformu."
+  },
+  {
+   "alt": "ERDAS Imagine",
+   "ust": "Uzaktan algılama",
+   "gerekce": "Uzaktan algılama aracı."
+  },
+  {
+   "alt": "ENVI",
+   "ust": "Uzaktan algılama",
+   "gerekce": "Uzaktan algılama aracı."
+  },
+  {
+   "alt": "LiDAR",
+   "ust": "Uzaktan algılama",
+   "gerekce": "Uzaktan algılama veri türü."
+  },
+  {
+   "alt": "Agisoft Metashape",
+   "ust": "Fotogrametri",
+   "gerekce": "Fotogrametri aracı."
+  },
+  {
+   "alt": "Pix4D",
+   "ust": "Fotogrametri",
+   "gerekce": "Fotogrametri aracı."
+  },
+  {
+   "alt": "Sismik yöntemler",
+   "ust": "Jeofizik yöntemler",
+   "gerekce": "Jeofizik yöntem ailesi."
+  },
+  {
+   "alt": "Sismik veri işleme",
+   "ust": "Sismik yöntemler",
+   "gerekce": "Sismik yöntem işi."
+  },
+  {
+   "alt": "Sismik yorumlama",
+   "ust": "Sismik yöntemler",
+   "gerekce": "Sismik yöntem işi."
+  },
+  {
+   "alt": "Gravite ve manyetik yöntemler",
+   "ust": "Jeofizik yöntemler",
+   "gerekce": "Jeofizik yöntem."
+  },
+  {
+   "alt": "Elektrik özdirenç yöntemi",
+   "ust": "Jeofizik yöntemler",
+   "gerekce": "Jeofizik yöntem."
+  },
+  {
+   "alt": "Yer radarı (GPR)",
+   "ust": "Jeofizik yöntemler",
+   "gerekce": "Jeofizik yöntem."
+  },
+  {
+   "alt": "Mikrotremor ölçümleri",
+   "ust": "Jeofizik yöntemler",
+   "gerekce": "Pasif jeofizik yöntem."
+  },
+  {
+   "alt": "Flotasyon",
+   "ust": "Cevher hazırlama",
+   "gerekce": "Cevher hazırlama yöntemi."
+  },
+  {
+   "alt": "Surpac",
+   "ust": "Maden planlama",
+   "gerekce": "Maden planlama aracı."
+  },
+  {
+   "alt": "Datamine",
+   "ust": "Maden planlama",
+   "gerekce": "Maden planlama aracı."
+  },
+  {
+   "alt": "Rezervuar simülasyonu",
+   "ust": "Rezervuar mühendisliği",
+   "gerekce": "Rezervuar mühendisliği yöntemi."
+  },
+  {
+   "alt": "Kuyu logu analizi",
+   "ust": "Petrofizik",
+   "gerekce": "Petrofiziğin temel işi."
+  },
+  {
+   "alt": "Gömülü Linux",
+   "ust": "Gömülü sistemler",
+   "gerekce": "Gömülü sistem türü."
+  },
+  {
+   "alt": "Mikrodenetleyici programlama",
+   "ust": "Gömülü sistemler",
+   "gerekce": "Gömülü sistem işi; 'embedded systems' eş anlamı buraya bağlanır."
+  },
+  {
+   "alt": "ESP32",
+   "ust": "Mikrodenetleyici programlama",
+   "gerekce": "Mikrodenetleyici."
+  },
+  {
+   "alt": "FreeRTOS",
+   "ust": "Gerçek zamanlı sistemler",
+   "gerekce": "Gerçek zamanlı işletim sistemi."
+  },
+  {
+   "alt": "LTspice",
+   "ust": "Devre simülasyonu",
+   "gerekce": "Devre simülatörü."
+  },
+  {
+   "alt": "Multisim",
+   "ust": "Devre simülasyonu",
+   "gerekce": "Devre simülatörü."
+  },
+  {
+   "alt": "PSpice",
+   "ust": "Devre simülasyonu",
+   "gerekce": "Devre simülatörü."
+  },
+  {
+   "alt": "Xilinx Vivado",
+   "ust": "FPGA",
+   "gerekce": "FPGA aracı."
+  },
+  {
+   "alt": "Intel Quartus",
+   "ust": "FPGA",
+   "gerekce": "FPGA aracı."
+  },
+  {
+   "alt": "Cadence Virtuoso",
+   "ust": "VLSI tasarımı",
+   "gerekce": "Tümleşik devre tasarım aracı."
+  },
+  {
+   "alt": "Model öngörülü kontrol (MPC)",
+   "ust": "Kontrol sistemleri",
+   "gerekce": "Denetim yöntemi."
+  },
+  {
+   "alt": "Bulanık mantık denetimi",
+   "ust": "Kontrol sistemleri",
+   "gerekce": "Denetim yöntemi."
+  },
+  {
+   "alt": "Hareket planlama",
+   "ust": "Robotik",
+   "gerekce": "Robotik konusu."
+  },
+  {
+   "alt": "SLAM",
+   "ust": "Robotik",
+   "gerekce": "Robotik konusu."
+  },
+  {
+   "alt": "Endüstriyel robot programlama",
+   "ust": "Robotik",
+   "gerekce": "Robotik uygulaması."
+  },
+  {
+   "alt": "Siemens TIA Portal",
+   "ust": "PLC programlama",
+   "gerekce": "PLC programlama ortamı."
+  },
+  {
+   "alt": "Aspen Plus",
+   "ust": "Proses simülasyonu",
+   "gerekce": "Proses simülatörü."
+  },
+  {
+   "alt": "Aspen HYSYS",
+   "ust": "Proses simülasyonu",
+   "gerekce": "Proses simülatörü."
+  },
+  {
+   "alt": "ChemCAD",
+   "ust": "Proses simülasyonu",
+   "gerekce": "Proses simülatörü."
+  },
+  {
+   "alt": "DWSIM",
+   "ust": "Proses simülasyonu",
+   "gerekce": "Proses simülatörü."
+  },
+  {
+   "alt": "Fermantasyon",
+   "ust": "Biyoproses mühendisliği",
+   "gerekce": "Biyoproses türü."
+  },
+  {
+   "alt": "Biyoreaktör tasarımı",
+   "ust": "Biyoproses mühendisliği",
+   "gerekce": "Biyoproses işi."
+  },
+  {
+   "alt": "Biyoreaktör tasarımı",
+   "ust": "Reaktör tasarımı",
+   "gerekce": "Reaktör tasarımı türü."
+  },
+  {
+   "alt": "Membran prosesleri",
+   "ust": "Ayırma prosesleri",
+   "gerekce": "Ayırma prosesi türü."
+  },
+  {
+   "alt": "Adsorpsiyon",
+   "ust": "Ayırma prosesleri",
+   "gerekce": "Ayırma prosesi türü."
+  },
+  {
+   "alt": "Raman spektroskopisi",
+   "ust": "Spektroskopi",
+   "gerekce": "Spektroskopi türü."
+  },
+  {
+   "alt": "Atomik absorpsiyon spektroskopisi (AAS)",
+   "ust": "Spektroskopi",
+   "gerekce": "Spektroskopi türü."
+  },
+  {
+   "alt": "ICP-OES",
+   "ust": "Spektroskopi",
+   "gerekce": "Emisyon spektroskopisi."
+  },
+  {
+   "alt": "Floresans spektroskopisi",
+   "ust": "Spektroskopi",
+   "gerekce": "Spektroskopi türü."
+  },
+  {
+   "alt": "XPS",
+   "ust": "Spektroskopi",
+   "gerekce": "Fotoelektron spektroskopisi."
+  },
+  {
+   "alt": "LC-MS",
+   "ust": "Kromatografi",
+   "gerekce": "Kromatografi yöntemi."
+  },
+  {
+   "alt": "Döngüsel voltametri",
+   "ust": "Elektrokimya",
+   "gerekce": "Elektrokimyasal yöntem."
+  },
+  {
+   "alt": "SEM",
+   "ust": "Elektron mikroskopisi",
+   "gerekce": "Elektron mikroskopisi türü."
+  },
+  {
+   "alt": "TEM",
+   "ust": "Elektron mikroskopisi",
+   "gerekce": "Elektron mikroskopisi türü."
+  },
+  {
+   "alt": "Sertlik ölçümü",
+   "ust": "Mekanik testler",
+   "gerekce": "Mekanik test türü."
+  },
+  {
+   "alt": "Çekme testi",
+   "ust": "Mekanik testler",
+   "gerekce": "Mekanik test türü."
+  },
+  {
+   "alt": "Yorulma testi",
+   "ust": "Mekanik testler",
+   "gerekce": "Mekanik test türü."
+  },
+  {
+   "alt": "DSC",
+   "ust": "Termal analiz",
+   "gerekce": "Termal analiz yöntemi."
+  },
+  {
+   "alt": "TGA",
+   "ust": "Termal analiz",
+   "gerekce": "Termal analiz yöntemi."
+  },
+  {
+   "alt": "VASP",
+   "ust": "Yoğunluk fonksiyonel teorisi",
+   "gerekce": "DFT yazılımı."
+  },
+  {
+   "alt": "Quantum ESPRESSO",
+   "ust": "Yoğunluk fonksiyonel teorisi",
+   "gerekce": "DFT yazılımı."
+  },
+  {
+   "alt": "LAMMPS",
+   "ust": "Moleküler dinamik simülasyonu",
+   "gerekce": "MD yazılımı."
+  },
+  {
+   "alt": "GROMACS",
+   "ust": "Moleküler dinamik simülasyonu",
+   "gerekce": "MD yazılımı."
+  },
+  {
+   "alt": "Hava kirliliği modelleme",
+   "ust": "Hava kalitesi",
+   "gerekce": "Hava kalitesi çalışması."
+  },
+  {
+   "alt": "AERMOD",
+   "ust": "Hava kirliliği modelleme",
+   "gerekce": "Dağılım modeli."
+  },
+  {
+   "alt": "Biyolojik arıtma",
+   "ust": "Su ve atık su arıtımı",
+   "gerekce": "Arıtma türü."
+  },
+  {
+   "alt": "SimaPro",
+   "ust": "Yaşam döngüsü analizi",
+   "gerekce": "YDA aracı."
+  },
+  {
+   "alt": "OpenLCA",
+   "ust": "Yaşam döngüsü analizi",
+   "gerekce": "YDA aracı."
+  },
+  {
+   "alt": "HACCP",
+   "ust": "Gıda güvenliği",
+   "gerekce": "Gıda güvenliği sistemi."
+  },
+  {
+   "alt": "Tekstür analizi",
+   "ust": "Gıda analizi",
+   "gerekce": "Gıda analiz yöntemi."
+  },
+  {
+   "alt": "Akıllı tekstiller",
+   "ust": "Teknik tekstiller",
+   "gerekce": "Teknik tekstil türü."
+  },
+  {
+   "alt": "RNA-seq analizi",
+   "ust": "Genomik veri analizi",
+   "gerekce": "Genomik analiz türü."
+  },
+  {
+   "alt": "EEG analizi",
+   "ust": "Biyosinyal işleme",
+   "gerekce": "Biyosinyal türü."
+  },
+  {
+   "alt": "EKG analizi",
+   "ust": "Biyosinyal işleme",
+   "gerekce": "Biyosinyal türü."
+  },
+  {
+   "alt": "3D Slicer",
+   "ust": "Tıbbi görüntü işleme",
+   "gerekce": "Tıbbi görüntü aracı."
+  },
+  {
+   "alt": "Randomize kontrollü çalışma",
+   "ust": "Klinik çalışma tasarımı",
+   "gerekce": "Klinik çalışma tasarımı türü."
+  },
+  {
+   "alt": "Sistematik derleme",
+   "ust": "Literatür taraması",
+   "gerekce": "Yöntemli literatür taraması türü."
+  },
+  {
+   "alt": "Lojistik regresyon",
+   "ust": "Regresyon analizi",
+   "gerekce": "Regresyon türü."
+  },
+  {
+   "alt": "Faktör analizi",
+   "ust": "Çok değişkenli analiz",
+   "gerekce": "Çok değişkenli yöntem."
+  },
+  {
+   "alt": "Yapısal eşitlik modellemesi",
+   "ust": "Çok değişkenli analiz",
+   "gerekce": "Çok değişkenli yöntem."
+  },
+  {
+   "alt": "AMOS",
+   "ust": "Yapısal eşitlik modellemesi",
+   "gerekce": "YEM aracı."
+  },
+  {
+   "alt": "LISREL",
+   "ust": "Yapısal eşitlik modellemesi",
+   "gerekce": "YEM aracı."
+  },
+  {
+   "alt": "SmartPLS",
+   "ust": "Yapısal eşitlik modellemesi",
+   "gerekce": "PLS-YEM aracı."
+  },
+  {
+   "alt": "JASP",
+   "ust": "İstatistik yazılımları",
+   "gerekce": "İstatistik yazılımı."
+  },
+  {
+   "alt": "Jamovi",
+   "ust": "İstatistik yazılımları",
+   "gerekce": "İstatistik yazılımı."
+  },
+  {
+   "alt": "Gretl",
+   "ust": "İstatistik yazılımları",
+   "gerekce": "Ekonometri yazılımı."
+  },
+  {
+   "alt": "GraphPad Prism",
+   "ust": "İstatistik yazılımları",
+   "gerekce": "İstatistik yazılımı."
+  },
+  {
+   "alt": "Eşbütünleşme analizi",
+   "ust": "Zaman serisi analizi",
+   "gerekce": "Zaman serisi yöntemi."
+  },
+  {
+   "alt": "ATLAS.ti",
+   "ust": "Nitel araştırma",
+   "gerekce": "NVivo gibi nitel analiz aracı."
+  },
+  {
+   "alt": "Tematik analiz",
+   "ust": "Nitel araştırma",
+   "gerekce": "Nitel analiz yöntemi."
+  },
+  {
+   "alt": "Temellendirilmiş kuram",
+   "ust": "Nitel araştırma",
+   "gerekce": "Nitel araştırma deseni."
+  },
+  {
+   "alt": "Final Cut Pro",
+   "ust": "Video kurgu",
+   "gerekce": "Kurgu aracı."
+  },
+  {
+   "alt": "Figma",
+   "ust": "UI tasarımı",
+   "gerekce": "Arayüz tasarım aracı."
+  },
+  {
+   "alt": "Adobe XD",
+   "ust": "UI tasarımı",
+   "gerekce": "Arayüz tasarım aracı."
+  },
+  {
+   "alt": "Kullanılabilirlik testi",
+   "ust": "Kullanıcı araştırması",
+   "gerekce": "Kullanıcı araştırması yöntemi."
+  },
+  {
+   "alt": "Grasshopper",
+   "ust": "Parametrik tasarım",
+   "gerekce": "Parametrik tasarım aracı."
+  },
+  {
+   "alt": "Dynamo",
+   "ust": "Parametrik tasarım",
+   "gerekce": "Parametrik tasarım aracı."
+  },
+  {
+   "alt": "Lumion",
+   "ust": "Mimari görselleştirme",
+   "gerekce": "Görselleştirme aracı."
+  },
+  {
+   "alt": "V-Ray",
+   "ust": "Mimari görselleştirme",
+   "gerekce": "Görselleştirme aracı."
+  },
+  {
+   "alt": "Enscape",
+   "ust": "Mimari görselleştirme",
+   "gerekce": "Görselleştirme aracı."
+  },
+  {
+   "alt": "Twinmotion",
+   "ust": "Mimari görselleştirme",
+   "gerekce": "Görselleştirme aracı."
+  },
+  {
+   "alt": "Lazer tarama",
+   "ust": "Rölöve",
+   "gerekce": "Rölöve yöntemi (Fotogrametri gibi)."
+  },
+  {
+   "alt": "Mekân dizimi analizi",
+   "ust": "Kentsel analiz",
+   "gerekce": "Kentsel analiz yöntemi."
+  },
+  {
+   "alt": "Praat",
+   "ust": "Fonetik analiz",
+   "gerekce": "Fonetik analiz aracı."
+  },
+  {
+   "alt": "SDL Trados",
+   "ust": "Bilgisayar destekli çeviri",
+   "gerekce": "BDÇ aracı."
+  },
+  {
+   "alt": "MemoQ",
+   "ust": "Bilgisayar destekli çeviri",
+   "gerekce": "BDÇ aracı."
+  },
+  {
+   "alt": "Ardıl çeviri",
+   "ust": "Sözlü çeviri",
+   "gerekce": "Sözlü çeviri türü."
+  },
+  {
+   "alt": "Simultane çeviri",
+   "ust": "Sözlü çeviri",
+   "gerekce": "Sözlü çeviri türü."
+  },
+  {
+   "alt": "Moodle",
+   "ust": "Eğitim teknolojileri",
+   "gerekce": "Öğrenme yönetim sistemi."
+  }
+ ],
+ "es_anlamlar": [
+  {
+   "yazim": "ulaşım planlama",
+   "beceri": "Ulaştırma planlama"
+  },
+  {
+   "yazim": "machine vision",
+   "beceri": "Bilgisayarla görü"
+  },
+  {
+   "yazim": "robot operating system",
+   "beceri": "ROS"
+  },
+  {
+   "yazim": "reinforced concrete",
+   "beceri": "Betonarme tasarım"
+  },
+  {
+   "yazim": "reinforced concrete design",
+   "beceri": "Betonarme tasarım"
+  },
+  {
+   "yazim": "steel structures",
+   "beceri": "Çelik yapılar"
+  },
+  {
+   "yazim": "transportation planning",
+   "beceri": "Ulaştırma planlama"
+  },
+  {
+   "yazim": "transportation engineering",
+   "beceri": "Ulaştırma mühendisliği"
+  },
+  {
+   "yazim": "traffic engineering",
+   "beceri": "Trafik mühendisliği"
+  },
+  {
+   "yazim": "highway design",
+   "beceri": "Karayolu tasarımı"
+  },
+  {
+   "yazim": "soil mechanics",
+   "beceri": "Zemin mekaniği"
+  },
+  {
+   "yazim": "rock mechanics",
+   "beceri": "Kaya mekaniği"
+  },
+  {
+   "yazim": "ground improvement",
+   "beceri": "Zemin iyileştirme"
+  },
+  {
+   "yazim": "soil improvement",
+   "beceri": "Zemin iyileştirme"
+  },
+  {
+   "yazim": "hydrology",
+   "beceri": "Hidroloji"
+  },
+  {
+   "yazim": "coastal engineering",
+   "beceri": "Kıyı mühendisliği"
+  },
+  {
+   "yazim": "building materials",
+   "beceri": "Yapı malzemeleri"
+  },
+  {
+   "yazim": "construction materials",
+   "beceri": "Yapı malzemeleri"
+  },
+  {
+   "yazim": "concrete technology",
+   "beceri": "Beton teknolojisi"
+  },
+  {
+   "yazim": "structural health monitoring",
+   "beceri": "Yapı sağlığı izleme"
+  },
+  {
+   "yazim": "seismic performance assessment",
+   "beceri": "Deprem performans değerlendirmesi"
+  },
+  {
+   "yazim": "geodesy",
+   "beceri": "Jeodezi"
+  },
+  {
+   "yazim": "adjustment computation",
+   "beceri": "Dengeleme hesabı"
+  },
+  {
+   "yazim": "cadastre",
+   "beceri": "Kadastro"
+  },
+  {
+   "yazim": "cartography",
+   "beceri": "Kartografya"
+  },
+  {
+   "yazim": "spatial analysis",
+   "beceri": "Mekânsal analiz"
+  },
+  {
+   "yazim": "gnss",
+   "beceri": "GNSS ölçmeleri"
+  },
+  {
+   "yazim": "metashape",
+   "beceri": "Agisoft Metashape"
+  },
+  {
+   "yazim": "erdas",
+   "beceri": "ERDAS Imagine"
+  },
+  {
+   "yazim": "structural geology",
+   "beceri": "Yapısal jeoloji"
+  },
+  {
+   "yazim": "sedimentology",
+   "beceri": "Sedimantoloji"
+  },
+  {
+   "yazim": "geochemistry",
+   "beceri": "Jeokimya"
+  },
+  {
+   "yazim": "engineering geology",
+   "beceri": "Mühendislik jeolojisi"
+  },
+  {
+   "yazim": "paleontology",
+   "beceri": "Paleontoloji"
+  },
+  {
+   "yazim": "mineralogy",
+   "beceri": "Mineraloji"
+  },
+  {
+   "yazim": "petrography",
+   "beceri": "Petrografi"
+  },
+  {
+   "yazim": "hydrogeology",
+   "beceri": "Hidrojeoloji"
+  },
+  {
+   "yazim": "geological mapping",
+   "beceri": "Jeolojik haritalama"
+  },
+  {
+   "yazim": "geophysical methods",
+   "beceri": "Jeofizik yöntemler"
+  },
+  {
+   "yazim": "seismic methods",
+   "beceri": "Sismik yöntemler"
+  },
+  {
+   "yazim": "seismic data processing",
+   "beceri": "Sismik veri işleme"
+  },
+  {
+   "yazim": "seismic interpretation",
+   "beceri": "Sismik yorumlama"
+  },
+  {
+   "yazim": "seismology",
+   "beceri": "Sismoloji"
+  },
+  {
+   "yazim": "ground penetrating radar",
+   "beceri": "Yer radarı (GPR)"
+  },
+  {
+   "yazim": "electrical resistivity",
+   "beceri": "Elektrik özdirenç yöntemi"
+  },
+  {
+   "yazim": "geophysical inversion",
+   "beceri": "Jeofizik ters çözüm"
+  },
+  {
+   "yazim": "mine planning",
+   "beceri": "Maden planlama"
+  },
+  {
+   "yazim": "mineral processing",
+   "beceri": "Cevher hazırlama"
+  },
+  {
+   "yazim": "flotation",
+   "beceri": "Flotasyon"
+  },
+  {
+   "yazim": "blast design",
+   "beceri": "Patlatma tasarımı"
+  },
+  {
+   "yazim": "geostatistics",
+   "beceri": "Jeoistatistik"
+  },
+  {
+   "yazim": "resource estimation",
+   "beceri": "Kaynak ve rezerv kestirimi"
+  },
+  {
+   "yazim": "mine ventilation",
+   "beceri": "Maden havalandırması"
+  },
+  {
+   "yazim": "open pit mining",
+   "beceri": "Açık ocak madenciliği"
+  },
+  {
+   "yazim": "underground mining",
+   "beceri": "Yeraltı madenciliği"
+  },
+  {
+   "yazim": "reservoir engineering",
+   "beceri": "Rezervuar mühendisliği"
+  },
+  {
+   "yazim": "reservoir simulation",
+   "beceri": "Rezervuar simülasyonu"
+  },
+  {
+   "yazim": "drilling engineering",
+   "beceri": "Sondaj mühendisliği"
+  },
+  {
+   "yazim": "petrophysics",
+   "beceri": "Petrofizik"
+  },
+  {
+   "yazim": "well log analysis",
+   "beceri": "Kuyu logu analizi"
+  },
+  {
+   "yazim": "well logging",
+   "beceri": "Kuyu logu analizi"
+  },
+  {
+   "yazim": "wireless communication",
+   "beceri": "Kablosuz haberleşme"
+  },
+  {
+   "yazim": "wireless communications",
+   "beceri": "Kablosuz haberleşme"
+  },
+  {
+   "yazim": "optical communication",
+   "beceri": "Optik haberleşme"
+  },
+  {
+   "yazim": "optical communications",
+   "beceri": "Optik haberleşme"
+  },
+  {
+   "yazim": "software defined radio",
+   "beceri": "Yazılım tanımlı radyo (SDR)"
+  },
+  {
+   "yazim": "antenna design",
+   "beceri": "Anten ve RF tasarımı"
+  },
+  {
+   "yazim": "rf design",
+   "beceri": "Anten ve RF tasarımı"
+  },
+  {
+   "yazim": "microwave circuit design",
+   "beceri": "Mikrodalga devre tasarımı"
+  },
+  {
+   "yazim": "radar systems",
+   "beceri": "Radar sistemleri"
+  },
+  {
+   "yazim": "cst microwave studio",
+   "beceri": "CST Studio Suite"
+  },
+  {
+   "yazim": "ansys hfss",
+   "beceri": "HFSS"
+  },
+  {
+   "yazim": "vlsi",
+   "beceri": "VLSI tasarımı"
+  },
+  {
+   "yazim": "vlsi design",
+   "beceri": "VLSI tasarımı"
+  },
+  {
+   "yazim": "vivado",
+   "beceri": "Xilinx Vivado"
+  },
+  {
+   "yazim": "quartus",
+   "beceri": "Intel Quartus"
+  },
+  {
+   "yazim": "circuit simulation",
+   "beceri": "Devre simülasyonu"
+  },
+  {
+   "yazim": "power systems analysis",
+   "beceri": "Güç sistemleri analizi"
+  },
+  {
+   "yazim": "power system analysis",
+   "beceri": "Güç sistemleri analizi"
+  },
+  {
+   "yazim": "load flow analysis",
+   "beceri": "Yük akışı analizi"
+  },
+  {
+   "yazim": "power flow analysis",
+   "beceri": "Yük akışı analizi"
+  },
+  {
+   "yazim": "power system protection",
+   "beceri": "Koruma ve röle koordinasyonu"
+  },
+  {
+   "yazim": "smart grid",
+   "beceri": "Akıllı şebekeler"
+  },
+  {
+   "yazim": "smart grids",
+   "beceri": "Akıllı şebekeler"
+  },
+  {
+   "yazim": "energy storage",
+   "beceri": "Enerji depolama sistemleri"
+  },
+  {
+   "yazim": "battery management system",
+   "beceri": "Batarya yönetim sistemleri"
+  },
+  {
+   "yazim": "battery management systems",
+   "beceri": "Batarya yönetim sistemleri"
+  },
+  {
+   "yazim": "solar energy",
+   "beceri": "Güneş enerjisi sistemleri"
+  },
+  {
+   "yazim": "photovoltaic systems",
+   "beceri": "Güneş enerjisi sistemleri"
+  },
+  {
+   "yazim": "wind energy",
+   "beceri": "Rüzgar enerjisi sistemleri"
+  },
+  {
+   "yazim": "digsilent",
+   "beceri": "DIgSILENT PowerFactory"
+  },
+  {
+   "yazim": "powerfactory",
+   "beceri": "DIgSILENT PowerFactory"
+  },
+  {
+   "yazim": "energy efficiency",
+   "beceri": "Enerji verimliliği"
+  },
+  {
+   "yazim": "hvac",
+   "beceri": "HVAC sistemleri"
+  },
+  {
+   "yazim": "heat exchanger design",
+   "beceri": "Isı değiştirici tasarımı"
+  },
+  {
+   "yazim": "combustion",
+   "beceri": "Yanma"
+  },
+  {
+   "yazim": "fuel cells",
+   "beceri": "Yakıt hücreleri"
+  },
+  {
+   "yazim": "hydrogen technologies",
+   "beceri": "Hidrojen teknolojileri"
+  },
+  {
+   "yazim": "building energy simulation",
+   "beceri": "Bina enerji simülasyonu"
+  },
+  {
+   "yazim": "engineering equation solver",
+   "beceri": "EES"
+  },
+  {
+   "yazim": "vehicle dynamics",
+   "beceri": "Taşıt dinamiği"
+  },
+  {
+   "yazim": "internal combustion engines",
+   "beceri": "İçten yanmalı motorlar"
+  },
+  {
+   "yazim": "electric vehicles",
+   "beceri": "Elektrikli araçlar"
+  },
+  {
+   "yazim": "advanced driver assistance systems",
+   "beceri": "ADAS"
+  },
+  {
+   "yazim": "ship hydrodynamics",
+   "beceri": "Gemi hidrodinamiği"
+  },
+  {
+   "yazim": "ship design",
+   "beceri": "Gemi tasarımı"
+  },
+  {
+   "yazim": "ship stability",
+   "beceri": "Gemi stabilitesi"
+  },
+  {
+   "yazim": "offshore structures",
+   "beceri": "Açık deniz yapıları"
+  },
+  {
+   "yazim": "heat treatment",
+   "beceri": "Isıl işlem"
+  },
+  {
+   "yazim": "powder metallurgy",
+   "beceri": "Toz metalurjisi"
+  },
+  {
+   "yazim": "corrosion",
+   "beceri": "Korozyon"
+  },
+  {
+   "yazim": "extractive metallurgy",
+   "beceri": "Ekstraktif metalurji"
+  },
+  {
+   "yazim": "fracture mechanics",
+   "beceri": "Kırılma mekaniği"
+  },
+  {
+   "yazim": "metallography",
+   "beceri": "Metalografi"
+  },
+  {
+   "yazim": "mechanical testing",
+   "beceri": "Mekanik testler"
+  },
+  {
+   "yazim": "hardness testing",
+   "beceri": "Sertlik ölçümü"
+  },
+  {
+   "yazim": "tensile testing",
+   "beceri": "Çekme testi"
+  },
+  {
+   "yazim": "fatigue testing",
+   "beceri": "Yorulma testi"
+  },
+  {
+   "yazim": "thermal analysis",
+   "beceri": "Termal analiz"
+  },
+  {
+   "yazim": "scanning electron microscopy",
+   "beceri": "SEM"
+  },
+  {
+   "yazim": "transmission electron microscopy",
+   "beceri": "TEM"
+  },
+  {
+   "yazim": "electron microscopy",
+   "beceri": "Elektron mikroskopisi"
+  },
+  {
+   "yazim": "x-ray diffraction",
+   "beceri": "XRD"
+  },
+  {
+   "yazim": "x-ray photoelectron spectroscopy",
+   "beceri": "XPS"
+  },
+  {
+   "yazim": "technical textiles",
+   "beceri": "Teknik tekstiller"
+  },
+  {
+   "yazim": "smart textiles",
+   "beceri": "Akıllı tekstiller"
+  },
+  {
+   "yazim": "electrospinning",
+   "beceri": "Elektroeğirme"
+  },
+  {
+   "yazim": "dyeing and finishing",
+   "beceri": "Boyama ve terbiye"
+  },
+  {
+   "yazim": "weaving",
+   "beceri": "Dokuma teknolojisi"
+  },
+  {
+   "yazim": "knitting",
+   "beceri": "Örme teknolojisi"
+  },
+  {
+   "yazim": "yarn technology",
+   "beceri": "İplik teknolojisi"
+  },
+  {
+   "yazim": "model predictive control",
+   "beceri": "Model öngörülü kontrol (MPC)"
+  },
+  {
+   "yazim": "fuzzy logic control",
+   "beceri": "Bulanık mantık denetimi"
+  },
+  {
+   "yazim": "system identification",
+   "beceri": "Sistem tanılama"
+  },
+  {
+   "yazim": "motion planning",
+   "beceri": "Hareket planlama"
+  },
+  {
+   "yazim": "industrial robot programming",
+   "beceri": "Endüstriyel robot programlama"
+  },
+  {
+   "yazim": "tia portal",
+   "beceri": "Siemens TIA Portal"
+  },
+  {
+   "yazim": "embedded linux",
+   "beceri": "Gömülü Linux"
+  },
+  {
+   "yazim": "creo",
+   "beceri": "PTC Creo"
+  },
+  {
+   "yazim": "machine design",
+   "beceri": "Makine elemanları tasarımı"
+  },
+  {
+   "yazim": "nastran",
+   "beceri": "MSC Nastran"
+  },
+  {
+   "yazim": "topology optimization",
+   "beceri": "Topoloji optimizasyonu"
+  },
+  {
+   "yazim": "machining",
+   "beceri": "Talaşlı imalat"
+  },
+  {
+   "yazim": "injection molding",
+   "beceri": "Plastik enjeksiyon"
+  },
+  {
+   "yazim": "sheet metal forming",
+   "beceri": "Sac metal şekillendirme"
+  },
+  {
+   "yazim": "mold design",
+   "beceri": "Kalıp tasarımı"
+  },
+  {
+   "yazim": "coordinate measuring machine",
+   "beceri": "Koordinat ölçüm makinesi (CMM)"
+  },
+  {
+   "yazim": "uav",
+   "beceri": "İnsansız hava araçları (İHA)"
+  },
+  {
+   "yazim": "unmanned aerial vehicles",
+   "beceri": "İnsansız hava araçları (İHA)"
+  },
+  {
+   "yazim": "aircraft design",
+   "beceri": "Uçak tasarımı"
+  },
+  {
+   "yazim": "facility layout",
+   "beceri": "Tesis planlama"
+  },
+  {
+   "yazim": "facility planning",
+   "beceri": "Tesis planlama"
+  },
+  {
+   "yazim": "inventory management",
+   "beceri": "Envanter yönetimi"
+  },
+  {
+   "yazim": "metaheuristics",
+   "beceri": "Metasezgisel algoritmalar"
+  },
+  {
+   "yazim": "integer programming",
+   "beceri": "Tamsayılı programlama"
+  },
+  {
+   "yazim": "mixed integer programming",
+   "beceri": "Tamsayılı programlama"
+  },
+  {
+   "yazim": "mathematical programming",
+   "beceri": "Matematiksel programlama"
+  },
+  {
+   "yazim": "multi-criteria decision making",
+   "beceri": "Çok kriterli karar verme"
+  },
+  {
+   "yazim": "multi criteria decision making",
+   "beceri": "Çok kriterli karar verme"
+  },
+  {
+   "yazim": "mcdm",
+   "beceri": "Çok kriterli karar verme"
+  },
+  {
+   "yazim": "analytic hierarchy process",
+   "beceri": "AHP"
+  },
+  {
+   "yazim": "data envelopment analysis",
+   "beceri": "Veri zarflama analizi"
+  },
+  {
+   "yazim": "statistical process control",
+   "beceri": "İstatistiksel süreç kontrolü"
+  },
+  {
+   "yazim": "demand forecasting",
+   "beceri": "Talep tahmini"
+  },
+  {
+   "yazim": "work study",
+   "beceri": "İş etüdü"
+  },
+  {
+   "yazim": "process simulation",
+   "beceri": "Proses simülasyonu"
+  },
+  {
+   "yazim": "hysys",
+   "beceri": "Aspen HYSYS"
+  },
+  {
+   "yazim": "bioprocess engineering",
+   "beceri": "Biyoproses mühendisliği"
+  },
+  {
+   "yazim": "fermentation",
+   "beceri": "Fermantasyon"
+  },
+  {
+   "yazim": "bioreactor design",
+   "beceri": "Biyoreaktör tasarımı"
+  },
+  {
+   "yazim": "catalysis",
+   "beceri": "Kataliz"
+  },
+  {
+   "yazim": "adsorption",
+   "beceri": "Adsorpsiyon"
+  },
+  {
+   "yazim": "membrane processes",
+   "beceri": "Membran prosesleri"
+  },
+  {
+   "yazim": "separation processes",
+   "beceri": "Ayırma prosesleri"
+  },
+  {
+   "yazim": "raman spectroscopy",
+   "beceri": "Raman spektroskopisi"
+  },
+  {
+   "yazim": "atomic absorption spectroscopy",
+   "beceri": "Atomik absorpsiyon spektroskopisi (AAS)"
+  },
+  {
+   "yazim": "fluorescence spectroscopy",
+   "beceri": "Floresans spektroskopisi"
+  },
+  {
+   "yazim": "electrochemistry",
+   "beceri": "Elektrokimya"
+  },
+  {
+   "yazim": "cyclic voltammetry",
+   "beceri": "Döngüsel voltametri"
+  },
+  {
+   "yazim": "spectroscopy",
+   "beceri": "Spektroskopi"
+  },
+  {
+   "yazim": "chromatography",
+   "beceri": "Kromatografi"
+  },
+  {
+   "yazim": "density functional theory",
+   "beceri": "Yoğunluk fonksiyonel teorisi"
+  },
+  {
+   "yazim": "molecular dynamics",
+   "beceri": "Moleküler dinamik simülasyonu"
+  },
+  {
+   "yazim": "air pollution modeling",
+   "beceri": "Hava kirliliği modelleme"
+  },
+  {
+   "yazim": "air quality modeling",
+   "beceri": "Hava kirliliği modelleme"
+  },
+  {
+   "yazim": "air quality",
+   "beceri": "Hava kalitesi"
+  },
+  {
+   "yazim": "biological treatment",
+   "beceri": "Biyolojik arıtma"
+  },
+  {
+   "yazim": "remediation",
+   "beceri": "Remediasyon"
+  },
+  {
+   "yazim": "water quality",
+   "beceri": "Su kalitesi ölçümü"
+  },
+  {
+   "yazim": "carbon footprint",
+   "beceri": "Karbon ayak izi"
+  },
+  {
+   "yazim": "environmental impact assessment",
+   "beceri": "Çevresel etki değerlendirmesi"
+  },
+  {
+   "yazim": "waste management",
+   "beceri": "Atık yönetimi"
+  },
+  {
+   "yazim": "lca",
+   "beceri": "Yaşam döngüsü analizi"
+  },
+  {
+   "yazim": "life cycle analysis",
+   "beceri": "Yaşam döngüsü analizi"
+  },
+  {
+   "yazim": "food safety",
+   "beceri": "Gıda güvenliği"
+  },
+  {
+   "yazim": "food chemistry",
+   "beceri": "Gıda kimyası"
+  },
+  {
+   "yazim": "food packaging",
+   "beceri": "Gıda ambalajlama"
+  },
+  {
+   "yazim": "functional foods",
+   "beceri": "Fonksiyonel gıdalar"
+  },
+  {
+   "yazim": "shelf life",
+   "beceri": "Raf ömrü analizi"
+  },
+  {
+   "yazim": "texture analysis",
+   "beceri": "Tekstür analizi"
+  },
+  {
+   "yazim": "sensory analysis",
+   "beceri": "Duyusal analiz"
+  },
+  {
+   "yazim": "sensory evaluation",
+   "beceri": "Duyusal analiz"
+  },
+  {
+   "yazim": "flow cytometry",
+   "beceri": "Akış sitometrisi"
+  },
+  {
+   "yazim": "immunohistochemistry",
+   "beceri": "İmmünohistokimya"
+  },
+  {
+   "yazim": "protein purification",
+   "beceri": "Protein saflaştırma"
+  },
+  {
+   "yazim": "next generation sequencing",
+   "beceri": "Yeni nesil dizileme"
+  },
+  {
+   "yazim": "next-generation sequencing",
+   "beceri": "Yeni nesil dizileme"
+  },
+  {
+   "yazim": "rna-seq",
+   "beceri": "RNA-seq analizi"
+  },
+  {
+   "yazim": "tissue engineering",
+   "beceri": "Doku mühendisliği"
+  },
+  {
+   "yazim": "biosensors",
+   "beceri": "Biyosensörler"
+  },
+  {
+   "yazim": "eeg analysis",
+   "beceri": "EEG analizi"
+  },
+  {
+   "yazim": "ecg analysis",
+   "beceri": "EKG analizi"
+  },
+  {
+   "yazim": "randomized controlled trial",
+   "beceri": "Randomize kontrollü çalışma"
+  },
+  {
+   "yazim": "logistic regression",
+   "beceri": "Lojistik regresyon"
+  },
+  {
+   "yazim": "regression analysis",
+   "beceri": "Regresyon analizi"
+  },
+  {
+   "yazim": "time series analysis",
+   "beceri": "Zaman serisi analizi"
+  },
+  {
+   "yazim": "design of experiments",
+   "beceri": "Deney tasarımı"
+  },
+  {
+   "yazim": "bayesian statistics",
+   "beceri": "Bayesçi istatistik"
+  },
+  {
+   "yazim": "multivariate analysis",
+   "beceri": "Çok değişkenli analiz"
+  },
+  {
+   "yazim": "factor analysis",
+   "beceri": "Faktör analizi"
+  },
+  {
+   "yazim": "structural equation modeling",
+   "beceri": "Yapısal eşitlik modellemesi"
+  },
+  {
+   "yazim": "structural equation modelling",
+   "beceri": "Yapısal eşitlik modellemesi"
+  },
+  {
+   "yazim": "graphpad",
+   "beceri": "GraphPad Prism"
+  },
+  {
+   "yazim": "econometrics",
+   "beceri": "Ekonometri"
+  },
+  {
+   "yazim": "panel data analysis",
+   "beceri": "Panel veri analizi"
+  },
+  {
+   "yazim": "cointegration analysis",
+   "beceri": "Eşbütünleşme analizi"
+  },
+  {
+   "yazim": "qualitative research",
+   "beceri": "Nitel araştırma"
+  },
+  {
+   "yazim": "quantitative research",
+   "beceri": "Nicel araştırma"
+  },
+  {
+   "yazim": "in-depth interview",
+   "beceri": "Derinlemesine görüşme"
+  },
+  {
+   "yazim": "focus group",
+   "beceri": "Odak grup"
+  },
+  {
+   "yazim": "content analysis",
+   "beceri": "İçerik analizi"
+  },
+  {
+   "yazim": "discourse analysis",
+   "beceri": "Söylem analizi"
+  },
+  {
+   "yazim": "thematic analysis",
+   "beceri": "Tematik analiz"
+  },
+  {
+   "yazim": "grounded theory",
+   "beceri": "Temellendirilmiş kuram"
+  },
+  {
+   "yazim": "mixed methods",
+   "beceri": "Karma yöntem araştırması"
+  },
+  {
+   "yazim": "mixed methods research",
+   "beceri": "Karma yöntem araştırması"
+  },
+  {
+   "yazim": "ethnography",
+   "beceri": "Etnografi"
+  },
+  {
+   "yazim": "psychometrics",
+   "beceri": "Psikometri"
+  },
+  {
+   "yazim": "scale development",
+   "beceri": "Ölçek geliştirme"
+  },
+  {
+   "yazim": "eye tracking",
+   "beceri": "Göz izleme"
+  },
+  {
+   "yazim": "organizational behavior",
+   "beceri": "Örgütsel davranış"
+  },
+  {
+   "yazim": "criminal law",
+   "beceri": "Ceza hukuku"
+  },
+  {
+   "yazim": "administrative law",
+   "beceri": "İdare hukuku"
+  },
+  {
+   "yazim": "constitutional law",
+   "beceri": "Anayasa hukuku"
+  },
+  {
+   "yazim": "labor law",
+   "beceri": "İş hukuku"
+  },
+  {
+   "yazim": "labour law",
+   "beceri": "İş hukuku"
+  },
+  {
+   "yazim": "information technology law",
+   "beceri": "Bilişim hukuku"
+  },
+  {
+   "yazim": "human rights law",
+   "beceri": "İnsan hakları hukuku"
+  },
+  {
+   "yazim": "commercial law",
+   "beceri": "Ticaret hukuku"
+  },
+  {
+   "yazim": "international law",
+   "beceri": "Uluslararası hukuk"
+  },
+  {
+   "yazim": "legal research",
+   "beceri": "Hukuki araştırma"
+  },
+  {
+   "yazim": "comparative law",
+   "beceri": "Karşılaştırmalı hukuk"
+  },
+  {
+   "yazim": "video editing",
+   "beceri": "Video kurgu"
+  },
+  {
+   "yazim": "usability testing",
+   "beceri": "Kullanılabilirlik testi"
+  },
+  {
+   "yazim": "user research",
+   "beceri": "Kullanıcı araştırması"
+  },
+  {
+   "yazim": "ui design",
+   "beceri": "UI tasarımı"
+  },
+  {
+   "yazim": "ux design",
+   "beceri": "UX tasarımı"
+  },
+  {
+   "yazim": "prototyping",
+   "beceri": "Prototipleme"
+  },
+  {
+   "yazim": "parametric design",
+   "beceri": "Parametrik tasarım"
+  },
+  {
+   "yazim": "architectural visualization",
+   "beceri": "Mimari görselleştirme"
+  },
+  {
+   "yazim": "laser scanning",
+   "beceri": "Lazer tarama"
+  },
+  {
+   "yazim": "space syntax",
+   "beceri": "Mekân dizimi analizi"
+  },
+  {
+   "yazim": "urban design",
+   "beceri": "Kentsel tasarım"
+  },
+  {
+   "yazim": "computer-assisted translation",
+   "beceri": "Bilgisayar destekli çeviri"
+  },
+  {
+   "yazim": "cat tools",
+   "beceri": "Bilgisayar destekli çeviri"
+  },
+  {
+   "yazim": "trados",
+   "beceri": "SDL Trados"
+  },
+  {
+   "yazim": "trados studio",
+   "beceri": "SDL Trados"
+  },
+  {
+   "yazim": "interpreting",
+   "beceri": "Sözlü çeviri"
+  },
+  {
+   "yazim": "consecutive interpreting",
+   "beceri": "Ardıl çeviri"
+  },
+  {
+   "yazim": "simultaneous interpreting",
+   "beceri": "Simultane çeviri"
+  },
+  {
+   "yazim": "post-editing",
+   "beceri": "Makine çevirisi sonrası düzenleme"
+  },
+  {
+   "yazim": "subtitling",
+   "beceri": "Altyazı çevirisi"
+  },
+  {
+   "yazim": "terminology management",
+   "beceri": "Terminoloji yönetimi"
+  },
+  {
+   "yazim": "stem education",
+   "beceri": "STEM eğitimi"
+  },
+  {
+   "yazim": "english language teaching",
+   "beceri": "Yabancı dil öğretimi"
+  },
+  {
+   "yazim": "foreign language teaching",
+   "beceri": "Yabancı dil öğretimi"
+  },
+  {
+   "yazim": "instructional design",
+   "beceri": "Öğretim tasarımı"
+  },
+  {
+   "yazim": "educational technology",
+   "beceri": "Eğitim teknolojileri"
+  },
+  {
+   "yazim": "action research",
+   "beceri": "Eylem araştırması"
+  },
+  {
+   "yazim": "classroom management",
+   "beceri": "Sınıf yönetimi"
+  },
+  {
+   "yazim": "measurement and evaluation",
+   "beceri": "Ölçme ve değerlendirme"
+  },
+  {
+   "yazim": "irrigation",
+   "beceri": "Sulama sistemleri"
+  },
+  {
+   "yazim": "plant breeding",
+   "beceri": "Bitki ıslahı"
+  },
+  {
+   "yazim": "precision agriculture",
+   "beceri": "Hassas tarım"
+  },
+  {
+   "yazim": "plant protection",
+   "beceri": "Bitki koruma"
+  },
+  {
+   "yazim": "soil analysis",
+   "beceri": "Toprak analizi"
+  },
+  {
+   "yazim": "plant nutrition",
+   "beceri": "Bitki besleme"
+  },
+  {
+   "yazim": "agricultural mechanization",
+   "beceri": "Tarımsal mekanizasyon"
+  },
+  {
+   "yazim": "greenhouse management",
+   "beceri": "Sera yönetimi"
+  }
+ ]
+}

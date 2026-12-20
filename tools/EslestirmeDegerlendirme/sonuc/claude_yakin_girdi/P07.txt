@@ -1,0 +1,100 @@
+ÖĞRENCİ PROFİLİ
+Emre Çelik — Yüksek lisans öğrencisi, Makine Mühendisliği (Eskişehir Osmangazi Üniversitesi)
+Şehir: Eskişehir · Haftada 6 saat · Çalışma şekli: Yerinde, Hibrit
+Beceriler: ANSYS, SolidWorks, Sonlu elemanlar analizi, Kompozit malzemeler, MATLAB
+Diller: İngilizce B2
+Hedef: Tez çalışmamla bağlantılı, kompozit yapıların mekanik davranışı üzerine bir projede yer almak istiyorum.
+Tanıtım: Aynı zamanda bir savunma sanayii firmasında yarı zamanlı çalışıyorum; haftada ancak birkaç saat ayırabiliyorum.
+Eğitim: Yüksek lisans, Makine Mühendisliği, Eskişehir Osmangazi Üniversitesi (2025 – devam); tez: Cam elyaf takviyeli kompozit plakalarda darbe hasarının sonlu elemanlarla modellenmesi
+Eğitim: Lisans, Makine Mühendisliği, Eskişehir Osmangazi Üniversitesi (2020 – 2025)
+Deneyim: Yarı zamanlı tasarım mühendisi, Bir savunma sanayii firması (9/2025 – halen): Mekanik parçaların SolidWorks modellerini hazırlıyor, statik analizlerini yapıyorum.
+
+İLANLAR
+
+[Y825]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak.
+
+[Y993]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); CATIA (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını CATIA'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak.
+
+[Y513]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 20 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak.
+
+[Y603]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Samsun · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak.
+
+[Y896]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen); CNC programlama (Gerekli); Python (Gerekli)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak. Projede ayrıca CNC programlama ve Python bilgisi gerekecek.
+
+[Y806]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen); CNC programlama (Gerekli)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak. Projede ayrıca CNC programlama bilgisi gerekecek.
+
+[Y927]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 11 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak.
+
+[Y895]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen); MATLAB (Tercih edilen)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak.
+
+[Y537]
+Tarım römorku şasisinin hafifletilmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen); CNC programlama (Gerekli)
+Açıklama: Bir tarım makineleri üreticisinin römork şasisini dayanımı koruyarak hafifletmek için tasarım ve analiz yapılacak. Öğrenci modelleme ve sonlu elemanlar analizinde çalışacak. Projede ayrıca CNC programlama bilgisi gerekecek.
+
+[Y153]
+Tarım römorku şasisinin hafifletilmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen)
+Açıklama: Bir tarım makineleri üreticisinin römork şasisini dayanımı koruyarak hafifletmek için tasarım ve analiz yapılacak. Öğrenci modelleme ve sonlu elemanlar analizinde çalışacak.
+
+[Y624]
+Karbon fiber kompozit kanatçıkların yorulma davranışının sonlu elemanlarla incelenmesi
+Çalışma şekli: Yerinde · Konum: Eskişehir (Tepebaşı) · Haftada 15 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi, Doktora öğrencisi
+Bölümler: Makine Mühendisliği, Havacılık ve Uzay Mühendisliği, Malzeme Bilimi ve Mühendisliği
+Gereksinimler: ANSYS (Gerekli); Sonlu elemanlar analizi (Gerekli); SolidWorks (Gerekli); Kompozit malzemeler (Tercih edilen); Titreşim analizi (Tercih edilen); CNC programlama (Tercih edilen)
+Açıklama: Hafif ticari uçaklarda kullanılan kompozit kanatçık parçalarını SolidWorks'te modelleyip ANSYS ile yorulma ve titreşim analizleri yapacağız. Sonuçlar laboratuvardaki deney numuneleriyle karşılaştırılacak. Laboratuvar deneyleri nedeniyle yerinde çalışılacak. CNC programlama bilen adaylar tercih edilir.

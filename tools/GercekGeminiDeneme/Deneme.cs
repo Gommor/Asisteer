@@ -178,7 +178,7 @@ internal static class Deneme
             .AddEnvironmentVariables()
             .Build();
         var anahtar = (config["Gemini:ApiKey"] ?? "").Trim();
-        var model = string.IsNullOrWhiteSpace(config["Gemini:Model"]) ? "gemini-3.5-flash-lite" : config["Gemini:Model"]!.Trim();
+        var model = string.IsNullOrWhiteSpace(config["Gemini:Model"]) ? "gemini-3.8-flash" : config["Gemini:Model"]!.Trim();
         if (sahte) { anahtar = "SAHTE-ANAHTAR-YEREL-DENEME"; Ara = TimeSpan.Zero; }
         if (anahtar.Length == 0)
         {

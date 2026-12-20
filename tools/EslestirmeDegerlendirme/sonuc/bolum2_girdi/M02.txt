@@ -1,0 +1,48 @@
+ÖĞRENCİ PROFİLİ
+Zeynep Arıkan — Yüksek lisans öğrencisi, Bilgisayar Mühendisliği (Orta Doğu Teknik Üniversitesi)
+Şehir: Ankara · Haftada 15 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: Python, PyTorch, OpenCV, Derin öğrenme, Görüntü işleme, Linux
+Diller: İngilizce C1
+Hedef: Tıbbi görüntülerde derin öğrenme tabanlı bölütleme yöntemleri üzerine tez çalışmamı destekleyecek bir araştırma projesinde yer almak istiyorum.
+Tanıtım: Bilgisayar mühendisliği yüksek lisans öğrencisiyim; bilgisayarlı görü laboratuvarında araştırma görevlisi yardımcısı olarak çalışıyorum.
+Eğitim: Lisans, Bilgisayar Mühendisliği, Hacettepe Üniversitesi (2019 – 2023)
+Eğitim: Yüksek lisans, Bilgisayar Mühendisliği, Orta Doğu Teknik Üniversitesi (2024 – devam); tez: Az etiketli verilerle MR görüntülerinde beyin tümörü bölütlemesi için yarı denetimli öğrenme
+Deneyim: Araştırma asistanı, Bilgisayarlı görü laboratuvarı (10/2024 – halen): U-Net ve transformer tabanlı bölütleme modellerini PyTorch ile eğitiyor, GPU sunucusunda deney düzeneklerini yönetiyorum.
+Deneyim: Makine öğrenmesi stajyeri, Bir savunma sanayi yazılım şirketi (7/2022 – 9/2022): Hava görüntülerinde araç tespiti için YOLO modelini veri artırma teknikleriyle iyileştirdim.
+Proje: Retina görüntülerinde damar bölütleme (2025): Açık veri kümesi üzerinde U-Net mimarisini eğittim, Dice skorunu ön işleme ve kayıp fonksiyonu seçimiyle artırdım.
+Proje: Gerçek zamanlı yüz maskesi tespiti (2023): Lisans bitirme projesi olarak OpenCV ve hafif bir CNN ile kamera akışında maske tespiti yaptım.
+Sertifika: Deep Learning Specialization, Coursera (2023)
+
+İLANLAR
+
+[E55]
+Tıbbi görüntü etiketleme için web tabanlı açıklama aracı
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: Angular (Gerekli); Java (Gerekli); Spring Boot (Gerekli); MongoDB (Tercih edilen); TensorFlow (Tercih edilen)
+Açıklama: Radyologların BT ve MR kesitleri üzerinde bölge işaretleyebileceği, işaretlemelerin bir derin öğrenme modeline önerilerle geri beslendiği bir web aracı geliştiriyoruz. Ön yüz Angular, arka uç Java Spring Boot ile yazılmaktadır. Öğrenci etiketleme ekranlarını ve model öneri servisini bağlayan uç noktaları geliştirecek.
+
+[E53]
+Öğrenci gönüllülük eşleştirme platformunun arka uç geliştirmesi
+Çalışma şekli: Uzaktan · Konum: İstanbul (Esenler) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: ASP.NET Core (Gerekli); PostgreSQL (Gerekli); REST API (Tercih edilen); Docker (Tercih edilen)
+Açıklama: Üniversitemizin topluluk hizmetleri koordinatörlüğüyle birlikte gönüllü öğrencileri sivil toplum kuruluşlarının ihtiyaçlarıyla buluşturan bir platform geliştiriyoruz. Öğrenci ASP.NET Core ile yeni uç noktalar yazacak, PostgreSQL şemasını genişletecek ve mevcut servisleri konteynerleştirecek. Çalışma uzaktan yürütülür, iki haftada bir sprint değerlendirmesi yapılır.
+
+[E56]
+Akıllı sözleşmelerde güvenlik açıklarının statik analizi
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: Solidity (Gerekli); Statik program analizi (Gerekli); Python (Tercih edilen); Git (Tercih edilen)
+Açıklama: Ethereum akıllı sözleşmelerinde yeniden giriş ve tamsayı taşması gibi açıkları tespit eden bir statik analiz aracının kural kümesini genişletiyoruz. Öğrenci açık veri kümelerinden sözleşmeleri toplayacak, aracın tespitlerini doğrulayacak ve sonuçları raporlayacak. Haftalık çevrim içi toplantı yapılır.
+
+[E54]
+Uydu ve drone görüntülerinde bitki hastalığı tespiti
+Çalışma şekli: Uzaktan · Konum: Ankara · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Bilgisayar Mühendisliği
+Gereksinimler: Python (Gerekli); Görüntü işleme (Gerekli); Uzaktan algılama (Gerekli); GDAL (Gerekli); PyTorch (Tercih edilen)
+Açıklama: Ziraat fakültesiyle ortak projede buğday tarlalarından toplanan çok bantlı drone görüntülerinde hastalıklı bölgeleri tespit eden modeller geliştireceğiz. Öğrenci görüntü karolarının hazırlanması, model eğitimi ve sonuçların tarla ölçümleriyle karşılaştırılmasında görev alacak. Uzaktan algılama verisiyle çalışma deneyimi beklenmektedir.

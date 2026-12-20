@@ -45,6 +45,12 @@ public class User
     /// <summary>Kayıtlı aramalara uyan yeni ilanlar haftalık e-postayla gelsin mi. Varsayılan kapalı.</summary>
     public bool WeeklyDigest { get; set; }
 
+    /// <summary>Eşleştirmenin "Çok uyumlu" bulduğu yeni ilanlar haftalık e-postayla gelsin mi (arama kaydetmeden). Varsayılan kapalı.</summary>
+    public bool FitDigest { get; set; }
+
+    /// <summary>Uygun ilan özetinin son gönderildiği an; bundan sonra yayınlanan ilanlar "yeni" sayılır.</summary>
+    public DateTimeOffset? FitDigestSentAt { get; set; }
+
     /// <summary>Yönetim paneline erişir: askıya alma, ilan kaldırma, şikâyet kuyruğu. Yalnızca veritabanından verilir.</summary>
     public bool IsAdmin { get; set; }
 
@@ -196,6 +202,32 @@ public class StudentProfile
         set => ExperienceJson = JsonSerializer.Serialize(value, JsonOpts.Options);
     }
 
+    /// <summary>Projeler, sertifikalar ve yabancı diller, JSON. Eşleştirmede kanıt olarak kullanılır.</summary>
+    public string ProjectsJson { get; set; } = "[]";
+    public string CertificationsJson { get; set; } = "[]";
+    public string LanguagesJson { get; set; } = "[]";
+
+    [NotMapped]
+    public List<ProjectEntry> Projects
+    {
+        get => JsonSerializer.Deserialize<List<ProjectEntry>>(ProjectsJson, JsonOpts.Options) ?? [];
+        set => ProjectsJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+
+    [NotMapped]
+    public List<CertificationEntry> Certifications
+    {
+        get => JsonSerializer.Deserialize<List<CertificationEntry>>(CertificationsJson, JsonOpts.Options) ?? [];
+        set => CertificationsJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+
+    [NotMapped]
+    public List<LanguageEntry> Languages
+    {
+        get => JsonSerializer.Deserialize<List<LanguageEntry>>(LanguagesJson, JsonOpts.Options) ?? [];
+        set => LanguagesJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+
     public DateTimeOffset? PublishedAt { get; set; }
     public int WizardStep { get; set; }
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
@@ -323,7 +355,56 @@ public class Listing
     /// <summary>Öğrenciler başvurmadan önce ilana soru sorabilir mi. Akademisyen sihirbazda kapatabilir; varsayılan açık.</summary>
     public bool AllowEnquiries { get; set; } = true;
 
+    /// <summary>İsimsiz ilk inceleme: başvuranların adı ve kurumu akademisyen açana kadar gizli (bkz. BlindReview).</summary>
+    public bool BlindReview { get; set; }
+
     public int WizardStep { get; set; } = 1;
+
+    /// <summary>
+    /// Gereksinimler: beceri + Gerekli/Tercih edilen (+ isteğe bağlı asgari süre), JSON. Boşsa eski ilan:
+    /// <see cref="Skills"/> listesindeki her beceri Gerekli sayılır.
+    /// </summary>
+    public string RequirementsJson { get; set; } = "[]";
+
+    [NotMapped]
+    public List<Services.ListingRequirement> Requirements
+    {
+        get
+        {
+            var list = JsonSerializer.Deserialize<List<Services.ListingRequirement>>(RequirementsJson, JsonOpts.Options) ?? [];
+            return list.Count > 0 ? list : Skills.Select(s => new Services.ListingRequirement { Skill = s }).ToList();
+        }
+        set
+        {
+            RequirementsJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+            Skills = value.Select(r => r.Skill).ToList();
+        }
+    }
+
+    /// <summary>
+    /// Konumlar: bir ya da birden çok şehir ve isteğe bağlı ilçe, JSON. Uzaktan ilanda boş. Boşsa eski ilan:
+    /// <see cref="City"/> tek konum sayılır.
+    /// </summary>
+    public string LocationsJson { get; set; } = "[]";
+
+    [NotMapped]
+    public List<Services.ListingLocation> Locations
+    {
+        get
+        {
+            var list = JsonSerializer.Deserialize<List<Services.ListingLocation>>(LocationsJson, JsonOpts.Options) ?? [];
+            return list.Count > 0 || string.IsNullOrWhiteSpace(City) ? list : [new Services.ListingLocation { City = City }];
+        }
+        set
+        {
+            LocationsJson = JsonSerializer.Serialize(value, JsonOpts.Options);
+            City = value.FirstOrDefault()?.City ?? "";
+        }
+    }
+
+    /// <summary>"İstanbul (Sarıyer), Kocaeli". Uzaktan ilanda boş.</summary>
+    [NotMapped]
+    public string LocationLabel => string.Join(", ", Locations.Select(x => x.ToString()));
 
     public string QuestionsJson { get; set; } = "[]";
 
@@ -378,18 +459,68 @@ public class Application
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
     public DateTimeOffset? DecidedAt { get; set; }
 
+    /// <summary>Retle birlikte akademisyenin isteğe bağlı gerekçesi (hazır seçeneklerden biri); öğrenciye gösterilir.</summary>
+    public string? RejectReason { get; set; }
+
+    /// <summary>İsimsiz incelemede akademisyenin adayın kimliğini açtığı an; ilan isimsiz değilse kullanılmaz.</summary>
+    public DateTimeOffset? RevealedAt { get; set; }
+
+    /// <summary>Kabul edilen öğrenci proje başlamadan katılmayacağını bildirdiyse an (durum Withdrawn olur, yer boşalır).</summary>
+    public DateTimeOffset? DeclinedAt { get; set; }
+
     public Project? Project { get; set; }
 }
 
-/// <summary>Hesaplanıp saklanan eşleşme. Sayfa açılışında hesaplanmaz.</summary>
+/// <summary>
+/// Hesaplanıp saklanan eşleşme (yalnızca başvurulabilir çiftler). Sayfa açılışında hesaplanmaz. Rapor, puanı üreten
+/// hesabın kendisidir (<see cref="Services.FitReport"/>); motor sürümü değişince yeniden hesaplanır.
+/// </summary>
 public class MatchResult
 {
     public Guid StudentId { get; init; }
     public Guid ListingId { get; init; }
     public Listing Listing { get; set; } = null!;
     public double Score { get; set; }
+    /// <summary><see cref="Services.FitScale"/> kademesi.</summary>
+    public int Band { get; set; } = Services.FitScale.None;
     public List<string> Reasons { get; set; } = [];
+    public string ReportJson { get; set; } = "{}";
+    public string EngineVersion { get; set; } = "";
     public DateTimeOffset ComputedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    [NotMapped]
+    public Services.FitReport? Report
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(ReportJson) || ReportJson == "{}") return null;
+            try { return JsonSerializer.Deserialize<Services.FitReport>(ReportJson, JsonOpts.Options); }
+            catch (JsonException) { return null; }
+        }
+        set => ReportJson = value is null ? "{}" : JsonSerializer.Serialize(value, JsonOpts.Options);
+    }
+}
+
+/// <summary>Eşleştirmenin kullanım olayı. Kişisel veri yok: kimlikler, olay, sıra, motor sürümü ve an.</summary>
+/// <remarks>5–7: öğrencinin öneriye açık geri bildirimi (uygun / uygun değil / geri aldı); en son olay geçerlidir.</remarks>
+public enum MatchEventKind { Shown = 0, Opened = 1, Saved = 2, Applied = 3, Accepted = 4, Liked = 5, Disliked = 6, FeedbackCleared = 7 }
+
+/// <summary>
+/// Yinelemeli iyileştirme için olay kaydı: öneri listesinde gösterilme (sırasıyla), açma, kaydetme, başvurma, kabul.
+/// Hesap silinince öğrencinin olayları da silinir.
+/// </summary>
+public class MatchEvent
+{
+    public long Id { get; set; }
+    public Guid StudentId { get; set; }
+    public Guid ListingId { get; set; }
+    public MatchEventKind Kind { get; set; }
+    /// <summary>Öneri listesindeki sıra (1'den başlar); bilinmiyorsa boş.</summary>
+    public int? Rank { get; set; }
+    /// <summary>Olay anında öğrencinin bu ilana uyum etiketi (FitScale); saklanan eşleşme yoksa boş. Huni etikete göre hesaplanır.</summary>
+    public int? Band { get; set; }
+    public string EngineVersion { get; set; } = "";
+    public DateTimeOffset At { get; set; } = DateTimeOffset.UtcNow;
 }
 
 public class Project
@@ -488,6 +619,8 @@ public class SavedSearch
     public WorkMode? Mode { get; set; }
     public string? Level { get; set; }
     public Compensation? Pay { get; set; }
+    /// <summary>Katalog bölüm kimliği; seçilirse yalnızca bu bölüme açık (ya da bölüm sınırı olmayan) ilanlar.</summary>
+    public int? DepartmentId { get; set; }
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 
     /// <summary>Son özetin gönderildiği an; bundan sonra yayınlanan ilanlar "yeni" sayılır.</summary>

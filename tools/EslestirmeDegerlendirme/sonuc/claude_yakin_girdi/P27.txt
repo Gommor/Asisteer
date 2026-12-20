@@ -1,0 +1,251 @@
+ÖĞRENCİ PROFİLİ
+Can Öztürk — Lisans öğrencisi, Yapay Zeka ve Veri Mühendisliği (İstanbul Teknik Kampüsü)
+Şehir: İstanbul · Haftada 18 saat · Çalışma şekli: Uzaktan, Hibrit
+Beceriler: TensorFlow, Scikit-learn, Python, SQL
+Diller: İngilizce C1
+Hedef: TensorFlow kullanarak doğal dil işleme ve tabular veri analizi projelerinde çalışmak.
+Tanıtım: 3. sınıf Yapay Zeka ve Veri Mühendisliği öğrencisiyim. TensorFlow framework'ü ile makine öğrenmesi modelleri geliştiriyorum.
+Eğitim: Lisans, Yapay Zeka ve Veri Mühendisliği, İstanbul Teknik Kampüsü (2023 – devam)
+Proje: Müşteri Kayıp Riski Tahmini (2025): TensorFlow ve Scikit-learn ile bankacılık ver seti üzerinde %88 doğrulukla çalışan tahmin modeli kurdum.
+
+İLANLAR
+
+[Y915]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y356]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 15 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y280]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 26 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor.
+
+[Y341]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: R (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y837]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Projede ayrıca Kotlin bilgisi gerekecek.
+
+[Y154]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen); Docker (Tercih edilen)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor. Docker bilen adaylar tercih edilir.
+
+[Y979]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: React Native (Gerekli); JavaScript (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama React Native ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y925]
+Belediye çağrı merkezi kayıtlarında konu sınıflandırma
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Belediyeye gelen vatandaş başvuru metinlerini konularına göre ayıran bir sistem kurulacak. Öğrenci veri hazırlama ve model denemelerinde çalışacak.
+
+[Y133]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 17 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor.
+
+[Y409]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli); Node.js (Gerekli)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Projede ayrıca Kotlin ve Node.js bilgisi gerekecek.
+
+[Y561]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 24 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y833]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Projede ayrıca Docker bilgisi gerekecek.
+
+[Y437]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen); Docker (Gerekli)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor. Projede ayrıca Docker bilgisi gerekecek.
+
+[Y502]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen); Docker (Gerekli); SQL (Gerekli)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor. Projede ayrıca Docker ve SQL bilgisi gerekecek.
+
+[Y601]
+Kampüs içi kayıp eşya bildirme uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Öğrencilerin kampüste kaybettikleri ve buldukları eşyaları bildirebileceği bir mobil uygulama yazılacak. Öğrenci arayüz ve veri tabanı bağlantısını geliştirecek.
+
+[Y485]
+E-ticaret ürün yorumlarının derin öğrenmeyle sınıflandırılması
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen); Docker (Gerekli)
+Açıklama: Bir çevrimiçi mağazanın Türkçe ürün yorumlarını şikâyet türüne göre sınıflandıran bir model geliştireceğiz. Öğrenci yorumların temizlenmesi, model eğitimi ve hata analizinde çalışacak. Projede ayrıca Docker bilgisi gerekecek.
+
+[Y185]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor.
+
+[Y417]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); HTML / CSS (Tercih edilen); JavaScript (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y348]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak.
+
+[Y500]
+Belediye çağrı merkezi kayıtlarında konu sınıflandırma
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli)
+Açıklama: Belediyeye gelen vatandaş başvuru metinlerini konularına göre ayıran bir sistem kurulacak. Öğrenci veri hazırlama ve model denemelerinde çalışacak. Projede ayrıca Docker bilgisi gerekecek.
+
+[Y215]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Tercih edilen)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Docker bilen adaylar tercih edilir.
+
+[Y427]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y588]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 29 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y677]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: R (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor.
+
+[Y430]
+Retina görüntülerinde diyabetik retinopati tespiti için derin öğrenme modeli
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen); Keras (Tercih edilen); OpenCV (Tercih edilen)
+Açıklama: Üniversite hastanesi göz kliniğinden alınan anonimleştirilmiş fundus görüntüleriyle diyabetik retinopatinin evrelerini sınıflandıran bir model geliştireceğiz. Öğrenci veri ön işleme, model eğitimi (CNN ve görüntü dönüştürücüleri) ve sonuçların hekimlerle birlikte yorumlanması aşamalarında çalışacak. Çalışmanın bir konferans bildirisine dönüşmesi hedefleniyor.
+
+[Y227]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak. Kotlin bilen adaylar tercih edilir.
+
+[Y846]
+Türkçe hukuk metinleri için soru-cevap sistemi (büyük dil modelleri)
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi
+Bölümler: Tüm bölümler
+Gereksinimler: Python (Gerekli); Doğal dil işleme (Gerekli); Hugging Face (Gerekli); Büyük dil modelleri (LLM) (Tercih edilen); Git (Tercih edilen); Docker (Gerekli); PyTorch (Gerekli)
+Açıklama: Yargıtay kararları ve mevzuat metinleri üzerinde, kaynak göstererek cevap veren bir soru-cevap sistemi kuruyoruz. Metinlerin parçalanması, gömme modelleriyle arama, açık kaynak bir dil modelinin ince ayarı ve cevapların doğruluğunun değerlendirilmesi işin parçaları. Uzaktan yürütülecek, haftalık çevrim içi toplantı yapılacak. Projede ayrıca Docker ve PyTorch bilgisi gerekecek.
+
+[Y399]
+Engelli bireyler için erişilebilir toplu taşıma mobil uygulaması
+Çalışma şekli: Uzaktan · Haftada 20 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen)
+Açıklama: Görme engelli kullanıcıların otobüs duraklarını ve hat bilgilerini sesli olarak alabileceği bir mobil uygulama prototipi geliştireceğiz. Uygulama Flutter ile yazılacak, gerçek zamanlı veriler Firebase üzerinden gelecek. Proje sonunda bir dernekle kullanıcı testi yapılacak.
+
+[Y541]
+Kampüs içi kayıp eşya bildirme uygulaması
+Çalışma şekli: Uzaktan · Haftada 10 saat · 14 hafta
+Aday düzeyi: Ön lisans öğrencisi, Ön lisans mezunu, Lisans öğrencisi, Lisans mezunu
+Bölümler: Tüm bölümler
+Gereksinimler: Flutter (Gerekli); Dart (Gerekli); Firebase (Tercih edilen); UX tasarımı (Tercih edilen); Kotlin (Gerekli)
+Açıklama: Öğrencilerin kampüste kaybettikleri ve buldukları eşyaları bildirebileceği bir mobil uygulama yazılacak. Öğrenci arayüz ve veri tabanı bağlantısını geliştirecek. Projede ayrıca Kotlin bilgisi gerekecek.
+
+[Y394]
+E-ticaret ürün yorumlarının derin öğrenmeyle sınıflandırılması
+Çalışma şekli: Hibrit · Konum: İstanbul (Fatih) · Haftada 12 saat · 24 hafta
+Aday düzeyi: Lisans öğrencisi, Yüksek lisans öğrencisi
+Bölümler: Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Biyomedikal Mühendisliği, Elektrik-Elektronik Mühendisliği
+Gereksinimler: Python (Gerekli); Derin öğrenme (Gerekli); PyTorch (Gerekli); Tıbbi görüntü işleme (Tercih edilen); İngilizce (Tercih edilen)
+Açıklama: Bir çevrimiçi mağazanın Türkçe ürün yorumlarını şikâyet türüne göre sınıflandıran bir model geliştireceğiz. Öğrenci yorumların temizlenmesi, model eğitimi ve hata analizinde çalışacak.

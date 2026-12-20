@@ -1,0 +1,44 @@
+ÖĞRENCİ PROFİLİ
+Büşra Aksoy — Lisans öğrencisi, Çevre Mühendisliği (Gaziantep Üniversitesi)
+Şehir: Gaziantep · Haftada 10 saat · Çalışma şekli: Uzaktan, Hibrit, Yerinde
+Beceriler: Atık su arıtma, Su kalitesi analizleri, Excel
+Diller: İngilizce B1
+Hedef: Atık su arıtma tesislerinde proses performansını iyileştirmeye yönelik bir projede çalışmak istiyorum.
+Tanıtım: Çevre mühendisliği 4. sınıf öğrencisiyim.
+Eğitim: Lisans, Çevre Mühendisliği, Gaziantep Üniversitesi (2023 – devam)
+Deneyim: Yaz stajyeri, Bir organize sanayi bölgesi atık su arıtma tesisi (7/2026 – 8/2026): Aktif çamur havuzlarından numune alıp KOİ, AKM ve çözünmüş oksijen ölçümleri yaptım, işletme raporlarını derledim.
+Proje: Gri su arıtımında kum filtrasyonu (2026): Çevre laboratuvarı dersinde laboratuvar ölçekli kum filtresinin bulanıklık ve KOİ giderimini ölçtüm.
+
+İLANLAR
+
+[E91]
+Atık su arıtma tesislerinden kaynaklanan koku ve sera gazı emisyonları
+Çalışma şekli: Uzaktan · Haftada 10 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Çevre Mühendisliği
+Gereksinimler: GPS-X (Gerekli); CALPUFF (Gerekli); ArcGIS (Tercih edilen); MATLAB (Tercih edilen)
+Açıklama: Kentsel atık su arıtma tesislerinde proses koşullarının koku ve metan emisyonlarına etkisini ve bu emisyonların çevre yerleşimlere dağılımını inceliyoruz. Proses modelleri GPS-X, dağılım modelleri CALPUFF ile kurulmaktadır. Öğrenci senaryo analizlerini yürütüp sonuçları haritalayacak.
+
+[E92]
+Kentsel gürültü haritalaması ve eylem planı önerileri
+Çalışma şekli: Uzaktan · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Çevre Mühendisliği
+Gereksinimler: SoundPLAN (Gerekli); Akustik ölçüm (Gerekli); CBS (Gerekli); Excel (Tercih edilen)
+Açıklama: Belediyeyle birlikte ana arterlerde trafik kaynaklı gürültünün stratejik haritasını hazırlıyoruz. Öğrenci saha ölçümlerinin verilerini işleyecek, SoundPLAN modelini kuracak ve gürültüye maruz kalan nüfusu hesaplayacak. Çalışma uzaktan yürütülür.
+
+[E89]
+Liman bölgesinde gemi kaynaklı emisyon envanteri
+Çalışma şekli: Uzaktan · Konum: İzmir (Bornova) · Haftada 12 saat · 16 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Çevre Mühendisliği
+Gereksinimler: Emisyon envanteri (Gerekli); Python (Gerekli); Hava kirliliği modelleme (Gerekli); QGIS (Tercih edilen)
+Açıklama: Bir konteyner limanında gemi hareket verilerinden bölgesel emisyon envanteri çıkarıp kentsel hava kalitesine katkıyı tahmin ediyoruz. Öğrenci AIS verilerini işleyecek, emisyon faktörlerini uygulayacak ve sonuçları haritalayacak. Tamamen uzaktan yürütülür.
+
+[E90]
+Antep fıstığı işleme atık sularının anaerobik arıtımı
+Çalışma şekli: Uzaktan · Konum: Gaziantep (Şehitkamil) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Çevre Mühendisliği
+Gereksinimler: Atık su arıtma (Gerekli); Anaerobik arıtma (Gerekli); Biyogaz potansiyeli testi (Gerekli); Excel (Tercih edilen)
+Açıklama: Fıstık işleme tesislerinden çıkan yüksek organik yüklü atık suların anaerobik arıtılabilirliğini ve biyogaz potansiyelini inceliyoruz. Öğrenci tesis işletme verilerini ve laboratuvar reaktör sonuçlarını derleyip değerlendirecek. Veri değerlendirmesi uzaktan yapılır.

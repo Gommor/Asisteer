@@ -39,7 +39,9 @@ public static class StudentDataAccess
         if (!viewerIsMentor) return false;
         var hasOpenApplication = await db.Applications.AsNoTracking()
             .AnyAsync(a => a.StudentId == studentId && a.Listing.MentorId == viewerId
-                && (a.Status == ApplicationStatus.Pending || a.Status == ApplicationStatus.Waitlisted || a.Status == ApplicationStatus.Accepted), ct);
+                && (a.Status == ApplicationStatus.Pending || a.Status == ApplicationStatus.Waitlisted || a.Status == ApplicationStatus.Accepted)
+                // İsimsiz incelemede CV, akademisyen adayı açana ya da kabul edene kadar kapalı.
+                && (!a.Listing.BlindReview || a.RevealedAt != null || a.Status == ApplicationStatus.Accepted), ct);
         return Decide(viewerId, viewerIsMentor, studentId, hasOpenApplication);
     }
 

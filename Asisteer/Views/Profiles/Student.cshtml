@@ -44,6 +44,7 @@
             </div>
 
             <partial name="_CareerTimeline" model="((IReadOnlyList<EducationEntry>)p.Education, (IReadOnlyList<ExperienceEntry>)p.Experience)" />
+            <partial name="_StudentExtrasView" model="((IReadOnlyList<ProjectEntry>)p.Projects, (IReadOnlyList<CertificationEntry>)p.Certifications, (IReadOnlyList<LanguageEntry>)p.Languages)" />
 
             <div class="panel">
                 <h2 class="h5 mb-3">Tamamlanan projeler</h2>

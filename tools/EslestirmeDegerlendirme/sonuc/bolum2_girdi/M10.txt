@@ -1,0 +1,28 @@
+ÖĞRENCİ PROFİLİ
+Derya Polat — Lisans öğrencisi, Endüstri Mühendisliği (Erciyes Üniversitesi)
+Şehir: Kayseri · Haftada 10 saat · Çalışma şekli: Yerinde, Hibrit
+Beceriler: Excel, Ergonomi
+Diller: İngilizce B1
+Hedef: Üretim ortamında ergonomi ve süreç iyileştirme üzerine saha çalışması yapmak istiyorum.
+Tanıtım: Endüstri mühendisliği 3. sınıf öğrencisiyim; yalın üretim ve iş güvenliğine ilgi duyuyorum.
+Eğitim: Lisans, Endüstri Mühendisliği, Erciyes Üniversitesi (2024 – devam)
+Deneyim: Gönüllü stajyer, Bir mobilya fabrikası (7/2026 – 8/2026): Montaj hattında zaman etüdü yaptım, operatör duruşlarını REBA yöntemiyle puanlayıp 5S uygulamasına katıldım.
+Proje: Kafeterya servis hattında iş etüdü (2025): İş etüdü dersinde servis süreçlerini kronometreyle ölçüp darboğazları belirledim, Minitab ile süre dağılımlarını analiz ettim.
+
+İLANLAR
+
+[E71]
+Ergonomik risk kısıtlı montaj hattı dengeleme
+Çalışma şekli: Hibrit · Konum: Kayseri (Talas) · Haftada 10 saat · 14 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: IBM CPLEX (Gerekli); Java (Gerekli); Montaj hattı dengeleme (Gerekli); OWAS (Tercih edilen)
+Açıklama: Montaj hatlarında yalnızca çevrim süresini değil operatörlerin ergonomik yükünü de dengeleyen bir model geliştiriyoruz. Model IBM CPLEX ile çözülmekte, sezgisel yöntemler Java ile kodlanmaktadır. Öğrenci hat verilerini toplayacak, ergonomik puanlamayı modele aktaracak ve çözümleri karşılaştıracak.
+
+[E70]
+Depo sipariş toplama operatörlerinde fiziksel iş yükünün değerlendirilmesi
+Çalışma şekli: Hibrit · Konum: Kayseri (Melikgazi) · Haftada 8 saat · 12 hafta
+Aday düzeyi: Lisans öğrencisi, Lisans mezunu, Yüksek lisans öğrencisi, Yüksek lisans mezunu
+Bölümler: Endüstri Mühendisliği
+Gereksinimler: Ergonomi (Gerekli); Minitab (Gerekli); NIOSH kaldırma denklemi (Gerekli); Excel (Tercih edilen)
+Açıklama: Bir lojistik merkezinde sipariş toplama işlerinin operatörler üzerindeki fiziksel yükünü ölçüp raf düzeni önerileri geliştiriyoruz. Öğrenci duruş ve kaldırma analizlerini yapacak, ölçüm verilerini istatistiksel olarak değerlendirecek. Haftada bir gün depoda saha çalışması yapılır.

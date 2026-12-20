@@ -2,7 +2,7 @@
 
 Öğrencilerle akademisyenleri proje ilanları üzerinden buluşturan site. Akademisyen ilan verir, öğrenci profilini kurar, platform uygun ilanları sıralar. Öğrenci başvurur, kararı akademisyen verir; kabul edilen başvuru proje takibine (ara görüşme, değerlendirme, referans mektubu) dönüşür.
 
-ASP.NET Core MVC (.NET 10), EF Core ve PostgreSQL, Google ile giriş, SendGrid ile e-posta ve Google Gemini ile yapay zekâ destekli CV okuma, ilan özeti ve uyum yazısı.
+ASP.NET Core MVC (.NET 10), EF Core ve PostgreSQL, Google ile giriş, SendGrid ile e-posta ve Google Gemini ile yapay zekâ destekli CV okuma, ilan özeti ve uyum yazısı. İlan–öğrenci eşleştirmesi yapay zekâ servisine gitmez: sunucuda kurallar, beceri ağacı ve yerel bir Türkçe gömme modeliyle hesaplanır.
 
 ## Kurulum
 
@@ -37,6 +37,18 @@ dotnet run --launch-profile http --project Asisteer
 Tarayıcıda **http://localhost:5019** adresini aç.
 
 Visual Studio kullanıyorsan `Asisteer.slnx` dosyasını aç, başlangıç projesi olarak **Asisteer**, profil olarak **http** seç ve çalıştır.
+
+## Eşleştirme modeli
+
+Eşleştirmenin anlamsal katmanı yerel çalışan [`ytu-ce-cosmos/turkish-e5-large`](https://huggingface.co/ytu-ce-cosmos/turkish-e5-large) modelini (MIT lisansı, ONNX biçiminde, yaklaşık 2,2 GB) kullanır. Model GitHub'a ve Docker imajına girmez; depo kökündeki `modeller/turkish-e5/` klasöründe durur. Klasör yoksa site yine çalışır, eşleştirme anlamsal katman olmadan (tam eşleşme ve beceri ağacıyla) yapılır ve günlüğe uyarı yazılır.
+
+Modeli hazırlamak için Hugging Face'ten indirip ONNX'e çevir (Python 3.11; `torch`, `transformers`, `sentencepiece`, `onnx` paketleri):
+
+```powershell
+python tools/ModelHazirla/onnx_cevir.py <indirilen_klasor> modeller/turkish-e5 tools/ModelHazirla/asisteer_model.turkish-e5.json
+```
+
+`asisteer_model.json` modelin parçalayıcı ayarlarını ve modele özgü kosinüs eşiklerini taşır. Başka bir klasör için `Matching:ModelPath`, iş parçacığı sayısı için `Matching:Threads` ayarı kullanılır (varsayılan: çekirdek sayısının yarısı, en çok 8). Model site açılırken arka planda yüklenir.
 
 ## İsteğe bağlı servisler
 
@@ -105,7 +117,7 @@ Uygulama ve PostgreSQL tek komutla:
 docker compose up --build
 ```
 
-Tarayıcıda **http://localhost:8080** adresini aç. Anahtarları depo klasöründe bir `.env` dosyasına yazabilirsin (`GEMINI_API_KEY`, `SENDGRID_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_USERNAMES`); `.env` GitHub'a gitmez.
+Tarayıcıda **http://localhost:8080** adresini aç. Eşleştirme modeli `modeller/` klasöründen kapsayıcıya salt okunur bağlanır. Anahtarları depo klasöründe bir `.env` dosyasına yazabilirsin (`GEMINI_API_KEY`, `SENDGRID_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_USERNAMES`); `.env` GitHub'a gitmez.
 
 ## Testler
 
@@ -141,3 +153,5 @@ Sonuç `tools/GercekGeminiDeneme/sonuc/sonuc.md` dosyasına yazılır. `--sahte`
 | `Asisteer/Data` | Veri modeli, veritabanı bağlamı ve migration'lar |
 | `Asisteer.Tests` | xUnit testleri |
 | `tools/GercekGeminiDeneme` | Gerçek modelle güvenlik denemesi |
+| `tools/EslestirmeDegerlendirme` | Eşleştirmenin test kümesiyle değerlendirilmesi ve ayarı (puanla, degerlendir, ayarla, kalibre) |
+| `tools/ModelHazirla` | Gömme modelini ONNX'e çevirme betiği ve model ayar dosyası |

@@ -24,7 +24,7 @@
     }
     <div class="panel" id="yapay-zeka-onay">
         <h2 class="h4 mb-2">Yapay zekâ ile işleme</h2>
-        <p class="text-muted">CV okuma, ilan özeti ve öneri sıralaması Google Gemini ile yapılır. Modele gitmeden önce ad, e-posta, telefon, kimlik numarası, IBAN ve bağlantıların gizlenir. İstemezsen kullanma: eşleşmelerin kurala göre çalışmaya devam eder, akademisyen de kararını kendi okumasıyla verir. <a href="/gizlilik#yapay-zeka">Ayrıntılar</a></p>
+        <p class="text-muted">CV okuma ve ilan özeti Google Gemini ile yapılır; ilan önerileri ve sıralama yapay zekâ kullanmaz. Modele gitmeden önce ad, e-posta, telefon, kimlik numarası, IBAN ve bağlantıların gizlenir. İstemezsen kullanma: eşleşmelerin aynı şekilde çalışır, akademisyen de kararını kendi okumasıyla verir. <a href="/gizlilik#yapay-zeka">Ayrıntılar</a></p>
         @if (llmConsent)
         {
             <p class="mb-2">Onay verdin@(llmConsentAt is DateTimeOffset at ? $" ({at.ToLocalTime():dd.MM.yyyy})" : "").</p>
@@ -214,6 +214,7 @@
             <h2 class="h4 mb-3">Eğitim ve deneyim</h2>
             @{ ViewData["CareerStudent"] = true; }
             <partial name="_CareerEditor" model="Model" />
+            <partial name="_StudentExtras" model="Model" />
         </div>
 
         <div class="panel">
