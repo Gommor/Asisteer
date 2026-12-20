@@ -241,7 +241,7 @@ Sonuçlar motor 2.5 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d25_ka
 **Açık işler**
 
 - `modeller/turkish-e5/asisteer_model.json` git'te yok. Canlıya alırken içinde `ProfileLow 0,30` ve `ProfileHigh 0,55` olmalı; güncel kopya `tools/ModelHazirla/asisteer_model.turkish-e5.json`.
-- v2 master'a birleşmeden önce: Render'da Gemini modeli için `Gemini__Model=gemini-3.5-flash-lite` eklenecek mi, karar verilmeli.
+- v2 master'a birleşince canlıda da `gemini-3.8-flash` kullanılacak (karar 20.12). Render'da `Gemini__Model` ortam değişkeni varsa kaldırılmalı.
 - Sunum ve posterdeki test sayısı (355 → 374) ve eşleştirme anlatımı 2.5'e göre güncellenmeli.
 
 **İleride**
