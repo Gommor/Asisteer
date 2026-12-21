@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Asisteer.Controllers;
 
-public class ListingsController(AppDbContext db, ApplicationService applications, MatchService matches, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs, NotificationService notes) : AppController
+public class ListingsController(AppDbContext db, ApplicationService applications, MatchService matches, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs, NotificationService notes, MatchQueue matchQueue) : AppController
 {
     private const int PageSize = 6;
 
@@ -27,7 +27,8 @@ public class ListingsController(AppDbContext db, ApplicationService applications
         {
             var uid = CurrentUserId;
             profile = await db.StudentProfiles.AsNoTracking().Include(p => p.Department).FirstOrDefaultAsync(p => p.UserId == uid);
-            if (profile?.PublishedAt is null) profile = null;
+            // Profil yeni kaydedildi, eşleşmeler arka planda hesaplanıyor: bitene kadar uyum gösterilmez (eski profile göre olurdu).
+            if (profile?.PublishedAt is null || matchQueue.IsPending(uid)) profile = null;
             else stored = await matches.StoredAsync(uid);
         }
         // Sıra: yeni (varsayılan), uyum (yalnızca profili yayında öğrenci), son başvuru tarihi yakın olan önce.

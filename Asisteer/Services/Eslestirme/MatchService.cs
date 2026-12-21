@@ -107,6 +107,13 @@ public class MatchService(AppDbContext db, EmbeddingHost host, ILogger<MatchServ
         await ReplaceAsync(m => m.StudentId == studentId, rows);
     }
 
+    /// <summary>
+    /// Profil değişti, yeni hesap arka planda: eski profile göre saklanan sonuçlar silinir ki hesap sürerken panel ve
+    /// ilanlar sayfası profilde artık olmayan proje ya da beceriyle gerekçe göstermesin. Hesap bitmeden sunucu kapanırsa
+    /// açılıştaki <see cref="RecomputeStaleAsync"/> satırı olmayan öğrenciyi yeniden hesaplar.
+    /// </summary>
+    public Task ClearForStudentAsync(Guid studentId) => ReplaceAsync(m => m.StudentId == studentId, []);
+
     /// <summary>İlanın yayındaki öğrencilerle eşleşmelerini yeniden hesaplar. İlan yayında değilse eşleşmeler silinir.</summary>
     public async Task RecomputeForListingAsync(Guid listingId)
     {

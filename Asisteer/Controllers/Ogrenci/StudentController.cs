@@ -570,6 +570,7 @@ public class StudentController(AppDbContext db, MatchService matchService, Match
         await db.SaveChangesAsync();
 
         // Hesap arka planda; panel bitene kadar "hesaplanıyor" der (dil modeli sunucuda birkaç saniye ile dakika arası sürebilir).
+        await matchService.ClearForStudentAsync(uid);
         matchQueue.Enqueue(uid);
         Flash(isNew || vm.IsNew ? "Profilin yayında." : "Profilin güncellendi.");
         return RedirectToAction(nameof(Index));
@@ -786,6 +787,7 @@ public class StudentController(AppDbContext db, MatchService matchService, Match
                 tracked.WizardStep = 8;
                 tracked.UpdatedAt = DateTimeOffset.UtcNow;
                 await db.SaveChangesAsync();
+                await matchService.ClearForStudentAsync(CurrentUserId);
                 matchQueue.Enqueue(CurrentUserId);
                 Flash("Profilin yayında.");
                 return Redirect("/ogrenci");
