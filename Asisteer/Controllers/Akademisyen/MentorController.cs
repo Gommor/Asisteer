@@ -368,6 +368,15 @@ public class MentorController(AppDbContext db, GeminiClient gemini, LlmThrottle 
                 return DocMissed(vm, "Özgeçmişten profil bilgisi çıkmadı. Alanları kendin doldur.", wizard, listing);
             FlashNotice(result.Info.Notice());
             ApplyModel(vm, result.Value);
+            // Model eğitim ya da deneyim döndürmediyse (ya da doğrulamadan geçmediyse) yerel okuyucunun bulduğu kullanılır.
+            if (result.Value.Education.Count == 0 || result.Value.Experience.Count == 0)
+            {
+                var local = MentorCvExtractor.Extract(documentText, documentLinks);
+                if (result.Value.Experience.Count == 0 && local.Experience.Count > 0)
+                    vm.Experiences = local.Experience.Ordered().Select(ExperienceRowVm.From).ToList();
+                if (result.Value.Education.Count == 0 && local.Education.Count > 0)
+                    vm.Educations = local.Education.Ordered().Select(EducationRowVm.From).ToList();
+            }
             return await DocFilled(vm, ai: true, wizard, listing);
         }
         catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)

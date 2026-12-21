@@ -193,7 +193,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         LogDone("cv", info);
         var value = checkedOutput.Value!;
         value = await ReadCvExtrasAsync(value, (JsonArray)parts.DeepClone(), cv.Text, nonce, ct);
-        value = value with { FullName = CvExtractor.FullNameCase(value.FullName) };
+        value = value with { FullName = CvExtractor.FullNameCase(value.FullName, cv.Text) };
         if (value.Skills.Count == 0)
         {
             // Beceri listesi boş geldiyse projelerde ve sertifikalarda belgeyle doğrulanmış becerileri kullan.
@@ -258,7 +258,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         var all = new List<string>(CvLinks.AcademicIdLinks(cv.Source));
         if (links.GithubUrl.Length > 0) all.Add(links.GithubUrl);
         all.AddRange(links.OtherLinks);
-        return new GeminiResult<MentorCvSuggestion>(checkedOutput.Value! with { FullName = CvExtractor.FullNameCase(checkedOutput.Value!.FullName), Links = all.Distinct(StringComparer.OrdinalIgnoreCase).Take(5).ToList() }, info);
+        return new GeminiResult<MentorCvSuggestion>(checkedOutput.Value! with { FullName = CvExtractor.FullNameCase(checkedOutput.Value!.FullName, cv.Text), Links = all.Distinct(StringComparer.OrdinalIgnoreCase).Take(5).ToList() }, info);
     }
 
     // ------------------------------------------------------------------ ilan belgesi
@@ -551,7 +551,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
 
     private static JsonObject ExperienceSchema => ObjArray("Görevler ve iş deneyimi, yeniden eskiye.", 15, new JsonObject
     {
-        ["title"] = Str("Görev adı."),
+        ["title"] = Str("Görev adı, belgedeki sözcüklerle; ayrı görev adı yoksa görev satırı olduğu gibi (ör. \"Teknik Departman · 1 Aylık Staj\")."),
         ["organization"] = Str("Kurum ya da şirket."),
         ["unit"] = Str("Fakülte, bölüm ya da birim; yoksa boş."),
         ["kind"] = Str("Academic, Industry ya da Other."),

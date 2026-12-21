@@ -201,7 +201,9 @@ public static partial class MentorCvExtractor
     private static string FindName(string[] lines)
     {
         // Belgede Türkçeye özgü harf yoksa (İngilizce özgeçmiş) büyük harfli ad dilden bağımsız küçültülür: "SMITH" → "Smith".
-        var turkish = lines.Any(l => l.IndexOfAny(TurkishLetters) >= 0);
+        // Belgede birkaç Türkçe kurum adı geçmesi İngilizce CV'yi Türkçe yapmaz: oran bakılır.
+        var all = string.Join(' ', lines);
+        var turkish = all.Count(c => Array.IndexOf(TurkishLetters, c) >= 0) >= Math.Max(1, all.Count(char.IsLetter) * 0.004);
         foreach (var raw in lines.Take(10))
         {
             if (IsPrivate(raw) || raw.Contains(':')) continue;

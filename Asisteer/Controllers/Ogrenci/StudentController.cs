@@ -206,6 +206,18 @@ public class StudentController(AppDbContext db, MatchService matchService, Appli
 
             FlashNotice(result.Info.Notice());
             ApplyModelToVm(vm, suggestion);
+            // Model eğitim ya da deneyim döndürmediyse (ya da doğrulamadan geçmediyse) yerel okuyucunun bulduğu kullanılır.
+            if (suggestion.Education.Count == 0 || suggestion.Experience.Count == 0)
+            {
+                var local = CvExtractor.Extract(documentText, documentLinks);
+                if (suggestion.Experience.Count == 0 && local.Experience.Count > 0)
+                    vm.Experiences = local.Experience.Ordered().Select(ExperienceRowVm.From).ToList();
+                if (suggestion.Education.Count == 0 && local.Education.Count > 0)
+                {
+                    vm.Educations = local.Education.Ordered().Select(EducationRowVm.From).ToList();
+                    ApplyStudyLevel(vm);
+                }
+            }
             if (wizard) return await WizardAfterModel(vm);
             ViewData["CvFilled"] = true;
             ViewData["CvAi"] = true;

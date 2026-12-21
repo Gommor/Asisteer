@@ -739,7 +739,7 @@ public static partial class CvExtractor
             if (words.Length is < 2 or > 3) continue;
             if (words.Any(w => IsSkillOrLabel(w))) continue;
             if (words.All(IsNameToken))
-                return string.Join(' ', words);
+                return FullNameCase(string.Join(' ', words), string.Join('\n', lines));
         }
 
         for (var i = 0; i < lines.Length - 1 && i < 50; i++)
@@ -748,7 +748,7 @@ public static partial class CvExtractor
             var second = lines[i + 1].Trim();
             if (IsNameToken(first) && IsNameToken(second)
                 && !IsNonNameHeader(FoldAscii(first)) && !IsNonNameHeader(FoldAscii(second)))
-                return NameCase(first) + " " + NameCase(second);
+                return FullNameCase(first + " " + second, string.Join('\n', lines));
         }
         return "";
     }
@@ -757,17 +757,35 @@ public static partial class CvExtractor
     /// Bütünüyle büyük harfle yazılmış ad soyad ("BERKAY GÜNEY") Türkçe kurala göre "Berkay Güney" olur.
     /// İçinde küçük harf olan ad (McDonald, de la Cruz) olduğu gibi kalır.
     /// </summary>
-    internal static string FullNameCase(string name)
+    /// <summary>
+    /// Büyük harfle yazılmış ad küçültülür: "BERKAY GÜNEY" → "Berkay Güney", "EMILY CARTER" → "Emily Carter", "Zeynep ARSLAN" → "Zeynep Arslan".
+    /// Türkçe kural (I → ı) adda Türkçe harf varsa ya da belge Türkçeyse uygulanır; yoksa "Emıly" olurdu.
+    /// </summary>
+    internal static string FullNameCase(string name, string? document = null)
     {
-        if (string.IsNullOrWhiteSpace(name) || name.Any(char.IsLower)) return name;
+        // Yalnızca tamamı büyük olan kelimeler küçültülür: "Zeynep ARSLAN" → "Zeynep Arslan"; "McLean" olduğu gibi kalır.
+        if (string.IsNullOrWhiteSpace(name)) return name;
+        var culture = IsTurkish(name, minShare: 0) || IsTurkish(document, minShare: 0.004) ? Catalog.Tr : System.Globalization.CultureInfo.InvariantCulture;
         return string.Join(' ', name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .Select(w => string.Join('-', w.Split('-').Select(NameCase))));
+            .Select(w => string.Join('-', w.Split('-').Select(p => NameCase(p, culture)))));
     }
 
-    /// <summary>Büyük harfle yazılmış ad ("BERKAY") Türkçe kurala göre "Berkay" olur.</summary>
-    private static string NameCase(string word) =>
+    private static bool IsTurkish(string? text, double minShare)
+    {
+        if (string.IsNullOrEmpty(text)) return false;
+        int letters = 0, turkish = 0;
+        foreach (var ch in text)
+        {
+            if (!char.IsLetter(ch)) continue;
+            letters++;
+            if ("çğıöşüÇĞİÖŞÜ".IndexOf(ch) >= 0) turkish++;
+        }
+        return turkish > 0 && turkish >= letters * minShare;
+    }
+
+    private static string NameCase(string word, System.Globalization.CultureInfo culture) =>
         word.Length > 1 && word.All(ch => !char.IsLetter(ch) || char.IsUpper(ch))
-            ? word[..1] + word[1..].ToLower(Catalog.Tr)
+            ? word[..1] + word[1..].ToLower(culture)
             : word;
 
     private static bool IsNameToken(string word) =>

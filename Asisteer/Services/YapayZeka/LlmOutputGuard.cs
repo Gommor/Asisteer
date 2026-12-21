@@ -65,7 +65,18 @@ public sealed class Grounding
 
         var tokens = TokenRx.Matches(folded).Select(m => m.Value.Trim('.')).Where(t => t.Length >= 3).ToList();
         if (tokens.Count == 0) return false;
-        return tokens.All(t => Corpus.Contains(Stem(t), StringComparison.Ordinal));
+        return tokens.All(t => Corpus.Contains(Stem(t), StringComparison.Ordinal) || Root(t) is { } r && Corpus.Contains(r, StringComparison.Ordinal));
+    }
+
+    // Belgede "1 Aylık Staj" yazarken modelin "Stajyer" demesi gibi yapım ekleri: kök belgede geçiyorsa yeterli.
+    private static readonly string[] DerivationalSuffixes = ["yeri", "yer", "cisi", "cilik", "ligi", "lik", "ci"];
+
+    private static string? Root(string token)
+    {
+        foreach (var suffix in DerivationalSuffixes)
+            if (token.EndsWith(suffix, StringComparison.Ordinal) && token.Length - suffix.Length >= 4)
+                return token[..^suffix.Length];
+        return null;
     }
 
     // Türkçe ekler nedeniyle "analiz" / "analizi" gibi biçimleri eşlemek için uç harfler atılır.

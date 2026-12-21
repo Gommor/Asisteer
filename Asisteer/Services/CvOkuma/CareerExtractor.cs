@@ -25,13 +25,24 @@ public static partial class CareerExtractor
 
     private static readonly string[] IndustryHeads =
     [
-        "industry experience", "industrial experience", "professional experience", "work experience", "employment",
-        "employment history", "career", "sektor deneyimi", "is deneyimi", "mesleki deneyim", "is tecrubesi", "is gecmisi",
+        "industry experience", "industrial experience", "professional experience", "sektor deneyimi", "mesleki deneyim",
     ];
 
     private static readonly string[] GeneralExperienceHeads =
     [
-        "experience", "positions", "deneyim", "deneyimler", "gorevler", "calistigi kurumlar", "gorev yerleri", "idari gorevler",
+        // Genel başlıklar: tür kurumdan anlaşılır (öğrencinin "Work Experience" altındaki asistanlığı akademiktir).
+        "experience", "positions", "work experience", "employment", "employment history", "career", "is deneyimi", "is tecrubesi", "is gecmisi",
+        "deneyim", "deneyimler", "gorevler", "calistigi kurumlar", "gorev yerleri", "idari gorevler",
+    ];
+
+    private static readonly string[] OtherHeads =
+    [
+        "projects", "projeler", "projelerim", "skills", "beceriler", "yetenekler", "teknik beceriler", "certificates", "certifications",
+        "sertifikalar", "languages", "diller", "yabanci diller", "about", "about me", "summary", "profile", "hakkimda", "ozet",
+        "contact", "iletisim", "references", "referanslar", "publications", "yayinlar", "makaleler", "bildiriler", "kitaplar",
+        "hobbies", "interests", "hobiler", "ilgi alanlari", "awards", "oduller", "basarilar", "courses", "kurslar", "dersler",
+        "verdigi dersler", "projects and research", "research interests", "arastirma alanlari", "uzmanlik alanlari",
+        "yonetilen tezler", "supervised theses", "memberships", "uyelikler", "volunteering", "gonulluluk",
     ];
 
     private enum Section { None, Education, Academic, Industry, Experience }
@@ -54,14 +65,18 @@ public static partial class CareerExtractor
 
     private const string MonthPattern =
         "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec|"
-        + "ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik";
+        + "ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik|oca|sub|nis|haz|tem|agu|eyl|eki|kas|ara";
 
     private const string NowPattern = "present|current|now|ongoing|today|halen|hala|gunumuz|devam ediyor|devam|suan";
 
     /// <summary>Katlanmış (küçük harf, aksansız) satırda tarih aralığı: "aug 2022 – feb 2023", "2025 – present", "09/2016 - 2019".</summary>
-    [GeneratedRegex(@"(?:(?<m1>" + MonthPattern + @")\.?\s+|(?<n1>\d{1,2})[./])?(?<y1>(?:19|20)\d{2})\s*(?:[-–—]|to|till|until|ile)\s*(?:(?:(?<m2>" + MonthPattern + @")\.?\s+|(?<n2>\d{1,2})[./])?(?<y2>(?:19|20)\d{2})|(?<now>" + NowPattern + @"))(?![0-9])",
+    [GeneratedRegex(@"(?:(?:(?<m1>" + MonthPattern + @")\.?\s+|(?<n1>\d{1,2})[./])?(?<y1>(?:19|20)\d{2})|(?<![a-z])(?<m1>" + MonthPattern + @")\.?)\s*(?:[-–—]|to|till|until|ile)\s*(?:(?:(?<m2>" + MonthPattern + @")\.?\s+|(?<n2>\d{1,2})[./])?(?<y2>(?:19|20)\d{2})|(?<now>" + NowPattern + @"))(?![0-9])",
         RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex RangeRegex();
+
+    /// <summary>Kurum adının önündeki Türkçe akademik unvan: "Doç. Dr. Marmara Üniversitesi".</summary>
+    [GeneratedRegex(@"^\s*(?:Prof\.\s*Dr\.|Doç\.\s*Dr\.|Dr\.\s*Öğr\.\s*Üyesi|Öğr\.\s*Gör\.(?:\s*Dr\.)?|Arş\.\s*Gör\.(?:\s*Dr\.)?|Profesör|Doçent|Araştırma Görevlisi|Öğretim Görevlisi|Öğretim Üyesi)\s+", RegexOptions.CultureInvariant)]
+    private static partial Regex TitlePrefix();
 
     [GeneratedRegex(@"^\s*(?:[•●▪◦\-–*·]|\d+[.)])\s+", RegexOptions.CultureInvariant)]
     private static partial Regex BulletRegex();
@@ -77,6 +92,10 @@ public static partial class CareerExtractor
 
         var section = Section.None;
         Draft? current = null;
+        string? loose = null; // kayda bağlanmamış son satır: "Gedik Üniversitesi" + "Mühendislik Fakültesi 2023-2027"
+        // Önceki kayda eklenmiş son düz satır. Başlığın tarihten önce geldiği düzende ("Teaching Assistant" + "METU | Feb 2025 – Present")
+        // bu satır aslında sonraki kaydın başlığıdır.
+        (string Text, bool InBullet)? lastPlain = null;
 
         void Flush()
         {
@@ -97,35 +116,53 @@ public static partial class CareerExtractor
             {
                 Flush();
                 section = head.Value;
+                loose = null;
+                lastPlain = null;
                 continue;
             }
             if (section == Section.None) continue;
 
             var folded = Fold(line);
             var range = RangeRegex().Match(folded);
+            if (range.Success && !range.Groups["y1"].Success && !(range.Groups["m2"].Success && range.Groups["y2"].Success)) range = Match.Empty;
             if (range.Success && !BulletRegex().IsMatch(line) && !folded.StartsWith("thesis", StringComparison.Ordinal)
                 && !folded.StartsWith("funding", StringComparison.Ordinal) && !folded.StartsWith("tez", StringComparison.Ordinal))
             {
+                var before = loose;
+                if (before is null && current is { Before: not null } && lastPlain is { } lp)
+                {
+                    // Önceki kayıt da başlığını tarihten önce aldıysa düzen budur: son düz satır yeni kaydın başlığıdır.
+                    if (lp.InBullet && current.Bullets.Count > 0 && current.Bullets[^1].EndsWith(" " + lp.Text, StringComparison.Ordinal))
+                        current.Bullets[^1] = current.Bullets[^1][..^(lp.Text.Length + 1)];
+                    else if (!lp.InBullet && current.Details.Count > 0 && current.Details[^1] == lp.Text)
+                        current.Details.RemoveAt(current.Details.Count - 1);
+                    before = lp.Text;
+                }
                 Flush();
-                current = new Draft(section, line, range);
+                current = new Draft(section, line, range) { Before = before };
+                loose = null;
+                lastPlain = null;
                 continue;
             }
-            if (current is null) continue;
+            if (current is null) { loose = line; continue; }
 
             if (BulletRegex().IsMatch(line))
             {
                 current.Bullets.Add(BulletRegex().Replace(line, ""));
                 current.LastWasBullet = true;
+                lastPlain = null;
             }
             else if (current.LastWasBullet && current.Bullets.Count > 0)
             {
                 // Satıra (ya da sayfaya) sığmayıp alta kayan madde devamı.
                 current.Bullets[^1] += " " + line;
+                lastPlain = (line, true);
             }
             else
             {
                 current.LastWasBullet = false;
                 current.Details.Add(line);
+                lastPlain = (line, false);
             }
         }
         Flush();
@@ -158,6 +195,7 @@ public static partial class CareerExtractor
         public List<string> Details { get; } = [];
         public List<string> Bullets { get; } = [];
         public bool LastWasBullet { get; set; }
+        public string? Before { get; init; }
     }
 
     // ------------------------------------------------------------------ eğitim
@@ -180,6 +218,15 @@ public static partial class CareerExtractor
         }
 
         string institution = "", fieldText = headText;
+        // "Middle East Technical University, B.Sc. in Computer Engineering" + "Sep 2023 – Jun 2027 (expected)"
+        if (Regex.Replace(headText, @"[\W\d_]+", "").Length < 3 && d.Before is { } top) headText = top;
+        var facultyLine = !LooksLikeInstitution(headText) && Regex.IsMatch(Fold(headText), @"fakulte|faculty", RegexOptions.CultureInvariant);
+        if (d.Before is { } pre && LooksLikeInstitution(pre) && facultyLine)
+        {
+            institution = pre;
+            fieldText = details.FirstOrDefault(l => !LooksLikeInstitution(l)) ?? "";
+            headText = fieldText;
+        }
         // Kurum başlık satırında da olabilir: "İstanbul Üniversitesi, Bilgisayar Mühendisliği, Doktora".
         if (LooksLikeInstitution(headText))
         {
@@ -195,7 +242,8 @@ public static partial class CareerExtractor
         institution = CleanInstitution(institution);
         if (institution.Length < 3) return null;
 
-        var level = LevelOf(fieldText) ?? LevelOf(headText) ?? LevelOf(string.Join(' ', details)) ?? EducationLevel.Other;
+        // Fakülte lisans düzeyidir (lisansüstü enstitüdedir): "Mühendislik Fakültesi 2023-2027".
+        var level = LevelOf(fieldText) ?? LevelOf(headText) ?? LevelOf(string.Join(' ', details)) ?? (facultyLine ? EducationLevel.Bachelor : EducationLevel.Other);
         var field = CleanField(fieldText);
 
         return new EducationEntry
@@ -225,6 +273,7 @@ public static partial class CareerExtractor
     private static string CleanField(string raw)
     {
         var s = raw;
+        s = Regex.Replace(s, @"\([^)]*(?:burs|scholar|ortalama|gpa)[^)]*\)", " ", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         s = Regex.Replace(s, @"\((?:ph\.?\s?d|m\.?\s?sc|b\.?\s?sc|m\.?\s?a|b\.?\s?a|mba|m\.?\s?eng|b\.?\s?eng)\.?\)", " ", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         s = Regex.Replace(s, @"^\s*(?:doctor of philosophy|doctorate|master of science|master of arts|master of engineering|master of business administration|bachelor of science|bachelor of arts|bachelor of engineering|bachelor's degree|master's degree|ph\.?\s?d\.?|m\.?\s?sc\.?|b\.?\s?sc\.?|mba|b\.?\s?a\.?|m\.?\s?a\.?|b\.?\s?eng\.?|m\.?\s?eng\.?)\s*(?:degree)?\s*(?:in|of|,|-|–)?\s*", "", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         s = Regex.Replace(s, @"[,\s]*\b(?:doktora|tezli yüksek lisans|tezsiz yüksek lisans|yüksek lisans|ön lisans|lisans)\b\s*(?:programı)?\s*$", "", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -242,6 +291,19 @@ public static partial class CareerExtractor
         var title = Without(d.Line, d.Range);
         var details = d.Details.Where(l => !IsLabelLine(l, out _)).ToList();
         var orgLine = details.FirstOrDefault() ?? "";
+        // "Software Engineering Intern" + "Getir, Istanbul | Jun 2025 – Aug 2025": görev tarih satırının üstünde.
+        if (d.Before is { } top && (title.Length < 2 || (LooksLikeRole(top) && (!LooksLikeRole(title) || orgLine.Length == 0))))
+        {
+            if (title.Length >= 2) orgLine = title;
+            title = top;
+        }
+        // Tarih kendi satırındaysa ("Eyl. 2019 – Halen") görev ve kurum alt satırlardadır.
+        if (title.Length < 2 && details.Count > 0)
+        {
+            title = details[0];
+            orgLine = details.Count > 1 ? details[1] : "";
+            details = details.Skip(1).ToList();
+        }
         // "Doç. Dr. 2020 - Halen Marmara Üniversitesi, …": tarihten önce görev, sonra kurum.
         if (before.Length > 0 && after.Length > 0 && LooksLikeInstitution(after))
         {
@@ -252,8 +314,14 @@ public static partial class CareerExtractor
         // "2016 - 2019 Öğr. Gör., İstanbul Üniversitesi" gibi tek satırlık kayıtta kurum başlıktadır.
         if (orgLine.Length == 0 || (LooksLikeInstitution(title) && !LooksLikeInstitution(orgLine)))
         {
-            var parts = title.Split([',', '|', '–', '—'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var parts = title.Split([',', '|', '–', '—'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
             var inst = parts.FirstOrDefault(LooksLikeInstitution);
+            if (inst is not null && TitlePrefix().Match(inst) is { Success: true } tp && tp.Length < inst.Length)
+            {
+                var idx = parts.IndexOf(inst);
+                parts.Insert(idx, tp.Value.Trim());
+                inst = parts[idx + 1] = inst[tp.Length..].Trim();
+            }
             if (inst is not null)
             {
                 orgLine = string.Join(", ", parts.SkipWhile(p => p != inst));
@@ -274,9 +342,16 @@ public static partial class CareerExtractor
                 orgLine = string.Join(", ", parts.Where((_, i) => i != roleIdx));
             }
         }
+        // "Nöron Teknoloji  Ağu - Eyl 2026" + "Teknik Departman · 1 Aylık Staj": tarih satırında kurum, alt satırda görev.
+        var swapped = false;
+        if (orgLine.Length > 0 && LooksLikeRole(orgLine) && !LooksLikeRole(title) && !LooksLikeInstitution(orgLine))
+        {
+            (title, orgLine) = (orgLine, title);
+            swapped = true;
+        }
         if (title.Length < 2 || orgLine.Length < 2) return null;
 
-        var (organization, unit) = SplitOrganization(orgLine);
+        var (organization, unit) = swapped ? (CleanInstitution(orgLine), null) : SplitOrganization(orgLine);
         if (organization.Length < 2) return null;
 
         var kind = d.Section switch
@@ -287,6 +362,10 @@ public static partial class CareerExtractor
         };
 
         var summary = string.Join(" ", d.Bullets.Take(2)).Trim();
+        // Madde işareti yoksa kurum/görev satırından sonraki düz satırlar özettir.
+        if (summary.Length == 0)
+            summary = string.Join(" ", details.Where(l => l != orgLine && l != title && !LooksLikeInstitution(l) && !IsPlace(l)
+                && !Regex.IsMatch(Fold(l), @"faculty|fakulte|department|bolum|anabilim|institute|enstitu", RegexOptions.CultureInvariant)).Take(2)).Trim();
         return new ExperienceEntry
         {
             Title = Cap(AcademicTitle(title), ExperienceEntry.MaxText),
@@ -358,11 +437,11 @@ public static partial class CareerExtractor
     }
 
     private static bool LooksLikeRole(string text) =>
-        Regex.IsMatch(Fold(text), @"\b(?:intern|internship|trainee|engineer|developer|assistant|analyst|specialist|consultant|manager|lead|designer|researcher|tutor|teaching|volunteer|founder|officer|coordinator|technician|stajyer|staj|muhendis|gelistirici|asistan|uzman|analist|danisman|yonetici|tasarimci|arastirmaci|gonullu|kurucu|teknisyen|koordinator|egitmen)",
+        Regex.IsMatch(Fold(text), @"\b(?:intern|internship|trainee|engineer|developer|assistant|analyst|specialist|consultant|manager|lead|designer|researcher|tutor|teaching|volunteer|founder|officer|coordinator|technician|stajyer|staj|muhendis|gelistirici|asistan|uzman|analist|danisman|yonetici|tasarimci|arastirmaci|gonullu|kurucu|teknisyen|koordinator|egitmen|gorevli|uyesi|ogretim|profesor|professor|docent|lecturer)",
             RegexOptions.CultureInvariant);
 
     private static bool LooksAcademic(string text) =>
-        Regex.IsMatch(Fold(text), @"universit|institute|enstitu|academy|akademi|college|fakulte|faculty|professor|lecturer|research|arastirma|ogretim|ogr\.|ars\.|doc\.|prof",
+        Regex.IsMatch(Fold(text), @"universit|institute|enstitu|academy|akademi|college|fakulte|faculty|professor|lecturer|research|arastirma|ogretim|ogr\.|ars\.|doc\.|prof|teaching assistant|department of|bolumu",
             RegexOptions.CultureInvariant);
 
     internal static bool LooksLikeInstitution(string text) =>
@@ -407,6 +486,7 @@ public static partial class CareerExtractor
         if (AcademicHeads.Contains(f)) return Section.Academic;
         if (IndustryHeads.Contains(f)) return Section.Industry;
         if (GeneralExperienceHeads.Contains(f)) return Section.Experience;
+        if (OtherHeads.Contains(f)) return Section.None;
         // Başka bir bölümün başlığı (YAYINLAR, PUBLICATIONS…): büyük harfle yazılmış kısa satır bölümü bitirir.
         var letters = line.Where(char.IsLetter).ToList();
         if (letters.Count >= 4 && letters.All(char.IsUpper) && !RangeRegex().IsMatch(Fold(line))) return Section.None;
@@ -453,6 +533,7 @@ public static partial class CareerExtractor
         var start = int.TryParse(m.Groups["y1"].Value, out var y1) ? y1 : (int?)null;
         var end = m.Groups["y2"].Success && int.TryParse(m.Groups["y2"].Value, out var y2) ? y2 : (int?)null;
         var now = m.Groups["now"].Success;
+        start ??= end; // "Ağu - Eyl 2026"
         if (start is int s && end is int e && e < s) end = null;
         return (start, Month(m.Groups["m1"], m.Groups["n1"]), end, Month(m.Groups["m2"], m.Groups["n2"]), now);
     }
