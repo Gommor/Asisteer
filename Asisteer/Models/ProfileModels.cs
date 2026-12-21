@@ -214,6 +214,8 @@ public class StudentApplicationsVm
 
 public class StudentDashboardVm
 {
+    /// <summary>Profil yayınından sonraki eşleşme hesabı arka planda sürüyor.</summary>
+    public bool Computing { get; set; }
     public StudentProfile Profile { get; set; } = null!;
     public List<MatchCardVm> Matches { get; set; } = [];
     /// <summary>"Profilini güçlendir": başvurulabilir ilanlarda en sık eksik ya da kısmen kalan beceriler.</summary>

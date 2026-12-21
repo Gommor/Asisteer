@@ -19,6 +19,8 @@ public sealed class BackgroundJobs(IServiceScopeFactory scopes, ILogger<Backgrou
     {
         // Açılışta veritabanı hazırlığı bitsin diye kısa bekleme.
         try { await Task.Delay(TimeSpan.FromSeconds(10), stop); } catch (OperationCanceledException) { return; }
+        // İlan vektörleri önceden hesaplanır: ilk profil yayını yalnızca öğrencinin kendi metinlerini bekler.
+        await StepAsync("ilan vektörleri", (sp, c) => sp.GetRequiredService<MatchService>().WarmListingsAsync(c), stop);
         while (!stop.IsCancellationRequested)
         {
             await RunOnceAsync(stop);

@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Controllers;
 
 [Authorize(Roles = nameof(UserRole.Student))]
-public class StudentController(AppDbContext db, MatchService matchService, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs) : AppController
+public class StudentController(AppDbContext db, MatchService matchService, MatchQueue matchQueue, ApplicationService applications, GeminiClient gemini, LlmThrottle throttle, CvProtector cvs) : AppController
 {
     [HttpGet("/ogrenci")]
     public async Task<IActionResult> Index(int sayfa = 1)
@@ -66,6 +66,7 @@ public class StudentController(AppDbContext db, MatchService matchService, Appli
 
         return View(new StudentDashboardVm
         {
+            Computing = matchQueue.IsPending(uid),
             Strength = ProfileStrength.ForStudent(profile, hasCv, account.AccountEmailConfirmedAt is not null, account.Verified),
             Invitations = invitations,
             InvitationMentors = mentorNames,
@@ -568,8 +569,9 @@ public class StudentController(AppDbContext db, MatchService matchService, Appli
         p.PublishedAt ??= DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
 
-        await matchService.RecomputeForStudentAsync(uid);
-        Flash(isNew || vm.IsNew ? "Profilin yayında. Sana uyan ilanlar aşağıda." : "Profilin güncellendi.");
+        // Hesap arka planda; panel bitene kadar "hesaplanıyor" der (dil modeli sunucuda birkaç saniye ile dakika arası sürebilir).
+        matchQueue.Enqueue(uid);
+        Flash(isNew || vm.IsNew ? "Profilin yayında." : "Profilin güncellendi.");
         return RedirectToAction(nameof(Index));
     }
 
@@ -784,8 +786,8 @@ public class StudentController(AppDbContext db, MatchService matchService, Appli
                 tracked.WizardStep = 8;
                 tracked.UpdatedAt = DateTimeOffset.UtcNow;
                 await db.SaveChangesAsync();
-                await matchService.RecomputeForStudentAsync(CurrentUserId);
-                Flash("Profilin yayında. Sana uyan ilanlar aşağıda.");
+                matchQueue.Enqueue(CurrentUserId);
+                Flash("Profilin yayında.");
                 return Redirect("/ogrenci");
             default:
                 return Redirect("/ogrenci/baslangic");

@@ -20,7 +20,15 @@
     <div class="row g-4">
         <div class="col-lg-8">
             <h2 class="h4 mb-3">Sana uyan ilanlar</h2>
-            @if (!Model.HasSkills)
+            @if (Model.Computing)
+            {
+                <div class="panel mb-3" role="status">
+                    <p class="mb-1"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span><strong>Uygun ilanların hesaplanıyor.</strong></p>
+                    <p class="mb-0 small text-muted">Profilin her ilanla karşılaştırılıyor; genellikle birkaç saniye sürer. Sayfa bitince kendiliğinden yenilenir.</p>
+                </div>
+                <script nonce="@(Context.Items["csp-nonce"] as string)">setTimeout(function () { location.reload(); }, 4000);</script>
+            }
+            else if (!Model.HasSkills)
             {
                 <div class="panel mb-3">
                     <p class="mb-2"><strong>Becerilerini ekle, sana uygun ilanları sıralayalım.</strong></p>
@@ -36,7 +44,7 @@
                     <button type="submit" class="btn btn-link btn-sm p-0 align-baseline">Geri getir</button>
                 </form>
             }
-            @if (Model.TotalCount == 0)
+            @if (Model.TotalCount == 0 && !Model.Computing)
             {
                 <div class="empty">
                     <p class="mb-2"><strong>Şu an profiline uyan açık ilan yok.</strong></p>

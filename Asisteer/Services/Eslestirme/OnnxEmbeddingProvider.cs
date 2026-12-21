@@ -104,11 +104,15 @@ public sealed class OnnxEmbeddingProvider : IEmbeddingProvider, IDisposable
         var prefix = role == EmbedRole.Query ? config.QueryPrefix : config.PassagePrefix;
         var result = new float[texts.Count][];
         const int batch = 16;
-        for (var start = 0; start < texts.Count; start += batch)
+        // Paket en uzun metne kadar doldurulur; kısa beceri adı uzun ilan metniyle aynı pakete düşmesin diye metinler
+        // uzunluğa göre sıralanıp paketlenir (maske dolguyu zaten dışarıda bıraktığı için vektörler değişmez).
+        var encoded = texts.Select(t => encode(prefix + (t ?? ""), config.MaxTokens)).ToList();
+        var order = Enumerable.Range(0, texts.Count).OrderBy(i => encoded[i].Count).ToList();
+        for (var start = 0; start < order.Count; start += batch)
         {
-            var chunk = texts.Skip(start).Take(batch).Select(t => encode(prefix + (t ?? ""), config.MaxTokens)).ToList();
-            var vectors = Run(chunk);
-            for (var i = 0; i < vectors.Count; i++) result[start + i] = vectors[i];
+            var idx = order.Skip(start).Take(batch).ToList();
+            var vectors = Run(idx.Select(i => encoded[i]).ToList());
+            for (var k = 0; k < idx.Count; k++) result[idx[k]] = vectors[k];
         }
         return result;
     }

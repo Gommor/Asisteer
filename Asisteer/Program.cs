@@ -42,6 +42,8 @@ builder.Services.AddSingleton(sp => new LlmThrottle(sp.GetRequiredService<ILlmCa
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddSingleton<EmbeddingHost>();
 builder.Services.AddScoped<MatchService>();
+builder.Services.AddSingleton<MatchQueue>();
+builder.Services.AddHostedService<MatchQueueWorker>();
 builder.Services.AddScoped<ListingService>();
 builder.Services.AddScoped<ApplicationService>();
 builder.Services.AddScoped<EmailVerificationService>();

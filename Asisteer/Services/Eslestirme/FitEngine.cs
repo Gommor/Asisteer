@@ -455,24 +455,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         }
         // Konu metni (hedef, tanıtım, tez, proje, deneyim) yoksa ölçülemez: nötr 0,5, açıklamada "ölçülemedi" (2.6.2).
         if (units.Count == 0) return (0.5, "", null);
-        var desc = l.Description ?? "";
-        if (w.ProfileListingSentences > 0)
-            desc = string.Join(". ", desc.Split(['.', '!', '?'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Take(w.ProfileListingSentences));
-        var title = DemoPrefix(l.Title);
-        // İlan metni: başlık + açıklamanın tamamı; pencere açıksa ayrıca başlık + art arda N cümlelik parçalar (2.7):
-        // süre, saat ve çıktı cümleleri konuyu bulandırmasın, en konulu parça sayılsın.
-        // Başlık ayrıca sorgu olursa (2.7.9) yalnızca bütün ilan metninin zaten yakın bulduğu metni yukarı taşıyabilir
-        // (kapı ProfileListingTitleGate): kısa başlıkta "trafik" gibi tek kelime benzerliği eşleşme yaratmasın.
-        var parts = new List<string> { $"{title}. {desc}".Trim(' ', '.') };
-        var titlePart = -1;
-        if (w.ProfileListingTitle && !string.IsNullOrWhiteSpace(title) && !string.IsNullOrWhiteSpace(desc)) { titlePart = parts.Count; parts.Add(title.Trim()); }
-        if (w.ProfileListingWindow > 0)
-        {
-            var sents = Evidence.Sentences(desc.Replace("\r", "").Replace("\n", " ")).Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
-            for (var i = 0; i + w.ProfileListingWindow <= sents.Count; i++)
-                parts.Add($"{title}. {string.Join(" ", sents.Skip(i).Take(w.ProfileListingWindow))}");
-        }
+        var (parts, titlePart) = ListingParts(l);
         var listingVecs = parts.Count == 1 ? [embedder.Embed(parts[0], EmbedRole.Query)] : embedder.EmbedMany(parts, EmbedRole.Query);
         var vecs = embedder.EmbedMany(units.Select(u => u.Text).ToList(), EmbedRole.Passage);
         var scored = vecs.Select((v, i) =>
@@ -548,6 +531,43 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             || r.From == $"{Evidence.ShortTitle(cert.Name)} sertifikandan"));
 
     /// <summary>Deneme ilanlarının "Deneme: " ön eki konu karşılaştırmasına girmez.</summary>
+    /// <summary>Konu uyumunda ilan tarafının sorgu metinleri (bütün ilan, başlık, pencere parçaları); titlePart başlığın sırası ya da -1.</summary>
+    private (List<string> Parts, int TitlePart) ListingParts(ListingInput l)
+    {
+        var desc = l.Description ?? "";
+        if (w.ProfileListingSentences > 0)
+            desc = string.Join(". ", desc.Split(['.', '!', '?'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Take(w.ProfileListingSentences));
+        var title = DemoPrefix(l.Title);
+        // İlan metni: başlık + açıklamanın tamamı; pencere açıksa ayrıca başlık + art arda N cümlelik parçalar (2.7):
+        // süre, saat ve çıktı cümleleri konuyu bulandırmasın, en konulu parça sayılsın.
+        // Başlık ayrıca sorgu olursa (2.7.9) yalnızca bütün ilan metninin zaten yakın bulduğu metni yukarı taşıyabilir
+        // (kapı ProfileListingTitleGate): kısa başlıkta "trafik" gibi tek kelime benzerliği eşleşme yaratmasın.
+        var parts = new List<string> { $"{title}. {desc}".Trim(' ', '.') };
+        var titlePart = -1;
+        if (w.ProfileListingTitle && !string.IsNullOrWhiteSpace(title) && !string.IsNullOrWhiteSpace(desc)) { titlePart = parts.Count; parts.Add(title.Trim()); }
+        if (w.ProfileListingWindow > 0)
+        {
+            var sents = Evidence.Sentences(desc.Replace("\r", "").Replace("\n", " ")).Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
+            for (var i = 0; i + w.ProfileListingWindow <= sents.Count; i++)
+                parts.Add($"{title}. {string.Join(" ", sents.Skip(i).Take(w.ProfileListingWindow))}");
+        }
+        return (parts, titlePart);
+    }
+
+    /// <summary>
+    /// İlan tarafının bütün gömme vektörlerini önceden hesaplar (gereksinim adları, ilan metni, konu parçaları), böylece
+    /// öğrencinin ilk eşleşmesinde yalnızca kendi metinleri hesaplanır. Sonuç değişmez; yalnızca önbellek dolar.
+    /// </summary>
+    public void Warm(ListingInput l)
+    {
+        if (embedder is null) return;
+        var reqs = l.Requirements.Where(r => !string.IsNullOrWhiteSpace(r.Skill)).Select(r => r.Skill).ToList();
+        if (w.UseSemantic && reqs.Count > 0) embedder.EmbedMany(reqs, EmbedRole.Query);
+        embedder.Embed($"{l.Title}. {l.Description}", EmbedRole.Query);
+        if (w.ProfileFit && w.UseTopic) embedder.EmbedMany(ListingParts(l).Parts, EmbedRole.Query);
+    }
+
     private static string DemoPrefix(string title) =>
         title.StartsWith("Deneme: ", StringComparison.Ordinal) ? title["Deneme: ".Length..] : title;
 

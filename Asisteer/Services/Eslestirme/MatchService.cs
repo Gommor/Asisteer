@@ -97,7 +97,10 @@ public class MatchService(AppDbContext db, EmbeddingHost host, ILogger<MatchServ
             var version = CurrentVersion;
             foreach (var l in listings)
             {
-                var report = engine.Evaluate(candidate, ListingInput.From(l), today);
+                var input = ListingInput.From(l);
+                // Başvurulamayan ilan saklanmaz; dil modelini boşuna çalıştırmamak için önce kesin koşullara bakılır.
+                if (FitEngine.Block(candidate, input, today) is not null) continue;
+                var report = engine.Evaluate(candidate, input, today);
                 if (report.Eligible) rows.Add(ToRow(studentId, l.Id, report, version));
             }
         }
@@ -111,6 +114,7 @@ public class MatchService(AppDbContext db, EmbeddingHost host, ILogger<MatchServ
         var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Id == listingId);
         if (listing is { Status: ListingStatus.Published })
         {
+            Engine.Warm(ListingInput.From(listing));
             var students = await db.StudentProfiles.AsNoTracking().Include(s => s.Department).Where(s => s.PublishedAt != null).ToListAsync();
             var engine = Engine;
             var input = ListingInput.From(listing);
@@ -146,6 +150,25 @@ public class MatchService(AppDbContext db, EmbeddingHost host, ILogger<MatchServ
         {
             WriteGate.Release();
         }
+    }
+
+    /// <summary>
+    /// Yayındaki ilanların vektörlerini önbelleğe alır; açılışta bir kez çalışır. Önbellek bellekte tutulduğu için sunucu
+    /// yeniden başlayınca boşalır; bu yapılmazsa ilk öğrencinin profil yayını bütün ilanların hesabını bekliyordu.
+    /// </summary>
+    public async Task<int> WarmListingsAsync(CancellationToken ct)
+    {
+        if (host.Embedder is null) return 0;
+        var listings = await db.Listings.AsNoTracking().Where(l => l.Status == ListingStatus.Published).ToListAsync(ct);
+        var engine = Engine;
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        foreach (var l in listings)
+        {
+            ct.ThrowIfCancellationRequested();
+            engine.Warm(ListingInput.From(l));
+        }
+        log.LogInformation("İlan vektörleri hazır: {Count} ilan, {Seconds:F1} sn", listings.Count, sw.Elapsed.TotalSeconds);
+        return listings.Count;
     }
 
     /// <summary>
