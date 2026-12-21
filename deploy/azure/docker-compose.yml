@@ -16,6 +16,9 @@ services:
       Auth__Google__ClientId: ${GOOGLE_CLIENT_ID:-}
       Auth__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
       Auth__Google__CallbackPath: /giris/google/donus
+      Auth__Orcid__ClientId: ${ORCID_CLIENT_ID:-}
+      Auth__Orcid__ClientSecret: ${ORCID_CLIENT_SECRET:-}
+      Site__GoogleVerification: ${GOOGLE_VERIFICATION:-}
       Yonetim__Kullanicilar: ${ADMIN_USERNAMES:-}
       # 4 GB makinede model (~2,2 GB) + uygulama sığsın diye iş parçacığı sınırı.
       Matching__Threads: ${MATCHING_THREADS:-2}
