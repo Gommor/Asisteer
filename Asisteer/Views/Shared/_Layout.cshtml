@@ -20,6 +20,11 @@
     var editHref = isMentor ? "/akademisyen/profil/duzenle" : "/ogrenci/profil/duzenle";
     var accountMark = AccountMark(accountLabel);
     var needsVerify = signedIn && !await VerifyState.IsVerifiedAsync();
+    // Dil seçimi: şu an hangi dildeyse öteki dile geçiş bağlantısı (bağlantı metni çevrilmez).
+    var isEnglish = Asisteer.Services.ArayuzDili.IsEnglish(Context);
+    var langCode = isEnglish ? "tr" : "en";
+    var langLabel = isEnglish ? "Türkçe" : "English";
+    var langHref = Asisteer.Services.ArayuzDili.SwitchHref(Context, langCode);
 }
 @functions {
     private static string AccountMark(string? label)
@@ -150,6 +155,7 @@
                                         <a role="menuitem" href="@(editHref + "#cv")">CV entegre et</a>
                                     }
                                     <a role="menuitem" href="/bildirimler">Bildirimler ve hesap</a>
+                                    <a role="menuitem" href="@langHref" translate="no" hreflang="@langCode">🌐 @langLabel</a>
                                     @if (User.IsInRole("Admin"))
                                     {
                                         <a role="menuitem" href="/yonetim">Yönetim</a>
@@ -160,6 +166,7 @@
                         }
                         else
                         {
+                            <a class="btn btn-quiet btn-sm" href="@langHref" translate="no" hreflang="@langCode" title="@langLabel">@langCode.ToUpperInvariant()</a>
                             <a class="btn btn-quiet btn-sm" href="/giris">Giriş</a>
                             <a class="btn btn-brand btn-sm" href="/kayit?rol=akademisyen">İlan ver</a>
                         }
@@ -195,6 +202,8 @@
                 <a href="/ilanlar">İlanlar</a>
                 <span aria-hidden="true">·</span>
                 <a href="/gizlilik">Gizlilik ve KVKK</a>
+                <span aria-hidden="true">·</span>
+                <a href="@langHref" translate="no" hreflang="@langCode">🌐 @langLabel</a>
             </div>
         </div>
     </footer>

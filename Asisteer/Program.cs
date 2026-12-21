@@ -13,6 +13,12 @@ using Microsoft.AspNetCore.DataProtection;
 var builder = WebApplication.CreateBuilder(args);
 
 // Türkçe karakterler HTML varlığına çevrilmeden olduğu gibi yazılsın.
+// İngilizce arayüz sözlüğü (geliştirmede eksik metinler toplanır: /dil/eksikler).
+builder.Services.AddSingleton(_ => new ArayuzCeviri(ArayuzCeviri.ReadEmbedded())
+{
+    Misses = builder.Environment.IsDevelopment() ? new() : null,
+    KeepOptions = Catalog.Departments.Select(d => d.Name).Concat(Catalog.Cities).ToHashSet(),
+});
 builder.Services.AddWebEncoders(o => o.TextEncoderSettings = new System.Text.Encodings.Web.TextEncoderSettings(System.Text.Unicode.UnicodeRanges.All));
 
 builder.Services.AddControllersWithViews(o => o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
@@ -241,6 +247,9 @@ app.Use(async (ctx, next) =>
     h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
     await next();
 });
+
+// İngilizce seçildiyse sayfa çıktısındaki Türkçe arayüz metinleri çevrilir; Türkçe isteklere dokunmaz.
+app.UseArayuzDili();
 
 app.UseRouting();
 app.UseRateLimiter();

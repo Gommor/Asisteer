@@ -23,4 +23,10 @@
     <InternalsVisibleTo Include="Asisteer.Tests" />
   </ItemGroup>
 
+  <!-- İngilizce arayüz sözlüğü (Türkçe metin → İngilizce); derlemeye gömülür, ayrıca yayınlanmaz. -->
+  <ItemGroup>
+    <Content Remove="Resources\**" />
+    <EmbeddedResource Include="Resources\arayuz_en.json" LogicalName="Asisteer.arayuz_en.json" />
+  </ItemGroup>
+
 </Project>
