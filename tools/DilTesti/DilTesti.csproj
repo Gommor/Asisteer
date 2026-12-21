@@ -9,5 +9,6 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\..\Asisteer\Asisteer.csproj" />
+    <Compile Include="..\EslestirmeDegerlendirme\GoogleGomme.cs" Link="GoogleGomme.cs" />
   </ItemGroup>
 </Project>
