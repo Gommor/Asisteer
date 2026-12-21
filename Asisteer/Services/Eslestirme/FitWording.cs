@@ -28,6 +28,7 @@ public static partial class FitWording
         (new(@"\bbecerinden\b"), "becerisinden"),
         (new(@"\bProfilinde\b"), "Adayın profilinde"),
         (new(@"projende kullanmışsın"), "projesinde kullanmış"),
+        (new(@"\bprojende\b"), "projesinde"),
         (new(@"\bprojen\b"), "projesi"),
         (new(@"\bSertifikan\b"), "Sertifikası"),
         (new(@"\bsertifikanla\b"), "sertifikasıyla"),

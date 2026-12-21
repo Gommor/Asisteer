@@ -267,6 +267,8 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
                 Offer(wp, MatchKind.Ontology, OntologyText(s.Name, r.Skill, s.Shown), s.Shown);
             }
 
+        // Uzak anlam benzerliğinin kaynağı (yalnızca açıklama için, 2.7.11).
+        Evidence.Unit? semUnit = null;
         // Çok kısa adlar (R, C) anlamsal karşılaştırmada rastgele eşleşir ("R" ~ "RAG"); metin aramasındaki 3 karakter sınırı burada da geçerli.
         if (w.UseSemantic && r.Skill.Trim().Length >= 3 && reqVec is not null && unitVecs is not null && best.Value < w.SemanticCap)
         {
@@ -286,6 +288,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
                 // Yalnızca proje ya da deneyim adına yakınlık ("Routiva: Harita Tabanlı Lojistik…" ~ Dağıtık sistemler) kullanıldığını göstermez (2.7).
                 if (ev.SemanticUnits[bestIdx].IsTitle) cap = Math.Min(cap, w.TitleSemanticCap);
                 var v = cap * Scale(bestCos, w.SemanticLow, w.SemanticHigh);
+                semUnit = ev.SemanticUnits[bestIdx];
                 if (v > best.Value + 1e-9)
                 {
                     var u = ev.SemanticUnits[bestIdx];
@@ -309,13 +312,64 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
 
         var mark = best.Value >= w.FullAt ? FitKind.Yes : best.Value >= w.MissingBelow ? FitKind.Partial : FitKind.No;
         // Eksik satırında zayıf anlamsal alıntı gösterilmez (alakasız görünür); yakın/genel beceri ise kendi gerekçesiyle yazılır.
-        var evidenceText = mark != FitKind.No ? best.Evidence
+        var evidenceText = mark == FitKind.Yes ? WithOtherEvidence(best.Evidence, best.Source, best.From, r.Skill, ev)
+            : mark != FitKind.No ? best.Evidence
             : best.Kind == MatchKind.Ontology ? best.Evidence
-            : best.Value >= w.FarFrom ? $"Profilinde {SkillOntology.DisplayName(r.Skill)} yazmıyor; yalnızca uzak bir anlam benzerliği var"
+            : best.Value >= w.FarFrom ? FarText(r.Skill, best.Kind == MatchKind.Semantic ? semUnit : null, reqVec)
             : $"Profilinde {SkillOntology.DisplayName(r.Skill)} ya da ona yakın bir beceri görünmüyor";
         // İlan sihirbazı becerileri küçük harfle saklar ("python"); raporda katalogdaki adı görünür (2.7.1).
         return new RequirementLine(SkillOntology.DisplayName(r.Skill), r.Importance, Math.Round(best.Value, 4), best.Kind, mark, evidenceText) { Source = best.Source, From = best.From };
     }
+
+    /// <summary>
+    /// "≈ uzak" satırı: benzerliğin nereden geldiği yazılır ("yalnızca DeepVerify projenden uzak bir anlam benzerliği var
+    /// (“yapay”)"). Yalnızca açıklama; puanı etkilemez (2.7.11, kullanıcı isteği 22.12).
+    /// </summary>
+    private string FarText(string skill, Evidence.Unit? u, float[]? reqVec)
+    {
+        var name = SkillOntology.DisplayName(skill);
+        if (u?.From is null) return $"Profilinde {name} yazmıyor; yalnızca uzak bir anlam benzerliği var";
+        var words = reqVec is null ? [] : NearWords(reqVec, u.Text);
+        var hint = words.Count > 0 ? $" ({string.Join(", ", words.Select(x => $"“{x}”"))})"
+            : u.From.EndsWith("becerinden", StringComparison.Ordinal) ? ""
+            : $" (“{Shorten(u.Text, 80)}”)";
+        return $"Profilinde {name} yazmıyor; yalnızca {u.From} uzak bir anlam benzerliği var{hint}";
+    }
+
+    /// <summary>
+    /// "✓" satırında beceri profilin başka yerlerinde de geçiyorsa onlar da yazılır ("Becerilerinde var, “DeepVerify” projende de
+    /// var"). Yalnızca açıklama; puan en iyi kanıttan gelir, eklenenler değiştirmez (2.7.11, kullanıcı isteği 22.12). En çok 3 ek.
+    /// </summary>
+    private string WithOtherEvidence(string evidence, string? source, string? from, string skill, Evidence ev)
+    {
+        var extra = new List<string>();
+        var projects = new HashSet<string>(StringComparer.Ordinal);
+        void Add(string text, string? project = null)
+        {
+            if (project is not null && !projects.Add(project)) return;
+            if (evidence.Contains(text, StringComparison.Ordinal) || extra.Contains(text)) return;
+            extra.Add(text);
+        }
+        foreach (var s in ev.ExplicitSkills.Where(s => SkillMatch.Matches(s.Name, skill)))
+        {
+            if (s.Label == evidence) continue;
+            var title = s.Label.StartsWith('“') ? s.Label[1..s.Label.IndexOf('”')] : null;
+            if (title is not null && evidence.Contains($"“{title}”", StringComparison.Ordinal)) continue;
+            Add(s.Label == "Becerilerinde var" ? "becerilerinde de var"
+                : title is not null ? $"“{title}” projende de var"
+                : LowerFirst(s.Label), title);
+        }
+        foreach (var t in ev.Texts.Where(t => Mentions(t.Text, skill, w.UseTextAliases)))
+        {
+            if (from is not null && t.From == from) continue;
+            var title = t.Label.StartsWith('“') ? t.Label[1..t.Label.IndexOf('”')] : null;
+            if (title is not null && evidence.Contains($"“{title}”", StringComparison.Ordinal)) continue;
+            Add(title is not null ? $"“{title}” projende de var" : $"{LowerFirst(t.Label)} içinde de geçiyor", title);
+        }
+        return extra.Count == 0 ? evidence : $"{evidence}, {string.Join(", ", extra.Take(3))}";
+    }
+
+    private static string LowerFirst(string s) => s.Length == 0 ? s : char.ToLower(s[0], Tr) + s[1..];
 
     private static string OntologyText(string haveName, string wantName, string have)
     {
