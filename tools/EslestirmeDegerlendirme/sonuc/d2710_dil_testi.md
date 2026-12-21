@@ -3,9 +3,9 @@
 Soru: turkish-e5 (çok dilli multilingual-e5-large'ın Türkçe ince ayarı) İngilizce metinlerle de konu uyumu kurabiliyor mu?
 
 Yöntem: konu test kümesinin (15 ilan, 36 profil, 540 çift; `konu_testi/veri.py`) bütün metinleri Claude tarafından
-İngilizceye çevrildi (`konu_testi/dil_testi/veri_en.json`, anlam birebir). Dört birleşim ölçüldü: ilan dili × profil dili.
+İngilizceye çevrildi (`tools/DilTesti/veri_en.json`, anlam birebir). Dört birleşim ölçüldü: ilan dili × profil dili.
 Konu uyumu motor 2.7.9 gibi hesaplandı (birimler hedef + "proje adı. özet"; sorgu bütün ilan, başlık ayrıca, kapı 0,40),
-F2 = (kos − 0,30) / 0,25. Model sitenin kendi C# kodundan (`OnnxEmbeddingProvider`). Araç: `konu_testi/dil_testi`.
+F2 = (kos − 0,30) / 0,25. Model sitenin kendi C# kodundan (`OnnxEmbeddingProvider`). Araç: `tools/DilTesti` (veri_tr.json konu_testi/veri.py'den dışa aktarıldı).
 
 | İlan ↔ profil | aynı Orta+ | aynı Güçlü | zor aynı Orta+ | zor aynı Güçlü | yakın Orta+ | ilgisiz yanlış Orta+ | ilgisiz ort. kos | AUC aynı/ilgisiz | gerçek DeepVerify F2 |
 |---|---|---|---|---|---|---|---|---|---|

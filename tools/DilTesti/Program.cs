@@ -2,9 +2,11 @@ using System.Text.Json;
 using Asisteer.Services;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
-var dir = args[0];
-var model = OnnxEmbeddingProvider.Load(@"C:\Users\b\source\repos\new_Asisteer\Asisteer\modeller\turkish-e5", 0);
-var cfgJson = JsonDocument.Parse(File.ReadAllText(@"C:\Users\b\source\repos\new_Asisteer\Asisteer\modeller\turkish-e5\asisteer_model.json")).RootElement;
+// Çalıştırma (depo kökünden): dotnet run --project tools/DilTesti -- tools/DilTesti
+var dir = args.Length > 0 ? args[0] : "tools/DilTesti";
+var modelDir = Path.GetFullPath(Path.Combine(dir, "..", "..", "modeller", "turkish-e5"));
+var model = OnnxEmbeddingProvider.Load(modelDir, 0);
+var cfgJson = JsonDocument.Parse(File.ReadAllText(Path.Combine(modelDir, "asisteer_model.json"))).RootElement;
 string QTR = cfgJson.GetProperty("QueryPrefix").GetString()!;
 const string QGEN = "Instruct: Given a search query, retrieve relevant passages that best answer the query\nQuery: ";
 var cache = new Dictionary<string, float[]>();
@@ -23,7 +25,7 @@ double Cos(float[] a, float[] b) { double s = 0; for (var i = 0; i < a.Length; i
 double Scale(double c, double lo, double hi) => Math.Clamp((c - lo) / (hi - lo), 0, 1);
 
 Data Load(string f) => JsonSerializer.Deserialize<Data>(File.ReadAllText(Path.Combine(dir, f)), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
-var TR = Load("tr.json"); var EN = Load("en.json");
+var TR = Load("veri_tr.json"); var EN = Load("veri_en.json");
 
 // Konu uyumu: motor 2.7.9 gibi: birimler = hedef + "ad. özet"; sorgu = bütün ilan, başlık ayrıca (bütün ilanla kos >= 0,40 ise)
 List<(string P, string L, string K, double Cos, double F2)> Run(Data ilanD, Data profD, string qpre)
