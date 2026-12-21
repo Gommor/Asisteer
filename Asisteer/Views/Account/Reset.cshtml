@@ -16,18 +16,20 @@
                 else
                 {
                     <p class="text-muted mb-4">Hesap: <strong>@Model.Username</strong>. Yeni şifreni iki kez yaz. Kaydedince açık olan bütün oturumların kapanır.</p>
-                    <form method="post" action="/sifre-sifirla" data-once>
+                    <form method="post" action="/sifre-sifirla" data-once data-register-form data-pw-user="@Model.Username">
                         @Html.AntiForgeryToken()
                         <input type="hidden" asp-for="Token" />
                         <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
                         <div class="field">
                             <label asp-for="Password" class="form-label">Yeni şifre</label>
                             <input asp-for="Password" class="form-control" type="password" autocomplete="new-password" autofocus />
+                            <partial name="_PasswordRules" />
                             <span asp-validation-for="Password" class="field-validation-error"></span>
                         </div>
                         <div class="field">
                             <label asp-for="PasswordAgain" class="form-label">Yeni şifre tekrar</label>
                             <input asp-for="PasswordAgain" class="form-control" type="password" autocomplete="new-password" />
+                            <div class="live-hint" data-pw-match></div>
                             <span asp-validation-for="PasswordAgain" class="field-validation-error"></span>
                         </div>
                         <button type="submit" class="btn btn-brand w-100 btn-lg">Şifreyi kaydet</button>

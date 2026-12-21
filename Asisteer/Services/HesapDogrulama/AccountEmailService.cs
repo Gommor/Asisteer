@@ -228,7 +228,7 @@ public sealed class AccountEmailService(
 
         var user = await ActiveUserAsync(row!.UserId, ct);
         if (user is null || user.PasswordHash is null) return new(false, ResetError(null));
-        if (AuthService.NewPasswordError(user.Username, password) is string passwordError) return new(false, passwordError);
+        if (AuthService.NewPasswordError(user.Username, password, user.Email) is string passwordError) return new(false, passwordError);
 
         var now = time.GetUtcNow();
         await ConsumeAsync(user.Id, EmailPurpose.PasswordReset, now, ct);

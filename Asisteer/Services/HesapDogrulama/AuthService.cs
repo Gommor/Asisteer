@@ -54,15 +54,9 @@ public partial class AuthService(AppDbContext db)
         return true;
     }
 
-    /// <summary>Yeni şifre kuralı: 8-72 karakter, kullanıcı adıyla aynı değil. Uygunsa null.</summary>
-    public static string? NewPasswordError(string? username, string? password)
-    {
-        if (string.IsNullOrEmpty(password) || password.Length is < 8 or > 72)
-            return "Şifre 8-72 karakter olmalı.";
-        if (!string.IsNullOrEmpty(username) && password.Equals(username, StringComparison.OrdinalIgnoreCase))
-            return "Şifre kullanıcı adınla aynı olmasın.";
-        return null;
-    }
+    /// <summary>Yeni şifre kuralı (<see cref="PasswordRules"/>). Uygunsa null.</summary>
+    public static string? NewPasswordError(string? username, string? password, string? email = null) =>
+        PasswordRules.Error(password, username, email);
 
     /// <summary>
     /// Kullanıcı adı, e-posta ve şifreyle kayıt. E-posta kayıtta doğrulanmaz; "Şifremi unuttum" ya da profildeki
@@ -74,7 +68,7 @@ public partial class AuthService(AppDbContext db)
         if (!TryNormalizeUsername(rawUsername, out var username, out var nameError)) return new(null, nameError);
         if (!IsValidEmail(rawEmail)) return new(null, "Geçerli bir e-posta adresi gir.");
         var email = User.NormalizeEmail(rawEmail!);
-        if (NewPasswordError(username, password) is string passwordError) return new(null, passwordError);
+        if (NewPasswordError(username, password, email) is string passwordError) return new(null, passwordError);
         if (await db.Users.AnyAsync(u => u.Username == username))
             return new(null, "Bu kullanıcı adı kullanılıyor. Başka bir ad dene.");
         if (await db.Users.AnyAsync(u => u.Email == email))
