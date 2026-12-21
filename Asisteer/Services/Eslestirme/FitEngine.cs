@@ -768,7 +768,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             _ when near.EndsWith("sertifikan", StringComparison.Ordinal) => new(FitKind.Neutral,
                 $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor; en yakını bir sertifikan. Sertifikalar konu uyumuna yalnızca küçük bir katkı verir. Konuya yakın bir proje, deneyim ya da hedef uyumu daha çok yükseltir."),
             _ => new(FitKind.Neutral, value > 0
-                ? $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor; uyuma yalnızca küçük bir katkı verdi. Bu başlık ek bir artıdır: konuya yakın bir proje, deneyim ya da hedef uyumu yükseltir."
+                ? $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef yok; en yakın metnin bile benzerliği düşük olduğu için uyuma çok az katkı verdi. Bu başlık ek bir artıdır: konuya yakın bir proje, deneyim ya da hedef uyumu yükseltir."
                 : $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor. Bu başlık ek bir artıdır: konuya yakın bir proje, deneyim ya da hedef uyumu yükseltir."),
         };
     }
