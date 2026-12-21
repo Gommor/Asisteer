@@ -77,4 +77,11 @@ Beceri katmanı (30 Türkçe katalog becerisi ↔ İngilizce yazımı, 870 yanl�
   ücret ve ağ bağımlılığı var; Türkçede yerel modelden belirgin önde değil (yargıçlı kümelerde de değildi, 17.12). İki yerel model
   arasında turkish-e5, Türkçede eşit düzeyde ve karışık dilde aynı eşikle çalışan tek model; multilingual-e5 karışık dilde eşiği
   kaybediyor. Bu yüzden site turkish-e5 ile kalır; İngilizce ↔ İngilizce için dile özgü eşik gelecek çalışmadır.
+- **Gelecek çalışma: Google modeli öğretmen olarak.** Google modeli sitede kullanılmasa da yerel modeli eğitmek için
+  kullanılabilir (bilgi damıtma, knowledge distillation). Anonim ya da sentetik ilan–profil metinleri (gerçek kullanıcı verisi
+  dışarı gönderilmeden) Google'la gömülür; onun benzerlik puanları ya da sıralamaları etiket olarak alınıp turkish-e5 bunlara
+  yaklaşacak biçimde ince ayarlanır. Özellikle Türkçe–İngilizce çiftler eklenerek Google'ın dil tutarlılığı yerel modele
+  aktarılabilir; EN ↔ EN'deki eşik kayması küçülür. Böylece alana ince ayar için gereken binlerce etiketli çift (ESLESTIRME_RAPORU,
+  conSultantBERT/CareerBERT satırı) insan etiketi olmadan üretilir; site yine yerel, ücretsiz ve KVKK uyumlu kalır. Öğretmenin
+  hataları da öğrenciye geçebileceği için sonuç yargıçlı kümelerde yeniden ölçülmelidir.
 - Sınırlar: 15 ilan, 36 profil; etiketler ve çeviriler Claude'un; yargıçlı İngilizce küme yok. Kayma ve oranlar bu kümeye özgüdür.
