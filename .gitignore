@@ -380,3 +380,12 @@ tools/GercekGeminiDeneme/sonuc/sonuc.*
 
 # Google gomme onbellegi (16 MB, yeniden uretilebilir)
 tools/EslestirmeDegerlendirme/sonuc/google_gomme_onbellek.jsonl
+
+# Tez ve rapor notlari yalnizca yerelde kalir (GitHub'a gitmez)
+/ESLESTIRME_ILERLEME.md
+/ESLESTIRME_PLANI.md
+/ESLESTIRME_RAPORU.md
+/ESLESTIRME_RAPORU_SADE.md
+/TEZ_ICIN_NOTLAR.md
+tools/EslestirmeDegerlendirme/sonuc/*.md
+tools/GercekGeminiDeneme/sonuc/**/*.md
