@@ -1,0 +1,5 @@
+# Caddy, SITE_DOMAIN için Let's Encrypt sertifikasını kendisi alır ve yeniler.
+{$SITE_DOMAIN} {
+	encode gzip
+	reverse_proxy app:8080
+}
