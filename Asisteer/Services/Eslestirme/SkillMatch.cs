@@ -377,6 +377,8 @@ public static partial class SkillMatch
         Filler.Contains(token) || VersionRegex().IsMatch(token);
 
     /// <summary>"HTML / CSS" → "HTML", "CSS"; "React.js - Frontend" → "React.js", "Frontend"; "Büyük veri (Spark)" → "Büyük veri", "Spark" ve adın kendisi.</summary>
+    internal static IEnumerable<string> AlternativesOf(string value) => Alternatives(value);
+
     private static IEnumerable<string> Alternatives(string value)
     {
         var raw = (value ?? "").Trim();

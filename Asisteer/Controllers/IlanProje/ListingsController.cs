@@ -205,7 +205,7 @@ public class ListingsController(AppDbContext db, ApplicationService applications
                 StudentBrief.From(profile),
                 listing.Title,
                 listing.Description,
-                string.Join(", ", listing.Skills),
+                string.Join(", ", listing.Skills.Select(SkillOntology.DisplayName)),
                 known: KnownPersonalData.ForStudent(profile),
                 matchReport: StudentMatchText(matches.Report(profile, listing)));
             var text = result.Value;

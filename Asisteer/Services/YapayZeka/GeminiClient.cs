@@ -171,7 +171,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             department: belgede yazan bölüm adı. Yoksa boş.
             stage: belgedeki en güncel eğitim düzeyi. Yalnızca Associate, Undergraduate, Masters veya PhD. Ön lisans Associate, lisans Undergraduate, yüksek lisans Masters, doktora PhD. Yüksek lisans ve ön lisans, lisans değildir. Doktora veya yüksek lisans yazıyorsa onu seç. İkisi de yazmıyorsa en güncel üniversite bölümünün bitiş yılından başlangıç yılını çıkar: fark 2 ise Associate, 3 veya daha büyükse Undergraduate. Lise, kurs ve iş yıllarını kullanma. Süren eğitim iki yıldan kısa sürdüyse ve derece adı yoksa boş.
             status: bu düzeydeki durum. Öğrenci, devam ediyor, halen, günümüz ya da bitiş yılı henüz gelmemişse Student. Bu düzey bitmişse veya mezun yazıyorsa Graduate. Lise mezuniyeti, süren bir üniversite eğitimini mezun yapmaz. Belgede yoksa boş.
-            skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme. Her etiket tek bir beceri: aracın, dilin, kütüphanenin ya da yöntemin yaygın adı (React, ASP.NET Core, Flutter, Python). Etikete alan ya da rol ekleme ("React.js - Frontend" yerine React). Birden çok beceriyi tek etikette birleştirme ("Flutter - Dart" yerine Flutter ve Dart ayrı).
+            skills: en fazla 15 kısa beceri etiketi. Her etiket 2-40 karakter. Belgede olmayan beceri ekleme. Belgede beceri bölümü yoksa projelerde, deneyimlerde, derslerde ve sertifikalarda adı geçen araç, dil ve yöntemleri yaz. Her etiket tek bir beceri: aracın, dilin, kütüphanenin ya da yöntemin yaygın adı (React, ASP.NET Core, Flutter, Python). Etikete alan ya da rol ekleme ("React.js - Frontend" yerine React). Birden çok beceriyi tek etikette birleştirme ("Flutter - Dart" yerine Flutter ve Dart ayrı).
             goal: Türkçe, birinci tekil kişi, öğrencinin kendi ağzından. Beş ile sekiz cümle yaz. İki veya üç cümlede bırakma.
             Okul, bölüm, beceriler, her proje ve her staj için ayrı bir cümle kur. Akıcı yaz. Hakkındaki paragrafı olduğu gibi yapıştırma.
             Örnek anlatım: "Gedik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Python ve SQL alanlarında çalışmaktayım."
@@ -193,6 +193,17 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         LogDone("cv", info);
         var value = checkedOutput.Value!;
         value = await ReadCvExtrasAsync(value, (JsonArray)parts.DeepClone(), cv.Text, nonce, ct);
+        value = value with { FullName = CvExtractor.FullNameCase(value.FullName) };
+        if (value.Skills.Count == 0)
+        {
+            // Beceri listesi boş geldiyse projelerde ve sertifikalarda belgeyle doğrulanmış becerileri kullan.
+            var fromExtras = value.Projects.SelectMany(p => p.Skills)
+                .Concat(value.Certifications.Select(c => c.Skill ?? ""))
+                .Where(x => x.Length >= 2)
+                .Distinct(StringComparer.Create(Asisteer.Data.Catalog.Tr, true))
+                .Take(15).ToList();
+            if (fromExtras.Count > 0) value = value with { Skills = fromExtras };
+        }
         var mergedLinks = (cv.Links ?? []).Concat(extraLinks ?? []);
         var links = CvLinks.From(cv.Source, mergedLinks);
         var spoken = StudentVoice.Intro(value.University, value.Department, value.Skills, value.Goal, cv.Source);
@@ -247,7 +258,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         var all = new List<string>(CvLinks.AcademicIdLinks(cv.Source));
         if (links.GithubUrl.Length > 0) all.Add(links.GithubUrl);
         all.AddRange(links.OtherLinks);
-        return new GeminiResult<MentorCvSuggestion>(checkedOutput.Value! with { Links = all.Distinct(StringComparer.OrdinalIgnoreCase).Take(5).ToList() }, info);
+        return new GeminiResult<MentorCvSuggestion>(checkedOutput.Value! with { FullName = CvExtractor.FullNameCase(checkedOutput.Value!.FullName), Links = all.Distinct(StringComparer.OrdinalIgnoreCase).Take(5).ToList() }, info);
     }
 
     // ------------------------------------------------------------------ ilan belgesi
@@ -402,7 +413,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
         var system = $"""
             Sen bir özgeçmiş okuyucususun. Kullanıcı mesajındaki CV bloğundan yalnızca belgede yazan bilgileri çıkar.
             projects: belgedeki her proje (ders, kişisel, yarışma; en fazla 6). title: proje adı, belgede yazdığı gibi. summary: ne yapıldığı, bir iki cümle, en fazla 300 karakter. skills: projede kullanılan araç, dil ve yöntemler; proje satırında ya da açıklamasında adı geçenleri yaz (ör. "React ve Firebase ile geliştirdim" → React, Firebase), en fazla 6. year: belgede yazan yıl; yoksa 0.
-            certifications: belgedeki sertifika ve kurs belgeleri (en fazla 6). name: belgenin adı. issuer: veren kurum; yoksa boş. year: yıl; yoksa 0. skill: belgenin doğrudan kanıtladığı tek beceri, belgede geçiyorsa; yoksa boş.
+            certifications: belgedeki sertifika ve kurs belgeleri (en fazla 10). name: belgenin adı. issuer: veren kurum; yoksa boş. year: yıl; yoksa 0. skill: belgenin doğrudan kanıtladığı tek beceri, belgede geçiyorsa; yoksa boş.
             languages: belgede yazan diller (en fazla 6). name: dilin Türkçe adı (İngilizce, Almanca …). level: A1, A2, B1, B2, C1, C2 ya da Anadil; belgede düzey yoksa boş. Belgede yazmayan dili ekleme.
             Staj ve işleri proje olarak yazma. Kişisel bilgi ve bağlantı yazma. Belgede olmayan bilgi ekleme.
 
@@ -513,7 +524,7 @@ public class GeminiClient(HttpClient http, IOptions<GeminiOptions> options, ILog
             ["skills"] = StrArray("Beceriler.", 6),
             ["year"] = Int("Yıl ya da 0."),
         }, "title", "summary", "skills", "year"),
-        ["certifications"] = ObjArray("Sertifikalar.", 6, new JsonObject
+        ["certifications"] = ObjArray("Sertifikalar.", 10, new JsonObject
         {
             ["name"] = Str("Ad."),
             ["issuer"] = Str("Kurum."),

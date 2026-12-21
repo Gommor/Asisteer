@@ -55,11 +55,11 @@
                 @foreach (var r in rr.Requirements.OrderBy(x => x.Importance))
                 {
                     var cls = r.Mark switch { FitKind.Yes => "chip-have", FitKind.Partial => "chip-partial", _ => "chip-miss" };
-                    var mk = r.Mark switch { FitKind.Yes => "✓ ", FitKind.Partial => "~ ", _ => "✗ " };
+                    var mk = r.Mark switch { FitKind.Yes => "✓ ", FitKind.Partial => "~ ", _ => r.IsFar ? "≈ " : "✗ " };
                     <span class="chip @cls" title="@r.ImportanceLabel · @r.Evidence">@mk@r.Skill@(r.Importance == Importance.Preferred ? " (tercih)" : "")</span>
                 }
             </div>
-            <p class="small text-muted mt-2 mb-0">✓ profilinde var, ~ kısmen ya da dolaylı, ✗ profilinde görünmüyor. “(tercih)” olanlar şart değil.</p>
+            <p class="small text-muted mt-2 mb-0">✓ profilinde var, ~ kısmen ya da dolaylı, ≈ yalnızca uzak bir yakınlık var, ✗ profilinde görünmüyor. “(tercih)” olanlar şart değil.</p>
         }
         else
         {
@@ -68,31 +68,35 @@
             @if (required.Count > 0)
             {
                 <div class="small-label mb-1">Gerekli</div>
-                <div class="mb-2">@foreach (var r in required) { <span class="chip">@r.Skill</span> }</div>
+                <div class="mb-2">@foreach (var r in required) { <span class="chip">@SkillOntology.DisplayName(r.Skill)</span> }</div>
             }
             @if (preferred.Count > 0)
             {
                 <div class="small-label mb-1">Tercih edilen</div>
-                <div>@foreach (var r in preferred) { <span class="chip">@r.Skill</span> }</div>
+                <div>@foreach (var r in preferred) { <span class="chip">@SkillOntology.DisplayName(r.Skill)</span> }</div>
             }
         }
     }
     @if (Model.Report is { Eligible: true } rep)
     {
         <div class="mt-4 pt-3" style="border-top: 1px solid var(--line);" id="uyum">
-            <h3 class="h6">Bu ilan sana neden uyuyor?</h3>
+            <h3 class="h6">Bu ilan sana ne kadar uyuyor?</h3>
             <p class="mb-2"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <span class="ms-1">@rep.Summary</span></p>
-            <p class="small-label mb-1">Uyum başlıkları</p>
+            <p class="small-label mt-3 mb-1">Uyum başlıkları</p>
             <p class="small mb-2">
                 @foreach (var f in rep.Features)
                 {
-                    var name = f.Key switch { "F1" => "Beceriler", "F2" => "Profil uyumu", "F3" => "Düzey ve bölüm", _ => "Süre ve konum" };
-                    <span class="me-3">@name: <strong class="@(f.Strength == Strength.Strong ? "text-success" : f.Strength == Strength.Weak ? "text-danger" : "")">@FitReport.StrengthLabel(f.Strength)</strong></span>
+                    var name = f.Key switch { "F1" => "Beceriler", "F2" => "Konu uyumu", "F3" => "Düzey ve bölüm", _ => "Konum" };
+                    <span class="me-3">@name: <strong class="@(f.Strength == Strength.Strong ? "text-success" : f.Strength != Strength.Weak ? "" : f.Key == "F2" ? "text-muted" : "text-danger")">@FitReport.FeatureLabel(f)</strong></span>
+                }
+                @if (rep.HoursStrength is { } hs)
+                {
+                    <span class="me-3">Süre: <strong class="@(hs == Strength.Strong ? "text-success" : hs == Strength.Weak ? "text-danger" : "")">@FitReport.StrengthLabel(hs)</strong></span>
                 }
             </p>
             @if (rep.Strengths.Count > 0)
             {
-                <p class="small-label mb-1">En güçlü yanların</p>
+                <p class="small-label mt-3 mb-1">En güçlü yanların</p>
                 <ul class="reasons mb-3">@foreach (var r in rep.Strengths) { <li>@r</li> }</ul>
             }
             @* Her başlığın altında o başlığın iyi ve zayıf yanları birlikte (kullanıcı kararı 20.12); öneriler ayrı. *@
@@ -109,20 +113,22 @@
             @if (rep.ProfileLine is not null)
             {
                 var s2 = StrengthOf("F2");
-                <p class="small-label mt-3 mb-1">Profil uyumu @if (s2 is not null) {<text>· <strong class="@Css(s2)">@FitReport.StrengthLabel(s2.Value)</strong></text>}</p>
+                <p class="small-label mt-3 mb-1">Konu uyumu @if (s2 is not null) {<text>· <strong class="@(s2 == Strength.Weak ? "text-muted" : Css(s2))">@FitReport.FeatureLabel(rep.Features.First(f => f.Key == "F2"))</strong></text>}</p>
                 <partial name="_FitProfile" model="rep" />
             }
-            @if (rep.Conditions.Count > 0)
+            @* Süre ve konum ayrı başlıklar (2.7.9, kullanıcı kararı 21.12): konum puanda kendi başlığı, süre bütün puanı çarpan katsayı. *@
+            @if (rep.Conditions.Any(c => !c.IsHours))
             {
                 var s4 = StrengthOf("F4");
-                <p class="small-label mt-3 mb-1">Süre ve konum @if (s4 is not null) {<text>· <strong class="@Css(s4)">@FitReport.StrengthLabel(s4.Value)</strong></text>}</p>
-                <ul class="fit-lines">@foreach (var c in rep.Conditions) { <li class="@c.Css"><span class="fit-mark" aria-hidden="true">@c.Mark</span><span>@c.Text</span></li> }</ul>
+                <p class="small-label mt-3 mb-1">Konum @if (s4 is not null) {<text>· <strong class="@Css(s4)">@FitReport.StrengthLabel(s4.Value)</strong></text>}</p>
+                <ul class="fit-lines">@foreach (var c in rep.Conditions.Where(c => !c.IsHours)) { <li class="@c.Css"><span class="fit-mark" aria-hidden="true">@c.Mark</span><span>@c.Text</span></li> }</ul>
             }
-            @if (rep.Suggestions.Count > 0)
+            @if (rep.HoursStrength is { } hs4)
             {
-                <p class="small-label mt-3 mb-1">Uyumunu artırmak için</p>
-                <ul class="reasons">@foreach (var r in rep.Suggestions) { <li>@r</li> }</ul>
+                <p class="small-label mt-3 mb-1">Süre · <strong class="@Css(hs4)">@FitReport.StrengthLabel(hs4)</strong></p>
+                <ul class="fit-lines">@foreach (var c in rep.Conditions.Where(c => c.IsHours)) { <li class="@c.Css"><span class="fit-mark" aria-hidden="true">@c.Mark</span><span>@c.Text</span></li> }</ul>
             }
+            @* "Uyumunu artırmak için" ayrı bölümü kaldırıldı: satırları tekrar ediyordu; ekleme artık satırın içinde (2.7.8, kullanıcı kararı 20.12). *@
             <p class="small text-muted mt-3 mb-0">Bu açıklama sıralamayı üreten hesabın kendisidir; yapay zekâ kullanılmaz. Karar akademisyenindir.</p>
         </div>
     }

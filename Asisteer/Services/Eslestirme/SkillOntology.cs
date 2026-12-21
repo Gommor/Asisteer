@@ -131,6 +131,22 @@ public static class SkillOntology
     /// <summary>Ağaçta tanımlı mı.</summary>
     public static bool Knows(string skill) => Nodes.Value.ContainsKey(SkillMatch.CanonicalKey(skill));
 
+    /// <summary>
+    /// Açıklamada gösterilecek ad: katalogdaki yazımı ("python" → "Python", "react.js - frontend" → "React").
+    /// Parçalardan birden çoğu katalogdaysa ya da hiçbiri değilse öğrencinin yazdığı gibi kalır (2.7).
+    /// </summary>
+    public static string DisplayName(string skill)
+    {
+        var raw = skill.Trim();
+        if (Nodes.Value.TryGetValue(SkillMatch.CanonicalKey(raw), out var n)) return n.Name;
+        var hits = SkillMatch.AlternativesOf(raw).Skip(1).Select(SkillMatch.CanonicalKey).Where(Nodes.Value.ContainsKey).Distinct().ToList();
+        if (hits.Count == 1) return Nodes.Value[hits[0]].Name;
+        // Katalog dışı ve tamamen küçük harfli ad (ilan sihirbazı küçük harfle saklar): ilk harf büyük ("yapı dinamiği" → "Yapı dinamiği").
+        return raw.Length > 0 && !raw.Any(char.IsUpper) && char.IsLetter(raw[0])
+            ? raw[..1].ToUpper(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")) + raw[1..]
+            : raw;
+    }
+
     private static Dictionary<string, Node> Build()
     {
         // Becerinin grupları (katalog) ve daha genel ebeveynleri (Refinements).

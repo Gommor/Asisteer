@@ -17,8 +17,17 @@ public sealed record RequirementLine(
 {
     public string ImportanceLabel => Importance == Importance.Required ? "Gerekli" : "Tercih edilen";
 
+    /// <summary>
+    /// "≈ Uzak": eksik sayılır (gerekliyse karşılanmamış), ama yakın/genel beceri ya da uzak bir anlam benzerliği puana küçük
+    /// katkı verir. ✗ yalnızca hiç katkı yoksa (✗ görüp puan gelmesi çelişkili okunuyordu; 2.7.6, kullanıcı kararı 20.12).
+    /// </summary>
+    public bool IsFar => Mark == FitKind.No && Value >= FitWeights.Default.FarFrom;
+
     /// <summary>Gereksinimi karşılayan öğrenci becerisi (tam ya da ontoloji eşleşmesinde); metin/anlamsal kanıtta null.</summary>
     public string? Source { get; init; }
+
+    /// <summary>Metin ya da anlamsal kanıtın kaynağı, ayrılma hâlinde ("Routiva projenden"); eski raporlarda null (2.7).</summary>
+    public string? From { get; init; }
 }
 
 /// <summary>Bir özellik grubunun değeri, puana katkısı (C dahil) ve en yüksek olası katkısı.</summary>
@@ -70,13 +79,26 @@ public sealed record FitReport
     public string? NotRecommendedReason { get; init; }
 
     /// <summary>Akademisyen için: "Gereksinim 42/50 · Profil uyumu 15/30 · Konum 12/15".</summary>
+    /// <summary>
+    /// Satırın beceri puanına katkısı: F1 puanı (C ve süre dahil) satırlara ağırlık × değer oranında bölünür; toplamı F1'e eşit.
+    /// Yalnızca akademisyene gösterilir.
+    /// </summary>
+    public double RequirementPoints(RequirementLine r)
+    {
+        var f1 = Features.FirstOrDefault(f => f.Key == "F1");
+        if (f1 is null) return 0;
+        static double Wt(RequirementLine x) => x.Importance == Importance.Required ? FitWeights.Default.RequiredWeight : FitWeights.Default.PreferredWeight;
+        var total = Requirements.Sum(x => Wt(x) * x.Value);
+        return total > 0 ? f1.Points * Wt(r) * r.Value / total : 0;
+    }
+
     public string Breakdown => string.Join(" · ", Features.Select(f => $"{FeatureName(f.Key, f.Name)} {Math.Round(f.Points):0}/{Math.Round(f.MaxPoints):0}"));
 
     /// <summary>Özellik grubunun gösterilen adı. Anahtardan gelir; saklanan eski raporlardaki adlar da böylece güncel görünür.</summary>
     public static string FeatureName(string key, string fallback = "") => key switch
     {
         "F1" => "Gereksinim",
-        "F2" => "Profil uyumu",
+        "F2" => "Konu uyumu",
         "F3" => "Düzey ve bölüm",
         "F4" => "Konum",
         _ => fallback,
@@ -95,6 +117,22 @@ public sealed record FitReport
             RequiredCount > 0 ? $"Gerekli {RequiredMet}/{RequiredCount}" : null,
             PreferredCount > 0 ? $"Tercih edilen {PreferredMet}/{PreferredCount}" : null,
         }.Where(x => x is not null));
+
+    /// <summary>
+    /// Başlığın derece adı. Konu uyumunda zayıf ikiye ayrılır: puana küçük katkı veriyorsa "Düşük", hiç vermiyorsa "Yok"
+    /// ("Zayıf" deyip puan getirmesi çelişkili okunuyordu; 2.8, kullanıcı kararı 20.12).
+    /// </summary>
+    public static string FeatureLabel(FeatureScore f) =>
+        f.Key == "F2" && f.Strength == Strength.Weak ? (f.Value > 0 ? "Düşük" : "Yok") : StrengthLabel(f.Strength);
+
+    /// <summary>
+    /// Süre başlığının derecesi (2.7.9, kullanıcı kararı 21.12): süre puanda ayrı bir başlık değil, bütün puanı çarpan katsayıdır (S).
+    /// S = 1 güçlü, S ≥ 0,75 orta (ilanın istediğinin yaklaşık üçte ikisi), altı zayıf. Süre satırı yoksa null.
+    /// </summary>
+    public Strength? HoursStrength => !Conditions.Any(c => c.IsHours) ? null
+        : HoursFactor >= 1 - 1e-9 ? Strength.Strong
+        : HoursFactor >= FitWeights.Default.StrengthStrong ? Strength.Medium
+        : Strength.Weak;
 
     public static string StrengthLabel(Strength s) => s switch
     {

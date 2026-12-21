@@ -4,12 +4,14 @@ using Microsoft.EntityFrameworkCore;
 namespace Asisteer.Services;
 
 /// <summary>Uyum açıklamasının bir satırı: ölçüt tam, kısmen ya da hiç karşılanmıyor.</summary>
-public enum FitKind { Yes, Partial, No }
+/// <summary>Neutral: eksik değil, yalnızca ek artı yok (konu uyumu zayıfken; 2.7).</summary>
+public enum FitKind { Yes, Partial, No, Neutral }
 
-public sealed record FitLine(FitKind Kind, string Text)
+/// <param name="IsHours">Haftalık süre satırı: açıklamada "Süre" başlığında, diğer koşullar "Konum"da (2.7.9).</param>
+public sealed record FitLine(FitKind Kind, string Text, bool IsHours = false)
 {
-    public string Mark => Kind switch { FitKind.Yes => "✓", FitKind.Partial => "~", _ => "✗" };
-    public string Css => Kind switch { FitKind.Yes => "fit-yes", FitKind.Partial => "fit-partial", _ => "fit-no" };
+    public string Mark => Kind switch { FitKind.Yes => "✓", FitKind.Partial => "~", FitKind.Neutral => "–", _ => "✗" };
+    public string Css => Kind switch { FitKind.Yes => "fit-yes", FitKind.Partial => "fit-partial", FitKind.Neutral => "fit-neutral", _ => "fit-no" };
 }
 
 /// <summary>

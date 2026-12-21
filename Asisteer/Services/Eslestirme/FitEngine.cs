@@ -99,7 +99,8 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             {
                 var weight = line.Importance == Importance.Required ? w.RequiredWeight : w.PreferredWeight;
                 sw += weight;
-                sm += weight * line.Value;
+                // ✗ (eksik) satırı ortalamaya 0 olarak girebilir: öğrencinin gördüğü işaret ile puan tutarlı olsun (2.8 denemesi).
+                sm += weight * (w.MissingCountsZero && line.Value < w.MissingBelow ? 0 : line.Value);
             }
             f1 = sw > 0 ? sm / sw : null;
         }
@@ -115,9 +116,9 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         var topicText = $"{l.Title}. {l.Description}";
         float[]? topicVec = useEmb ? embedder!.Embed(topicText, EmbedRole.Query) : null;
         double? f2 = null;
-        string? topicEvidence = null;
+        string? topicEvidence = null; IReadOnlyList<string>? topicMore = null;
         if (w.ProfileFit)
-            (f2, topicEvidence) = ProfileTopic(c, l, evidence);
+            (f2, topicEvidence, topicMore) = ProfileTopic(c, l, evidence, lines);
         else if (topicVec is not null && w.UseTopic && evidence.InterestUnits.Count > 0)
         {
             var vecs = embedder!.EmbedMany(evidence.InterestUnits.Select(u => u.Text).ToList(), EmbedRole.Passage);
@@ -145,7 +146,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         // Birleştirme
         var feats = new List<(string Key, string Name, double Weight, double Value)>();
         if (f1 is double v1) feats.Add(("F1", "Gereksinim", w.WRequirements, v1));
-        if (f2 is double v2) feats.Add(("F2", w.ProfileFit ? "Profil uyumu" : "Proje konusu", w.WTopic, v2));
+        if (f2 is double v2) feats.Add(("F2", w.ProfileFit ? "Konu uyumu" : "Proje konusu", w.WTopic, v2));
         if (!w.ProfileFit) feats.Add(("F3", "Düzey ve bölüm", w.WBackground, f3));
         feats.Add(("F4", "Konum", w.WConditions, f4));
         var totalW = feats.Sum(f => f.Weight);
@@ -154,7 +155,9 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             var max = 100 * f.Weight / totalW;
             // Ceza yalnızca gereksinim puanına (F1) uygulanır.
             var factor = (f.Key == "F1" ? penalty : 1) * hoursFactor;
-            return new FeatureScore(f.Key, f.Name, f.Value, max * factor * f.Value, max, StrengthOf(f.Value));
+            var strength = StrengthOf(f.Value);
+            // 2.7.9: süre ayrı başlık (FitReport.HoursStrength); "Konum" yalnızca konumun derecesini gösterir.
+            return new FeatureScore(f.Key, f.Name, f.Value, max * factor * f.Value, max, strength);
         }).ToList();
         var score = Math.Round(features.Sum(f => f.Points), 2);
 
@@ -182,14 +185,17 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             weaknesses.Add($"Gerekli beceri profilinde görünmüyor: {line.Skill}");
         foreach (var cond in conditions.Where(x => x.Kind != FitKind.Yes))
             weaknesses.Add(cond.Text);
-        FitLine? profileLine = f2 is double t && topicEvidence is not null ? ProfileLineOf(StrengthOf(t), topicEvidence) : null;
+        FitLine? profileLine = f2 is double t && topicEvidence is not null ? ProfileLineOf(StrengthOf(t), topicEvidence, t, topicMore) : null;
         if (topicEvidence == "") topicEvidence = null;   // ölçülemedi: güçlü yan olarak yazılmaz
 
         var suggestions = new List<string>();
-        foreach (var line in lines.Where(x => x.Mark == FitKind.No).OrderBy(x => x.Importance))
-            suggestions.Add($"{line.Skill} eklemek bu ilan için uyumunu artırır.");
-        foreach (var line in lines.Where(x => x.Mark == FitKind.Partial && x.Kind == MatchKind.Semantic))
-            suggestions.Add($"{line.Skill} adı profilinde geçmiyor; kullandıysan becerilerine ekle.");
+        // Öğrenciyi bilmediği beceriyi eklemeye çağırmaz; yalnızca kullandıysa eklemesini söyler (2.7, kullanıcı kararı 20.12).
+        foreach (var line in lines.Where(x => x.Mark != FitKind.Yes).OrderBy(x => x.Mark).ThenBy(x => x.Importance))
+            suggestions.Add(line.Kind == MatchKind.Semantic && line.Mark == FitKind.Partial
+                ? $"{line.Skill} adı profilinde geçmiyor; kullandıysan becerilerine ekle."
+                : line.Kind == MatchKind.Ontology
+                    ? $"{line.Skill} profilinde ayrıca yazmıyor; kullandıysan becerilerine ekle."
+                    : $"{line.Skill} profilinde görünmüyor; kullandıysan becerilerine ekle.");
 
         string? notRecommended = block is not null ? $"Başvuramazsın: {block}"
             : band is FitScale.None ? $"Düşük uyum: {LowFitDetail(lines, summary)}"
@@ -222,11 +228,11 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
 
     private RequirementLine MatchRequirement(ListingRequirement r, Evidence ev, float[]? reqVec, IReadOnlyList<float[]>? unitVecs)
     {
-        (double Value, MatchKind Kind, string Evidence, string? Source) best = (0, MatchKind.None, "Profilinde karşılığı bulunamadı", null);
+        (double Value, MatchKind Kind, string Evidence, string? Source, string? From) best = (0, MatchKind.None, "Profilinde karşılığı bulunamadı", null, null);
 
-        void Offer(double value, MatchKind kind, string text, string? source = null)
+        void Offer(double value, MatchKind kind, string text, string? source = null, string? from = null)
         {
-            if (value > best.Value + 1e-9) best = (value, kind, text, source);
+            if (value > best.Value + 1e-9) best = (value, kind, text, source, from);
         }
 
         if (w.UseExact)
@@ -238,7 +244,13 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
                     if (SkillMatch.Matches(lang.Name, r.Skill)) { Offer(1, MatchKind.Exact, $"Dil: {lang.Name} {lang.Level}".Trim()); break; }
             if (best.Value < 1)
                 foreach (var t in ev.Texts)
-                    if (Mentions(t.Text, r.Skill, w.UseTextAliases)) { Offer(1, MatchKind.Exact, $"{t.Label} içinde geçiyor"); break; }
+                    if (Mentions(t.Text, r.Skill, w.UseTextAliases))
+                    {
+                        // Genel bir kavramın metinde geçmesi ("algoritmalar") beceri olarak yazılmasıyla bir değil (2.7, ölçümle seçilir).
+                        var v = SkillOntology.IsNamedTool(r.Skill) ? 1 : w.TextConceptCap;
+                        Offer(v, MatchKind.Exact, v >= w.FullAt ? $"{t.Label} içinde geçiyor" : $"{t.Label} içinde geçiyor, ama beceri olarak yazmıyor", from: t.From);
+                        break;
+                    }
         }
 
         if (w.UseOntology && best.Value < 1)
@@ -252,7 +264,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
                         : SkillOntology.StepsBelow(r.Skill, s.Name) >= 2 ? Math.Min(w.BroaderCap, w.BroaderFarCap)
                         : w.BroaderCap);
                 else if (!SkillOntology.IsNarrowerThan(s.Name, r.Skill)) wp = Math.Min(wp, w.SiblingCap);
-                Offer(wp, MatchKind.Ontology, OntologyText(s.Name, r.Skill), s.Name);
+                Offer(wp, MatchKind.Ontology, OntologyText(s.Name, r.Skill, s.Shown), s.Shown);
             }
 
         // Çok kısa adlar (R, C) anlamsal karşılaştırmada rastgele eşleşir ("R" ~ "RAG"); metin aramasındaki 3 karakter sınırı burada da geçerli.
@@ -271,11 +283,26 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
                 // geçiyorsa ("MATLAB/Simulink" ← "Simulink'te modelledim") sınır uygulanmaz.
                 var cap = SkillOntology.IsNamedTool(r.Skill) && !NamesPart(ev.SemanticUnits[bestIdx].Text, r.Skill)
                     ? Math.Min(w.SemanticCap, w.ToolSemanticCap) : w.SemanticCap;
+                // Yalnızca proje ya da deneyim adına yakınlık ("Routiva: Harita Tabanlı Lojistik…" ~ Dağıtık sistemler) kullanıldığını göstermez (2.7).
+                if (ev.SemanticUnits[bestIdx].IsTitle) cap = Math.Min(cap, w.TitleSemanticCap);
                 var v = cap * Scale(bestCos, w.SemanticLow, w.SemanticHigh);
-                if (v > 0)
+                if (v > best.Value + 1e-9)
                 {
                     var u = ev.SemanticUnits[bestIdx];
-                    Offer(v, MatchKind.Semantic, $"Adı geçmiyor; anlamca en yakın kanıt {u.Label}: “{Shorten(u.Text, 110)}”");
+                    // Kısmen sayılacaksa cümleyi alıntılamak yerine yakınlığı getiren kelimeler gösterilir (2.7.9, kullanıcı kararı 21.12):
+                    // öğrenci hangi kelimenin bu beceriye benzetildiğini görür ("analiz eden" ~ Veri analizi).
+                    var words = v >= w.MissingBelow ? NearWords(reqVec, u.Text) : [];
+                    // Yakınlığı yalnızca genel kelimeler getiriyorsa ("analiz", "deney", "model") kısmen sayılmaz: "Jeofizik yöntemler" ←
+                    // "basınç deneyleri", "Zaman serisi analizi" ← "gen ifadesi analizi" (2.7.9 denemesi).
+                    if (words.Count > 0 && words.All(IsGenericWord) && v > w.SemanticGenericCap)
+                    {
+                        v = w.SemanticGenericCap;
+                        if (v < w.MissingBelow) words = [];
+                    }
+                    var text = words.Count > 0
+                        ? $"Adı geçmiyor; anlamca en yakın kanıt {u.Label}. Oradaki {JoinTr(words.Select(x => $"“{x}”").ToList())} {(words.Count == 1 ? "kelimesi" : "kelimeleri")} {SkillOntology.DisplayName(r.Skill)} becerisine anlamca yakın."
+                        : $"Adı geçmiyor; anlamca en yakın kanıt {u.Label}: “{Shorten(u.Text, 160)}”";
+                    Offer(v, MatchKind.Semantic, text, from: u.From);
                 }
             }
         }
@@ -284,21 +311,24 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         // Eksik satırında zayıf anlamsal alıntı gösterilmez (alakasız görünür); yakın/genel beceri ise kendi gerekçesiyle yazılır.
         var evidenceText = mark != FitKind.No ? best.Evidence
             : best.Kind == MatchKind.Ontology ? best.Evidence
-            : $"Profilinde {r.Skill} ya da ona yakın bir beceri görünmüyor";
-        return new RequirementLine(r.Skill, r.Importance, Math.Round(best.Value, 4), best.Kind, mark, evidenceText) { Source = best.Source };
+            : best.Value >= w.FarFrom ? $"Profilinde {SkillOntology.DisplayName(r.Skill)} yazmıyor; yalnızca uzak bir anlam benzerliği var"
+            : $"Profilinde {SkillOntology.DisplayName(r.Skill)} ya da ona yakın bir beceri görünmüyor";
+        // İlan sihirbazı becerileri küçük harfle saklar ("python"); raporda katalogdaki adı görünür (2.7.1).
+        return new RequirementLine(SkillOntology.DisplayName(r.Skill), r.Importance, Math.Round(best.Value, 4), best.Kind, mark, evidenceText) { Source = best.Source, From = best.From };
     }
 
-    private static string OntologyText(string have, string want)
+    private static string OntologyText(string haveName, string wantName, string have)
     {
-        if (SkillOntology.IsNarrowerThan(have, want)) return $"Profilinde {have} var; {have}, {want} kapsamında bir beceri";
+        var want = SkillOntology.DisplayName(wantName);
+        if (SkillOntology.IsNarrowerThan(haveName, wantName)) return $"Profilinde {have} var; {have}, {want} kapsamında bir beceri";
         // Neden tam sayılmadığı satırın kendisinde yazılır: istenen beceri ayrıca yazmıyor (kullanıcı kararı 20.12).
-        if (SkillOntology.IsNarrowerThan(want, have))
-            return SkillOntology.IsNamedTool(want)
+        if (SkillOntology.IsNarrowerThan(wantName, haveName))
+            return SkillOntology.IsNamedTool(wantName)
                 ? $"Profilinde daha genel olan {have} var; {want} ayrıca yazmıyor, alanı bilmek bu aracı kullandığını göstermez"
-                : SkillOntology.StepsBelow(want, have) >= 2
+                : SkillOntology.StepsBelow(wantName, haveName) >= 2
                     ? $"Profilinde yalnızca genel bir alan olarak {have} var; {want} çok daha özel bir konu ve ayrıca yazmıyor"
                     : $"Profilinde daha genel olan {have} var; {want} ayrıca yazmıyor";
-        var parent = SkillOntology.CommonParent(have, want);
+        var parent = SkillOntology.CommonParent(haveName, wantName);
         return parent is null ? $"Profilinde yakın bir beceri var: {have}; {want} ayrıca yazmıyor"
             : $"Profilinde yakın bir beceri var: {have} (ikisi de {parent}); {want} ayrıca yazmıyor";
     }
@@ -396,10 +426,26 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     /// Profil uyumu (2.5): ilanın konusu (başlık + açıklamanın ilk N cümlesi) ile profilin bütün metinleri
     /// arasındaki kosinüslerden en yüksek K tanesinin ortalaması, profil eşikleriyle ölçeklenir.
     /// </summary>
-    private (double? Value, string? Evidence) ProfileTopic(CandidateInput c, ListingInput l, Evidence evidence)
+    private (double? Value, string? Evidence, IReadOnlyList<string>? More) ProfileTopic(CandidateInput c, ListingInput l, Evidence evidence, List<RequirementLine> lines)
     {
-        if (embedder is null || !w.UseTopic) return (null, null);
+        if (embedder is null || !w.UseTopic) return (null, null, null);
         var units = evidence.InterestUnits.ToList();
+        // Proje ve deneyim metni seyrelebilir: "Python ve Gemini API ile geliştirilen…", "web arayüzü entegrasyonu" gibi kısımlar
+        // konuyu bulandırır. Açıksa adı tek başına ve/veya ad + her cümlesi ayrıca karşılaştırılır, en yakını sayılır (2.7.9 denemesi).
+        void AddParts(string title, string? summary, string label, bool titleAlone)
+        {
+            if (string.IsNullOrWhiteSpace(title)) return;
+            if (titleAlone && title.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= w.ProfileTitleMinWords)
+                units.Add(new(title.Trim(), label));
+            if (w.ProfileSentenceUnits && !string.IsNullOrWhiteSpace(summary))
+            {
+                var raw = w.ProfileSentenceSplitSemicolon ? Evidence.ProseSentences(summary) : NoSemicolonSentenceRegex().Split(summary);
+                var sents = raw.Select(s => s.Trim()).Where(s => s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= w.ProfileSentenceMinWords).ToList();
+                if (sents.Count > 1) foreach (var s in sents) units.Add(new($"{title.Trim()}. {s}", label));
+            }
+        }
+        foreach (var p in c.Projects) AddParts(p.Title, p.Summary, $"“{p.Title}” projen", w.ProfileTitleUnits);
+        foreach (var x in c.Experience) AddParts(x.Title, x.Summary, $"“{x.Title}” deneyimin", w.ProfileTitleUnits && w.ProfileExperienceTitles);
         if (w.ProfileIncludeEducation)
         {
             foreach (var e in c.Education.Where(e => !string.IsNullOrWhiteSpace(e.Field)))
@@ -408,19 +454,102 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
                 units.Add(new(c.Department, $"bölümün ({c.Department})"));
         }
         // Konu metni (hedef, tanıtım, tez, proje, deneyim) yoksa ölçülemez: nötr 0,5, açıklamada "ölçülemedi" (2.6.2).
-        if (units.Count == 0) return (0.5, "");
+        if (units.Count == 0) return (0.5, "", null);
         var desc = l.Description ?? "";
         if (w.ProfileListingSentences > 0)
             desc = string.Join(". ", desc.Split(['.', '!', '?'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Take(w.ProfileListingSentences));
-        var listingVec = embedder.Embed($"{l.Title}. {desc}".Trim(' ', '.'), EmbedRole.Query);
+        var title = DemoPrefix(l.Title);
+        // İlan metni: başlık + açıklamanın tamamı; pencere açıksa ayrıca başlık + art arda N cümlelik parçalar (2.7):
+        // süre, saat ve çıktı cümleleri konuyu bulandırmasın, en konulu parça sayılsın.
+        // Başlık ayrıca sorgu olursa (2.7.9) yalnızca bütün ilan metninin zaten yakın bulduğu metni yukarı taşıyabilir
+        // (kapı ProfileListingTitleGate): kısa başlıkta "trafik" gibi tek kelime benzerliği eşleşme yaratmasın.
+        var parts = new List<string> { $"{title}. {desc}".Trim(' ', '.') };
+        var titlePart = -1;
+        if (w.ProfileListingTitle && !string.IsNullOrWhiteSpace(title) && !string.IsNullOrWhiteSpace(desc)) { titlePart = parts.Count; parts.Add(title.Trim()); }
+        if (w.ProfileListingWindow > 0)
+        {
+            var sents = Evidence.Sentences(desc.Replace("\r", "").Replace("\n", " ")).Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
+            for (var i = 0; i + w.ProfileListingWindow <= sents.Count; i++)
+                parts.Add($"{title}. {string.Join(" ", sents.Skip(i).Take(w.ProfileListingWindow))}");
+        }
+        var listingVecs = parts.Count == 1 ? [embedder.Embed(parts[0], EmbedRole.Query)] : embedder.EmbedMany(parts, EmbedRole.Query);
         var vecs = embedder.EmbedMany(units.Select(u => u.Text).ToList(), EmbedRole.Passage);
-        var scored = vecs.Select((v, i) => (Cos: EmbeddingMath.Cosine(listingVec, v), Unit: units[i]))
+        var scored = vecs.Select((v, i) =>
+            {
+                var cosines = listingVecs.Select(lv => EmbeddingMath.Cosine(lv, v)).ToList();
+                var bestPart = cosines.Select((cos, j) => (cos, j))
+                    .Where(x => x.j != titlePart || cosines[0] >= w.ProfileListingTitleGate).MaxBy(x => x.cos);
+                return (Cos: bestPart.cos, Part: bestPart.j, Unit: units[i]);
+            })
             .OrderByDescending(x => x.Cos).ToList();
         var k = Math.Clamp(w.ProfileTopK, 1, scored.Count);
         var agg = scored.Take(k).Average(x => x.Cos);
-        return (Scale(agg, w.ProfileLow ?? w.TopicLow, w.ProfileHigh ?? w.TopicHigh), scored[0].Unit.Label);
+        var top = scored[0];
+        // Hedef, tanıtım ya da tez birkaç cümleyse açıklamada ilana en yakın cümlesi alıntılanır (ilk cümle çoğu zaman okul adıdır; 2.7).
+        string LabelOf((double Cos, int Part, Evidence.Unit Unit) top)
+        {
+            var label = top.Unit.Label;
+            if (top.Unit.Frame is { } frame)
+            {
+                var sents = Evidence.ProseSentences(top.Unit.Text).Select(s => s.Trim()).Where(s => s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= 3).ToList();
+                // Okul ve bölüm cümlesi ("… Bilgisayar Mühendisliği 3. sınıf öğrencisiyim") konuyu anlatmaz; başka cümle varsa alıntılanmaz.
+                var topical = sents.Where(s => !s.Contains("niversite", StringComparison.OrdinalIgnoreCase) && !GradeRegex().IsMatch(s)
+                    && (c.Department.Length == 0 || !s.Contains(c.Department, StringComparison.OrdinalIgnoreCase))).ToList();
+                if (topical.Count > 0) sents = topical;
+                if (sents.Count == 1 && topical.Count == 1)
+                    label = string.Format(frame, Evidence.Snip(sents[0], 90));
+                else if (sents.Count > 1)
+                {
+                    var sv = embedder.EmbedMany(sents, EmbedRole.Passage);
+                    var bi = sv.Select((v, i) => (Cos: EmbeddingMath.Cosine(listingVecs[top.Part], v), i)).MaxBy(x => x.Cos).i;
+                    label = string.Format(frame, Evidence.Snip(sents[bi], 90));
+                }
+            }
+            return label;
+        }
+        var label = LabelOf(top);
+        var value = Scale(agg, w.ProfileLow ?? w.TopicLow, w.ProfileHigh ?? w.TopicHigh);
+        // Ek gerekçeler (2.7.10, kullanıcı kararı 21.12): başka profil metinleri de Güçlü derecede yakınsa açıklamada onlar da
+        // söylenir, toplam en çok ProfileMaxReasons. Orta derecede ek gerekçe yazılmaz: yargıçlı kümelerde Orta'nın alt ucu
+        // ilgisiz kaynaklar getiriyordu (arıtma tesisi ilanına "Yaz stajyeri" deneyimi). Puan değişmez: konu uyumu yine en yakın
+        // metinden gelir (toplamak aynı konuyu birkaç yerde yazan uzun profili ödüllendirirdi).
+        List<string>? more = null;
+        if (StrengthOf(value) == Strength.Strong && w.ProfileMaxReasons > 1)
+            more = scored.Skip(1)
+                .Where(x => StrengthOf(Scale(x.Cos, w.ProfileLow ?? w.TopicLow, w.ProfileHigh ?? w.TopicHigh)) == Strength.Strong)
+                .DistinctBy(x => x.Unit.Label).Where(x => x.Unit.Label != top.Unit.Label)
+                .Take(w.ProfileMaxReasons - 1).Select(LabelOf).ToList();
+
+        // Sertifika (2.7.8, kullanıcı kararı 20.12): bu ilanda bir beceri satırına kanıt olmadıysa konu uyumuna sınırlı katkı verir;
+        // katkı ilanla anlam yakınlığı oranında, en çok CertTopicCap. Beceriye kanıt olduysa çift sayılmasın diye konuya girmez.
+        if (w.CertTopicCap > 0)
+        {
+            var certs = c.Certifications.Where(x => !string.IsNullOrWhiteSpace(x.Name) && !UsedBySkill(x, lines)).ToList();
+            if (certs.Count > 0)
+            {
+                var cv = embedder.EmbedMany(certs.Select(x => x.Name).ToList(), EmbedRole.Passage);
+                var bestCert = cv.Select((v, i) =>
+                {
+                    var cs = listingVecs.Select(lv => EmbeddingMath.Cosine(lv, v)).ToList();
+                    return (Cos: cs.Where((x, j) => j != titlePart || cs[0] >= w.ProfileListingTitleGate).Max(), i);
+                }).MaxBy(x => x.Cos);
+                var certValue = w.CertTopicCap * Scale(bestCert.Cos, w.ProfileLow ?? w.TopicLow, w.ProfileHigh ?? w.TopicHigh);
+                if (certValue > value) { value = certValue; label = $"“{Evidence.Snip(certs[bestCert.i].Name, 60)}” sertifikan"; more = null; }
+            }
+        }
+        return (value, label, more is { Count: > 0 } ? more : null);
     }
+
+    /// <summary>Sertifika bu ilanda bir beceri satırının kanıtı mı (tam eşleşme, metinde geçme ya da anlamca yakınlık)?</summary>
+    private static bool UsedBySkill(CertificationEntry cert, List<RequirementLine> lines) =>
+        lines.Any(r => r.Value > 0 && (r.Evidence.Contains(cert.Name, StringComparison.Ordinal)
+            || (cert.Skill is { } s && r.Source is { } src && SkillMatch.Matches(src, s) && r.Evidence.StartsWith("Sertifikan", StringComparison.Ordinal))
+            || r.From == $"{Evidence.ShortTitle(cert.Name)} sertifikandan"));
+
+    /// <summary>Deneme ilanlarının "Deneme: " ön eki konu karşılaştırmasına girmez.</summary>
+    private static string DemoPrefix(string title) =>
+        title.StartsWith("Deneme: ", StringComparison.Ordinal) ? title["Deneme: ".Length..] : title;
 
     private static int Months(ExperienceEntry x, DateOnly today)
     {
@@ -438,9 +567,9 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         {
             hours = Math.Min(1, c.HoursPerWeek / (double)l.HoursPerWeek);
             lines.Add(c.HoursPerWeek >= l.HoursPerWeek
-                ? new(FitKind.Yes, "Haftalık ayırabileceğin süre yetiyor")
+                ? new(FitKind.Yes, "Haftalık ayırabileceğin süre yetiyor", IsHours: true)
                 : new(c.HoursPerWeek * 2 >= l.HoursPerWeek ? FitKind.Partial : FitKind.No,
-                    $"İlan haftada {l.HoursPerWeek} saat istiyor, sen {c.HoursPerWeek} saat ayırabiliyorsun"));
+                    $"İlan haftada {l.HoursPerWeek} saat istiyor, sen {c.HoursPerWeek} saat ayırabiliyorsun; bu açık toplam uyumu oranlı düşürür", IsHours: true));
         }
 
         double distance;
@@ -518,7 +647,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         var part = met.Where(x => x.Mark == FitKind.Partial).ToList();
         if (part.Count == 0)
             return full.Count == req.Count
-                ? $"Gerekli becerilerin hepsi sende: {JoinTr(full.Select(Named).ToList())}"
+                ? $"Gerekli becerilerin hepsi sende var: {JoinTr(full.Select(Named).ToList())}"
                 : $"Gerekli becerilerden sende olanlar: {JoinTr(full.Select(Named).ToList())}";
         var partText = $"kısmen olanlar: {JoinTr(part.Select(Named).ToList())}";
         return full.Count == 0
@@ -539,7 +668,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     /// <summary>"“X” projen" → "“X” projenle"; hedef, tez, tanıtım ve deneyim etiketleri için de.</summary>
     private static string With(string label)
     {
-        foreach (var (end, with) in new[] { ("projen", "projenle"), ("deneyimin", "deneyiminle"), ("hedefin", "hedefinle"), ("tezin", "tezinle"), ("tanıtımın", "tanıtımınla") })
+        foreach (var (end, with) in new[] { ("projen", "projenle"), ("deneyimin", "deneyiminle"), ("hedefin", "hedefinle"), ("tezin", "tezinle"), ("tanıtımın", "tanıtımınla"), ("sertifikan", "sertifikanla") })
             if (label.EndsWith(end, StringComparison.Ordinal)) return label[..^end.Length] + with;
         return label;
     }
@@ -548,25 +677,49 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     /// Profil uyumu satırı (2.6.1): F2'nin gücü ve ilanın konusuna en yakın profil metni.
     /// "eğitimin (X)" etiketi "eğitim alanın (X)" olarak yazılır.
     /// </summary>
-    internal static FitLine ProfileLineOf(Strength strength, string evidence)
+    internal static FitLine ProfileLineOf(Strength strength, string evidence, double value = 0, IReadOnlyList<string>? more = null)
     {
         if (evidence.Length == 0)
             return new(FitKind.Partial, "Profilinde hedef, tanıtım, tez, proje ya da deneyim yazılı olmadığı için konu uyumu ölçülemedi ve orta sayıldı. Bunları eklersen ilanlar konuna göre de sıralanır.");
         var near = evidence.StartsWith("eğitimin (", StringComparison.Ordinal) ? "eğitim alanın" + evidence["eğitimin".Length..] : evidence;
         return strength switch
         {
+            Strength.Strong when more is { Count: > 0 } => new(FitKind.Yes, $"İlanın konusu {JoinTr([With(near), .. more.Select(With)])} güçlü biçimde örtüşüyor."),
             Strength.Strong => new(FitKind.Yes, $"İlanın konusu {With(near)} güçlü biçimde örtüşüyor."),
             Strength.Medium => new(FitKind.Partial, $"İlanın konusuna en yakın olan {near}, ama konuları yalnızca kısmen benziyor; daha yakın bir proje, deneyim ya da hedef görünmüyor."),
-            _ => new(FitKind.No, $"Projelerinde, deneyimlerinde, tezinde ve hedefinde ilanın konusuna yakın bir şey görünmüyor; en yakın olan {near}, ama konusu farklı."),
+            // Zayıf konu uyumu eksik değildir: yalnızca ek artı yoktur (2.7, kullanıcı kararı 20.12).
+            // Benzerlik düşükken "en yakın cümle" çoğu zaman rastgeledir ("3.59/4.00 ortalamamla …"): hedef, tanıtım ve tezde
+            // alıntı yapılmaz, yalnızca kaynağı söylenir; proje ve deneyim adları anlamlı olduğu için kalır (2.8).
+            // Sertifika yalnızca sınırlı katkı verebilir (en çok CertTopicCap); bunu söyler (2.7.8).
+            _ when near.EndsWith("sertifikan", StringComparison.Ordinal) => new(FitKind.Neutral,
+                $"İlanın konusuna en yakın olan {near}. Sertifikalar konu uyumuna yalnızca küçük bir katkı verir, katkı ilanla ne kadar ilgili olduğuna göre değişir. Konuya yakın bir proje, deneyim ya da hedef uyumu daha çok yükseltir."),
+            _ => new(FitKind.Neutral, value > 0
+                ? $"İlanın konusuna en yakın olan {Unquoted(near)}, ama benzerlik düşük; uyuma yalnızca küçük bir katkı verdi. Bu başlık ek bir artıdır: konuya daha yakın bir proje, deneyim ya da hedef uyumu yükseltir."
+                : $"Sende ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor; en yakını olan {Unquoted(near)} bile çok uzak. Bu başlık ek bir artıdır: konuya yakın bir proje, deneyim ya da hedef uyumu yükseltir."),
         };
     }
+
+    /// <summary>"“…” hedefin" → "hedefin" (tanıtım ve tez de); proje ve deneyim adları olduğu gibi kalır.</summary>
+    private static string Unquoted(string near)
+    {
+        var m = Regex.Match(near, "^“.*” (hedefin|tanıtımın|tezin)$");
+        return m.Success ? m.Groups[1].Value : near;
+    }
+
+    /// <summary>Not ortalaması cümlesi ("3.59/4.00 ortalamamla", "GPA 3,2") konuyu anlatmaz; alıntılanmaz (2.8).</summary>
+    [GeneratedRegex(@"ortalama|\bGPA\b|\bAGNO\b|\d[.,]\d{1,2}\s*/\s*[45]", RegexOptions.IgnoreCase)]
+    private static partial Regex GradeRegex();
+
+    /// <summary>Konu uyumu cümle birimi: noktalı virgülde bölmez, sayıdan sonraki nokta cümle sonu sayılmaz.</summary>
+    [GeneratedRegex(@"(?<=(?<!\d)[.!?])\s+")]
+    private static partial Regex NoSemicolonSentenceRegex();
 
     private static string Named(RequirementLine x) => x.Kind switch
     {
         MatchKind.Ontology when x.Source is { } s && SkillOntology.IsNarrowerThan(x.Skill, s) => $"{x.Skill} (genel becerinden: {s})",
         MatchKind.Ontology when x.Source is { } s && SkillOntology.IsNarrowerThan(s, x.Skill) => $"{x.Skill} ({s} üzerinden)",
         MatchKind.Ontology => $"{x.Skill} (yakın beceriyle)",
-        MatchKind.Semantic => $"{x.Skill} (deneyiminden)",
+        MatchKind.Semantic => x.From is { } f ? $"{x.Skill} ({f})" : $"{x.Skill} (profilindeki bir metinden)",
         _ => x.Skill,
     };
 
@@ -584,7 +737,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             var name = imp == Importance.Required ? "gerekli" : "tercih edilen";
             var text = met == 0
                 ? $"{name} {group.Count} becerinin hiçbiri sende görünmüyor"
-                : $"{name} {group.Count} becerinin {Possessive(met)} sende";
+                : $"{name} {group.Count} becerinin {Possessive(met)} sende var";
             if (partial > 0) text += $" ({PartialWord(partial)} kısmen)";
             parts.Add(text);
         }
@@ -622,6 +775,47 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     private static double Scale(double x, double low, double high) =>
         high <= low ? (x >= high ? 1 : 0) : Math.Clamp((x - low) / (high - low), 0, 1);
 
+    /// <summary>
+    /// Anlamca eşleşen cümlede gereksinime en yakın bir ya da iki kelime (en yakına 0,05'ten fazla uzak olmayan ikincisi).
+    /// Birim zaten kısa bir adsa (katalog dışı beceri) boş döner, eski alıntı kullanılır. Kelime vektörleri önbellekten gelir.
+    /// </summary>
+    private List<string> NearWords(float[] reqVec, string text)
+    {
+        if (embedder is null) return [];
+        var words = WordRegex().Matches(text).Select(m => m.Value.Trim('\'', '’', '-'))
+            .Where(x => x.Length >= 3 && !StopWords.Contains(x.ToLower(Tr)))
+            .DistinctBy(x => x.ToLower(Tr)).ToList();
+        if (words.Count < 4) return [];
+        var vecs = embedder.EmbedMany(words, EmbedRole.Passage);
+        var scored = vecs.Select((v, i) => (Cos: EmbeddingMath.Cosine(reqVec, v), Word: words[i])).OrderByDescending(x => x.Cos).ToList();
+        return scored.Take(2).Where((x, i) => i == 0 || x.Cos >= scored[0].Cos - 0.05).Select(x => x.Word).ToList();
+    }
+
+    private static readonly string[] GenericStems =
+    [
+        "analiz", "deney", "test", "ölçüm", "ölçme", "yöntem", "model", "sistem", "tasarım", "tasarla", "uygulama", "geliştir",
+        "veri", "çalışma", "araştırma", "süreç", "yönetim", "işlem", "hesapla", "değerlendir", "program", "teknik", "inceleme",
+    ];
+
+    private static bool IsGenericWord(string word)
+    {
+        var lw = word.ToLower(Tr);
+        return GenericStems.Any(s => lw.StartsWith(s, StringComparison.Ordinal));
+    }
+
+    private static readonly System.Globalization.CultureInfo Tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+
+    private static readonly HashSet<string> StopWords = new(StringComparer.Ordinal)
+    {
+        "bir", "ve", "ile", "için", "bu", "şu", "olan", "olarak", "gibi", "daha", "çok", "en", "da", "de", "ya", "veya", "ise", "her",
+        "kullanılarak", "kullanarak", "geliştirilen", "geliştirdim", "geliştirildi", "tabanlı", "amacıyla", "üzerine", "üzerinde",
+        "içerir", "sahip", "yapılan", "yaptım", "çalıştım", "çalışılmıştır", "kapsamında", "proje", "projesi", "platformudur",
+        "uygulamasıdır", "sistemidir", "aracıdır", "the", "and", "with", "for", "using",
+    };
+
+    [GeneratedRegex(@"\p{L}[\p{L}\p{N}'’-]*")]
+    private static partial Regex WordRegex();
+
     private static string Shorten(string s, int max) => s.Length <= max ? s : s[..(max - 1)].TrimEnd() + "…";
 
     // ------------------------------------------------------------------ Kanıt birimleri
@@ -629,8 +823,12 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     /// <summary>Adayın kanıt birimleri. Hedef ve tanıtım beceri kanıtı sayılmaz, yalnızca konu uyumunda (F2) kullanılır.</summary>
     private sealed partial class Evidence
     {
-        public record Skill(string Name, string Label);
-        public record Unit(string Text, string Label);
+        /// <param name="Name">Öğrencinin yazdığı ad (eşleştirmede).</param><param name="Shown">Açıklamada gösterilen ad: katalogdaki yazımı (2.7).</param>
+        public record Skill(string Name, string Label, string Shown);
+        /// <param name="From">Kanıtın kaynağı, ayrılma hâlinde ("Routiva projenden"): özetteki "(… projenden)" için (2.7).</param>
+        /// <param name="IsTitle">Yalnızca bir proje ya da deneyim adı: anlamca yakınlığı "kısmen" saydırmaz (2.7).</param>
+        /// <param name="Frame">Konu birimi çok cümleliyse açıklamadaki alıntının kalıbı ("“{0}” hedefin"); en yakın cümle yerleşir (2.7).</param>
+        public record Unit(string Text, string Label, string? From = null, bool IsTitle = false, string? Frame = null);
 
         public List<Skill> ExplicitSkills { get; } = [];
         public List<LanguageEntry> Languages { get; } = [];
@@ -645,29 +843,30 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         {
             var e = new Evidence();
             foreach (var s in c.Skills.Where(s => !string.IsNullOrWhiteSpace(s)))
-                e.ExplicitSkills.Add(new(s, "Profilinde yazılı"));
+                e.ExplicitSkills.Add(new(s, "Becerilerinde var", SkillOntology.DisplayName(s)));
             foreach (var p in c.Projects)
                 foreach (var s in p.Skills.Where(s => !string.IsNullOrWhiteSpace(s)))
-                    e.ExplicitSkills.Add(new(s, $"“{p.Title}” projende kullanmışsın"));
+                    e.ExplicitSkills.Add(new(s, $"“{p.Title}” projende kullanmışsın", SkillOntology.DisplayName(s)));
             foreach (var cert in c.Certifications.Where(x => !string.IsNullOrWhiteSpace(x.Skill)))
-                e.ExplicitSkills.Add(new(cert.Skill!, $"Sertifikan var: {cert.Name}"));
+                e.ExplicitSkills.Add(new(cert.Skill!, $"Sertifikan var: {cert.Name}", SkillOntology.DisplayName(cert.Skill!)));
             e.Languages.AddRange(c.Languages.Where(l => !string.IsNullOrWhiteSpace(l.Name)));
 
             foreach (var x in c.Experience)
-                e.AddText($"{x.Title}. {x.Summary}", $"Deneyimin ({x.Title}{(string.IsNullOrWhiteSpace(x.Organization) ? "" : ", " + x.Organization)})");
+                e.AddText($"{x.Title}. {x.Summary}", $"Deneyimin ({x.Title}{(string.IsNullOrWhiteSpace(x.Organization) ? "" : ", " + x.Organization)})",
+                    $"{ShortTitle(x.Title)} deneyiminden", x.Title);
             foreach (var p in c.Projects)
-                e.AddText($"{p.Title}. {p.Summary}", $"“{p.Title}” projen");
+                e.AddText($"{p.Title}. {p.Summary}", $"“{p.Title}” projen", $"{ShortTitle(p.Title)} projenden", p.Title);
             foreach (var ed in c.Education.Where(x => !string.IsNullOrWhiteSpace(x.Thesis)))
-                e.AddText(ed.Thesis!, "Tezin");
+                e.AddText(ed.Thesis!, "Tezin", "tezinden");
             foreach (var cert in c.Certifications)
-                e.AddText(cert.Name, $"Sertifikan ({cert.Name})");
+                e.AddText(cert.Name, $"Sertifikan ({cert.Name})", $"{ShortTitle(cert.Name)} sertifikandan");
             foreach (var s in e.ExplicitSkills.Where(s => !SkillOntology.Knows(s.Name)).DistinctBy(s => s.Name))
-                e.SemanticUnits.Add(new(s.Name, s.Label + $" ({s.Name})"));
+                e.SemanticUnits.Add(new(s.Name, s.Label + $" ({s.Name})", $"{s.Name} becerinden"));
 
-            if (!string.IsNullOrWhiteSpace(c.Goal)) e.InterestUnits.Add(new(c.Goal, $"“{Snip(c.Goal)}” hedefin"));
-            if (!string.IsNullOrWhiteSpace(c.Bio)) e.InterestUnits.Add(new(c.Bio!, $"“{Snip(c.Bio!)}” tanıtımın"));
+            if (!string.IsNullOrWhiteSpace(c.Goal)) e.InterestUnits.Add(new(c.Goal, $"“{Snip(c.Goal)}” hedefin", Frame: "“{0}” hedefin"));
+            if (!string.IsNullOrWhiteSpace(c.Bio)) e.InterestUnits.Add(new(c.Bio!, $"“{Snip(c.Bio!)}” tanıtımın", Frame: "“{0}” tanıtımın"));
             foreach (var ed in c.Education.Where(x => !string.IsNullOrWhiteSpace(x.Thesis)))
-                e.InterestUnits.Add(new(ed.Thesis!, $"“{Snip(ed.Thesis!)}” tezin"));
+                e.InterestUnits.Add(new(ed.Thesis!, $"“{Snip(ed.Thesis!)}” tezin", Frame: "“{0}” tezin"));
             foreach (var p in c.Projects)
                 e.InterestUnits.Add(new($"{p.Title}. {p.Summary}", $"“{p.Title}” projen"));
             foreach (var x in c.Experience)
@@ -675,26 +874,45 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             return e;
         }
 
-        /// <summary>Açıklamada gösterilecek kısa alıntı: ilk 60 karakter, sözcük sınırında.</summary>
-        private static string Snip(string s)
+        /// <summary>Açıklamada gösterilecek kısa alıntı: ilk <paramref name="max"/> karakter, sözcük sınırında.</summary>
+        internal static string Snip(string s, int max = 60)
         {
             s = s.Trim();
-            if (s.Length <= 60) return s.TrimEnd('.');
-            var cut = s.LastIndexOf(' ', 60);
-            return s[..(cut > 30 ? cut : 60)].TrimEnd(',', ';', '.') + "…";
+            if (s.Length <= max) return s.TrimEnd('.');
+            var cut = s.LastIndexOf(' ', max);
+            return s[..(cut > max / 2 ? cut : max)].TrimEnd(',', ';', '.') + "…";
         }
 
-        private void AddText(string text, string label)
+        /// <summary>Kaynak adının kısası: "Routiva: Harita Tabanlı …" → "Routiva".</summary>
+        internal static string ShortTitle(string title)
+        {
+            var t = title.Trim();
+            var colon = t.IndexOf(':');
+            if (colon is > 1 and <= 40) t = t[..colon];
+            return Snip(t, 40);
+        }
+
+        private void AddText(string text, string label, string from, string? title = null)
         {
             text = text.Trim(' ', '.');
             if (text.Length == 0) return;
-            Texts.Add(new(text, label));
-            foreach (var sentence in SentenceRegex().Split(text))
+            Texts.Add(new(text, label, from));
+            var titleKey = title is null ? null : title.Trim(' ', '.');
+            foreach (var sentence in Sentences(text))
             {
                 var s = sentence.Trim();
-                if (s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= 2) SemanticUnits.Add(new(s, label));
+                if (s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= 2)
+                    SemanticUnits.Add(new(s, label, from, IsTitle: titleKey is not null && s.Trim(' ', '.') == titleKey));
             }
         }
+
+        internal static string[] Sentences(string text) => SentenceRegex().Split(text);
+
+        /// <summary>Alıntı için cümleler: sayıdan sonraki nokta ("3. sınıf", "2. dönem") cümle sonu sayılmaz.</summary>
+        internal static string[] ProseSentences(string text) => ProseSentenceRegex().Split(text);
+
+        [GeneratedRegex(@"(?<=(?<!\d)[.!?;])\s+")]
+        private static partial Regex ProseSentenceRegex();
 
         [GeneratedRegex(@"(?<=[.!?;])\s+")]
         private static partial Regex SentenceRegex();

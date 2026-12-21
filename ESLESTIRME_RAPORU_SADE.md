@@ -1,6 +1,6 @@
 # Asisteer eşleştirme modeli: nasıl çalışıyor
 
-**Kapsam.** Öğrenci profili ile proje ilanının eşleştirilmesi (`eslestirme-v2` dalı, motor 2.6.2).
+**Kapsam.** Öğrenci profili ile proje ilanının eşleştirilmesi (`eslestirme-v2` dalı, motor 2.7.8).
 
 **Kimin için.** Ekip arkadaşları: modelin bugün ne yaptığını ve neden böyle olduğunu bilmek, sunumda anlatabilmek için. Ayrıntılı geçmiş `ESLESTIRME_RAPORU.md` dosyasındadır; burada yalnızca son hâl ve son kararlar var.
 
@@ -66,9 +66,9 @@ Beceriler iki türe ayrılır (motor 2.6):
 |---|---|---|---|
 | Bir üst konu ("Optimizasyon") | Konu ("Doğrusal programlama") | ~ kısmen (0,6) | Alanı bilen alt konuyu kısmen bilir (ağaçtaki görünmeyen ara kavramlar kademe sayılmaz) |
 | Bir üst konu ("Yapay zeka") | Konu ("Makine öğrenmesi") | ~ kısmen (0,6) | Doğrudan alt konusu |
-| İki+ kademe üst konu ("Yapay zeka") | Konu ("Derin öğrenme") | ✗ eksik (0,4) | Çok genel bir alan adı alt konuyu bildiğini göstermez |
-| Genel beceri ("Sonlu elemanlar analizi") | Araç ("Abaqus") | ✗ eksik (0,4) | Alanı bilmek o aracı kullandığını göstermez |
-| Kardeş araç ("React") | Araç ("Angular") | ✗ eksik (0,45) | Benzer aracı bilmek yetmez |
+| İki+ kademe üst konu ("Yapay zeka") | Konu ("Derin öğrenme") | ≈ uzak (0,4) | Çok genel bir alan adı alt konuyu bildiğini göstermez |
+| Genel beceri ("Sonlu elemanlar analizi") | Araç ("Abaqus") | ≈ uzak (0,4) | Alanı bilmek o aracı kullandığını göstermez |
+| Kardeş araç ("React") | Araç ("Angular") | ≈ uzak (0,45) | Benzer aracı bilmek yetmez |
 | Alt beceri ("Keras") | Üst beceri ("Derin öğrenme") | ✓ var | Ters yön sınırsız |
 
 Anlamsal benzerlik en çok 0,7 verir, çünkü açıkça yazılmış bir beceri metinden çıkarılandan her zaman üstün sayılmalıdır. İstenen bir araçsa ve adı cümlede geçmiyorsa anlamsal benzerlik en çok 0,45 olur, yani eksik: "Python ve Gemini API ile web uygulaması" cümlesi FastAPI ya da PyTorch kullanıldığını göstermez. Adın bir parçası geçiyorsa ("Simulink'te model kurdum" → MATLAB / Simulink) sınır yoktur. 3 harften kısa adlara ("R") uygulanmaz.
@@ -79,7 +79,8 @@ Her gereksinim ekranda şöyle gösterilir:
 |---|---|---|
 | 0,85 ve üstü | ✓ | var |
 | 0,5 – 0,85 | ~ | kısmen var |
-| 0,5 altı | ✗ | yok |
+| 0,1 – 0,5 | ≈ | uzak: karşılanmış sayılmaz, puana küçük katkı |
+| 0,1 altı | ✗ | yok (katkısı en çok birkaç onda bir puan) |
 
 ---
 
@@ -90,7 +91,7 @@ Her gereksinim ekranda şöyle gösterilir:
 | Parça | Ağırlık | Neyi ölçer |
 |---|---|---|
 | **F1 Gereksinimler** | %55 | Gereksinimlerin ne kadarının karşılandığı. Gerekli olanlar 2, tercih edilenler 1 kat sayılır. |
-| **F2 Profil uyumu** | %30 | İlanın konusu öğrencinin profiline ne kadar yakın (bkz. aşağıda). |
+| **F2 Konu uyumu** | %30 | İlanın konusu öğrencinin projelerine, deneyimlerine ve hedefine ne kadar yakın (bkz. aşağıda). Ek bir artıdır: çoğu adayda zayıf çıkması beklenir. |
 | **F4 Konum** | %15 | Uzaktan ya da aynı şehirse tam puan; uzaklık arttıkça azalır. |
 
 Düzey ve bölüm puana girmez. İkisi de kesin koşuldur: öneride görünen her ilan zaten öğrencinin düzeyine ve bölümüne açıktır, bu yüzden puanda ayrıca sayılmaz.
@@ -104,18 +105,24 @@ Bir sınır daha var: öğrenci hiçbir Gerekli beceriyi karşılamıyorsa puan 
 
 Yerel model yüklenemezse anlamsal benzerlik ve F2 kapanır. Kalan parçaların ağırlıkları yeniden ölçeklenir.
 
-### F2 Profil uyumu nasıl hesaplanır
+### F2 Konu uyumu nasıl hesaplanır
+
+Önceki adı "Profil uyumu" idi. Ad, neyi ölçtüğünü daha açık söylesin diye 2.7'de değişti.
 
 - İlanın başlığı ve açıklaması tek bir metin olarak alınır.
 - Öğrenci tarafında profilin metinleri ayrı ayrı alınır: hedef, tanıtım yazısı, tez konusu, her proje ve her deneyim.
 - Bölüm ve eğitim alanı sayılmaz: önerilen ilanlar zaten öğrencinin bölümüne açık. Önceden çoğu ilanda en yakın metin "Bilgisayar Mühendisliği" çıkıyor ve açıklama bir şey söylemiyordu. Çıkarılınca dört test kümesinde hiçbir etiket değişmedi.
 - Bu metinlerin hiçbiri yoksa F2 = 0,5 (orta) sayılır ve "ölçülemedi" yazılır.
 - Model ilan metnini bunların her biriyle karşılaştırır; en yakın olanı sayılır.
+- Sertifikalar sınırlı sayılır (2.7.8): bir sertifika bu ilanda bir beceri satırına kanıt olduysa (ör. "Yapay zeka ✓ — Sertifikan var") konu uyumuna girmez, çift sayılmasın diye. Olmadıysa adı ilanla karşılaştırılır ve ne kadar ilgiliyse o kadar, en çok 0,4 değer verir (en çok 12 puan; derece en çok "Düşük"). Açıklama bunu söyler: "İlanın konusuna en yakın olan “…” sertifikan. Sertifikalar konu uyumuna yalnızca küçük bir katkı verir…". Ölçümde dört kümede hiçbir etiket ve kappa değişmedi; yalnızca konu uyumu çok düşük çiftlerde puan biraz arttı (en çok +4,2).
 - Benzerlik 0,30'un altındaysa F2 = 0, 0,55'in üstündeyse F2 = 1, arada orantılıdır.
 - Açıklama en yakın metni adıyla söyler ve derecenin nedenini yazar:
-  - ✓ "İlanın konusu “DeepVerify” projenle güçlü biçimde örtüşüyor."
+  - ✓ "İlanın konusu “Tweet duygu sınıflandırıcı” projenle güçlü biçimde örtüşüyor."
   - ~ "İlanın konusuna en yakın olan “Routiva” projen, ama konuları yalnızca kısmen benziyor; daha yakın bir proje, deneyim ya da hedef görünmüyor."
-  - ✗ "Projelerinde, deneyimlerinde, tezinde ve hedefinde ilanın konusuna yakın bir şey görünmüyor; en yakın olan …, ama konusu farklı."
+  - – (Düşük) "İlanın konusuna en yakın olan “DeepVerify” projen, ama benzerlik düşük; uyuma yalnızca küçük bir katkı verdi. Bu başlık ek bir artıdır…"
+  - – (Yok) "Sende ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor; en yakını olan hedefin bile çok uzak. Bu başlık ek bir artıdır…"
+- Zayıf hâli kırmızı ✗ değil, gri "–" ile gösterilir: bir eksiklik değil, olmayan bir artıdır. Derecesi puana küçük katkı veriyorsa "Düşük", hiç vermiyorsa "Yok" diye yazılır; "Zayıf" deyip puan getirmesi çelişkili okunuyordu.
+- En yakın metin hedef, tanıtım ya da tezse, bu metnin ilana en yakın cümlesi alıntılanır. Okul ve bölüm cümlesi ("… Bilgisayar Mühendisliği 3. sınıf öğrencisiyim") ile not ortalaması cümlesi ("3.59/4.00 ortalamamla …") konuyu anlatmadığı için alıntılanmaz. Benzerlik düşükken hedef, tanıtım ve tezden cümle alıntılanmaz, yalnızca kaynağı söylenir (o zaman "en yakın cümle" çoğu zaman rastgele olur).
 
 ---
 
@@ -158,8 +165,8 @@ Aynı örnekte iki değişiklik:
 
 | Kişi | Ne görür |
 |---|---|
-| **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini ve en güçlü iki gerekçeyi görür. İlan sayfasında açıklama üç başlığa ayrılır: **Beceriler**, **Profil uyumu**, **Süre ve konum**. Her başlığın yanında derecesi (güçlü / orta / zayıf), altında iyi ve zayıf yanları birlikte yazar (örnek: “Profilinde daha genel olan Yapay zeka var; Makine öğrenmesi ayrıca yazmıyor”). Uyumu artırma önerileri ve "Profilini güçlendir" ayrı verilir. |
-| **Akademisyen** | Puanı ve dökümünü görür. Örnek: "Gereksinim 30/55 · Profil uyumu 25/30 · Konum 13/15, ceza ×0,67, haftalık saat yetmediği için ×0,74". |
+| **Öğrenci** | Puanı görmez. Etiketi, "Gerekli 3 becerinin 2'si sende" özetini ve en güçlü iki gerekçeyi görür. İlan sayfasında açıklama üç başlığa ayrılır: **Beceriler**, **Konu uyumu**, **Süre ve konum**. Her başlığın yanında derecesi (güçlü / orta / zayıf; konu uyumunda düşük / yok), altında iyi ve zayıf yanları birlikte yazar (örnek: “Profilinde daha genel olan Yapay zeka var; Makine öğrenmesi ayrıca yazmıyor”). Tam karşılanmayan her beceri satırının altında "Kullandıysan profiline ekle" bağlantısı vardır: öğrenci "gerçekten kullandım" diye onaylayınca beceri eklenir, uyum yeniden hesaplanır ve aynı ilana dönülür. (Önceden ayrı bir "Uyumunu artırmak için" bölümü satırları tekrar ediyordu, kaldırıldı.) Panodaki "Profilini güçlendir" kartı birçok ilanda istenen eksik becerileri toplar. Beceri adları katalogdaki gibi yazılır (ilan "python" diye kaydetse de "Python"); anlamca bulunan kanıtın kaynağı söylenir ("REST API (Routiva projenden)"). |
+| **Akademisyen** | Puanı ve dökümünü görür. Örnek: "Gereksinim 30/55 · Konu uyumu 25/30 · Konum 13/15, ceza ×0,67, haftalık saat yetmediği için ×0,74". Başvuru sayfasında aynı açıklamayı Beceriler ve Konu uyumu başlıklarıyla, üçüncü şahısla ("Adayın profilinde …") okur; her beceri satırında değeri ve puana katkısı yazar ("değer 0,6 → +7,6 puan"; ≈ olan gerekli satırda "karşılanmış gerekli sayılmaz"). |
 
 Gemini'nin akademisyene yazdığı "uyum yazısı" eşleştirme değildir. Motorun tablosunu dayanak alır ve yalnızca tamamlar; puan üretmez.
 
@@ -173,7 +180,7 @@ Kod: `FitReport.cs`, `FitWording.cs`, `Views/MentorListings/Review.cshtml`.
 - **Çalışma biçimi.** ONNX biçiminde, sunucuda yerel çalışır. Dosyaları depo kökündeki `modeller/turkish-e5/` klasöründedir.
 - **Eşikler.** Modele özgüdür ve `modeller/turkish-e5/asisteer_model.json` dosyasında tutulur:
   - gereksinim için 0,33 / 0,45
-  - profil uyumu için 0,30 / 0,55
+  - konu uyumu için 0,30 / 0,55
 - **Hız** (`tools/EslestirmeDegerlendirme/sonuc/hiz_olcumu.md`):
   - model yükleme 7,0–7,7 sn
   - 400 çift, önbellek boşken yaklaşık 35 sn (çift başına ~88 ms)
@@ -212,12 +219,18 @@ Her kararda önce bir gerekçe kondu, sonra seçenekler test kümelerinde karş�
 | Eşleştirmede Gemini yok, yerel Türkçe model var | Veri dışarı çıkmaz, herkes aynı yöntemle puanlanır | Yerel model Google'ın bulut modeliyle aynı düzeyde sıraladı (yakın küme NDCG@10 0,973 / 0,967) |
 | Haftalık saat bütün puanı çarpar (S) | Saat bir benzerlik değil, "yapabilir mi" sorusu | Fazladan saat isteyen ilanlar önceden 82 puan alıyordu; S ile yakın kümede kappa 0,800 → 0,883 |
 | Düzey ve bölüm puana girmez, yalnızca kesin koşul | Önerilen her ilan zaten bunları sağlıyor; puanda ikinci kez sayılıyordu | Mühendislik bölüm kümesi 1. turda zor çiftlerde kappa 0,849 → 0,884 |
-| Proje konusu yerine profil uyumu (profilin bütün metinleri, eşik 0,30–0,55) | Uygun çiftlerin yarısından çoğunda "proje konusu zayıf" görünüyordu | "Zayıf" görünen çift oranı %57 → %37 |
+| Proje konusu yerine profil (bugün konu) uyumu (profilin bütün metinleri, eşik 0,30–0,55) | Uygun çiftlerin yarısından çoğunda "proje konusu zayıf" görünüyordu | "Zayıf" görünen çift oranı %57 → %37 |
 | Eksik gerekli beceri cezası (C) kalır, sertliği 1 | Tercih edilen beceriler olmazsa olmaz beceriyi kapatmamalı | C kaldırılıp gerekliye fazla ağırlık verilince iki kademelik hata 5 → 20 |
 | "En az X ay deneyim" puana girmez | Sitede bu alan yok | — |
 | Etiket sınırları 35 / 55 / 75 | Literatürdeki başlangıç değerleri | — |
-| Profil uyumunda bölüm sayılmaz (2.6.2) | Önerilen ilanlar zaten bölüme açık; açıklama hep "Bilgisayar Mühendisliği" diyordu | Dört kümede hiçbir etiket değişmedi |
+| Sertifika konu uyumuna sınırlı katılır (2.7.8) | Beceriye kanıt olmayan sertifika (ör. "Medical Image Analysis") ilgi alanını gösterebilir | Yalnızca beceri satırında kullanılmadıysa, en çok 0,4; dört kümede etiket ve kappa değişmedi |
+| Konu uyumunda bölüm sayılmaz (2.6.2) | Önerilen ilanlar zaten bölüme açık; açıklama hep "Bilgisayar Mühendisliği" diyordu | Dört kümede hiçbir etiket değişmedi |
 | İki+ kademe uzak genel beceri eksik (2.6.1) | "Yapay zeka" yazmak derin öğrenme ya da görüntü işleme bildiğini göstermez | Test kümelerinde puan değişmedi; etkisi gerçek profillerde |
+| "Profil uyumu" adı "Konu uyumu" oldu, zayıfı nötr (2.7) | Çoğu adayda zayıf çıkıyor ve kırmızı görünüp kafa karıştırıyordu; aslında ek bir artı | Yalnızca görünüm; puan değişmedi |
+| Konu uyumunda ilanı 2–3 cümlelik parçalara bölmek denendi, alınmadı (2.7) | Uzun ilanda konu dağılıyor mu diye bakıldı | Kappa artmadı, bölüm kümesinde 0,886 → 0,879 |
+| Yalnızca proje adına dayanan anlamca kanıtı eksik saymak denendi, alınmadı (2.7) | "Routiva" adı dağıtık sistemlere kanıt sayılıyordu | Adlar çoğu zaman açıklayıcı ("Lityum iyon pil için 4 hücreli aktif dengeleyici kart"); iki çift yargıçtan uzaklaştı |
+| Genel bir kavramın yalnızca metinde geçmesini kısmen saymak denendi, alınmadı (2.7) | "Algoritmalar" bir proje cümlesinde geçince ✓ oluyordu | Bölüm kümesinde kappa 0,886 → 0,880 |
+| Eksik (✗) satırı 0 saymak denendi, alınmadı (2.7.5) | Öğrenci ✗ görürken satırın küçük değeri (0,4 gibi) puana giriyordu | Ortalama puan ~1 düştü ama sınırdaki çiftler bir alt etikete indi, önerilen çift %3–8 azaldı; bağımsız kümede kappa 0,944 → 0,914. Bunun yerine puan getiren eksik satır "≈ Uzak" işaretiyle gösterilir (✗ yalnızca hiç katkı yoksa); akademisyen her satırın değerini ve puana katkısını görür (2.7.6) |
 | Araç ve konu ayrımı (2.6) | Adı geçmeyen araç benzer cümleden, alt konu çok genel bir alandan "kısmen" sayılıyordu | Yakın kümede kappa 0,892 → 0,928, iki kademelik hata 4 → 0 |
 
 ## 12. Nasıl test edildi
@@ -253,16 +266,16 @@ Sonuçlar motor 2.6 ile ölçüldü (`tools/EslestirmeDegerlendirme/sonuc/d26_ka
 
 **Sunumda vurgulanabilecekler**
 
-- Puan değil gerekçe: öğrenci her gereksinim için ✓ / ~ / ✗ ve nedenini görür. Örnekler:
+- Puan değil gerekçe: öğrenci her gereksinim için ✓ / ~ / ≈ / ✗ ve nedenini görür. Örnekler:
   - ✓ "Profilinde yazılı" / "Sertifikan içinde geçiyor"
   - ~ "Profilinde daha genel olan Yapay zeka var; Makine öğrenmesi ayrıca yazmıyor" / "Adı geçmiyor; anlamca en yakın kanıt … projen"
-  - ✗ "Profilinde yalnızca genel bir alan olarak Yapay zeka var; Derin öğrenme çok daha özel bir konu ve ayrıca yazmıyor"
-  - ✗ "Profilinde daha genel olan Derin öğrenme var; TensorFlow ayrıca yazmıyor, alanı bilmek bu aracı kullandığını göstermez"
+  - ≈ "Profilinde yalnızca genel bir alan olarak Yapay zeka var; Derin öğrenme çok daha özel bir konu ve ayrıca yazmıyor"
+  - ≈ "Profilinde daha genel olan Derin öğrenme var; TensorFlow ayrıca yazmıyor, alanı bilmek bu aracı kullandığını göstermez"
   - Her kısmen ya da yakın-beceri satırı neden tam sayılmadığını kendisi söyler.
   - ✗ "Profilinde SQL ya da ona yakın bir beceri görünmüyor" (eksikte alakasız alıntı gösterilmez)
   - Özet tam ve kısmeni ayırır: "Gerekli becerilerden sende olanlar: Python; kısmen olanlar: Makine öğrenmesi".
 - Araç ve konu ayrımı: "Yapay zeka" yazan öğrenci "PyTorch" isteyen ilanda kısmen sayılmaz; aracı kullandığını gösteren bir şey yoksa eksik görünür. Konuda da yalnızca bir kademe aşağısı kısmen sayılır.
-- Profil uyumu öğrencinin hangi projesinin ya da deneyiminin ilana yakın olduğunu söyler; bölümden söz etmez.
+- Konu uyumu öğrencinin hangi projesinin ya da deneyiminin ilana yakın olduğunu söyler; bölümden söz etmez. Zayıfsa bir eksik olarak değil, olmayan bir artı olarak gösterilir.
 - Olmazsa olmaz beceriler telafi edilemez: tercih edilen beceriler eksik bir gerekli beceriyi kapatamaz.
 - Kesin koşullar yargıçla birebir uyuştu: motorun "başvuramaz" dediği 102 çiftin hepsine yargıç da 0 verdi.
 - Model temkinli: emin olmadığında bir kademe düşük etiket verir; zayıf ilanı göstermemek, uygunsuz ilanı göstermekten daha az zararlı.

@@ -67,6 +67,21 @@ FitWeights BaseW()
     if (Opt("--motor") == "2.5") b = b with { BroaderFarCap = 1, BroaderToolCap = 1, ToolSemanticCap = 1 };
     if (Opt("--arac-sinir") is string ac) b = b with { ToolSemanticCap = double.Parse(ac, CultureInfo.InvariantCulture) };
     if (Opt("--genel-sinir") is string gs) b = b with { BroaderFarCap = double.Parse(gs, CultureInfo.InvariantCulture) };
+    if (Opt("--pencere") is string pw) b = b with { ProfileListingWindow = int.Parse(pw, CultureInfo.InvariantCulture) };
+    if (Opt("--baslik-sinir") is string bs) b = b with { TitleSemanticCap = double.Parse(bs, CultureInfo.InvariantCulture) };
+    if (argv.Contains("--eksik-sifir")) b = b with { MissingCountsZero = true };
+    if (Opt("--sertifika-konu") is string sk) b = b with { CertTopicCap = double.Parse(sk, CultureInfo.InvariantCulture) };
+    if (argv.Contains("--konu-ad")) b = b with { ProfileTitleUnits = true };
+    if (argv.Contains("--konu-ad-proje")) b = b with { ProfileTitleUnits = true, ProfileExperienceTitles = false };
+    if (Opt("--konu-ad-sozcuk") is string kas) b = b with { ProfileTitleMinWords = int.Parse(kas, CultureInfo.InvariantCulture) };
+    if (Opt("--genel-kelime") is string gk) b = b with { SemanticGenericCap = double.Parse(gk, CultureInfo.InvariantCulture) };
+    if (argv.Contains("--konu-cumle")) b = b with { ProfileSentenceUnits = true };
+    if (Opt("--konu-cumle-sozcuk") is string kcs) b = b with { ProfileSentenceMinWords = int.Parse(kcs, CultureInfo.InvariantCulture) };
+    if (argv.Contains("--konu-cumle-noktali-virgul-yok")) b = b with { ProfileSentenceSplitSemicolon = false };
+    if (argv.Contains("--ilan-baslik")) b = b with { ProfileListingTitle = true };
+    if (argv.Contains("--ilan-baslik-yok")) b = b with { ProfileListingTitle = false };
+    if (Opt("--ilan-baslik-kapi") is string ibk) b = b with { ProfileListingTitle = true, ProfileListingTitleGate = double.Parse(ibk, CultureInfo.InvariantCulture) };
+    if (Opt("--metin-sinir") is string ms) b = b with { TextConceptCap = double.Parse(ms, CultureInfo.InvariantCulture) };
     if (Opt("--motor") == "2.4.2") return b with { BroaderFarCap = 1, BroaderToolCap = 1, ToolSemanticCap = 1, ProfileFit = false, WRequirements = 0.50, WTopic = 0.20, WBackground = 0.15, WConditions = 0.15 };
     if (Opt("--deneme") is not string d) return b;
     var kv = d.Split(',').Skip(1).Select(x => x.Split('=')).ToDictionary(x => x[0], x => x[1]);
@@ -186,13 +201,14 @@ void Score(FitEngine engine)
         foreach (var (l, r) in ranked)
         {
             i++;
-            if (i <= 5)
+            if (i <= (Environment.GetEnvironmentVariable("RAPOR_HEPSI") is null ? 5 : 1000))
             {
                 md.Append($"**{i}. {l.Id} {l.Title}** — {r.BandLabel}, puan {r.Score:0.#} ({r.Breakdown}{(r.Penalty < 1 ? $", ceza ×{r.Penalty:0.##}" : "")})\n\n");
                 md.Append($"- {r.Summary}\n");
                 foreach (var s in r.Strengths) md.Append($"- Güçlü: {s}\n");
                 foreach (var line in r.Requirements)
                     md.Append($"  - {line.Mark switch { FitKind.Yes => "✓", FitKind.Partial => "~", _ => "✗" }} {line.Skill} ({line.ImportanceLabel}, {line.Kind}, {line.Value:0.##}): {line.Evidence}\n");
+                if (r.ProfileLine is { } pl) md.Append($"- Konu uyumu: {pl.Mark} {pl.Text}\n");
                 foreach (var s in r.Suggestions) md.Append($"- Öneri: {s}\n");
                 md.Append('\n');
             }

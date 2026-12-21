@@ -2,6 +2,7 @@
 @{
     var a = Model.Application;
     var s = Model.Student;
+    var Tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
     var displayName = BlindReview.Name(a.Listing.BlindReview, a, s?.FullName, "Aday");
     ViewData["Title"] = "Başvuru: " + displayName;
     var canAccept = a.Status == ApplicationStatus.Pending && a.Listing.AcceptedCount < a.Listing.Capacity;
@@ -128,7 +129,7 @@
                             {
                                 var hit = used.Where(r => SkillMatch.Matches(sk, r.Source!)).OrderByDescending(r => r.Value).FirstOrDefault();
                                 var title = hit is null ? null : $"{hit.Skill}: {FitWording.ThirdPerson(hit.Evidence)}";
-                                <span class="chip @(hit?.Mark == FitKind.Yes ? "chip-match" : "")" title="@title">@(hit is null ? sk : (hit.Mark == FitKind.Yes ? "✓ " : "~ ") + sk)</span>
+                                <span class="chip @(hit?.Mark == FitKind.Yes ? "chip-match" : "")" title="@title">@(hit is null ? SkillOntology.DisplayName(sk) : (hit.Mark == FitKind.Yes ? "✓ " : "~ ") + SkillOntology.DisplayName(sk))</span>
                             }
                         </div>
                     }
@@ -152,9 +153,12 @@
                     @if (Model.Report is { } rep)
                     {
                         <p class="mb-1"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <strong class="ms-2">Puan @rep.Score.ToString("0")</strong> <span class="small text-muted">/ 100</span></p>
-                        <p class="small text-muted mb-2">@rep.Breakdown@(rep.Penalty < 1 ? $" · karşılanmayan gerekli gereksinim nedeniyle ×{rep.Penalty:0.##}" : "")@(rep.HoursFactor < 1 ? $" · haftalık saat yetmediği için ×{rep.HoursFactor:0.##}" : "")@(rep.CapNote is { } cap ? $" · tavan: {cap}" : "")</p>
+                        <p class="small text-muted mb-2">@rep.Breakdown@(rep.Penalty < 1 ? $" · karşılanmayan gerekli gereksinim nedeniyle ×{rep.Penalty.ToString("0.##", Tr)}" : "")@(rep.HoursFactor < 1 ? $" · haftalık saat yetmediği için ×{rep.HoursFactor.ToString("0.##", Tr)}" : "")@(rep.CapNote is { } cap ? $" · tavan: {cap}" : "")</p>
                         <p class="mb-2">@FitWording.ThirdPerson(rep.Summary)</p>
+                        <p class="small-label mt-3 mb-1">Beceriler</p>
+                        <p class="small text-muted mb-1">✓ tam, ~ kısmen (karşılanmış sayılır), ≈ uzak (yakın ya da genel bir beceri var, karşılanmış sayılmaz; puana yalnızca küçük katkı), ✗ yok (katkı yok).</p>
                         <partial name="_FitRequirements" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
+                        <p class="small-label mt-3 mb-1">Konu uyumu</p>
                         <partial name="_FitProfile" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
                         @if (rep.Strengths.Count > 0)
                         {

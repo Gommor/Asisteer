@@ -1,15 +1,22 @@
 @model FitReport
-@* Gereksinim satırları: ✓ tam, ~ kısmen, ✗ yok; her birinin kanıtı. Öğrenci ve akademisyen aynı tabloyu görür. *@
+@* Gereksinim satırları: ✓ tam, ~ kısmen, ≈ uzak (eksik ama küçük katkı), ✗ yok; her birinin kanıtı. Öğrenci ve akademisyen aynı
+   tabloyu görür; akademisyen ayrıca satırın puana katkısını görür (2.7.6).
+   Satırdan profile tek tıkla beceri ekleme kaldırıldı: öğrenci becerisini profil sayfasından ekler. *@
 @if (Model.Requirements.Count > 0)
 {
+    var mentor = ViewData["Mentor"] is true;
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
     <ul class="fit-lines fit-reqs">
         @foreach (var r in Model.Requirements.OrderBy(x => x.Importance))
         {
-            var css = r.Mark switch { FitKind.Yes => "fit-yes", FitKind.Partial => "fit-partial", _ => "fit-no" };
-            var mark = r.Mark switch { FitKind.Yes => "✓", FitKind.Partial => "~", _ => "✗" };
+            var css = r.Mark switch { FitKind.Yes => "fit-yes", FitKind.Partial => "fit-partial", _ => r.IsFar ? "fit-far" : "fit-no" };
+            var mark = r.Mark switch { FitKind.Yes => "✓", FitKind.Partial => "~", _ => r.IsFar ? "≈" : "✗" };
+            var pts = Model.RequirementPoints(r);
             <li class="@css">
                 <span class="fit-mark" aria-hidden="true">@mark</span>
-                <span><strong>@r.Skill</strong> <span class="small text-muted">· @r.ImportanceLabel</span><br /><span class="small">@(ViewData["Mentor"] is true ? FitWording.ThirdPerson(r.Evidence) : r.Evidence)</span></span>
+                <span><strong>@r.Skill</strong> <span class="small text-muted">· @r.ImportanceLabel@(r.IsFar ? " · uzak" : "")</span>@if (mentor)
+                    {<span class="small text-muted"> · değer @r.Value.ToString("0.##", tr) → +@pts.ToString("0.0", tr) puan@(r.IsFar && r.Importance == Importance.Required ? " (karşılanmış gerekli sayılmaz)" : "")</span>}<br /><span class="small">@(mentor ? FitWording.ThirdPerson(r.Evidence) : r.Evidence)</span>
+                </span>
             </li>
         }
     </ul>

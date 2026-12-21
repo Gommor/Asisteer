@@ -47,3 +47,54 @@ Ana küme ayrıca resmi araçla: rapor kappa 0,965 (tam isabet %97), NDCG@10 0,9
 ## Beceri ağı sürüm 3 (20.12.2026, `v27_*`, karşılaştırma `v262_*`)
 
 21 yeni bağ (308 → 329). Etiket değişimi: yakın 3 (P02–Y979 Kısmen → Uyumlu, yargıç 1; P03–Y781 Düşük → Kısmen; P27–Y781 Kısmen → Uyumlu, ikisi etiketsiz), ana / bağımsız / bölüm 0. Ağırlıklı kappa (başvurabilir etiketli çiftler): yakın 0,914 → 0,913 (n 254), ana 0,958 → 0,958 (n 61), bölüm 0,886 → 0,886 (n 150).
+
+## 2.7 denemeleri (20.12.2026, `v28*_*`)
+
+Görünüm değişiklikleri (Konu uyumu adı, nötr zayıf, en yakın cümle alıntısı, kanıt kaynağı, katalog adları, öneri cümleleri) puana dokunmaz. Puana dokunan üç kural denendi; ağırlıklı kappa, başvurabilir etiketli çiftler:
+
+| Deneme | yakın (254) | ana (61) | bağımsız (79) | bölüm (150) |
+|---|---|---|---|---|
+| `v28` son ayar (2.6.3 ile aynı puanlar) | 0,913 | 0,958 | 0,944 | 0,886 |
+| `v28b45` yalnız proje/deneyim adına dayanan anlamca kanıt en çok 0,45 | 0,913 | 0,958 | 0,939 | 0,884 |
+| `v28p2` ilan ayrıca 2 cümlelik parçalar (konu uyumu) | 0,907 | 0,958 | 0,939 | 0,879 |
+| `v28p3` 3 cümlelik parçalar | 0,913 | 0,958 | 0,939 | 0,884 |
+| `v28m7` genel kavramın metinde geçmesi en çok 0,7 | 0,914 | 0,958 | 0,939 | 0,880 |
+
+**Karar.** Üçü de alınmadı (`TitleSemanticCap` 1, `ProfileListingWindow` 0, `TextConceptCap` 1). Ad sınırı iki çifti yargıçtan uzaklaştırdı: B09–Z07 "Lityum iyon pil için 4 hücreli aktif dengeleyici kart" ~ Batarya yönetim sistemleri (Çok uyumlu → Uyumlu, yargıç 3), M08–E49 "Yağış verilerinin trend analizi" ~ Veri analizi (Uyumlu → Kısmen, yargıç 2). Adlar çoğu zaman açıklayıcı. Testler 374/374.
+
+## ✗ satırını 0 saymak (20.12.2026, `v29z_*`, karşılaştırma `v28_*`)
+
+Öğrenci ✗ görürken satırın değeri (0,4 gibi) gereksinim ortalamasına giriyordu; "işaret ile puan tutarlı olsun" diye eksik satır 0 sayıldı (`MissingCountsZero`).
+
+| Küme | κ v28 → v29z | iki kademe hata | ort. puan farkı | etiketi değişen (yaklaşan / uzaklaşan / etiketsiz) | önerilen (≥35) |
+|---|---|---|---|---|---|
+| yakın | 0,913 → 0,912 | 0 → 1 | −1,1 | 26 (10 / 7 / 9) | 183 → 174 |
+| ana | 0,958 → 0,953 | 0 → 0 | −0,7 | 3 (1 / 2 / 0) | 25 → 23 |
+| bağımsız | 0,944 → 0,914 | 0 → 2 | −0,8 | 3 (0 / 3 / 0) | 29 → 27 |
+| bölüm | 0,886 → 0,886 | 1 → 1 | −0,7 | 2 (1 / 1 / 0) | 76 → 75 |
+
+**Karar.** Alınmadı. Puan ortalama yalnızca ~1 düşüyor ama sınırdaki çiftler (35, 55, 75) bir alt etikete iniyor; yargıcın "kısmen" dediği bazı ilanlar öneriden çıkıyor, bağımsız kümede iki kademe hata 2 oluyor. Genel bir beceriye sahip olmak hiç olmamaktan biraz iyi sayılmaya devam ediyor; akademisyenin başvuru sayfasına "✗ satırlar da küçük bir katkı verir" notu eklendi.
+
+## Sertifika konu uyumunda (20.12.2026, `v30s4_*`, `v30s5_*`, karşılaştırma `v28_*`)
+
+Beceri satırına kanıt olmayan sertifikanın adı ilanla karşılaştırılır; katkı `CertTopicCap` × ölçeklenmiş benzerlik. Kümelerde sertifikalı profil az (74 profilden 12'si).
+
+| Küme | κ v28 → 0,4 → 0,5 | F2'si değişen çift (0,4 / 0,5) | etiketi değişen |
+|---|---|---|---|
+| yakın | 0,913 → 0,913 → 0,913 | 25 / 26 | 0 |
+| ana | 0,958 → 0,958 → 0,958 | 5 / 7 | 0 |
+| bağımsız | 0,944 → 0,944 → 0,944 | 4 / 4 | 0 |
+| bölüm | 0,886 → 0,886 → 0,886 | 3 / 8 | 0 |
+
+**Karar.** 0,4 alındı (kullanıcı: "az da olsa etkisi olsun, çok fazla etkilemesin"). Yalnızca konu uyumu çok düşük çiftlerde puan biraz artıyor (en çok +4,2, B04-Z18); derece en çok "Düşük".
+
+## Konu uyumunda ilan başlığı (21.12.2026, motor 2.7.9, `v32k_*`; karşılaştırma `v31b_*`)
+
+İlan başlığı ayrıca sorgu, kapı 0,40. Kappa: yakın 0,913, ana 0,958, bağımsız 0,944, bölüm 0,886 → 0,888; 2 etiket yargıca yaklaştı, 1 uzaklaştı.
+Denenip alınmayanlar: proje adı ayrıca (`v31a`, `v31p`), cümle cümle (`v31c`, `v32s`), kapısız başlık (`v32t`), kapı 0,38 (`v32k38`).
+Kategorili konu test kümesi ve bütün tablo: `d279_konu_uyumu.md`.
+
+## Konu uyumunda birden fazla gerekçe (21.12.2026, motor 2.7.10)
+
+Yalnızca açıklama: konu uyumu Güçlü iken Güçlü derecede yakın başka profil metinleri de yazılır (en çok 3). Puanlar dört kümede `v32k_*` ile birebir aynı.
+Güçlü satırlardan birden fazla gerekçeli: yakın 87/180, ana 14/24, bağımsız 14/29, bölüm 48/140. Orta'da da denendi; ilgisiz kaynaklar getirdiği için alınmadı.

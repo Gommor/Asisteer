@@ -21,7 +21,7 @@
                         }
                         @if (x.Skills.Count > 0)
                         {
-                            <div class="mt-1">@foreach (var s in x.Skills) { <span class="chip">@s</span> }</div>
+                            <div class="mt-1">@foreach (var s in x.Skills) { <span class="chip">@SkillOntology.DisplayName(s)</span> }</div>
                         }
                     </div>
                 </li>

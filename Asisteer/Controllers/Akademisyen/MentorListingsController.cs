@@ -190,7 +190,7 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
                 StudentBrief.From(student),
                 app.Listing.Title,
                 app.Listing.Description,
-                string.Join(", ", app.Listing.Skills),
+                string.Join(", ", app.Listing.Skills.Select(SkillOntology.DisplayName)),
                 forMentor: true,
                 known: KnownPersonalData.ForStudent(student),
                 matchReport: MatchReportText(matches.Report(student, app.Listing)));

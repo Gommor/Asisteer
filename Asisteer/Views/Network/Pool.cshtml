@@ -84,7 +84,7 @@
                         <p class="small-label mb-1">@c.Level@if (c.Verified) { <span class="verified-tick ms-1" title="Doğrulanmış hesap">✓ Doğrulanmış</span> }</p>
                         <h2 class="h6 mb-1">@c.Department</h2>
                         <p class="small text-muted mb-2">@c.University · @c.City · haftada @c.HoursPerWeek saat</p>
-                        <div class="mb-2">@foreach (var s in c.Skills.Take(8)) { <span class="chip">@s</span> }</div>
+                        <div class="mb-2">@foreach (var s in c.Skills.Take(8)) { <span class="chip">@SkillOntology.DisplayName(s)</span> }</div>
                         @if (c.FitLines.Count > 0)
                         {
                             <ul class="reasons small mb-2">@foreach (var r in c.FitLines) { <li>@r</li> }</ul>

@@ -716,6 +716,12 @@ main:focus { outline: none; }
 .live-hint { font-size: .82rem; margin-top: .32rem; font-weight: 500; color: var(--muted); }
 .live-hint.is-ok { color: var(--ok); }
 .live-hint.is-bad { color: var(--bad); }
+.pw-rules { list-style: none; padding: 0; margin-bottom: 0; }
+.pw-rules li::before { content: "•"; display: inline-block; width: 1.1em; }
+.pw-rules li.is-ok { color: var(--ok); }
+.pw-rules li.is-ok::before { content: "✓"; }
+.pw-rules li.is-bad { color: var(--bad); }
+.pw-rules li.is-bad::before { content: "✗"; }
 
 /* Karakter sayacı, kapasite çubuğu, eşleşen beceri ve spinner */
 .char-counter {
@@ -907,6 +913,8 @@ button.verify-badge { cursor: pointer; }
 .fit-lines .fit-yes .fit-mark { color: var(--ok); }
 .fit-lines .fit-partial .fit-mark { color: var(--warn); }
 .fit-lines .fit-no .fit-mark { color: var(--bad); }
+.fit-lines .fit-far .fit-mark { color: #c2410c; }
+.fit-lines .fit-neutral .fit-mark { color: var(--muted, #6b7280); }
 
 /* İlan kartında kaydet düğmesi: kart bir bağlantı olduğu için düğme kartın üstünde ayrı bir form */
 .card-wrap { position: relative; height: 100%; }

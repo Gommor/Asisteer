@@ -43,9 +43,10 @@ public static class SkillGaps
             .OrderByDescending(x => x.Gap.Missing)
             .ThenByDescending(x => x.Weight)
             .ThenBy(x => x.Gap.Skill, StringComparer.CurrentCulture)
-            .Take(MaxShown)
             .Select(x => x.Gap)
             .ToList();
-        return groups;
+        // Alt beceri üstüyle birlikte önerilmez (SQL varken PostgreSQL ayrıca yazılmaz; 2.7).
+        return groups.Where(g => !groups.Any(o => !ReferenceEquals(o, g) && SkillOntology.IsNarrowerThan(g.Skill, o.Skill)))
+            .Take(MaxShown).ToList();
     }
 }

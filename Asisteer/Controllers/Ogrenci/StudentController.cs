@@ -597,45 +597,39 @@ public class StudentController(AppDbContext db, MatchService matchService, Appli
         return RedirectToAction(nameof(Index));
     }
 
-    /// <summary>"Profilini güçlendir" kartından tek beceri ekleme; öğrenci kullandığını onaylar, uyum yeniden hesaplanır.</summary>
+    /// <summary>
+    /// "Profilini güçlendir" kartından ya da ilan detayındaki beceri satırından tek beceri ekleme; öğrenci kullandığını onaylar,
+    /// uyum yeniden hesaplanır. <paramref name="donus"/> yalnızca site içi adresse oraya döner (ilan sayfası, 2.7.8).
+    /// </summary>
     [HttpPost("/ogrenci/beceri-ekle")]
-    public async Task<IActionResult> AddSkill(string? beceri, bool kullandim)
+    public async Task<IActionResult> AddSkill(string? beceri, bool kullandim, string? donus = null)
     {
+        IActionResult Back() => !string.IsNullOrEmpty(donus) && Url.IsLocalUrl(donus) ? LocalRedirect(donus) : RedirectToAction(nameof(Index));
         var tag = TextUtil.ParseTags(beceri).FirstOrDefault();
         if (tag is null || !kullandim)
         {
             FlashError("Beceriyi eklemek için kullandığını onaylaman gerekiyor.");
-            return RedirectToAction(nameof(Index));
+            return Back();
         }
         var profile = await db.StudentProfiles.FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
         if (profile?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
         if (profile.Skills.Any(s => SkillMatch.Matches(s, tag)))
         {
-            Flash($"{tag} zaten profilinde.");
-            return RedirectToAction(nameof(Index));
+            Flash($"{SkillOntology.DisplayName(tag)} zaten profilinde.");
+            return Back();
         }
         var updated = TextUtil.ParseTags(string.Join(",", profile.Skills.Append(tag)));
         if (updated.Count == profile.Skills.Count)
         {
             FlashError("Beceri listen dolu. Profilini düzenleyerek yer açabilirsin.");
-            return RedirectToAction(nameof(Index));
+            return Back();
         }
         profile.Skills = updated;
         profile.UpdatedAt = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync();
         await matchService.RecomputeForStudentAsync(profile.UserId);
-        Flash($"{tag} profiline eklendi; uyumun yeniden hesaplandı.");
-        return RedirectToAction(nameof(Index));
-    }
-
-    [HttpPost("/ogrenci/eslesmeler")]
-    public async Task<IActionResult> RefreshMatches()
-    {
-        var profile = await db.StudentProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == CurrentUserId);
-        if (profile?.PublishedAt is null) return Redirect("/ogrenci/baslangic");
-        await matchService.RecomputeForStudentAsync(CurrentUserId);
-        Flash("İlanlar profiline göre dizildi.");
-        return RedirectToAction(nameof(Index));
+        Flash($"{SkillOntology.DisplayName(tag)} profiline eklendi; uyumun yeniden hesaplandı.");
+        return Back();
     }
 
     private static readonly string[] StudentStepTitles =

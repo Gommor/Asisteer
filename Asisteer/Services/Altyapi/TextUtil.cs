@@ -90,6 +90,8 @@ public static partial class TextUtil
         var map = new Dictionary<char, char>
         {
             ['ç'] = 'c', ['ğ'] = 'g', ['ı'] = 'i', ['ö'] = 'o', ['ş'] = 's', ['ü'] = 'u',
+            // Şapkalı harfler (zekâ, hâlâ, millî) düşmesin; adres yalnızca yayında bir kez üretilir, eskiler değişmez.
+            ['â'] = 'a', ['î'] = 'i', ['û'] = 'u',
         };
         var sb = new StringBuilder();
         foreach (var ch in title.ToLower(Catalog.Tr))

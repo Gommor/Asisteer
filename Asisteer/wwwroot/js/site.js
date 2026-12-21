@@ -288,11 +288,24 @@ function initLiveAuthValidation() {
     }
     function syncPw() {
         if (pw && pwHint) {
-            var v = pw.value;
-            if (!v) { pwHint.textContent = ""; pwHint.className = "live-hint"; }
-            else if (v.length < 8) { pwHint.textContent = "En az 8 karakter olmalı (" + v.length + "/8)."; pwHint.className = "live-hint is-bad"; }
-            else if (user && v.toLowerCase() === user.value.trim().toLowerCase()) { pwHint.textContent = "Şifre kullanıcı adıyla aynı olmasın."; pwHint.className = "live-hint is-bad"; }
-            else { pwHint.textContent = "✓ Şifre uzunluğu uygun."; pwHint.className = "live-hint is-ok"; }
+            // Kurallar Services/HesapDogrulama/PasswordRules.cs ile aynı; sunucu yine de kendisi denetler.
+            var v = pw.value, low = v.toLowerCase();
+            var min = +pwHint.dataset.pwMin || 8, max = +pwHint.dataset.pwMax || 72, distinct = +pwHint.dataset.pwDistinct || 4;
+            var common = (pwHint.dataset.pwCommon || "").split(",");
+            var uname = (user ? user.value : form.dataset.pwUser || "").trim().toLowerCase();
+            var mail = form.querySelector("input[name='Email']");
+            var local = mail ? mail.value.split("@")[0].trim().toLowerCase() : "";
+            var hasLetter = /\p{L}/u.test(v), allLetters = /^\p{L}+$/u.test(v);
+            var res = {
+                len: v.length >= min && v.length <= max,
+                mix: hasLetter && !allLetters,
+                plain: new Set(v).size >= distinct && common.indexOf(low) < 0
+                    && !(uname.length >= 3 && low.indexOf(uname) >= 0) && !(local.length >= 3 && low.indexOf(local) >= 0)
+            };
+            pwHint.querySelectorAll("[data-rule]").forEach(function (li) {
+                var ok = res[li.dataset.rule];
+                li.className = !v ? "" : (ok ? "is-ok" : "is-bad");
+            });
         }
         if (pw && pw2 && pw2Hint) {
             var a = pw.value, b = pw2.value;
@@ -304,6 +317,8 @@ function initLiveAuthValidation() {
     if (pw) pw.addEventListener("input", syncPw);
     if (pw2) pw2.addEventListener("input", syncPw);
     if (user) user.addEventListener("input", syncPw);
+    var mailInput = form.querySelector("input[name='Email']");
+    if (mailInput) mailInput.addEventListener("input", syncPw);
 }
 
 function initCharCounters() {

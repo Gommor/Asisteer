@@ -65,7 +65,7 @@ public class MatchEngineTests
         Assert.Equal(1, line.Value);
         Assert.Equal(MatchKind.Exact, line.Kind);
         Assert.Equal(FitKind.Yes, line.Mark);
-        Assert.Equal("Profilinde yazılı", line.Evidence);
+        Assert.Equal("Becerilerinde var", line.Evidence);
     }
 
     [Fact]

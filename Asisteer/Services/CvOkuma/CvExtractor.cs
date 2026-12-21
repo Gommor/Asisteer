@@ -753,6 +753,17 @@ public static partial class CvExtractor
         return "";
     }
 
+    /// <summary>
+    /// Bütünüyle büyük harfle yazılmış ad soyad ("BERKAY GÜNEY") Türkçe kurala göre "Berkay Güney" olur.
+    /// İçinde küçük harf olan ad (McDonald, de la Cruz) olduğu gibi kalır.
+    /// </summary>
+    internal static string FullNameCase(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name) || name.Any(char.IsLower)) return name;
+        return string.Join(' ', name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(w => string.Join('-', w.Split('-').Select(NameCase))));
+    }
+
     /// <summary>Büyük harfle yazılmış ad ("BERKAY") Türkçe kurala göre "Berkay" olur.</summary>
     private static string NameCase(string word) =>
         word.Length > 1 && word.All(ch => !char.IsLetter(ch) || char.IsUpper(ch))

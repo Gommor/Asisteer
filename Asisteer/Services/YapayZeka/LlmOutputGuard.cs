@@ -499,7 +499,7 @@ public static class LlmOutputGuard
         foreach (var item in arr.EnumerateArray())
         {
             if (item.ValueKind != JsonValueKind.Object) continue;
-            var title = GroundedField(Str(item, "title"), ExperienceEntry.MaxText, grounding, report);
+            var title = BalanceParens(GroundedField(Str(item, "title"), ExperienceEntry.MaxText, grounding, report));
             var organization = GroundedField(Str(item, "organization"), ExperienceEntry.MaxText, grounding, report);
             if (title.Length < 2 || organization.Length < 2) continue;
             var unit = GroundedField(Str(item, "unit"), ExperienceEntry.MaxText, grounding, report);
@@ -555,7 +555,7 @@ public static class LlmOutputGuard
         foreach (var item in arr.EnumerateArray())
         {
             if (item.ValueKind != JsonValueKind.Object) continue;
-            var title = GroundedField(Str(item, "title"), ProjectEntry.MaxTitle, grounding, report);
+            var title = BalanceParens(GroundedField(Str(item, "title"), ProjectEntry.MaxTitle, grounding, report));
             if (title.Length < 2) continue;
             var summary = CleanOutput(Str(item, "summary"), report, known: null, ProjectEntry.MaxSummary);
             if (HasDecisionLanguage(summary)) summary = "";
@@ -880,6 +880,15 @@ public static class LlmOutputGuard
         if (s.Length == 0) return "";
         if (grounding is not null && !grounding.Supports(s)) { report.UngroundedItems++; return ""; }
         return s;
+    }
+
+    /// <summary>Kapanmamış parantez tamamlanır: "AI Yalan Haber Tespiti (DeepVerify" → "… (DeepVerify)" (model kapanışı düşürebiliyor).</summary>
+    internal static string BalanceParens(string s)
+    {
+        s = s.TrimEnd();
+        if (s.EndsWith('(')) s = s[..^1].TrimEnd();
+        var open = s.Count(c => c == '(') - s.Count(c => c == ')');
+        return open > 0 ? s + new string(')', open) : s;
     }
 
     private static string CutAtSentence(string text, int max)

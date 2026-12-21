@@ -39,7 +39,7 @@
                 @if (p.Skills.Count > 0)
                 {
                     <h3 class="h6 mt-4">Beceriler</h3>
-                    <div>@foreach (var s in p.Skills) { <span class="chip">@s</span> }</div>
+                    <div>@foreach (var s in p.Skills) { <span class="chip">@SkillOntology.DisplayName(s)</span> }</div>
                 }
             </div>
 
