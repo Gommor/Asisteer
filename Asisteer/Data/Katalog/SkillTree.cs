@@ -10,7 +10,7 @@ namespace Asisteer.Data;
 /// </summary>
 public static class SkillTree
 {
-    public const string Version = "3"; // 2: genişletme (17.12); 3: dil–çerçeve bağları, eksik üst kavramlar (20.12)
+    public const string Version = "4"; // 2: genişletme (17.12); 3: dil–çerçeve bağları, eksik üst kavramlar (20.12); 4: ESCO'dan temel beceriler, O*NET'ten araçlar (23.12)
 
     /// <summary>Grup anahtarı → alan adı (derinlik 1).</summary>
     public static readonly IReadOnlyDictionary<string, string> DomainOfGroup = new Dictionary<string, string>
@@ -70,6 +70,7 @@ public static class SkillTree
         "PostgreSQL", "MySQL", "Microsoft SQL Server", "MongoDB", "Redis", "SQLite", "Oracle Database",
         "Git", "Linux", "Docker", "Kubernetes", "AWS", "Microsoft Azure", "Google Cloud",
         "Unity", "Unreal Engine", "Godot", "Blender", "Jira", "Power BI", "Tableau",
+        "Ruby", "Scala", "Perl", "Objective-C", "Assembly dili", "Ansible", "Jenkins", "Wireshark",
         // Elektrik-elektronik
         "Arduino", "Raspberry Pi", "STM32", "ESP32", "FreeRTOS", "VHDL", "Verilog",
         "MATLAB / Simulink", "LTspice", "Altium Designer", "KiCad", "LabVIEW", "Multisim", "PSpice", "Xilinx Vivado", "Intel Quartus",
@@ -97,6 +98,18 @@ public static class SkillTree
         "Twinmotion", "Adobe Illustrator", "Adobe InDesign", "After Effects", "Figma", "Adobe XD", "Canva",
         "Adobe Premiere", "DaVinci Resolve", "Final Cut Pro", "Google Analytics", "WordPress", "Moodle",
         "Logic Pro", "Ableton Live", "Sibelius / MuseScore", "SDL Trados", "MemoQ", "Lexpera", "Kazancı", "Westlaw", "HeinOnline",
+        // O*NET'ten eklenen araçlar (23.12)
+        "Visual Basic", "PL/SQL", "Bash", "PowerShell", "jQuery", "Hibernate", "Apache Hadoop", "Apache Kafka",
+        "XGBoost", "Weka", "RapidMiner", "Jupyter Notebook", "Microsoft Access", "MariaDB", "Elasticsearch", "Apache Cassandra",
+        "Neo4j", "Apache Hive", "Snowflake", "Apache Airflow", "Selenium", "JUnit", "Terraform", "VMware",
+        "Splunk", "Nmap", "Snort", "Metasploit", "Burp Suite", "SAP ERP", "Microsoft Visio", "QlikView",
+        "Salesforce", "Google Ads", "Drupal", "PowerPoint", "EndNote", "REDCap", "Qualtrics", "Mplus",
+        "JMP", "Statistica", "WinBUGS", "Maple", "Mathcad", "OriginLab Origin", "SigmaPlot", "ChemDraw",
+        "ImageJ", "FlowJo", "Autodesk Maya", "Cinema 4D", "ZBrush", "Avid Media Composer", "Audacity", "Pro Tools",
+        "CorelDRAW", "GIMP", "Inkscape", "Adobe Lightroom", "MicroStation", "STAAD.Pro", "PTV Vissim", "EPA SWMM",
+        "WaterCAD", "MapInfo", "Global Mapper", "MODFLOW", "Golden Software Surfer", "MSC Adams", "Tecplot", "SolidCAM",
+        "PowerWorld Simulator", "WAsP", "windPRO", "RETScreen", "DesignBuilder", "eQUEST", "GaBi", "SuperPro Designer",
+        "Maptek Vulcan", "LINGO", "ProModel", "Crystal Ball", "Bloomberg Terminal", "LexisNexis",
     };
 
     /// <summary>
@@ -166,9 +179,9 @@ public static class SkillTree
         ("İçtihat taraması", "Hukuki araştırma"), ("Mevzuat analizi", "Hukuki araştırma"), ("Lexpera", "Hukuki araştırma"),
         ("Kazancı", "Hukuki araştırma"), ("HeinOnline", "Hukuki araştırma"), ("Westlaw", "Hukuki araştırma"),
         // İletişim
-        ("Veri görselleştirme", "Veri gazeteciliği"), ("Adobe Premiere", "Video kurgu"), ("DaVinci Resolve", "Video kurgu"),
+        ("Adobe Premiere", "Video kurgu"), ("DaVinci Resolve", "Video kurgu"),
         // Mimarlık
-        ("Rölöve", "Restorasyon"), ("Fotogrametri", "Rölöve"),
+        ("Rölöve", "Restorasyon"),
         // Eğitim
         ("Materyal geliştirme", "Öğretim tasarımı"), ("Ders planı hazırlama", "Öğretim tasarımı"), ("Canva", "Eğitim teknolojileri"),
         // Genişletme (17.12, tools/BeceriAgiOneri)
@@ -235,16 +248,51 @@ public static class SkillTree
         ("Praat", "Fonetik analiz"), ("SDL Trados", "Bilgisayar destekli çeviri"), ("MemoQ", "Bilgisayar destekli çeviri"),
         ("Ardıl çeviri", "Sözlü çeviri"), ("Simultane çeviri", "Sözlü çeviri"), ("Moodle", "Eğitim teknolojileri"),
         ("Fotogrametri", "Uzaktan algılama"),
+        // ESCO'da olup katalogda eksik olan temel beceriler (23.12; bağlar bize ait, ESCO'nun üst kavramları alınmadı)
+        ("Ön yüz geliştirme", "Web geliştirme"), ("Arka uç geliştirme", "Web geliştirme"), ("Bilgi çıkarımı", "Doğal dil işleme"), ("Makine çevirisi", "Doğal dil işleme"),
+        ("Metin madenciliği", "Doğal dil işleme"), ("Optik karakter tanıma (OCR)", "Görüntü işleme"), ("Ansible", "DevOps"), ("Jenkins", "CI/CD"),
+        ("Wireshark", "Bilgisayar ağları"), ("Adli bilişim", "Siber güvenlik"), ("Bilgi güvenliği standartları", "Siber güvenlik"), ("Elektrikli tahrik sistemleri", "Elektrik makineleri"),
+        ("Elektromekanik sistemler", "Mekatronik"), ("Tahribatsız muayene", "Kalite kontrol"), ("Metroloji", "Kalite kontrol"), ("Takım tezgâhları", "Talaşlı imalat"),
+        ("Elektrokaplama", "Kaplama teknolojileri"), ("Soğutma sistemleri", "HVAC sistemleri"), ("Hidroelektrik enerji", "Yenilenebilir enerji sistemleri"), ("Jeotermal enerji", "Yenilenebilir enerji sistemleri"),
+        ("Demiryolu mühendisliği", "Ulaştırma mühendisliği"), ("Havaalanı planlama", "Ulaştırma mühendisliği"), ("Yağmur suyu yönetimi", "Hidroloji"), ("Topografya", "Mühendislik ölçmeleri"),
+        ("Batimetri", "Mühendislik ölçmeleri"), ("Petrol rafinasyonu", "Ayırma prosesleri"), ("Suyun yeniden kullanımı", "Su ve atık su arıtımı"), ("MongoDB", "NoSQL"),
+        ("Redis", "NoSQL"),
+        // Gözden geçirme (23.12): eksik bağlar
+        ("Unreal Engine", "Oyun geliştirme"), ("Unity", "Oyun geliştirme"), ("Godot", "Oyun geliştirme"), ("Blender", "3B modelleme"),
+        ("React Native", "JavaScript"), ("Jira", "Agile / Scrum"), ("Çelik yapılar", "Yapı statiği"), ("Primavera P6", "Yapım yönetimi"),
+        ("MS Project", "Proje yönetimi"), ("TRNSYS", "Bina enerji simülasyonu"), ("Koordinat ölçüm makinesi (CMM)", "Metroloji"), ("GC-MS", "Kütle spektrometresi"),
+        ("LC-MS", "Kütle spektrometresi"), ("Petrografi", "Petroloji"), ("Nanomalzemeler", "Nanoteknoloji"), ("Jeofizik ters çözüm", "Jeofizik yöntemler"),
+        // Diğer bölümlerde ESCO'dan eklenenler (23.12)
+        ("Katılımlı gözlem", "Nitel araştırma"), ("Tedarikçi yönetimi", "Tedarik zinciri yönetimi"), ("Renk düzenleme", "Video kurgu"), ("Konuşma tanıma", "Doğal dil işleme"),
+        ("E-öğrenme", "Eğitim teknolojileri"), ("Zararlı yönetimi", "Bitki koruma"), ("Gübreleme", "Bitki besleme"), ("Gıda hijyeni", "Gıda güvenliği"),
+        ("Tehlikeli atık yönetimi", "Atık yönetimi"),
+        // O*NET'ten eklenen araçların üst becerileri (23.12)
+        ("PL/SQL", "SQL"), ("jQuery", "JavaScript"), ("Hibernate", "Java"), ("XGBoost", "Makine öğrenmesi"),
+        ("Weka", "Makine öğrenmesi"), ("RapidMiner", "Veri madenciliği"), ("MariaDB", "SQL"), ("Elasticsearch", "NoSQL"),
+        ("Apache Cassandra", "NoSQL"), ("Neo4j", "NoSQL"), ("Apache Hive", "Veri ambarı"), ("Snowflake", "Veri ambarı"),
+        ("Apache Airflow", "ETL"), ("Selenium", "Yazılım testi"), ("JUnit", "Yazılım testi"), ("Terraform", "DevOps"),
+        ("Nmap", "Ağ güvenliği"), ("Snort", "Ağ güvenliği"), ("Metasploit", "Sızma testi"), ("Burp Suite", "Sızma testi"),
+        ("SAP ERP", "ERP sistemleri"), ("QlikView", "Veri görselleştirme"), ("Salesforce", "CRM"), ("Google Ads", "Dijital pazarlama"),
+        ("PowerPoint", "Sunum hazırlama"), ("REDCap", "Hasta verisi toplama"), ("Qualtrics", "Anket tasarımı"), ("Mplus", "Yapısal eşitlik modellemesi"),
+        ("JMP", "İstatistik yazılımları"), ("Statistica", "İstatistik yazılımları"), ("WinBUGS", "Bayesçi istatistik"), ("ImageJ", "Görüntü işleme"),
+        ("FlowJo", "Akış sitometrisi"), ("Autodesk Maya", "3B modelleme"), ("Autodesk Maya", "3B animasyon"), ("Cinema 4D", "3B modelleme"),
+        ("Cinema 4D", "3B animasyon"), ("ZBrush", "3B modelleme"), ("Avid Media Composer", "Video kurgu"), ("Audacity", "Ses kaydı"),
+        ("Pro Tools", "Ses kaydı ve miksaj"), ("CorelDRAW", "Grafik tasarım"), ("Inkscape", "İllüstrasyon"), ("Adobe Lightroom", "Fotoğrafçılık"),
+        ("MicroStation", "Bilgisayar destekli tasarım"), ("STAAD.Pro", "Yapı statiği"), ("PTV Vissim", "Trafik mühendisliği"), ("EPA SWMM", "Yağmur suyu yönetimi"),
+        ("WaterCAD", "Hidrolik"), ("MapInfo", "Coğrafi bilgi sistemleri yazılımı"), ("Global Mapper", "Coğrafi bilgi sistemleri yazılımı"), ("MODFLOW", "Hidrojeoloji"),
+        ("SolidCAM", "CNC programlama"), ("PowerWorld Simulator", "Güç sistemleri analizi"), ("WAsP", "Rüzgar enerjisi sistemleri"), ("windPRO", "Rüzgar enerjisi sistemleri"),
+        ("RETScreen", "Yenilenebilir enerji sistemleri"), ("DesignBuilder", "Bina enerji simülasyonu"), ("eQUEST", "Bina enerji simülasyonu"), ("GaBi", "Yaşam döngüsü analizi"),
+        ("SuperPro Designer", "Proses simülasyonu"), ("Maptek Vulcan", "Maden planlama"), ("LINGO", "Matematiksel programlama"), ("ProModel", "Simülasyon modelleme"),
+        ("Crystal Ball", "Monte Carlo simülasyonu"), ("LexisNexis", "Hukuki araştırma"),
     ];
 
     /// <summary>Katalogda olmayan ara kavramların bağlandığı grup.</summary>
     public static readonly IReadOnlyDictionary<string, string> ConceptGroups = new Dictionary<string, string>
     {
-        ["Arka uç geliştirme"] = "web", ["Ön yüz geliştirme"] = "web", ["Mobil geliştirme"] = "web",
-        ["Gömülü Linux"] = "embedded", ["Bilgisayar destekli tasarım"] = "mech_design",
+        ["Gömülü Linux"] = "embedded",
         ["Coğrafi bilgi sistemleri yazılımı"] = "gis", ["Spektroskopi"] = "lab_chem", ["Kromatografi"] = "lab_chem",
         ["Protein analizi"] = "lab_bio", ["Gen düzenleme"] = "lab_bio", ["İstatistik yazılımları"] = "stats",
         ["Nitel araştırma"] = "social_methods", ["Nicel araştırma"] = "social_methods",
-        ["Coğrafi bilgi sistemleri"] = "gis", ["Gömülü sistemler"] = "embedded", ["Devre simülasyonu"] = "ee_tools", ["Elektron mikroskopisi"] = "materials", ["Matematiksel programlama"] = "ie", ["Ulaştırma mühendisliği"] = "civil", ["Sismik yöntemler"] = "geophysics", ["Mimari görselleştirme"] = "arch_tools", ["Bilgisayar destekli çeviri"] = "translation", ["Sözlü çeviri"] = "translation",
+        ["Devre simülasyonu"] = "ee_tools", ["Elektron mikroskopisi"] = "materials", ["Matematiksel programlama"] = "ie", ["Ulaştırma mühendisliği"] = "civil", ["Sismik yöntemler"] = "geophysics", ["Mimari görselleştirme"] = "arch_tools", ["Bilgisayar destekli çeviri"] = "translation", ["Sözlü çeviri"] = "translation",
     };
 }

@@ -1,0 +1,87 @@
+﻿beceri,onet_adi_30_1,ust_beceri
+Visual Basic,Microsoft Visual Basic,
+PL/SQL,Oracle PL/SQL,SQL
+Bash,Bash,
+PowerShell,Microsoft PowerShell,
+jQuery,jQuery,JavaScript
+Hibernate,Hibernate ORM,Java
+Apache Hadoop,Apache Hadoop,
+Apache Kafka,Apache Kafka,
+XGBoost,XGBoost,Makine öğrenmesi
+Weka,Waikato Environment for Knowledge Analysis Weka,Makine öğrenmesi
+RapidMiner,Rapid-I RapidMiner,Veri madenciliği
+Jupyter Notebook,Jupyter Notebook,
+Microsoft Access,Microsoft Access,
+MariaDB,MariaDB,SQL
+Elasticsearch,Elasticsearch,NoSQL
+Apache Cassandra,Apache Cassandra,NoSQL
+Neo4j,Neo4j,NoSQL
+Apache Hive,Apache Hive,Veri ambarı
+Snowflake,Snowflake,Veri ambarı
+Apache Airflow,Apache Airflow,ETL
+Selenium,Selenium,Yazılım testi
+JUnit,JUnit,Yazılım testi
+Terraform,IBM Terraform,DevOps
+VMware,VMware,
+Splunk,Splunk Enterprise,
+Nmap,Nmap,Ağ güvenliği
+Snort,Snort,Ağ güvenliği
+Metasploit,Metasploit,Sızma testi
+Burp Suite,Portswigger BurP Suite,Sızma testi
+SAP ERP,SAP ERP,ERP sistemleri
+Microsoft Visio,Microsoft Visio,
+QlikView,Qlik Tech QlikView,Veri görselleştirme
+Salesforce,Salesforce software,CRM
+Google Ads,Google Ads,Dijital pazarlama
+Drupal,Drupal,
+PowerPoint,Microsoft PowerPoint,Sunum hazırlama
+EndNote,Thomson Reuters EndNote,
+REDCap,REDCap Research Electronic Data Capture,Hasta verisi toplama
+Qualtrics,Qualtrics Research Suite,Anket tasarımı
+Mplus,Muthen & Muthen Mplus,Yapısal eşitlik modellemesi
+JMP,SAS JMP,İstatistik yazılımları
+Statistica,STATISTICA,İstatistik yazılımları
+WinBUGS,WinBUGS,Bayesçi istatistik
+Maple,Maplesoft Maple,
+Mathcad,Mathsoft Mathcad,
+OriginLab Origin,OriginLab Origin,
+SigmaPlot,Systat Software SigmaPlot,
+ChemDraw,PerkinElmer ChemOffice ChemDraw,
+ImageJ,ImageJ,Görüntü işleme
+FlowJo,FlowJo,Akış sitometrisi
+Autodesk Maya,Autodesk Maya,3B modelleme;3B animasyon
+Cinema 4D,Maxon Cinema 4D,3B modelleme;3B animasyon
+ZBrush,Pixologic Zbrush,3B modelleme
+Avid Media Composer,Avid Media Composer,Video kurgu
+Audacity,Audacity,Ses kaydı
+Pro Tools,Avid Technology Pro Tools,Ses kaydı ve miksaj
+CorelDRAW,Corel CorelDraw Graphics Suite,Grafik tasarım
+GIMP,GNU Image Manipulation Program GIMP,
+Inkscape,Inkscape,İllüstrasyon
+Adobe Lightroom,Adobe Photoshop Lightroom,Fotoğrafçılık
+MicroStation,Bentley MicroStation,Bilgisayar destekli tasarım
+STAAD.Pro,Bentley STAAD,Yapı statiği
+PTV Vissim,PTV Vissim,Trafik mühendisliği
+EPA SWMM,EPA Storm Water Management Model SWMM,Yağmur suyu yönetimi
+WaterCAD,Bentley WaterCAD,Hidrolik
+MapInfo,MapInfo,Coğrafi bilgi sistemleri yazılımı
+Global Mapper,Global Mapper Software Global Mapper,Coğrafi bilgi sistemleri yazılımı
+MODFLOW,RockWare MODFLOW,Hidrojeoloji
+Golden Software Surfer,Golden Software Surfer,
+MSC Adams,MSC Software Adams,
+Tecplot,Tecplot software,
+SolidCAM,SolidCAM CAM software,CNC programlama
+PowerWorld Simulator,PowerWorld Corporation PowerWorld Simulator,Güç sistemleri analizi
+WAsP,Risoe National Laboratory Wind Atlas Analysis and Application Program WAsP,Rüzgar enerjisi sistemleri
+windPRO,EMD International WindPRO,Rüzgar enerjisi sistemleri
+RETScreen,RETScreen,Yenilenebilir enerji sistemleri
+DesignBuilder,DesignBuilder Software DesignBuilder,Bina enerji simülasyonu
+eQUEST,eQuest,Bina enerji simülasyonu
+GaBi,PE INTERNATIONAL GaBi,Yaşam döngüsü analizi
+SuperPro Designer,Intelligen SuperPro Designer,Proses simülasyonu
+Maptek Vulcan,Maptek Vulcan,Maden planlama
+LINGO,LINDO Systems LINGO,Matematiksel programlama
+ProModel,ProModel,Simülasyon modelleme
+Crystal Ball,Decisioneering Crystal Ball,Monte Carlo simülasyonu
+Bloomberg Terminal,Bloomberg Professional,
+LexisNexis,LexisNexis,Hukuki araştırma
