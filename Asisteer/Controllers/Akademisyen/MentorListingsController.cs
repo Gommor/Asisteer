@@ -113,10 +113,9 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
                 && await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == student.UserId);
             vm.StudentLlmConsent = await LlmConsent.HasAsync(db, student.UserId);
             var summary = await db.ListingSummaries.AsNoTracking()
-                .Where(s => s.StudentId == student.UserId && s.ListingId == app.ListingId)
-                .Select(s => s.MentorText)
-                .FirstOrDefaultAsync();
-            vm.Summary = string.IsNullOrWhiteSpace(summary) ? null : summary;
+                .FirstOrDefaultAsync(s => s.StudentId == student.UserId && s.ListingId == app.ListingId);
+            vm.Summary = string.IsNullOrWhiteSpace(summary?.MentorText) ? null : summary.MentorText;
+            vm.SummaryOutdated = summary?.IsMentorTextOutdated(student.UpdatedAt) ?? false;
         }
         return View(vm);
     }
@@ -205,12 +204,13 @@ public class MentorListingsController(AppDbContext db, ListingService listings, 
                     StudentId = student.UserId,
                     ListingId = app.ListingId,
                     MentorText = text,
+                    MentorTextAt = DateTimeOffset.UtcNow,
                 });
             }
             else
             {
                 row.MentorText = text;
-                row.CreatedAt = DateTimeOffset.UtcNow;
+                row.MentorTextAt = DateTimeOffset.UtcNow;
             }
             await db.SaveChangesAsync();
         }

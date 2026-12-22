@@ -139,6 +139,10 @@
             <p class="text-muted small">Önce proje özetlenir, sonra profilin@(Model.HasCv ? ", CV'n" : "") ve yukarıdaki uyum açıklamasıyla bu ilan arasındaki ilişki anlatılır. Bunlarda yazmayan bir deneyim eklenmez.</p>
             @if (!string.IsNullOrWhiteSpace(Model.Summary))
             {
+                @if (Model.SummaryOutdated)
+                {
+                    <div class="flash flash-note" role="status">Bu özet yazıldıktan sonra profilin güncellendi; eski bilgilerine göre olabilir. İstersen özeti yenile.</div>
+                }
                 <div class="pre-line mb-3">@Model.Summary</div>
             }
             <form method="post" asp-controller="Listings" asp-action="Summary" asp-route-slug="@l.Slug" data-once>

@@ -141,10 +141,10 @@ public class ListingsController(AppDbContext db, ApplicationService applications
                 if (report.Eligible && (await matches.FeedbackAsync(uid)).TryGetValue(listing.Id, out var fb)) vm.Feedback = fb;
                 vm.HasCv = await db.StudentCvs.AsNoTracking().AnyAsync(c => c.UserId == uid);
                 vm.LlmConsent = await LlmConsent.HasAsync(db, uid);
-                vm.Summary = await db.ListingSummaries.AsNoTracking()
-                    .Where(s => s.StudentId == uid && s.ListingId == listing.Id)
-                    .Select(s => s.Text)
-                    .FirstOrDefaultAsync();
+                var summary = await db.ListingSummaries.AsNoTracking()
+                    .FirstOrDefaultAsync(s => s.StudentId == uid && s.ListingId == listing.Id);
+                vm.Summary = summary?.Text;
+                vm.SummaryOutdated = summary?.IsTextOutdated(profile.UpdatedAt) ?? false;
             }
         }
         return View(vm);

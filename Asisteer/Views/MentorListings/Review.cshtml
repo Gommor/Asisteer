@@ -118,6 +118,10 @@
                     <p class="text-muted small mt-3">Yapay zekâ yorumu yukarıdaki tabloyu tekrar etmez; adayın profilinde@(Model.HasCv ? " ve CV'sinde" : "") tablonun göstermediği ilgili bilgileri yazar. Yazmayan bir deneyim eklenmez. Karar yine sende.</p>
                     @if (!string.IsNullOrWhiteSpace(Model.Summary))
                     {
+                        @if (Model.SummaryOutdated)
+                        {
+                            <div class="flash flash-note" role="status">Bu yorum yazıldıktan sonra aday profilini güncelledi; eski bilgilere göre olabilir.@(Model.StudentLlmConsent ? " İstersen yeniden oluştur." : "")</div>
+                        }
                         <div class="pre-line mb-3">@Model.Summary</div>
                     }
                     @if (Model.StudentLlmConsent)

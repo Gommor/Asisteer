@@ -576,7 +576,14 @@ public class ListingSummary
     public Guid ListingId { get; set; }
     public string Text { get; set; } = "";
     public string MentorText { get; set; } = "";
+    /// <summary>Öğrenciye yazılan özetin (<see cref="Text"/>) tarihi.</summary>
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    /// <summary>Akademisyene yazılan metnin tarihi. Ayrı tutulur: biri yenilenince öteki de yeni sanılmasın.</summary>
+    public DateTimeOffset? MentorTextAt { get; set; }
+
+    /// <summary>Özet yazıldıktan sonra profil güncellendi mi (metin silinmez, sayfada uyarı çıkar).</summary>
+    public bool IsTextOutdated(DateTimeOffset profileUpdatedAt) => Text.Length > 0 && CreatedAt < profileUpdatedAt;
+    public bool IsMentorTextOutdated(DateTimeOffset profileUpdatedAt) => MentorText.Length > 0 && (MentorTextAt ?? CreatedAt) < profileUpdatedAt;
 }
 
 /// <summary>Referans mektubunu akademisyen yazar ve onaylar. Onaylanmayan mektup öğrenciye görünmez.</summary>

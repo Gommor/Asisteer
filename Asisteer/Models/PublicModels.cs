@@ -64,6 +64,8 @@ public class ListingDetailVm
 
     public bool HasCv { get; set; }
     public string? Summary { get; set; }
+    /// <summary>Profil, özet yazıldıktan sonra güncellendi.</summary>
+    public bool SummaryOutdated { get; set; }
 
     /// <summary>Öğrenci yapay zekâ ile işlemeye daha önce onay verdi mi? Yoksa özet formunda onay kutusu çıkar.</summary>
     public bool LlmConsent { get; set; }

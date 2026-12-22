@@ -158,6 +158,8 @@ public class ApplicationReviewVm
     public FitReport? Report { get; set; }
     public bool HasCv { get; set; }
     public string? Summary { get; set; }
+    /// <summary>Profil, özet yazıldıktan sonra güncellendi.</summary>
+    public bool SummaryOutdated { get; set; }
     /// <summary>İsimsiz inceleme sürüyor: ad, kurum, iletişim, CV ve tam profil bağlantısı gizli.</summary>
     public bool Blind { get; set; }
 
