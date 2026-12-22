@@ -86,6 +86,53 @@
                     }
                 </div>
             }
+            @if (s is not null)
+            {
+                <div class="panel">
+                    <h2 class="h5">İlanla uyumu</h2>
+                    @if (Model.Mismatch is not null)
+                    {
+                        <p class="text-muted">Aday ilanın koşullarını şu an karşılamıyor: @FitWording.ThirdPerson(Model.Mismatch)</p>
+                    }
+                    @if (Model.Report is { } rep)
+                    {
+                        <p class="mb-1"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <strong class="ms-2">Puan @rep.Score.ToString("0")</strong> <span class="small text-muted">/ 100</span></p>
+                        <p class="small text-muted mb-2">@rep.Breakdown@(rep.Penalty < 1 ? $" · karşılanmayan gerekli gereksinim nedeniyle ×{rep.Penalty.ToString("0.##", Tr)}" : "")@(rep.HoursFactor < 1 ? $" · haftalık saat yetmediği için ×{rep.HoursFactor.ToString("0.##", Tr)}" : "")@(rep.CapNote is { } cap ? $" · tavan: {cap}" : "")</p>
+                        <p class="mb-2">@FitWording.ThirdPerson(rep.Summary)</p>
+                        <p class="small-label mt-3 mb-1">Beceriler</p>
+                        <p class="small text-muted mb-1">✓ tam, ~ kısmen (karşılanmış sayılır), ≈ uzak (yakın ya da genel bir beceri var, karşılanmış sayılmaz; puana yalnızca küçük katkı), ✗ yok (katkı yok).</p>
+                        <partial name="_FitRequirements" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
+                        <p class="small-label mt-3 mb-1">Konu uyumu</p>
+                        <partial name="_FitProfile" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
+                        @if (rep.Strengths.Count > 0)
+                        {
+                            <p class="small-label mt-3 mb-1">Güçlü yanları</p>
+                            <ul class="reasons">@foreach (var r in rep.Strengths) { <li>@FitWording.ThirdPerson(r)</li> }</ul>
+                        }
+                        @if (rep.Weaknesses.Count > 0)
+                        {
+                            <p class="small-label mt-3 mb-1">Zayıf yanları</p>
+                            <ul class="reasons">@foreach (var r in rep.Weaknesses) { <li>@FitWording.ThirdPerson(r)</li> }</ul>
+                        }
+                    }
+                    <p class="text-muted small mt-3">Yapay zekâ yorumu yukarıdaki tabloyu tekrar etmez; adayın profilinde@(Model.HasCv ? " ve CV'sinde" : "") tablonun göstermediği ilgili bilgileri yazar. Yazmayan bir deneyim eklenmez. Karar yine sende.</p>
+                    @if (!string.IsNullOrWhiteSpace(Model.Summary))
+                    {
+                        <div class="pre-line mb-3">@Model.Summary</div>
+                    }
+                    @if (Model.StudentLlmConsent)
+                    {
+                        <form method="post" asp-controller="MentorListings" asp-action="Fit" asp-route-id="@a.Id" data-once>
+                            <button type="submit" class="btn btn-line w-100" data-loading-text="Uyum analiz ediliyor...">İlanla olan uyumu</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-line w-100" disabled>İlanla olan uyumu</button>
+                        <div class="flash flash-err mt-3 mb-0" role="status">Yapay zekâ onayı olmadığı için uyum yazısı kullanılamamaktadır. Profili ve CV'yi kendin okuyarak karar verebilirsin.</div>
+                    }
+                </div>
+            }
         </div>
 
         <div class="col-lg-5">
@@ -143,50 +190,6 @@
                             <a class="btn btn-line btn-sm" href="/cv/@s.UserId" target="_blank" rel="noopener">CV'yi görüntüle</a>
                         }
                     </div>
-                </div>
-                <div class="panel">
-                    <h2 class="h5">İlanla uyumu</h2>
-                    @if (Model.Mismatch is not null)
-                    {
-                        <p class="text-muted">Aday ilanın koşullarını şu an karşılamıyor: @FitWording.ThirdPerson(Model.Mismatch)</p>
-                    }
-                    @if (Model.Report is { } rep)
-                    {
-                        <p class="mb-1"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <strong class="ms-2">Puan @rep.Score.ToString("0")</strong> <span class="small text-muted">/ 100</span></p>
-                        <p class="small text-muted mb-2">@rep.Breakdown@(rep.Penalty < 1 ? $" · karşılanmayan gerekli gereksinim nedeniyle ×{rep.Penalty.ToString("0.##", Tr)}" : "")@(rep.HoursFactor < 1 ? $" · haftalık saat yetmediği için ×{rep.HoursFactor.ToString("0.##", Tr)}" : "")@(rep.CapNote is { } cap ? $" · tavan: {cap}" : "")</p>
-                        <p class="mb-2">@FitWording.ThirdPerson(rep.Summary)</p>
-                        <p class="small-label mt-3 mb-1">Beceriler</p>
-                        <p class="small text-muted mb-1">✓ tam, ~ kısmen (karşılanmış sayılır), ≈ uzak (yakın ya da genel bir beceri var, karşılanmış sayılmaz; puana yalnızca küçük katkı), ✗ yok (katkı yok).</p>
-                        <partial name="_FitRequirements" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
-                        <p class="small-label mt-3 mb-1">Konu uyumu</p>
-                        <partial name="_FitProfile" model="rep" view-data="@(new ViewDataDictionary(ViewData) { ["Mentor"] = true })" />
-                        @if (rep.Strengths.Count > 0)
-                        {
-                            <p class="small-label mt-3 mb-1">Güçlü yanları</p>
-                            <ul class="reasons">@foreach (var r in rep.Strengths) { <li>@FitWording.ThirdPerson(r)</li> }</ul>
-                        }
-                        @if (rep.Weaknesses.Count > 0)
-                        {
-                            <p class="small-label mt-3 mb-1">Zayıf yanları</p>
-                            <ul class="reasons">@foreach (var r in rep.Weaknesses) { <li>@FitWording.ThirdPerson(r)</li> }</ul>
-                        }
-                    }
-                    <p class="text-muted small mt-3">Yapay zekâ yorumu yukarıdaki tabloyu tekrar etmez; adayın profilinde@(Model.HasCv ? " ve CV'sinde" : "") tablonun göstermediği ilgili bilgileri yazar. Yazmayan bir deneyim eklenmez. Karar yine sende.</p>
-                    @if (!string.IsNullOrWhiteSpace(Model.Summary))
-                    {
-                        <div class="pre-line mb-3">@Model.Summary</div>
-                    }
-                    @if (Model.StudentLlmConsent)
-                    {
-                        <form method="post" asp-controller="MentorListings" asp-action="Fit" asp-route-id="@a.Id" data-once>
-                            <button type="submit" class="btn btn-line w-100" data-loading-text="Uyum analiz ediliyor...">İlanla olan uyumu</button>
-                        </form>
-                    }
-                    else
-                    {
-                        <button type="button" class="btn btn-line w-100" disabled>İlanla olan uyumu</button>
-                        <div class="flash flash-err mt-3 mb-0" role="status">Yapay zekâ onayı olmadığı için uyum yazısı kullanılamamaktadır. Profili ve CV'yi kendin okuyarak karar verebilirsin.</div>
-                    }
                 </div>
             }
         </div>
