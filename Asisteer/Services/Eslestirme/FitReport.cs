@@ -80,7 +80,7 @@ public sealed record FitReport
 
     /// <summary>Akademisyen için: "Gereksinim 42/50 · Profil uyumu 15/30 · Konum 12/15".</summary>
     /// <summary>
-    /// Satırın beceri puanına katkısı: F1 puanı (C ve süre dahil) satırlara ağırlık × değer oranında bölünür; toplamı F1'e eşit.
+    /// Satırın beceri puanına katkısı: F1'in süreden önceki puanı (C dahil) satırlara ağırlık × değer oranında bölünür; toplamı ona eşit.
     /// Akademisyen ve öğrenci aynı değeri görür.
     /// </summary>
     public double RequirementPoints(RequirementLine r)
@@ -89,8 +89,22 @@ public sealed record FitReport
         if (f1 is null) return 0;
         static double Wt(RequirementLine x) => x.Importance == Importance.Required ? FitWeights.Default.RequiredWeight : FitWeights.Default.PreferredWeight;
         var total = Requirements.Sum(x => Wt(x) * x.Value);
-        return total > 0 ? f1.Points * Wt(r) * r.Value / total : 0;
+        return total > 0 ? PointsBeforeHours(f1) * Wt(r) * r.Value / total : 0;
     }
+
+    /// <summary>Başlığın süre çarpanından önceki puanı (eksik gerekli cezası C uygulanmış). Süre yetiyorsa <see cref="FeatureScore.Points"/> ile aynı.</summary>
+    public double PointsBeforeHours(FeatureScore f) => f.MaxPoints * f.Value * (f.Key == "F1" ? Penalty : 1);
+
+    /// <summary>Süre yetmediği için puan düştü mü.</summary>
+    public bool HoursCut => HoursFactor < 1 - 1e-9;
+
+    /// <summary>_FitPoints için başlığın puanları.</summary>
+    public (double Before, double After, double Max, double Hours, string Format) PointsView(FeatureScore f) =>
+        (PointsBeforeHours(f), f.Points, f.MaxPoints, HoursFactor, "0.0");
+
+    /// <summary>_FitPoints için genel puan. Puan etiket tavanıyla sınırlandıysa ok gösterilmez: fark yalnızca süreden değildir.</summary>
+    public (double Before, double After, double Max, double Hours, string Format) TotalView =>
+        (Features.Sum(PointsBeforeHours), Score, 100, CapNote is null ? HoursFactor : 1, "0");
 
     public string Breakdown => string.Join(" · ", Features.Select(f => $"{FeatureName(f.Key, f.Name)} {Math.Round(f.Points):0}/{Math.Round(f.MaxPoints):0}"));
 

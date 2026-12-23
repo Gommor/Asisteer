@@ -96,8 +96,25 @@
                     }
                     @if (Model.Report is { } rep)
                     {
-                        <p class="mb-1"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <strong class="ms-2">Puan @rep.Score.ToString("0")</strong> <span class="small text-muted">/ 100</span></p>
-                        <p class="small text-muted mb-2">@rep.Breakdown@(rep.Penalty < 1 ? $" · karşılanmayan gerekli gereksinim nedeniyle ×{rep.Penalty.ToString("0.##", Tr)}" : "")@(rep.HoursFactor < 1 ? $" · haftalık saat yetmediği için ×{rep.HoursFactor.ToString("0.##", Tr)}" : "")@(rep.CapNote is { } cap ? $" · tavan: {cap}" : "")</p>
+                        <p class="mb-1"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <strong class="ms-2">Puan</strong> <partial name="_FitPoints" model="rep.TotalView" /></p>
+                        <ul class="fit-parts">
+                            @foreach (var f in rep.Features)
+                            {
+                                <li><span>@(f.Key switch { "F1" => "Beceriler", "F2" => "Konu uyumu", "F3" => "Düzey ve bölüm", _ => "Konum" })</span> <partial name="_FitPoints" model="rep.PointsView(f)" /></li>
+                            }
+                        </ul>
+                        @if (rep.HoursCut)
+                        {
+                            <p class="small text-muted mb-1">Okun solu süreden önceki, sağı süreden sonraki puandır. Beceri satırlarındaki puanlar süreden öncedir.</p>
+                        }
+                        @if (rep.Penalty < 1)
+                        {
+                            <p class="small text-muted mb-1">Eksik gerekli beceri olduğu için beceri puanı ×@rep.Penalty.ToString("0.##", Tr) ile çarpıldı.</p>
+                        }
+                        @if (rep.CapNote is { } cap)
+                        {
+                            <p class="small text-muted mb-1">Puan sınırlandı: @cap.</p>
+                        }
                         <p class="mb-2">@FitWording.ThirdPerson(rep.Summary)</p>
                         <p class="small-label mt-3 mb-1">Beceriler</p>
                         <p class="small text-muted mb-1">✓ tam, ~ kısmen (karşılanmış sayılır), ≈ uzak (yakın ya da genel bir beceri var, karşılanmış sayılmaz; puana yalnızca küçük katkı), ✗ yok (katkı yok).</p>

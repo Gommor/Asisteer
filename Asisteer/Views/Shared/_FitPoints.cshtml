@@ -1,0 +1,14 @@
+@model (double Before, double After, double Max, double Hours, string Format)
+@* Başlık puanı. Süre yetmiyorsa süreden önceki puan, üstünde "süre" altında çarpan yazan ok ve düşmüş puan; yetiyorsa tek puan
+   (kullanıcı kararı 23.12: süre yüzünden beceri puanı düşük sanılıyordu). Öğrenci ve akademisyen aynısını görür. *@
+@{
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+}
+@if (Model.Hours < 1 - 1e-9)
+{
+    <span class="fit-pts fit-cut"><span class="fit-before">@Model.Before.ToString(Model.Format, tr)</span><span class="fit-arrow"><span>süre</span><span class="fit-arrow-line" aria-hidden="true"></span><span>(×@Model.Hours.ToString("0.##", tr))</span></span><span>@Model.After.ToString(Model.Format, tr) / @Model.Max.ToString("0", tr)</span></span>
+}
+else
+{
+    <span class="fit-pts">@Model.After.ToString(Model.Format, tr) / @Model.Max.ToString("0", tr)</span>
+}
