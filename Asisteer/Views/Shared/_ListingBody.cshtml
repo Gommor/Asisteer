@@ -81,7 +81,7 @@
     {
         <div class="mt-4 pt-3" style="border-top: 1px solid var(--line);" id="uyum">
             <h3 class="h6">Bu ilan sana ne kadar uyuyor?</h3>
-            <p class="mb-2"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <span class="ms-1">@rep.Summary</span></p>
+            <p class="mb-2"><span class="fit-name @FitScale.Css(rep.Band)">@rep.BandLabel</span> <span class="fit-pts">@rep.Score.ToString("0") / 100</span> <span class="ms-1">@rep.Summary</span></p>
             <p class="small-label mt-3 mb-1">Uyum başlıkları</p>
             <p class="small mb-2">
                 @foreach (var f in rep.Features)
@@ -103,33 +103,43 @@
             @{
                 Strength? StrengthOf(string key) => rep.Features.FirstOrDefault(f => f.Key == key)?.Strength;
                 string Css(Strength? s) => s == Strength.Strong ? "text-success" : s == Strength.Weak ? "text-danger" : "";
+                // Öğrenci de akademisyenin gördüğü puanları görür (kullanıcı kararı 23.12). Başlık puanları C ve S uygulanmış hâlidir,
+                // bu yüzden toplamları genel puandır.
+                var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+                string Points(string key) => rep.Features.FirstOrDefault(f => f.Key == key) is { } f
+                    ? $"{f.Points.ToString("0.0", tr)} / {f.MaxPoints.ToString("0", tr)}" : "";
             }
             @if (rep.Requirements.Count > 0)
             {
                 var s1 = StrengthOf("F1");
-                <p class="small-label mt-3 mb-1">Beceriler @if (s1 is not null) {<text>· <strong class="@Css(s1)">@FitReport.StrengthLabel(s1.Value)</strong></text>}</p>
+                <p class="small-label mt-3 mb-1">Beceriler @if (s1 is not null) {<text>· <strong class="@Css(s1)">@FitReport.StrengthLabel(s1.Value)</strong> <span class="fit-pts">@Points("F1")</span></text>}</p>
+                @if (rep.Penalty < 1)
+                {
+                    <p class="small text-muted mb-0">Eksik gerekli beceri olduğu için beceri puanı ×@rep.Penalty.ToString("0.##", tr) ile çarpıldı.</p>
+                }
                 <partial name="_FitRequirements" model="rep" />
             }
             @if (rep.ProfileLine is not null)
             {
                 var s2 = StrengthOf("F2");
-                <p class="small-label mt-3 mb-1">Konu uyumu @if (s2 is not null) {<text>· <strong class="@(s2 == Strength.Weak ? "text-muted" : Css(s2))">@FitReport.FeatureLabel(rep.Features.First(f => f.Key == "F2"))</strong></text>}</p>
+                <p class="small-label mt-3 mb-1">Konu uyumu @if (s2 is not null) {<text>· <strong class="@(s2 == Strength.Weak ? "text-muted" : Css(s2))">@FitReport.FeatureLabel(rep.Features.First(f => f.Key == "F2"))</strong> <span class="fit-pts">@Points("F2")</span></text>}</p>
                 <partial name="_FitProfile" model="rep" />
             }
             @* Süre ve konum ayrı başlıklar (2.7.9, kullanıcı kararı 21.12): konum puanda kendi başlığı, süre bütün puanı çarpan katsayı. *@
             @if (rep.Conditions.Any(c => !c.IsHours))
             {
                 var s4 = StrengthOf("F4");
-                <p class="small-label mt-3 mb-1">Konum @if (s4 is not null) {<text>· <strong class="@Css(s4)">@FitReport.StrengthLabel(s4.Value)</strong></text>}</p>
+                <p class="small-label mt-3 mb-1">Konum @if (s4 is not null) {<text>· <strong class="@Css(s4)">@FitReport.StrengthLabel(s4.Value)</strong> <span class="fit-pts">@Points("F4")</span></text>}</p>
                 <ul class="fit-lines">@foreach (var c in rep.Conditions.Where(c => !c.IsHours)) { <li class="@c.Css"><span class="fit-mark" aria-hidden="true">@c.Mark</span><span>@c.Text</span></li> }</ul>
             }
             @if (rep.HoursStrength is { } hs4)
             {
-                <p class="small-label mt-3 mb-1">Süre · <strong class="@Css(hs4)">@FitReport.StrengthLabel(hs4)</strong></p>
+                <p class="small-label mt-3 mb-1">Süre · <strong class="@Css(hs4)">@FitReport.StrengthLabel(hs4)</strong> <span class="fit-pts">×@rep.HoursFactor.ToString("0.##", tr)</span></p>
                 <ul class="fit-lines">@foreach (var c in rep.Conditions.Where(c => c.IsHours)) { <li class="@c.Css"><span class="fit-mark" aria-hidden="true">@c.Mark</span><span>@c.Text</span></li> }</ul>
             }
             @* "Uyumunu artırmak için" ayrı bölümü kaldırıldı: satırları tekrar ediyordu; ekleme artık satırın içinde (2.7.8, kullanıcı kararı 20.12). *@
-            <p class="small text-muted mt-3 mb-0">Bu açıklama sıralamayı üreten hesabın kendisidir; yapay zekâ kullanılmaz. Karar akademisyenindir.</p>
+            <p class="small text-muted mt-3 mb-1">Genel puan; beceri, konu ve konum puanlarının toplamıdır. Süre ayrı puan değil çarpandır ve bu puanlara uygulanmıştır.@if (rep.CapNote is { } cap) { <span>Puan sınırlandı: @cap.</span> }</p>
+            <p class="small text-muted mb-0">Bu açıklama sıralamayı üreten hesabın kendisidir; yapay zekâ kullanılmaz. Karar akademisyenindir.</p>
         </div>
     }
     @if (Model.IsStudent && Model.StudentProfileReady)

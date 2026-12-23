@@ -907,6 +907,9 @@ button.verify-badge { cursor: pointer; }
 .account-change { margin-top: .75rem; padding: .9rem; border: 1px solid var(--line); border-radius: 12px; }
 
 /* Eşleşme açıklaması: her satır bir ölçüt, işaretle */
+/* Uyum puanları: başlıkların yanında küçük ve sakin */
+.fit-pts { margin-left: .3rem; font-size: .8rem; font-weight: 600; color: var(--muted); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.fit-name .fit-pts { color: inherit; opacity: .8; }
 .fit-lines { list-style: none; padding: 0; margin: .55rem 0 0; font-size: .86rem; }
 .fit-lines li { display: flex; gap: .45rem; align-items: baseline; color: var(--muted); padding: .1rem 0; }
 .fit-lines .fit-mark { flex: none; width: 1rem; text-align: center; font-weight: 700; }

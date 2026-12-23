@@ -81,7 +81,7 @@ public sealed record FitReport
     /// <summary>Akademisyen için: "Gereksinim 42/50 · Profil uyumu 15/30 · Konum 12/15".</summary>
     /// <summary>
     /// Satırın beceri puanına katkısı: F1 puanı (C ve süre dahil) satırlara ağırlık × değer oranında bölünür; toplamı F1'e eşit.
-    /// Yalnızca akademisyene gösterilir.
+    /// Akademisyen ve öğrenci aynı değeri görür.
     /// </summary>
     public double RequirementPoints(RequirementLine r)
     {

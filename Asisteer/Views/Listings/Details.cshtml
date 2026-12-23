@@ -128,7 +128,7 @@
                 }
                 @if (Model.Fit is int fitLabel)
                 {
-                    <p class="fit-name @FitScale.Css(fitLabel) mb-3">@FitScale.Label(fitLabel)</p>
+                    <p class="fit-name @FitScale.Css(fitLabel) mb-3">@FitScale.Label(fitLabel)@if (Model.Report is { Eligible: true } fitRep) {<text> <span class="fit-pts">@fitRep.Score.ToString("0") / 100</span></text>}</p>
                 }
                 @if (Model.IsOwner)
                 {
