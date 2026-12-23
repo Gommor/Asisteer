@@ -116,9 +116,9 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         var topicText = $"{l.Title}. {l.Description}";
         float[]? topicVec = useEmb ? embedder!.Embed(topicText, EmbedRole.Query) : null;
         double? f2 = null;
-        string? topicEvidence = null; IReadOnlyList<string>? topicMore = null;
+        string? topicEvidence = null; IReadOnlyList<string>? topicMore = null; string? topicPart = null;
         if (w.ProfileFit)
-            (f2, topicEvidence, topicMore) = ProfileTopic(c, l, evidence, lines);
+            (f2, topicEvidence, topicMore, topicPart) = ProfileTopic(c, l, evidence, lines);
         else if (topicVec is not null && w.UseTopic && evidence.InterestUnits.Count > 0)
         {
             var vecs = embedder!.EmbedMany(evidence.InterestUnits.Select(u => u.Text).ToList(), EmbedRole.Passage);
@@ -185,7 +185,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             weaknesses.Add($"Gerekli beceri profilinde görünmüyor: {line.Skill}");
         foreach (var cond in conditions.Where(x => x.Kind != FitKind.Yes))
             weaknesses.Add(cond.Text);
-        FitLine? profileLine = f2 is double t && topicEvidence is not null ? ProfileLineOf(StrengthOf(t), topicEvidence, t, topicMore) : null;
+        FitLine? profileLine = f2 is double t && topicEvidence is not null ? ProfileLineOf(StrengthOf(t), topicEvidence, t, topicMore, topicPart) : null;
         if (topicEvidence == "") topicEvidence = null;   // ölçülemedi: güçlü yan olarak yazılmaz
 
         var suggestions = new List<string>();
@@ -480,9 +480,9 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     /// Profil uyumu (2.5): ilanın konusu (başlık + açıklamanın ilk N cümlesi) ile profilin bütün metinleri
     /// arasındaki kosinüslerden en yüksek K tanesinin ortalaması, profil eşikleriyle ölçeklenir.
     /// </summary>
-    private (double? Value, string? Evidence, IReadOnlyList<string>? More) ProfileTopic(CandidateInput c, ListingInput l, Evidence evidence, List<RequirementLine> lines)
+    private (double? Value, string? Evidence, IReadOnlyList<string>? More, string? Part) ProfileTopic(CandidateInput c, ListingInput l, Evidence evidence, List<RequirementLine> lines)
     {
-        if (embedder is null || !w.UseTopic) return (null, null, null);
+        if (embedder is null || !w.UseTopic) return (null, null, null, null);
         var units = evidence.InterestUnits.ToList();
         // Proje ve deneyim metni seyrelebilir: "Python ve Gemini API ile geliştirilen…", "web arayüzü entegrasyonu" gibi kısımlar
         // konuyu bulandırır. Açıksa adı tek başına ve/veya ad + her cümlesi ayrıca karşılaştırılır, en yakını sayılır (2.7.9 denemesi).
@@ -508,7 +508,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
                 units.Add(new(c.Department, $"bölümün ({c.Department})"));
         }
         // Konu metni (hedef, tanıtım, tez, proje, deneyim) yoksa ölçülemez: nötr 0,5, açıklamada "ölçülemedi" (2.6.2).
-        if (units.Count == 0) return (0.5, "", null);
+        if (units.Count == 0) return (0.5, "", null, null);
         var (parts, titlePart) = ListingParts(l);
         var listingVecs = parts.Count == 1 ? [embedder.Embed(parts[0], EmbedRole.Query)] : embedder.EmbedMany(parts, EmbedRole.Query);
         var vecs = embedder.EmbedMany(units.Select(u => u.Text).ToList(), EmbedRole.Passage);
@@ -560,6 +560,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
 
         // Sertifika (2.7.8, kullanıcı kararı 20.12): bu ilanda bir beceri satırına kanıt olmadıysa konu uyumuna sınırlı katkı verir;
         // katkı ilanla anlam yakınlığı oranında, en çok CertTopicCap. Beceriye kanıt olduysa çift sayılmasın diye konuya girmez.
+        var fromCert = false;
         if (w.CertTopicCap > 0)
         {
             var certs = c.Certifications.Where(x => !string.IsNullOrWhiteSpace(x.Name) && !UsedBySkill(x, lines)).ToList();
@@ -572,10 +573,25 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
                     return (Cos: cs.Where((x, j) => j != titlePart || cs[0] >= w.ProfileListingTitleGate).Max(), i);
                 }).MaxBy(x => x.Cos);
                 var certValue = w.CertTopicCap * Scale(bestCert.Cos, w.ProfileLow ?? w.TopicLow, w.ProfileHigh ?? w.TopicHigh);
-                if (certValue > value) { value = certValue; label = $"“{Evidence.Snip(certs[bestCert.i].Name, 60)}” sertifikan"; more = null; }
+                if (certValue > value) { value = certValue; label = $"“{Evidence.Snip(certs[bestCert.i].Name, 60)}” sertifikan"; more = null; fromCert = true; }
             }
         }
-        return (value, label, more is { Count: > 0 } ? more : null);
+        // Düşük benzerlikte en yakın metnin ilana en yakın kısmı da alıntılanır (kullanıcı isteği 23.12). Tek kelime yazılmaz:
+        // denemede ilanla ilgisiz kelimeler çıkıyordu (yönetmelik asistanına “ASP”). Yalnızca açıklama: puan metnin bütününden gelir.
+        string? NearPart()
+        {
+            // Proje ve deneyimde tam cümle; hedef, tanıtım ve tezde virgülle ayrılan kısım (tek cümlede birçok alan sayılabiliyor).
+            var pieces = (top.Unit.Frame is null ? Evidence.ProseSentences(top.Unit.Text) : PieceRegex().Split(top.Unit.Text)).Select(s => s.Trim(' ', '.', ',', ';'))
+                .Where(s => s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= 3 && !GradeRegex().IsMatch(s)
+                    && !s.Contains("niversite", StringComparison.OrdinalIgnoreCase)
+                    && (c.Department.Length == 0 || !s.Contains(c.Department, StringComparison.OrdinalIgnoreCase))
+                    && !label.Contains(s, StringComparison.Ordinal)).Distinct().ToList();
+            if (pieces.Count == 0) return null;
+            var pv = embedder.EmbedMany(pieces, EmbedRole.Passage);
+            return Evidence.Snip(pieces[pv.Select((v, i) => (Cos: EmbeddingMath.Cosine(listingVecs[top.Part], v), i)).MaxBy(x => x.Cos).i], 140);
+        }
+        var part = !fromCert && value > 0 && StrengthOf(value) is not (Strength.Strong or Strength.Medium) ? NearPart() : null;
+        return (value, label, more is { Count: > 0 } ? more : null, part);
     }
 
     /// <summary>Sertifika bu ilanda bir beceri satırının kanıtı mı (tam eşleşme, metinde geçme ya da anlamca yakınlık)?</summary>
@@ -760,11 +776,12 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     /// Profil uyumu satırı (2.6.1): F2'nin gücü ve ilanın konusuna en yakın profil metni.
     /// "eğitimin (X)" etiketi "eğitim alanın (X)" olarak yazılır.
     /// </summary>
-    internal static FitLine ProfileLineOf(Strength strength, string evidence, double value = 0, IReadOnlyList<string>? more = null)
+    internal static FitLine ProfileLineOf(Strength strength, string evidence, double value = 0, IReadOnlyList<string>? more = null, string? part = null)
     {
         if (evidence.Length == 0)
             return new(FitKind.Partial, "Profilinde hedef, tanıtım, tez, proje ya da deneyim yazılı olmadığı için konu uyumu ölçülemedi ve orta sayıldı. Bunları eklersen ilanlar konuna göre de sıralanır.");
         var near = evidence.StartsWith("eğitimin (", StringComparison.Ordinal) ? "eğitim alanın" + evidence["eğitimin".Length..] : evidence;
+        var hint = part is null ? "" : $" (ilana en yakın kısmı: “{part}”)";
         return strength switch
         {
             Strength.Strong when more is { Count: > 0 } => new(FitKind.Yes, $"İlanın konusu {JoinTr([With(near), .. more.Select(With)])} güçlü biçimde örtüşüyor."),
@@ -777,7 +794,7 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             _ when near.EndsWith("sertifikan", StringComparison.Ordinal) => new(FitKind.Neutral,
                 $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor; en yakını bir sertifikan. Sertifikalar konu uyumuna yalnızca küçük bir katkı verir. Konuya yakın bir proje, deneyim ya da hedef uyumu daha çok yükseltir."),
             _ => new(FitKind.Neutral, value > 0
-                ? $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor. Bu küçük puan, en yakın metin olan {WithShort(near)} arasındaki düşük benzerlikten geliyor. Bu başlık ek bir artıdır: konuya daha yakın bir proje, deneyim ya da hedef uyumu yükseltir."
+                ? $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor. Bu küçük puan, en yakın metin olan {WithShort(near)} arasındaki düşük benzerlikten geliyor{hint}. Bu başlık ek bir artıdır: konuya daha yakın bir proje, deneyim ya da hedef uyumu yükseltir."
                 : $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor. Bu başlık ek bir artıdır: konuya yakın bir proje, deneyim ya da hedef uyumu yükseltir."),
         };
     }
@@ -785,6 +802,10 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
     /// <summary>Not ortalaması cümlesi ("3.59/4.00 ortalamamla", "GPA 3,2") konuyu anlatmaz; alıntılanmaz (2.8).</summary>
     [GeneratedRegex(@"ortalama|\bGPA\b|\bAGNO\b|\d[.,]\d{1,2}\s*/\s*[45]", RegexOptions.IgnoreCase)]
     private static partial Regex GradeRegex();
+
+    /// <summary>Alıntı parçası: cümle sonu, noktalı virgül ya da virgül (ondalık sayıda bölmez).</summary>
+    [GeneratedRegex(@"(?<=[.!?;,])\s+")]
+    private static partial Regex PieceRegex();
 
     /// <summary>Konu uyumu cümle birimi: noktalı virgülde bölmez, sayıdan sonraki nokta cümle sonu sayılmaz.</summary>
     [GeneratedRegex(@"(?<=(?<!\d)[.!?])\s+")]
