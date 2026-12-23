@@ -747,6 +747,15 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
         return label;
     }
 
+    /// <summary>Düşük benzerlikte kısa ad: "“X” projenle"; uzun alıntılı hedef, tanıtım ve tez yalnızca "hedefinle".</summary>
+    private static string WithShort(string label)
+    {
+        foreach (var with in new[] { "hedefin", "tanıtımın", "tezin" })
+            if (label.EndsWith(with, StringComparison.Ordinal)) return With(with);
+        var named = With(label);
+        return named == label ? $"{label} ile" : named;
+    }
+
     /// <summary>
     /// Profil uyumu satırı (2.6.1): F2'nin gücü ve ilanın konusuna en yakın profil metni.
     /// "eğitimin (X)" etiketi "eğitim alanın (X)" olarak yazılır.
@@ -762,13 +771,13 @@ public sealed partial class FitEngine(CachedEmbedder? embedder, FitWeights? weig
             Strength.Strong => new(FitKind.Yes, $"İlanın konusu {With(near)} güçlü biçimde örtüşüyor."),
             Strength.Medium => new(FitKind.Partial, $"İlanın konusuna en yakın olan {near}, ama konuları yalnızca kısmen benziyor; daha yakın bir proje, deneyim ya da hedef görünmüyor."),
             // Zayıf konu uyumu eksik değildir: yalnızca ek artı yoktur (2.7, kullanıcı kararı 20.12).
-            // Zayıfken en yakın metnin adı yazılmaz (2.7.12, kullanıcı kararı 22.12): düşük benzerlikte adı geçen proje ilanla
-            // ilgili sanılıyordu; geniş anlatılmış bir proje birçok ilanda "en yakın" çıkıyordu.
+            // Zayıfken de puan varsa kaynağı olan metin söylenir (kullanıcı kararı 23.12; öğrenci artık puanı gördüğü için). Cümle
+            // benzerliğin düşük olduğunu açıkça yazar; hedef, tanıtım ve tez alıntılanmaz. Puan 0 ise ad yazılmaz.
             // Sertifika yalnızca sınırlı katkı verebilir (en çok CertTopicCap); bunu söyler (2.7.8).
             _ when near.EndsWith("sertifikan", StringComparison.Ordinal) => new(FitKind.Neutral,
                 $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor; en yakını bir sertifikan. Sertifikalar konu uyumuna yalnızca küçük bir katkı verir. Konuya yakın bir proje, deneyim ya da hedef uyumu daha çok yükseltir."),
             _ => new(FitKind.Neutral, value > 0
-                ? $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef yok; en yakın metnin bile benzerliği düşük olduğu için uyuma çok az katkı verdi. Bu başlık ek bir artıdır: konuya yakın bir proje, deneyim ya da hedef uyumu yükseltir."
+                ? $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor. Bu küçük puan, en yakın metin olan {WithShort(near)} arasındaki düşük benzerlikten geliyor. Bu başlık ek bir artıdır: konuya daha yakın bir proje, deneyim ya da hedef uyumu yükseltir."
                 : $"Profilinde ilanın konusuna yakın bir proje, deneyim ya da hedef görünmüyor. Bu başlık ek bir artıdır: konuya yakın bir proje, deneyim ya da hedef uyumu yükseltir."),
         };
     }
