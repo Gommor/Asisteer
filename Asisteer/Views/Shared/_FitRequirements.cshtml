@@ -14,7 +14,7 @@
             var pts = Model.RequirementPoints(r);
             <li class="@css">
                 <span class="fit-mark" aria-hidden="true">@mark</span>
-                <span><strong>@r.Skill</strong> <span class="small text-muted">· @r.ImportanceLabel@(r.IsFar ? " · uzak" : "")</span><span class="small text-muted"> · değer @r.Value.ToString("0.##", tr) → +@pts.ToString("0.0", tr) puan@(r.IsFar && r.Importance == Importance.Required ? " (karşılanmış gerekli sayılmaz)" : "")</span><br /><span class="small">@(mentor ? FitWording.ThirdPerson(r.Evidence) : r.Evidence)</span>
+                <span><strong>@r.Skill</strong> <span class="small text-muted">· @r.ImportanceLabel@(r.IsFar ? " · uzak" : "")</span><span class="small text-muted"> · +@pts.ToString("0.0", tr) puan@(r.IsFar && r.Importance == Importance.Required ? " (karşılanmış gerekli sayılmaz)" : "")</span><br /><span class="small">@(mentor ? FitWording.ThirdPerson(r.Evidence) : r.Evidence)</span>
                 </span>
             </li>
         }
